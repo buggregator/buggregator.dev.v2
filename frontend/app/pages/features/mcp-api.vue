@@ -129,6 +129,9 @@ or URL:  http://localhost:8001/mcp`,
         code: `"Why did checkout fail?"
   → events_list (type: sentry) → sentry_event
 
+"POST /checkout is slow and the receipt never came. Why?"
+  → sentry_traces_list (n_plus_one: true) → sentry_trace_get → queue_jobs
+
 "I profiled this endpoint. Why is it slow?"
   → events_list (type: profiler) → profiler_summary → profiler_top (metric: excl_wt) → profiler_call_graph
 
@@ -170,6 +173,11 @@ const highlights = [
     icon: '\u{1F41E}',
     title: 'Read the error, not a guess',
     description: 'Your assistant lists recent events and opens a Sentry error in a compact form: message, exception chain, stack frames with file and line, environment and tags.',
+  },
+  {
+    icon: '\u{1F6A6}',
+    title: 'Follow a slow request',
+    description: 'From Sentry traces your assistant finds slow requests and repeated N+1 queries, reads the request timeline span by span, and follows the queue jobs the request started. Errors in a trace and failed job attempts name the file and line. Works in read-only mode. Since v2.17.0.',
   },
   {
     icon: '\u{1F525}',
@@ -257,7 +265,7 @@ const worksWithItems = [
     <!-- Highlights -->
     <FeatureHighlights
       title="What your assistant and your scripts can do"
-      subtitle="23 MCP tools, 35 with the Xdebug proxy. The REST API covers the rest."
+      subtitle="27 MCP tools, 39 with the Xdebug proxy. The REST API covers the rest."
       :items="highlights"
       :accent-color="accentColor"
     />

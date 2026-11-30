@@ -345,31 +345,31 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "Novedades en v2.16",
-    "title": "Un endpoint simulado, respuestas distintas",
+    "eyebrow": "Novedades en v2.17",
+    "title": "Los eventos importantes, siempre a la vista",
     "cards": {
-      "conditions": {
-        "title": "Reglas de mock con condiciones",
-        "desc": "Ahora una regla puede exigir cabeceras de la petición y campos del cuerpo JSON, como card.token o items.*.sku. Un mismo endpoint responde 200 para un token de pago, 402 para otro y 401 si falta la cabecera Authorization correcta. Define las condiciones en el editor de reglas, en buggregator.yaml, por REST o por MCP.",
-        "cta": "Ver el servidor mock"
+      "replace": {
+        "title": "Un evento que se actualiza solo",
+        "desc": "Envía un evento con una clave de reemplazo, y el siguiente evento con la misma clave lo actualiza en lugar de añadir uno nuevo. Conserva su fijado y muestra una marca verde «live». Útil para una importación al 40 %, el estado de una tarea o una sincronización nocturna. Envía la clave en la cabecera X-Buggregator-Replace-Key, como replace_key en el payload o en el context de Monolog, o como etiqueta de Sentry. Idea de roxblnfk.",
+        "cta": "Cómo enviar una clave de reemplazo"
       },
-      "missed": {
-        "title": "Ve qué condición falló",
-        "desc": "Si una regla falla solo por una condición, la petición capturada indica esa regla y la primera condición que no se cumplió. El nombre de una cabecera vale en mayúsculas o minúsculas, y un campo que falta nunca es igual. Las reglas sin condiciones funcionan como antes.",
-        "cta": "Cómo se elige la regla"
-      },
-      "recursion": {
-        "title": "Profiler: contraer la recursión",
-        "desc": "Activa «Collapse recursion» en el Call graph y una función recursiva aparece como un solo nodo, no como un nodo por cada nivel de recursión.",
-        "cta": "Ver el profiler"
+      "sticky": {
+        "title": "Eventos arriba del todo",
+        "desc": "Fija un evento arriba con el botón de su tarjeta o la tecla t, y se queda sobre la lista mientras llegan eventos nuevos. Tu aplicación también puede pedirlo: \"is_sticky\": true en el nivel superior del evento. Tres por defecto, hasta 20 en Ajustes. Idea de roxblnfk.",
+        "cta": "Cómo funcionan los eventos fijos"
       },
       "traces": {
-        "title": "Lista de trazas de Sentry, corregida",
-        "desc": "La duración de una traza ahora abarca toda la traza, incluido el trabajo de otros servicios, así que sus barras de vista previa caben en su pista.",
-        "cta": "Ver la corrección"
+        "title": "Los agentes de IA leen trazas de Sentry",
+        "desc": "Dos herramientas MCP nuevas: sentry_traces_list y sentry_trace_get. Tu asistente encuentra peticiones lentas y consultas N+1, lee la línea de tiempo de la petición span a span y sigue las tareas de cola que la petición lanzó. Ambas funcionan en modo de solo lectura.",
+        "cta": "Ver MCP y API"
+      },
+      "fileLine": {
+        "title": "Errores con archivo y línea",
+        "desc": "Los errores dentro de una traza y los intentos fallidos de tareas de cola ahora indican el archivo y la línea donde se lanzaron, así tu asistente señala el código y no solo el mensaje. La API de trazas también filtra por ?name= y ?min_duration=.",
+        "cta": "Qué leen los agentes"
       }
     },
-    "notes": "Más en las notas de la versión v2.16.0"
+    "notes": "Más en las notas de la versión v2.17.0"
   },
   "harnsy": {
     "title": "Un equipo de IA desarrolla Buggregator. Las decisiones las tomamos nosotros.",

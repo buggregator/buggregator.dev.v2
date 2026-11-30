@@ -26,7 +26,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   xdebug: { label: 'Xdebug', to: '/features/xdebug', icon: 'trace' },
   httpDumps: { label: 'HTTP dumps', to: '/features/http-dumps', icon: 'http-dump' },
   proxy: { label: 'HTTP proxy', to: '/features/http-proxy', icon: 'host' },
-  mock: { label: 'Mock server', to: '/features/mock-server', icon: 'mock-server', isNew: true },
+  mock: { label: 'Mock server', to: '/features/mock-server', icon: 'mock-server' },
   email: { label: 'Email testing', to: '/features/email-testing', icon: 'smtp' },
   sms: { label: 'SMS testing', to: '/features/sms', icon: 'sms' },
   broadcast: { label: 'Broadcast events', to: '/features/broadcast-events', icon: 'broadcast' },
@@ -36,7 +36,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   queues: { label: 'Queue jobs', to: '/features/queue-jobs', icon: 'sentry' },
   cron: { label: 'Cron monitoring', to: '/features/cron-monitoring', icon: 'heartBeat' },
   feedFilters: { label: 'Feed filters', to: '/features/feed-filters', icon: 'events' },
-  mcp: { label: 'MCP & API', to: '/features/mcp-api', icon: 'bolt' },
+  mcp: { label: 'MCP & API', to: '/features/mcp-api', icon: 'bolt', isNew: true },
 }
 
 export type FeatureGroup = { id: string, features: FeatureId[] }
@@ -60,7 +60,7 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
 
 // The release the NEW marks and the «What's new» link speak about.
 export const FEATURE_RELEASE = {
-  version: '2.16',
-  tag: '2.16.0',
-  url: 'https://github.com/buggregator/server/releases/tag/v2.16.0',
+  version: '2.17',
+  tag: '2.17.0',
+  url: 'https://github.com/buggregator/server/releases/tag/v2.17.0',
 }
