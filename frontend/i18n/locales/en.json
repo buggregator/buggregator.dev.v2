@@ -345,31 +345,31 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "New in v2.16",
-    "title": "One mock endpoint, different answers",
+    "eyebrow": "New in v2.17",
+    "title": "Keep the events that matter in sight",
     "cards": {
-      "conditions": {
-        "title": "Mock rules with conditions",
-        "desc": "A rule can now require request headers and JSON body fields, like card.token or items.*.sku. One endpoint answers 200 for one payment token, 402 for another, and 401 without the right Authorization header. Set conditions in the rule editor, in buggregator.yaml, over REST or MCP.",
-        "cta": "See the mock server"
+      "replace": {
+        "title": "One event that updates itself",
+        "desc": "Send an event with a replace key, and the next event with the same key updates it instead of adding a new one. It keeps its pin and shows a green «live» mark. Good for an import at 40 %, a job status or a nightly sync. Send the key as the X-Buggregator-Replace-Key header, as replace_key in the payload or Monolog context, or as a Sentry tag. Idea by roxblnfk.",
+        "cta": "How to send a replace key"
       },
-      "missed": {
-        "title": "See which condition missed",
-        "desc": "When a rule misses a request only on a condition, the captured request names that rule and the first condition that failed. A header name matches in any case, and a missing field never equals. Rules without conditions work as before.",
-        "cta": "How rules match"
-      },
-      "recursion": {
-        "title": "Profiler: collapse recursion",
-        "desc": "Turn on «Collapse recursion» on the Call graph, and a recursive function shows as one node instead of a node per recursion level.",
-        "cta": "See the profiler"
+      "sticky": {
+        "title": "Keep events on top",
+        "desc": "Make an event sticky with the button on its card or the t key, and it stays above the feed while new events arrive. Your app can ask for it too: put \"is_sticky\": true at the top level of the event. Three by default, up to 20 in Settings. Idea by roxblnfk.",
+        "cta": "How sticky events work"
       },
       "traces": {
-        "title": "Sentry traces list, fixed",
-        "desc": "A trace's duration now covers the whole trace, other services' work included, so its preview bars fit their track.",
-        "cta": "See the fix"
+        "title": "AI agents read Sentry traces",
+        "desc": "Two new MCP tools, sentry_traces_list and sentry_trace_get. Your assistant finds slow requests and N+1 queries, reads the request timeline span by span and follows the queue jobs the request started. Both work in read-only mode.",
+        "cta": "See MCP & API"
+      },
+      "fileLine": {
+        "title": "Errors with file and line",
+        "desc": "Errors inside a trace and failed queue job attempts now name the file and line where they were thrown, so your assistant points to the code, not just the message. The traces API also filters by ?name= and ?min_duration=.",
+        "cta": "See what agents can read"
       }
     },
-    "notes": "More in the v2.16.0 release notes"
+    "notes": "More in the v2.17.0 release notes"
   },
   "harnsy": {
     "title": "An AI team builds Buggregator. We make the decisions.",

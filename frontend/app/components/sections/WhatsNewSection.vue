@@ -4,32 +4,32 @@ const { t } = useI18n()
 // An `href` starting with http opens in a new tab; others are pages of this site.
 const cards = [
   {
-    key: 'conditions',
-    href: '/features/mock-server#conditions',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
-  {
-    key: 'missed',
-    href: '/features/mock-server',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
-  {
-    key: 'recursion',
-    href: '/features/profiler',
+    key: 'replace',
+    href: 'https://docs.buggregator.dev/config/replace-key.html',
     icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>`,
     links: [] as { key: string, href: string }[],
   },
   {
+    key: 'sticky',
+    href: 'https://docs.buggregator.dev/config/sticky-events.html',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7M5 5h14" /></svg>`,
+    links: [] as { key: string, href: string }[],
+  },
+  {
     key: 'traces',
-    href: 'https://github.com/buggregator/frontend/releases/tag/1.44.0',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`,
+    href: '/features/mcp-api',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
+    links: [] as { key: string, href: string }[],
+  },
+  {
+    key: 'fileLine',
+    href: '/features/mcp-api',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
     links: [] as { key: string, href: string }[],
   },
 ]
 
-const notesHref = 'https://github.com/buggregator/server/releases/tag/v2.16.0'
+const notesHref = 'https://github.com/buggregator/server/releases/tag/v2.17.0'
 
 const isExternal = (href: string) => href.startsWith('http')
 </script>
