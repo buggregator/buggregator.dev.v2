@@ -92,7 +92,7 @@ const isExternal = (href: string) => href.startsWith('http')
       <p class="mt-8 text-center text-sm text-on-dark-secondary font-sans leading-relaxed">
         {{ t('whatsNew.notes') }}
         <template v-for="(note, i) in notes" :key="note.label">
-          <a :href="note.href" target="_blank" rel="noopener" class="text-accent hover:underline">{{ note.label }}</a>{{ i < notes.length - 1 ? ',' : '.' }}
+          <a :href="note.href" target="_blank" rel="noopener" class="text-accent hover:underline">{{ note.label }}</a>{{ i < notes.length - 1 ? ', ' : '.' }}
         </template>
       </p>
     </div>

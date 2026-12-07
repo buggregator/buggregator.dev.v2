@@ -59,8 +59,8 @@ const steps = [
     ],
   },
   {
-    title: 'Install the XHProf extension and profiler package',
-    description: 'Install the XHProf PHP extension, then add the profiler package for your framework.',
+    title: 'Install a profiler extension',
+    description: 'Install the XHProf PHP extension and the profiler package for your framework. Already on the Sentry PHP SDK? Install Excimer instead.',
     tabs: [
       {
         id: 'laravel',
@@ -192,7 +192,7 @@ const worksWithItems = [
     <FeatureHero
       title="Find what makes your PHP app slow"
       subtitle="Performance Profiler"
-      description="You know something is slow, but not what. Buggregator collects XHProf profiling data and shows it as flame graphs, call graphs, and function tables. See exactly where time is spent \u2014 wall time, CPU time, memory \u2014 in every request."
+      description="You know something is slow, but not what. Buggregator collects XHProf profiling data and shows it as flame graphs, call graphs, and function tables. See exactly where time is spent — wall time, CPU time, memory — in every request."
       :accent-color="accentColor"
     >
       <template #cta>
