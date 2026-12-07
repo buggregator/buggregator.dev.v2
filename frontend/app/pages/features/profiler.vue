@@ -99,6 +99,19 @@ $ composer require --dev spiral/profiler:^3.0
 PROFILER_ENDPOINT=http://profiler@127.0.0.1:8000`,
       },
       {
+        id: 'sentry',
+        label: 'Sentry SDK',
+        code: `# Already on the Sentry PHP SDK? Use its profiles.
+$ pecl install excimer
+
+# .env (Laravel; sentry/sentry-laravel)
+SENTRY_LARAVEL_DSN=http://sentry@127.0.0.1:8000/1
+SENTRY_TRACES_SAMPLE_RATE=1.0
+SENTRY_PROFILES_SAMPLE_RATE=1.0
+
+# Sampled about every 10 ms: wall time only, no CPU or memory.`,
+      },
+      {
         id: 'any',
         label: 'Any PHP',
         code: `# Install XHProf extension
@@ -154,6 +167,11 @@ const highlights = [
     description: 'Compare two runs side by side: wall time, memory and calls for each function, with the change. See whether your fix helped.',
   },
   {
+    icon: '\u{1F517}',
+    title: 'Profiles from the Sentry SDK',
+    description: 'Since 2.19, the Sentry PHP SDK with Excimer sends a profile with each traced request. Open it from the trace with one click. Wall time only.',
+  },
+  {
     icon: '\u{1F916}',
     title: 'Read by your AI agent',
     description: 'Over MCP, Claude Code or Cursor reads a profile: the summary, the top functions by any metric and the call graph.',
@@ -165,6 +183,7 @@ const worksWithItems = [
   { name: 'Symfony', detail: '\u2014 via buggregator-profiler-bundle' },
   { name: 'Spiral', detail: '\u2014 via spiral/profiler' },
   { name: 'Any PHP project', detail: '\u2014 via raw XHProf API + WebStorage' },
+  { name: 'Sentry PHP SDK', detail: '\u2014 via the Excimer extension (wall time only)' },
 ]
 </script>
 
