@@ -169,7 +169,7 @@ const highlights = [
   {
     icon: '\u{1F517}',
     title: 'Profiles from the Sentry SDK',
-    description: 'Since 2.19, the Sentry PHP SDK with Excimer sends a profile with each traced request. Open it from the trace with one click. Wall time only.',
+    description: 'Since 2.19, the Sentry PHP SDK with Excimer sends a profile with each sampled request. Open it from the trace with one click. Wall time only.',
   },
   {
     icon: '\u{1F916}',

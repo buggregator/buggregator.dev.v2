@@ -355,7 +355,7 @@
       },
       "traceProfile": {
         "title": "From a slow trace to its profile",
-        "desc": "A trace with a profile has a Profile link in its header. It opens the functions behind the slow span. Open trace takes you back. The traces API returns profile_uuid for the same jump in your own tools.",
+        "desc": "A trace with a profile has a Profile link in its header. It opens the functions the request spent its time in. Open trace takes you back. The traces API returns profile_uuid for the same jump in your own tools.",
         "cta": "Where you see profiles"
       },
       "editor": {
