@@ -4,32 +4,35 @@ const { t } = useI18n()
 // An `href` starting with http opens in a new tab; others are pages of this site.
 const cards = [
   {
-    key: 'replace',
-    href: 'https://docs.buggregator.dev/config/replace-key.html',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>`,
+    key: 'profiles',
+    href: 'https://docs.buggregator.dev/config/sentry-profiles.html',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 20h18M5 16h6M5 12h10M5 8h14M5 4h8" /></svg>`,
     links: [] as { key: string, href: string }[],
   },
   {
-    key: 'sticky',
-    href: 'https://docs.buggregator.dev/config/sticky-events.html',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7M5 5h14" /></svg>`,
+    key: 'traceProfile',
+    href: 'https://docs.buggregator.dev/config/sentry-profiles.html#where-you-see-it',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>`,
     links: [] as { key: string, href: string }[],
   },
   {
-    key: 'traces',
-    href: '/features/mcp-api',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
-  {
-    key: 'fileLine',
-    href: '/features/mcp-api',
+    key: 'editor',
+    href: 'https://docs.buggregator.dev/config/var-dumper.html#set-the-editor-on-the-server',
     icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
+    links: [] as { key: string, href: string }[],
+  },
+  {
+    key: 'fetch',
+    href: 'https://github.com/buggregator/server/security/advisories/GHSA-m6gx-9rvr-xgjg',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
     links: [] as { key: string, href: string }[],
   },
 ]
 
-const notesHref = 'https://github.com/buggregator/server/releases/tag/v2.17.0'
+const notes = [
+  { label: 'v2.19.0', href: 'https://github.com/buggregator/server/releases/tag/v2.19.0' },
+  { label: 'v2.18.0', href: 'https://github.com/buggregator/server/releases/tag/v2.18.0' },
+]
 
 const isExternal = (href: string) => href.startsWith('http')
 </script>
@@ -87,7 +90,10 @@ const isExternal = (href: string) => href.startsWith('http')
       </div>
 
       <p class="mt-8 text-center text-sm text-on-dark-secondary font-sans leading-relaxed">
-        <a :href="notesHref" target="_blank" rel="noopener" class="text-accent hover:underline">{{ t('whatsNew.notes') }}</a>.
+        {{ t('whatsNew.notes') }}
+        <template v-for="(note, i) in notes" :key="note.label">
+          <a :href="note.href" target="_blank" rel="noopener" class="text-accent hover:underline">{{ note.label }}</a>{{ i < notes.length - 1 ? ', ' : '.' }}
+        </template>
       </p>
     </div>
   </section>

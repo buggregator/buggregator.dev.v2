@@ -345,31 +345,31 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "New in v2.17",
-    "title": "Keep the events that matter in sight",
+    "eyebrow": "New in v2.18 and v2.19",
+    "title": "See why a request was slow, open the code in one click",
     "cards": {
-      "replace": {
-        "title": "One event that updates itself",
-        "desc": "Send an event with a replace key, and the next event with the same key updates it instead of adding a new one. It keeps its pin and shows a green «live» mark. Good for an import at 40 %, a job status or a nightly sync. Send the key as the X-Buggregator-Replace-Key header, as replace_key in the payload or Monolog context, or as a Sentry tag. Idea by roxblnfk.",
-        "cta": "How to send a replace key"
+      "profiles": {
+        "title": "Sentry profiles in the profiler",
+        "desc": "The Sentry PHP SDK with the Excimer extension sends a profile with each traced request. Buggregator used to drop it. Now you get the call graph, flame graph and top functions, without installing XHProf. Set profiles_sample_rate next to traces_sample_rate. Wall time only. Thanks to Sn0wCrack for asking.",
+        "cta": "How to turn on Sentry profiles"
       },
-      "sticky": {
-        "title": "Keep events on top",
-        "desc": "Make an event sticky with the button on its card or the t key, and it stays above the feed while new events arrive. Your app can ask for it too: put \"is_sticky\": true at the top level of the event. Three by default, up to 20 in Settings. Idea by roxblnfk.",
-        "cta": "How sticky events work"
+      "traceProfile": {
+        "title": "From a slow trace to its profile",
+        "desc": "A trace with a profile has a Profile link in its header. It opens the functions the request spent its time in. Open trace takes you back. The traces API returns profile_uuid for the same jump in your own tools.",
+        "cta": "Where you see profiles"
       },
-      "traces": {
-        "title": "AI agents read Sentry traces",
-        "desc": "Two new MCP tools, sentry_traces_list and sentry_trace_get. Your assistant finds slow requests and N+1 queries, reads the request timeline span by span and follows the queue jobs the request started. Both work in read-only mode.",
-        "cta": "See MCP & API"
+      "editor": {
+        "title": "Set the code editor once for the team",
+        "desc": "Set EDITOR_NAME (phpstorm, vscode, cursor…) plus EDITOR_HOST and EDITOR_LOCAL for the path in the container and on your machine. Every browser gets the same «open in editor» links on page load, without clicks in Settings. Also in the editor: section of buggregator.yaml. Thanks to finagin.",
+        "cta": "How to set the editor on the server"
       },
-      "fileLine": {
-        "title": "Errors with file and line",
-        "desc": "Errors inside a trace and failed queue job attempts now name the file and line where they were thrown, so your assistant points to the code, not just the message. The traces API also filters by ?name= and ?min_duration=.",
-        "cta": "See what agents can read"
+      "fetch": {
+        "title": "Safer OpenAPI import by URL",
+        "desc": "The OpenAPI import by URL and the Sentry source fetch no longer reach cloud metadata or link-local addresses. A new option, MOCKS_OPENAPI_FETCH, limits the import to public hosts (public) or turns it off (off). Reported by nagarajulu.",
+        "cta": "Read the advisory"
       }
     },
-    "notes": "More in the v2.17.0 release notes"
+    "notes": "More in the release notes:"
   },
   "harnsy": {
     "title": "An AI team builds Buggregator. We make the decisions.",
