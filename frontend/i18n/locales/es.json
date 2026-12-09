@@ -365,7 +365,7 @@
       },
       "cutBody": {
         "title": "Una petición recortada lo dice",
-        "desc": "Cuando Trap guarda solo el principio de un cuerpo largo, el HTTP dump muestra el tamaño completo con «cut» y dónde se cortó. Copy as cURL y Raw HTTP empiezan con un comentario: la copia envía solo el principio. Gracias a roxblnfk.",
+        "desc": "Cuando Trap guarda solo el principio de un cuerpo largo, el HTTP dump muestra el tamaño completo con «cut» y dónde se cortó. Copy as cURL y Raw HTTP empiezan con un comentario: el cuerpo está recortado. Gracias a roxblnfk.",
         "cta": "Ver HTTP dumps"
       }
     },

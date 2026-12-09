@@ -365,7 +365,7 @@
       },
       "cutBody": {
         "title": "A cut request says so",
-        "desc": "When Trap keeps only the start of a long request body, the HTTP dump shows the full size with «cut» and where it was cut. Copy as cURL and Raw HTTP start with a comment that the copy sends only the start. Thanks to roxblnfk.",
+        "desc": "When Trap keeps only the start of a long request body, the HTTP dump shows the full size with «cut» and where it was cut. Copy as cURL and Raw HTTP start with a comment that the body is cut. Thanks to roxblnfk.",
         "cta": "See HTTP dumps"
       }
     },
