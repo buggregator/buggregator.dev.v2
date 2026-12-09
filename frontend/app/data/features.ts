@@ -22,12 +22,12 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   sentry: { label: 'Sentry', to: '/features/sentry', icon: 'sentry' },
   csp: { label: 'CSP reports', to: '/features/csp-reports', icon: 'shield' },
   requestTimeline: { label: 'Request timeline', to: '/features/request-timeline', icon: 'trace' },
-  profiler: { label: 'Profiler', to: '/features/profiler', icon: 'profiler', isNew: true },
+  profiler: { label: 'Profiler', to: '/features/profiler', icon: 'profiler' },
   xdebug: { label: 'Xdebug', to: '/features/xdebug', icon: 'trace' },
   httpDumps: { label: 'HTTP dumps', to: '/features/http-dumps', icon: 'http-dump' },
   proxy: { label: 'HTTP proxy', to: '/features/http-proxy', icon: 'host' },
-  mock: { label: 'Mock server', to: '/features/mock-server', icon: 'mock-server' },
-  email: { label: 'Email testing', to: '/features/email-testing', icon: 'smtp' },
+  mock: { label: 'Mock server', to: '/features/mock-server', icon: 'mock-server', isNew: true },
+  email: { label: 'Email testing', to: '/features/email-testing', icon: 'smtp', isNew: true },
   sms: { label: 'SMS testing', to: '/features/sms', icon: 'sms' },
   broadcast: { label: 'Broadcast events', to: '/features/broadcast-events', icon: 'broadcast' },
   dumps: { label: 'Dumps (Ray, VarDumper)', to: '/features/dumps', icon: 'var-dump' },
@@ -60,7 +60,7 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
 
 // The release the NEW marks and the «What's new» link speak about.
 export const FEATURE_RELEASE = {
-  version: '2.19',
-  tag: '2.19.0',
-  url: 'https://github.com/buggregator/server/releases/tag/v2.19.0',
+  version: '2.20',
+  tag: '2.20.0',
+  url: 'https://github.com/buggregator/server/releases/tag/v2.20.0',
 }

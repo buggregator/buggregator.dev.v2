@@ -179,6 +179,12 @@ const highlights = [
     description: 'An unmatched call gets 404 and is still captured, with the rules that almost matched and why: method, project, disabled, or the condition that missed. Start a rule from that request in one click — method and path prefilled.',
   },
   {
+    icon: '\u{1F517}',
+    title: 'Mock a few calls, forward the rest',
+    description: 'Since v2.20.0 a rule in buggregator.yaml can have proxy_to: the mock server sends the request to the real API and passes its answer back. Mock the calls you need, put a catch-all with proxy_to after them. Every forwarded call is captured with its answer. MOCKS_PROXY_TO=public or off limits where it may go.',
+    link: { href: 'https://docs.buggregator.dev/config/mock-server.html#forward-to-the-real-api', label: 'Forward to the real API' },
+  },
+  {
     icon: '\u{1F501}',
     title: 'Same answers in CI',
     description: 'Put rules in buggregator.yaml. Every test run and every teammate gets the same responses.',

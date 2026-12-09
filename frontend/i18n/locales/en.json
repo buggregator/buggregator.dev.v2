@@ -345,28 +345,28 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "New in v2.18 and v2.19",
-    "title": "See why a request was slow, open the code in one click",
+    "eyebrow": "New in v2.20",
+    "title": "Test the failures: mail that bounces, an API you only half mock",
     "cards": {
-      "profiles": {
-        "title": "Sentry profiles in the profiler",
-        "desc": "The Sentry PHP SDK with the Excimer extension sends a profile with each traced request. Buggregator used to drop it. Now you get the call graph, flame graph and top functions, without installing XHProf. Set profiles_sample_rate next to traces_sample_rate. Wall time only. Thanks to Sn0wCrack for asking.",
-        "cta": "How to turn on Sentry profiles"
+      "smtpRules": {
+        "title": "Make mail fail on purpose",
+        "desc": "SMTP mock rules make Buggregator refuse, delay or drop a mail: 452 Mailbox full for *@full.example.com, 451 for 30 % of mails, a 10-second pause, a dropped connection. Match on sender, recipient, subject or headers. Set rules on the new Rules tab of the SMTP page, in buggregator.yaml, over the REST API or MCP. Refused mail stays in the feed with the rule that answered. Like Mailpit's Chaos mode, with more control. Thanks to wikando-ck for asking.",
+        "cta": "How SMTP mock rules work"
       },
-      "traceProfile": {
-        "title": "From a slow trace to its profile",
-        "desc": "A trace with a profile has a Profile link in its header. It opens the functions the request spent its time in. Open trace takes you back. The traces API returns profile_uuid for the same jump in your own tools.",
-        "cta": "Where you see profiles"
+      "mockProxy": {
+        "title": "Mock a few calls, send the rest to the real API",
+        "desc": "Give a mock rule in buggregator.yaml a proxy_to address, and the mock server forwards the request there and passes the answer back. Mock the calls you need and put a catch-all with proxy_to after them. Each forwarded call is captured with its answer. MOCKS_PROXY_TO (any, public or off) limits where rules may forward; cloud metadata and link-local addresses are always refused. Thanks to wikando-ck for asking.",
+        "cta": "How to forward to the real API"
       },
-      "editor": {
-        "title": "Set the code editor once for the team",
-        "desc": "Set EDITOR_NAME (phpstorm, vscode, cursor…) plus EDITOR_HOST and EDITOR_LOCAL for the path in the container and on your machine. Every browser gets the same «open in editor» links on page load, without clicks in Settings. Also in the editor: section of buggregator.yaml. Thanks to finagin.",
-        "cta": "How to set the editor on the server"
+      "profileSource": {
+        "title": "Profiles say what they measure",
+        "desc": "A profile from Trap now names its source (XHProf, SPX, phpspy, pprof…) and the file it was read from. The profiler shows only the metrics the profile has and opens on the first one, so a memory profile opens on memory. Thanks to roxblnfk.",
+        "cta": "See the profiler"
       },
-      "fetch": {
-        "title": "Safer OpenAPI import by URL",
-        "desc": "The OpenAPI import by URL and the Sentry source fetch no longer reach cloud metadata or link-local addresses. A new option, MOCKS_OPENAPI_FETCH, limits the import to public hosts (public) or turns it off (off). Reported by nagarajulu.",
-        "cta": "Read the advisory"
+      "cutBody": {
+        "title": "A cut request says so",
+        "desc": "When Trap keeps only the start of a long request body, the HTTP dump shows the full size with «cut» and where it was cut. Copy as cURL and Raw HTTP start with a comment that the copy sends only the start. Thanks to roxblnfk.",
+        "cta": "See HTTP dumps"
       }
     },
     "notes": "More in the release notes:"
