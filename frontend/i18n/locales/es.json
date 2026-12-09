@@ -355,7 +355,7 @@
       },
       "mockProxy": {
         "title": "Simula unas llamadas, envía el resto a la API real",
-        "desc": "Pon una dirección proxy_to en una regla mock de buggregator.yaml, y el servidor mock reenvía la petición allí y devuelve la respuesta. Simula las llamadas que necesitas y pon después una regla para todo lo demás con proxy_to. Cada llamada reenviada se guarda con su respuesta. MOCKS_PROXY_TO (any, public u off) limita adónde pueden reenviar las reglas; los metadatos de la nube y las direcciones link-local se rechazan siempre. Gracias a wikando-ck por pedirlo.",
+        "desc": "Pon una dirección proxy_to en una regla mock de buggregator.yaml, y el servidor mock reenvía la petición allí y devuelve la respuesta. Simula las llamadas que necesitas y pon al final del mismo archivo una regla para todo lo demás con proxy_to. Cada llamada reenviada se guarda con su respuesta. MOCKS_PROXY_TO (any, public u off) limita adónde pueden reenviar las reglas; los metadatos de la nube y las direcciones link-local se rechazan siempre. Gracias a wikando-ck por pedirlo.",
         "cta": "Cómo reenviar a la API real"
       },
       "profileSource": {

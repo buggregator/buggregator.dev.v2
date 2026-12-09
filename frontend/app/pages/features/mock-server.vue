@@ -181,7 +181,7 @@ const highlights = [
   {
     icon: '\u{1F517}',
     title: 'Mock a few calls, forward the rest',
-    description: 'Since v2.20.0 a rule in buggregator.yaml can have proxy_to: the mock server sends the request to the real API and passes its answer back. Mock the calls you need, put a catch-all with proxy_to after them. Every forwarded call is captured with its answer. MOCKS_PROXY_TO=public or off limits where it may go.',
+    description: 'Since v2.20.0 a rule in buggregator.yaml can have proxy_to: the mock server sends the request to the real API and passes its answer back. Mock the calls you need, put a catch-all with proxy_to last in the same file. Every forwarded call is captured with its answer. MOCKS_PROXY_TO=public or off limits where it may go.',
     link: { href: 'https://docs.buggregator.dev/config/mock-server.html#forward-to-the-real-api', label: 'Forward to the real API' },
   },
   {

@@ -355,7 +355,7 @@
       },
       "mockProxy": {
         "title": "Mock a few calls, send the rest to the real API",
-        "desc": "Give a mock rule in buggregator.yaml a proxy_to address, and the mock server forwards the request there and passes the answer back. Mock the calls you need and put a catch-all with proxy_to after them. Each forwarded call is captured with its answer. MOCKS_PROXY_TO (any, public or off) limits where rules may forward; cloud metadata and link-local addresses are always refused. Thanks to wikando-ck for asking.",
+        "desc": "Give a mock rule in buggregator.yaml a proxy_to address, and the mock server forwards the request there and passes the answer back. Mock the calls you need and put a catch-all with proxy_to last in the same file. Each forwarded call is captured with its answer. MOCKS_PROXY_TO (any, public or off) limits where rules may forward; cloud metadata and link-local addresses are always refused. Thanks to wikando-ck for asking.",
         "cta": "How to forward to the real API"
       },
       "profileSource": {
