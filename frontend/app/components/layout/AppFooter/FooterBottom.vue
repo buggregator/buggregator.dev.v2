@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Bottom row: the author, the languages (same pages as the header's
-// switcher), Wippy, the license and ©.
+// switcher), the SeguriScan badge, Wippy, the license and ©.
 const { t } = useI18n()
 const languages = useLanguageLinks()
 const year = new Date().getFullYear()
@@ -46,6 +46,23 @@ const year = new Date().getFullYear()
         {{ loc.code.toUpperCase() }}
       </NuxtLink>
     </nav>
+
+    <!-- SeguriScan badge (#9012): the dark variant, the footer is dark. -->
+    <a
+      href="https://intruforce.com/seguriscan?utm_source=buggregator.dev&utm_medium=badge&utm_campaign=seguriscan_badge&utm_content=v2"
+      target="_blank"
+      rel="nofollow noopener"
+      class="ft-bottom__badge"
+    >
+      <img
+        src="https://intruforce.com/badge/seguriscan-en-dark.svg"
+        width="212"
+        height="45"
+        alt="External exposure monitored by SeguriScan"
+        loading="lazy"
+      >
+      <span class="sr-only">({{ t('footer.newTab') }})</span>
+    </a>
 
     <div class="ft-bottom__legal">
       <span>{{ t('footer.builtWith') }} <a href="https://wippy.ai" target="_blank" rel="noopener">Wippy</a></span>
@@ -147,6 +164,16 @@ const year = new Date().getFullYear()
   font-weight: 600;
   color: theme('colors.on-dark.primary');
   background: theme('colors.landing-elevated');
+}
+
+.ft-bottom__badge {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 6px;
+}
+
+.ft-bottom__badge img {
+  border: 0;
 }
 
 .ft-bottom__legal {
