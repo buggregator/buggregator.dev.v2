@@ -350,7 +350,7 @@
     "cards": {
       "smtpRules": {
         "title": "Correos que fallan a propósito",
-        "desc": "Las reglas mock de SMTP hacen que Buggregator rechace, retrase o corte un correo: 452 Mailbox full para *@full.example.com, 451 para el 30 % de los correos, una pausa de 10 segundos, una conexión cortada. Filtra por remitente, destinatario, asunto o cabeceras. Crea reglas en la nueva pestaña Rules de la página SMTP, en buggregator.yaml, por la API REST o por MCP. El correo rechazado se queda en el feed con la regla que respondió. Funciona como el Chaos mode de Mailpit y además filtra por dirección, asunto o cabecera. Gracias a wikando-ck por pedirlo.",
+        "desc": "Las reglas mock de SMTP hacen que Buggregator rechace, retrase o corte un correo: 452 Mailbox full para *{'@'}full.example.com, 451 para el 30 % de los correos, una pausa de 10 segundos, una conexión cortada. Filtra por remitente, destinatario, asunto o cabeceras. Crea reglas en la nueva pestaña Rules de la página SMTP, en buggregator.yaml, por la API REST o por MCP. El correo rechazado se queda en el feed con la regla que respondió. Funciona como el Chaos mode de Mailpit y además filtra por dirección, asunto o cabecera. Gracias a wikando-ck por pedirlo.",
         "cta": "Cómo funcionan las reglas mock de SMTP"
       },
       "mockProxy": {
