@@ -350,7 +350,7 @@
     "cards": {
       "smtpRules": {
         "title": "Make mail fail on purpose",
-        "desc": "SMTP mock rules make Buggregator refuse, delay or drop a mail: 452 Mailbox full for *@full.example.com, 451 for 30 % of mails, a 10-second pause, a dropped connection. Match on sender, recipient, subject or headers. Set rules on the new Rules tab of the SMTP page, in buggregator.yaml, over the REST API or MCP. Refused mail stays in the feed with the rule that answered. Like Mailpit's Chaos mode, with more control. Thanks to wikando-ck for asking.",
+        "desc": "SMTP mock rules make Buggregator refuse, delay or drop a mail: 452 Mailbox full for *@full.example.com, 451 for 30 % of mails, a 10-second pause, a dropped connection. Match on sender, recipient, subject or headers. Set rules on the new Rules tab of the SMTP page, in buggregator.yaml, over the REST API or MCP. Refused mail stays in the feed with the rule that answered. Works like Mailpit's Chaos mode, and also matches by address, subject or header. Thanks to wikando-ck for asking.",
         "cta": "How SMTP mock rules work"
       },
       "mockProxy": {
