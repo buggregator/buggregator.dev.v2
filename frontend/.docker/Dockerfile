@@ -13,6 +13,8 @@ FROM node:22-slim
 
 WORKDIR /app
 COPY --from=builder /app/.output .output/
+# Video guides, served with byte ranges by server/middleware/videos.ts.
+COPY --from=builder /app/videos videos/
 
 ENV NODE_ENV=production
 ENV NITRO_PORT=3000

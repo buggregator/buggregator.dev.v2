@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.337
+This is the Profiler
+in Buggregator.
+
+2
+00:00:03.337 --> 00:00:07.830
+Each XHProf profile from
+your PHP app lands here
+
+3
+00:00:07.830 --> 00:00:13.725
+as a card, with CPU time,
+wall time and memory.
+
+4
+00:00:14.220 --> 00:00:18.690
+Tags show the app,
+the route and the build.
+
+5
+00:00:18.690 --> 00:00:22.390
+This catalogue
+search is too slow.
+
+6
+00:00:22.891 --> 00:00:26.862
+Open it for the call graph:
+each box is a function,
+
+7
+00:00:26.862 --> 00:00:31.061
+with its call count and
+its share of the time.
+
+8
+00:00:31.560 --> 00:00:34.730
+Hottest path follows the
+most expensive branch,
+
+9
+00:00:34.730 --> 00:00:39.405
+down to the discount
+rules, read sixty times.
+
+10
+00:00:39.911 --> 00:00:43.766
+The flame chart shows the
+same calls by wall time.
+
+11
+00:00:43.766 --> 00:00:48.870
+Switch to CPU, and the wait
+for the database drops away.
+
+12
+00:00:49.371 --> 00:00:53.806
+Top functions ranks every
+function by its own wall time,
+
+13
+00:00:53.806 --> 00:01:00.048
+with calls, CPU and memory.
+The discount rules lead.
+
+14
+00:01:00.551 --> 00:01:04.313
+Now fix the code and
+send the request again.
+
+15
+00:01:04.313 --> 00:01:07.262
+Click Compare on
+the old profile,
+
+16
+00:01:07.262 --> 00:01:10.764
+then Compare with
+this on the new one.
+
+17
+00:01:11.260 --> 00:01:16.984
+The comparison lists each
+function before and after.
+
+18
+00:01:16.984 --> 00:01:20.827
+Green is faster: the discount
+rules take a fraction of
+
+19
+00:01:20.827 --> 00:01:25.281
+the time, and the
+query per book is gone.
+
+20
+00:01:25.780 --> 00:01:31.117
+Find the slow function, then
+prove the fix made it faster.
+

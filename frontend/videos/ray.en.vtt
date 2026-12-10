@@ -1,0 +1,80 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.384
+This is the Ray
+page in Buggregator.
+
+2
+00:00:03.384 --> 00:00:05.578
+Every ray call in
+your code shows up
+
+3
+00:00:05.578 --> 00:00:09.173
+here as a card, newest on top.
+
+4
+00:00:09.670 --> 00:00:14.894
+A string shows as text, and
+an array as a readable dump.
+
+5
+00:00:14.894 --> 00:00:19.558
+Each card names the file
+and the line that sent it.
+
+6
+00:00:20.060 --> 00:00:24.193
+A table comes out
+as keys and values.
+
+7
+00:00:24.193 --> 00:00:28.791
+With Laravel, each query
+shows its SQL with the values
+
+8
+00:00:28.791 --> 00:00:33.710
+filled in, the connection,
+and how long it took.
+
+9
+00:00:34.210 --> 00:00:37.670
+Measure times your
+code: total time,
+
+10
+00:00:37.670 --> 00:00:41.397
+time since the last
+call, and peak memory.
+
+11
+00:00:41.397 --> 00:00:47.813
+A caught exception shows in red,
+with its class and message.
+
+12
+00:00:48.309 --> 00:00:52.698
+Pause stops your script
+right on that line.
+
+13
+00:00:52.698 --> 00:00:56.924
+The card waits with
+Continue and Stop execution.
+
+14
+00:00:56.924 --> 00:01:01.541
+Press Continue, and
+the script runs on.
+
+15
+00:01:02.043 --> 00:01:04.435
+Ray's calls from your code,
+
+16
+00:01:04.435 --> 00:01:08.355
+as readable cards,
+right on your machine.
+

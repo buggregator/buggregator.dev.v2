@@ -1,5 +1,8 @@
 <script setup lang="ts">
-defineProps<{
+import FeatureHeroVideo from '~/components/features/FeatureHeroVideo.vue'
+import { featureVideosFor } from '~/data/feature-videos'
+
+const props = defineProps<{
   title: string
   subtitle: string
   description: string
@@ -7,6 +10,10 @@ defineProps<{
   /** Eyebrow text colour when the accent is too dark for 4.5:1 on the page. */
   accentTextColor?: string
 }>()
+
+// The page's video guides, if it has any (app/data/feature-videos.ts).
+const route = useRoute()
+const videos = computed(() => featureVideosFor(route.path))
 </script>
 
 <template>
@@ -54,6 +61,10 @@ defineProps<{
       <!-- CTA -->
       <div class="feature-stagger" style="--i: 4">
         <slot name="cta" />
+      </div>
+
+      <div v-if="videos.length" class="feature-stagger" style="--i: 5">
+        <FeatureHeroVideo :videos="videos" :accent-color="props.accentColor" />
       </div>
     </div>
   </section>

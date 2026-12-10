@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.686
+This is HTTP dumps
+in Buggregator.
+
+2
+00:00:03.686 --> 00:00:06.693
+Requests sent to it are
+caught and listed here,
+
+3
+00:00:06.693 --> 00:00:10.381
+like these webhooks
+from a payment sandbox.
+
+4
+00:00:10.880 --> 00:00:13.759
+Open one to see
+exactly what arrived:
+
+5
+00:00:13.759 --> 00:00:17.509
+the JSON body as a tree,
+the query parameters,
+
+6
+00:00:17.509 --> 00:00:21.697
+and every header,
+down to the signature.
+
+7
+00:00:22.201 --> 00:00:25.893
+Copy it as a cURL
+command to replay it.
+
+8
+00:00:25.893 --> 00:00:32.971
+The Raw tab shows that command,
+and the request as raw HTTP.
+
+9
+00:00:33.469 --> 00:00:36.685
+Calls your app makes
+through the built-in HTTP
+
+10
+00:00:36.685 --> 00:00:39.808
+proxy land here too,
+marked proxy,
+
+11
+00:00:39.808 --> 00:00:44.286
+with the status code and
+how long each one took.
+
+12
+00:00:44.789 --> 00:00:48.841
+Open one. Response
+shows what came back,
+
+13
+00:00:48.841 --> 00:00:53.462
+here a refused refund.
+Request shows exactly what your
+
+14
+00:00:53.462 --> 00:00:58.160
+app sent, with the amount
+that was too large.
+
+15
+00:00:58.660 --> 00:01:03.347
+See exactly what reached your
+app, and what it sent out.
+

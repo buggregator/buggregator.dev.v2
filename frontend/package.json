@@ -11,6 +11,7 @@
     "test:footer": "node --test tests/footer.test.ts",
     "test:picture": "node --test tests/site-picture.test.ts",
     "test:xray": "node --test tests/xray.test.ts",
+    "test:videos": "node --test tests/feature-videos.test.ts tests/byte-range.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },
   "dependencies": {
