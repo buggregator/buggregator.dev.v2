@@ -162,6 +162,11 @@ const highlights = [
     description: 'See memory allocation per function. Find memory-hungry code before it causes problems.',
   },
   {
+    icon: '\u{1F522}',
+    title: 'Profiles that only count',
+    description: 'Since v2.21.0 a profile that measures only call counts or samples shows just that count, named by its count type or «Samples». The call graph, flame chart and top functions open on it, with no wall time of zero. Thanks to roxblnfk for the report.',
+  },
+  {
     icon: '\u{1F50D}',
     title: 'Profile comparison',
     description: 'Compare two runs side by side: wall time, memory and calls for each function, with the change. See whether your fix helped.',

@@ -177,7 +177,13 @@ const highlights = [
   {
     icon: '\u{1F52D}',
     title: 'OpenTelemetry too',
-    description: 'Traces and logs from any OTel SDK or the Collector land in the same tabs, labelled OTel or Sentry SDK. Filter traces by source and by service.',
+    description: 'Traces and logs from any OTel SDK or the Collector land next to the Sentry ones, labelled OTel or Sentry SDK. Filter traces by source and by service.',
+  },
+  {
+    icon: '\u{1F422}',
+    title: 'Find the slow request',
+    description: 'Since v2.21.0 a Traces section lists Sentry and OpenTelemetry traces in one table. Filter by Slower than, With errors, service and source, sort Slowest first. Spans and errors are counted the same in the list, on the trace page, on the exception and over MCP. Click a span in the call graph to see its own errors and logs.',
+    link: { href: 'https://docs.buggregator.dev/config/traces.html', label: 'How traces work' },
   },
   {
     icon: '\u{1F4DC}',

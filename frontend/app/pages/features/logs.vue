@@ -133,7 +133,7 @@ const highlights = [
   {
     icon: '\u{1F50E}',
     title: 'Search every word',
-    description: 'Type words, and only lines that contain all of them stay. Search looks in the message, the channel and the keys and values of context and extra. Case does not matter.',
+    description: 'Type words, and only lines that contain all of them stay, in any order. Search looks in the message and in the values of context and extra, not in the keys. Put words in quotes to find them as one phrase.',
   },
   {
     icon: '\u{1F6A6}',
@@ -153,7 +153,13 @@ const highlights = [
   {
     icon: '\u{1F9F5}',
     title: 'All lines of one request',
-    description: 'A line with a trace id links to every line of the same request, and to its trace in Sentry.',
+    description: 'A line with a trace id links to every line of the same request, from every source, and to its trace.',
+  },
+  {
+    icon: '\u{1F500}',
+    title: 'Sentry and OpenTelemetry logs too',
+    description: 'Since v2.21.0 the same stream holds Sentry SDK logs and OpenTelemetry logs next to Monolog, with one set of levels: Trace, Debug, Info, Warn, Error, Fatal. Filter by source; counts show per source, level and channel. AI assistants read the stream with the MCP tool logs_list.',
+    link: { href: 'https://docs.buggregator.dev/config/logs.html', label: 'Logs from every source' },
   },
   {
     icon: '\u{1F517}',
