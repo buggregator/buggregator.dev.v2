@@ -345,28 +345,28 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "Novedades de la v2.20",
-    "title": "Prueba los fallos: un correo que rebota, una API simulada a medias",
+    "eyebrow": "Novedades en v2.21",
+    "title": "De una petición lenta a sus logs, desde cualquier SDK",
     "cards": {
-      "smtpRules": {
-        "title": "Correos que fallan a propósito",
-        "desc": "Las reglas mock de SMTP hacen que Buggregator rechace, retrase o corte un correo: 452 Mailbox full para *{'@'}full.example.com, 451 para el 30 % de los correos, una pausa de 10 segundos, una conexión cortada. Filtra por remitente, destinatario, asunto o cabeceras. Crea reglas en la nueva pestaña Rules de la página SMTP, en buggregator.yaml, por la API REST o por MCP. El correo rechazado se queda en el feed con la regla que respondió. Funciona como el Chaos mode de Mailpit y además filtra por dirección, asunto o cabecera. Gracias a wikando-ck por pedirlo.",
-        "cta": "Cómo funcionan las reglas mock de SMTP"
+      "traces": {
+        "title": "Encuentra la petición lenta",
+        "desc": "La nueva sección Traces muestra las trazas del SDK de Sentry y de OpenTelemetry en una sola tabla. Filtra por Slower than 500 ms, With errors, servicio y origen, y ordena por Slowest first. La dirección guarda los filtros, así un compañero ve la misma lista. Los spans y los errores se cuentan igual en la lista, en la página de la traza, en la excepción y por MCP. Los scripts y agentes que leían de la lista el estado de la transacción raíz ahora leen root_status. ¿Aún no llega nada? La página vacía te guía hasta tu primera traza. Gracias a roxblnfk por los comentarios que le dieron forma.",
+        "cta": "Cómo funcionan las trazas"
       },
-      "mockProxy": {
-        "title": "Simula unas llamadas, envía el resto a la API real",
-        "desc": "Pon una dirección proxy_to en una regla mock de buggregator.yaml, y el servidor mock reenvía la petición allí y devuelve la respuesta. Simula las llamadas que necesitas y pon al final del mismo archivo una regla para todo lo demás con proxy_to. Cada llamada reenviada se guarda con su respuesta. MOCKS_PROXY_TO (any, public u off) limita adónde pueden reenviar las reglas; los metadatos de la nube y las direcciones link-local se rechazan siempre. Gracias a wikando-ck por pedirlo.",
-        "cta": "Cómo reenviar a la API real"
+      "logs": {
+        "title": "Todos los logs en un solo flujo",
+        "desc": "La página Logs reúne ahora los logs de Monolog, Sentry y OpenTelemetry, con una sola escala de niveles de Trace a Fatal. Recuentos por origen, nivel y canal, y un gráfico de líneas por minuto con los errores aparte. La búsqueda encuentra una línea cuando cada palabra está en su mensaje o en los valores de su context y sus atributos. «All lines of this request» muestra las líneas de una traza desde todos los orígenes. Los asistentes de IA leen el mismo flujo con la herramienta MCP logs_list.",
+        "cta": "Ver la página Logs"
       },
-      "profileSource": {
-        "title": "Los perfiles dicen qué miden",
-        "desc": "Un perfil de Trap ahora indica su origen (XHProf, SPX, phpspy, pprof…) y el archivo del que se leyó. El profiler muestra solo las métricas que tiene el perfil y abre en la primera, así que un perfil de memoria abre en memoria. Gracias a roxblnfk.",
-        "cta": "Ver el profiler"
+      "spanPanel": {
+        "title": "Haz clic en un span y ve sus errores y logs",
+        "desc": "En el grafo de llamadas de la traza, haz clic en un span: se abre un panel al lado con su duración, tiempo propio, estado, atributos y excepción, y debajo los errores y logs de ese span. El span raíz enlaza a su perfil. El waterfall ahora también muestra el trabajo que siguió a la respuesta, como un job en cola, con una línea discontinua donde terminó la petición.",
+        "cta": "Detalles del span"
       },
-      "cutBody": {
-        "title": "Una petición recortada lo dice",
-        "desc": "Cuando Trap guarda solo el principio de un cuerpo largo, el HTTP dump muestra el tamaño completo con «cut» y dónde se cortó. Copy as cURL y Raw HTTP empiezan con un comentario: el cuerpo está recortado. Gracias a roxblnfk.",
-        "cta": "Ver HTTP dumps"
+      "navigation": {
+        "title": "Agrupa el menú a tu manera",
+        "desc": "Abre Settings › Menu › Navigation y elige un diseño. A pone arriba Errors, Traces y Logs con sus recuentos. B agrupa todo el menú por tipo de dato, y Dumps tiene un selector Ray / VarDumper. C ofrece una sola pantalla Observability con pestañas Errors, Traces y Logs y un panel de la traza en pantallas anchas. La elección se guarda en tu navegador y, con el inicio de sesión activado, sigue a tu cuenta.",
+        "cta": "Comparar los diseños"
       }
     },
     "notes": "Más en las notas de la versión:"

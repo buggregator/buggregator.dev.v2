@@ -345,28 +345,28 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "New in v2.20",
-    "title": "Test the failures: mail that bounces, an API you only half mock",
+    "eyebrow": "New in v2.21",
+    "title": "From a slow request to its logs, from every SDK",
     "cards": {
-      "smtpRules": {
-        "title": "Make mail fail on purpose",
-        "desc": "SMTP mock rules make Buggregator refuse, delay or drop a mail: 452 Mailbox full for *{'@'}full.example.com, 451 for 30 % of mails, a 10-second pause, a dropped connection. Match on sender, recipient, subject or headers. Set rules on the new Rules tab of the SMTP page, in buggregator.yaml, over the REST API or MCP. Refused mail stays in the feed with the rule that answered. Works like Mailpit's Chaos mode, and also matches by address, subject or header. Thanks to wikando-ck for asking.",
-        "cta": "How SMTP mock rules work"
+      "traces": {
+        "title": "Find the slow request",
+        "desc": "A new Traces section lists traces from the Sentry SDK and OpenTelemetry in one table. Filter by Slower than 500 ms, With errors, service and source, and sort Slowest first. The address keeps the filters, so a colleague sees the same list. Spans and errors are counted the same way in the list, on the trace page, on the exception and over MCP. Scripts and agents that read the root transaction's status from the trace list now read root_status. Nothing sent yet? The empty page walks you through your first trace. Thanks to roxblnfk for the feedback that shaped it.",
+        "cta": "How traces work"
       },
-      "mockProxy": {
-        "title": "Mock a few calls, send the rest to the real API",
-        "desc": "Give a mock rule in buggregator.yaml a proxy_to address, and the mock server forwards the request there and passes the answer back. Mock the calls you need and put a catch-all with proxy_to last in the same file. Each forwarded call is captured with its answer. MOCKS_PROXY_TO (any, public or off) limits where rules may forward; cloud metadata and link-local addresses are always refused. Thanks to wikando-ck for asking.",
-        "cta": "How to forward to the real API"
+      "logs": {
+        "title": "Every log line in one stream",
+        "desc": "The Logs page now holds Monolog, Sentry and OpenTelemetry logs together, with one set of levels from Trace to Fatal. Counts per source, level and channel, and a lines-per-minute chart with errors apart. Search finds a line when every word is in its message or in its context and attribute values. «All lines of this request» shows the lines of one trace from every source. AI assistants read the same stream with the MCP tool logs_list.",
+        "cta": "See the Logs page"
       },
-      "profileSource": {
-        "title": "Profiles say what they measure",
-        "desc": "A profile from Trap now names its source (XHProf, SPX, phpspy, pprof…) and the file it was read from. The profiler shows only the metrics the profile has and opens on the first one, so a memory profile opens on memory. Thanks to roxblnfk.",
-        "cta": "See the profiler"
+      "spanPanel": {
+        "title": "Click a span, see its errors and logs",
+        "desc": "In the trace call graph, click a span: a panel opens beside it with its duration, self time, status, attributes and exception, then the errors and logs of that span. The root span links to its profile. The waterfall now also shows work that ran after the response, such as a queued job, with a dashed line where the request ended.",
+        "cta": "Span details"
       },
-      "cutBody": {
-        "title": "A cut request says so",
-        "desc": "When Trap keeps only the start of a long request body, the HTTP dump shows the full size with «cut» and where it was cut. Copy as cURL and Raw HTTP start with a comment that the body is cut. Thanks to roxblnfk.",
-        "cta": "See HTTP dumps"
+      "navigation": {
+        "title": "Group the menu your way",
+        "desc": "Open Settings › Menu › Navigation and pick a layout. A puts Errors, Traces and Logs with their counts on top. B groups the whole menu by kind of data, so Dumps has a Ray / VarDumper switch. C gives one Observability screen with Errors, Traces and Logs tabs and a trace panel on wide screens. The choice is kept in your browser, and follows your account when sign-in is on.",
+        "cta": "Compare the layouts"
       }
     },
     "notes": "More in the release notes:"
