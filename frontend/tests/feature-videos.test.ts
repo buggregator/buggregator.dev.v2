@@ -14,7 +14,7 @@ test('a page finds its video by path, with or without a locale prefix or trailin
   assert.deepEqual(names('/features/sentry/'), ['errors'])
   assert.deepEqual(names('/ru/features/sentry'), ['errors'])
   assert.deepEqual(names('/features/sentry?x=1#setup'), ['errors'])
-  assert.deepEqual(names('/features/profiler'), [])
+  assert.deepEqual(names('/features/xdebug'), [])
   assert.deepEqual(names('/features/sentry-old'), [])
 })
 

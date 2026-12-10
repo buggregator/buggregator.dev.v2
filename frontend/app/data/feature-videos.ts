@@ -68,6 +68,13 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     seconds: 56,
     published: PUBLISHED,
   },
+  'profiler': {
+    name: 'profiler',
+    title: 'Profiler in Buggregator',
+    description: 'A short guide to the profiler: profiles as they arrive, the call graph and its hottest path, the flame chart, top functions, and comparing two profiles to prove a fix.',
+    seconds: 91,
+    published: PUBLISHED,
+  },
   'ray': {
     name: 'ray',
     title: 'Ray in Buggregator',
@@ -87,6 +94,7 @@ export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/http-dumps': ['http-dumps'],
   '/features/http-proxy': ['http-dumps'],
   '/features/mock-server': ['mock-server'],
+  '/features/profiler': ['profiler'],
   '/features/dumps': ['var-dumps', 'ray'],
 }
 
