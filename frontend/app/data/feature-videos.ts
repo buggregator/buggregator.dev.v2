@@ -30,6 +30,20 @@ export const FEATURE_VIDEOS: Record<string, FeatureVideo> = {
     seconds: 109,
     published: '2026-12-11',
   },
+  '/features/dumps': {
+    name: 'var-dumps',
+    title: 'Dumps in Buggregator',
+    description: 'A short guide to dump() in Buggregator: dumps in one place, the value tree, the file and line, dumps from a request and from a command, and clean output.',
+    seconds: 56,
+    published: '2026-12-11',
+  },
+  '/features/logs': {
+    name: 'logs',
+    title: 'Logs in Buggregator',
+    description: 'A short guide to the Logs page: one list for Monolog, Sentry and OpenTelemetry logs, source tabs, levels, search, context and all lines of one request.',
+    seconds: 74,
+    published: '2026-12-11',
+  },
 }
 
 const LOCALE_PREFIX = /^\/(ru|es)(?=\/|$)/

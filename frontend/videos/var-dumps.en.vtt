@@ -1,0 +1,71 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.316
+This is the Var dumps page.
+
+2
+00:00:02.316 --> 00:00:04.661
+Symfony VarDumper
+sends every dump call
+
+3
+00:00:04.661 --> 00:00:09.870
+from your PHP app here,
+live, newest on top.
+
+4
+00:00:10.370 --> 00:00:13.609
+Objects and arrays
+come as a tree.
+
+5
+00:00:13.609 --> 00:00:16.686
+Open a branch to
+see what is inside:
+
+6
+00:00:16.686 --> 00:00:20.212
+here, the books in
+a shopping cart.
+
+7
+00:00:20.711 --> 00:00:25.088
+Above the value: the class,
+and the file and line of the
+
+8
+00:00:25.088 --> 00:00:29.949
+dump call, as a link that
+opens in your editor.
+
+9
+00:00:30.451 --> 00:00:34.770
+Open a dump for the detail.
+A dump made during a web
+
+10
+00:00:34.770 --> 00:00:39.828
+request shows the method
+and the URL it came from.
+
+11
+00:00:40.330 --> 00:00:44.126
+A dump from a console command
+shows the command that
+
+12
+00:00:44.126 --> 00:00:48.871
+ran instead: here,
+the catalog import.
+
+13
+00:00:49.371 --> 00:00:52.065
+Dumps no longer break
+your page or your command
+
+14
+00:00:52.065 --> 00:00:55.451
+output. They all
+wait for you here.
+

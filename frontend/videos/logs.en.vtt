@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.651
+This is the Logs page.
+Log lines from Monolog
+
+2
+00:00:03.651 --> 00:00:06.774
+and OpenTelemetry
+land in one list,
+
+3
+00:00:06.774 --> 00:00:10.520
+newest first,
+as your app writes them.
+
+4
+00:00:11.019 --> 00:00:14.223
+Each line shows the
+time, the level,
+
+5
+00:00:14.223 --> 00:00:18.678
+the source, and the channel
+or service that wrote it.
+
+6
+00:00:19.182 --> 00:00:23.791
+Tabs split the list by source,
+with a count on each.
+
+7
+00:00:23.791 --> 00:00:29.302
+Pick Monolog or OpenTelemetry
+to see only its lines.
+
+8
+00:00:29.801 --> 00:00:32.866
+Level chips turn
+levels on and off.
+
+9
+00:00:32.866 --> 00:00:38.574
+Switch off Info, and only
+warnings and errors are left.
+
+10
+00:00:39.069 --> 00:00:42.285
+Search messages finds any text.
+
+11
+00:00:42.285 --> 00:00:47.796
+Type an order number, and its
+lines from both sources show up.
+
+12
+00:00:48.300 --> 00:00:50.309
+Click a line to open it:
+
+13
+00:00:50.309 --> 00:00:53.002
+the full message,
+the context your code
+
+14
+00:00:53.002 --> 00:00:57.724
+logged, and extra fields
+like the trace id.
+
+15
+00:00:58.221 --> 00:01:01.193
+All lines of this request
+brings that request
+
+16
+00:01:01.193 --> 00:01:05.164
+together: the API's
+OpenTelemetry lines,
+
+17
+00:01:05.164 --> 00:01:09.641
+and the Monolog lines from
+checkout and payments.
+
+18
+00:01:10.140 --> 00:01:14.362
+All your log lines, in one
+place, on your machine.
+
