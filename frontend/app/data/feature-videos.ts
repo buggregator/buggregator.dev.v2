@@ -36,7 +36,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   'logs': {
     name: 'logs',
     title: 'Logs in Buggregator',
-    description: 'A short guide to the Logs page: one list for Monolog, Sentry and OpenTelemetry logs, source tabs, levels, search, context and all lines of one request.',
+    description: 'A short guide to the Logs page: one list for Monolog and OpenTelemetry logs, source tabs, levels, search, context and all lines of one request.',
     seconds: 74,
     published: PUBLISHED,
   },
