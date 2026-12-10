@@ -153,7 +153,7 @@ const highlights = [
   {
     icon: '\u{1F9F5}',
     title: 'All lines of one request',
-    description: 'A line with a trace id links to every line of the same request, from every source, and to its trace.',
+    description: 'A line with a trace id links to every line of the same request, from every source, and to its trace when Buggregator has it.',
   },
   {
     icon: '\u{1F500}',
