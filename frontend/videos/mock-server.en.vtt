@@ -1,0 +1,104 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.477
+This is the Mock
+server in Buggregator.
+
+2
+00:00:03.477 --> 00:00:07.552
+Point your app's API
+client at this base URL,
+
+3
+00:00:07.552 --> 00:00:12.146
+and Buggregator answers in
+place of the real service.
+
+4
+00:00:12.701 --> 00:00:18.703
+Each rule is a method and a
+path, and the status it returns.
+
+5
+00:00:18.703 --> 00:00:24.214
+Rules are tried from the top,
+and the first match wins.
+
+6
+00:00:24.711 --> 00:00:28.101
+Open a rule to edit it.
+When a request matches
+
+7
+00:00:28.101 --> 00:00:30.144
+sets the method, the path,
+
+8
+00:00:30.144 --> 00:00:36.131
+and optional conditions,
+here a field in the JSON body.
+
+9
+00:00:36.631 --> 00:00:39.348
+Respond with sets the status,
+
+10
+00:00:39.348 --> 00:00:42.564
+a delay, headers, and the body.
+
+11
+00:00:42.564 --> 00:00:44.630
+Switch on Template
+to fill the body
+
+12
+00:00:44.630 --> 00:00:48.423
+from the request,
+or with fake data.
+
+13
+00:00:48.930 --> 00:00:53.562
+The Requests pane lists
+every call your app made,
+
+14
+00:00:53.562 --> 00:00:58.415
+live: the status it got,
+and the rule that answered.
+
+15
+00:00:58.415 --> 00:01:03.416
+Open one to see what was
+sent, and what came back.
+
+16
+00:01:03.931 --> 00:01:08.459
+No match shows the
+calls no rule answered.
+
+17
+00:01:08.459 --> 00:01:12.406
+Here the app tried to
+book a pickup and got a
+
+18
+00:01:12.406 --> 00:01:17.395
+404. One click
+starts a rule for it.
+
+19
+00:01:17.929 --> 00:01:23.815
+Have an OpenAPI spec? Import it,
+and every operation becomes a
+
+20
+00:01:23.815 --> 00:01:29.024
+rule, with the bodies
+from the spec's examples.
+
+21
+00:01:29.530 --> 00:01:34.913
+Fake the API your app calls,
+and see every call it made.
+

@@ -44,6 +44,13 @@ export const FEATURE_VIDEOS: Record<string, FeatureVideo> = {
     seconds: 74,
     published: '2026-12-11',
   },
+  '/features/mock-server': {
+    name: 'mock-server',
+    title: 'Mock server in Buggregator',
+    description: 'A short guide to the mock server: rules, matching a request, the response to send, every call it got, requests with no match and importing an OpenAPI spec.',
+    seconds: 95,
+    published: '2026-12-11',
+  },
 }
 
 const LOCALE_PREFIX = /^\/(ru|es)(?=\/|$)/
