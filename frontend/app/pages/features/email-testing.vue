@@ -181,6 +181,12 @@ const highlights = [
     description: 'Check how Gmail or Outlook shows an email, or whether its link works on your phone. Send to inbox sends that one message through your SMTP server, only to the addresses you type.',
   },
   {
+    icon: '\u{1F4A5}',
+    title: 'Make mail fail on purpose',
+    description: 'Since v2.20.0, SMTP mock rules refuse, delay or drop a mail by sender, recipient, subject or header: 452 Mailbox full, 451 for 30 % of mails, a pause, a dropped connection. Test retries and bounces. Rules on the Rules tab, in buggregator.yaml, the REST API or MCP. Works like Mailpit Chaos mode, plus matching by address, subject or header.',
+    link: { href: 'https://docs.buggregator.dev/config/smtp-mock-rules.html', label: 'SMTP mock rules' },
+  },
+  {
     icon: '\u{1F4C5}',
     title: 'Every version of an email',
     description: 'The Apple Watch version, the AMP version, a calendar invite, a bounce report: each in its own tab, next to the HTML preview.',

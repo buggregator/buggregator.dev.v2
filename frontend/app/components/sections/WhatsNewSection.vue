@@ -4,34 +4,33 @@ const { t } = useI18n()
 // An `href` starting with http opens in a new tab; others are pages of this site.
 const cards = [
   {
-    key: 'profiles',
-    href: 'https://docs.buggregator.dev/config/sentry-profiles.html',
+    key: 'smtpRules',
+    href: 'https://docs.buggregator.dev/config/smtp-mock-rules.html',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>`,
+    links: [] as { key: string, href: string }[],
+  },
+  {
+    key: 'mockProxy',
+    href: 'https://docs.buggregator.dev/config/mock-server.html#forward-to-the-real-api',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`,
+    links: [] as { key: string, href: string }[],
+  },
+  {
+    key: 'profileSource',
+    href: '/features/profiler',
     icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 20h18M5 16h6M5 12h10M5 8h14M5 4h8" /></svg>`,
     links: [] as { key: string, href: string }[],
   },
   {
-    key: 'traceProfile',
-    href: 'https://docs.buggregator.dev/config/sentry-profiles.html#where-you-see-it',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
-  {
-    key: 'editor',
-    href: 'https://docs.buggregator.dev/config/var-dumper.html#set-the-editor-on-the-server',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
-  {
-    key: 'fetch',
-    href: 'https://github.com/buggregator/server/security/advisories/GHSA-m6gx-9rvr-xgjg',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
+    key: 'cutBody',
+    href: '/features/http-dumps',
+    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" /></svg>`,
     links: [] as { key: string, href: string }[],
   },
 ]
 
 const notes = [
-  { label: 'v2.19.0', href: 'https://github.com/buggregator/server/releases/tag/v2.19.0' },
-  { label: 'v2.18.0', href: 'https://github.com/buggregator/server/releases/tag/v2.18.0' },
+  { label: 'v2.20.0', href: 'https://github.com/buggregator/server/releases/tag/v2.20.0' },
 ]
 
 const isExternal = (href: string) => href.startsWith('http')

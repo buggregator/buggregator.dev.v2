@@ -345,31 +345,31 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "Novedades en v2.18 y v2.19",
-    "title": "Mira por qué una petición fue lenta y abre el código con un clic",
+    "eyebrow": "Novedades de la v2.20",
+    "title": "Prueba los fallos: un correo que rebota, una API simulada a medias",
     "cards": {
-      "profiles": {
-        "title": "Perfiles de Sentry en el profiler",
-        "desc": "El SDK de Sentry para PHP con la extensión Excimer envía un perfil con cada petición trazada. Antes Buggregator lo descartaba. Ahora ves el grafo de llamadas, el flame graph y las funciones más lentas, sin instalar XHProf. Pon profiles_sample_rate junto a traces_sample_rate. Solo wall time. Gracias a Sn0wCrack por pedirlo.",
-        "cta": "Cómo activar los perfiles de Sentry"
+      "smtpRules": {
+        "title": "Correos que fallan a propósito",
+        "desc": "Las reglas mock de SMTP hacen que Buggregator rechace, retrase o corte un correo: 452 Mailbox full para *{'@'}full.example.com, 451 para el 30 % de los correos, una pausa de 10 segundos, una conexión cortada. Filtra por remitente, destinatario, asunto o cabeceras. Crea reglas en la nueva pestaña Rules de la página SMTP, en buggregator.yaml, por la API REST o por MCP. El correo rechazado se queda en el feed con la regla que respondió. Funciona como el Chaos mode de Mailpit y además filtra por dirección, asunto o cabecera. Gracias a wikando-ck por pedirlo.",
+        "cta": "Cómo funcionan las reglas mock de SMTP"
       },
-      "traceProfile": {
-        "title": "De una traza lenta a su perfil",
-        "desc": "Una traza con perfil tiene un enlace Profile en su cabecera. Abre las funciones que se llevaron el tiempo. Open trace te devuelve. La API de trazas devuelve profile_uuid para hacer el mismo salto en tus herramientas.",
-        "cta": "Dónde se ven los perfiles"
+      "mockProxy": {
+        "title": "Simula unas llamadas, envía el resto a la API real",
+        "desc": "Pon una dirección proxy_to en una regla mock de buggregator.yaml, y el servidor mock reenvía la petición allí y devuelve la respuesta. Simula las llamadas que necesitas y pon al final del mismo archivo una regla para todo lo demás con proxy_to. Cada llamada reenviada se guarda con su respuesta. MOCKS_PROXY_TO (any, public u off) limita adónde pueden reenviar las reglas; los metadatos de la nube y las direcciones link-local se rechazan siempre. Gracias a wikando-ck por pedirlo.",
+        "cta": "Cómo reenviar a la API real"
       },
-      "editor": {
-        "title": "El editor de código, una vez para todo el equipo",
-        "desc": "Define EDITOR_NAME (phpstorm, vscode, cursor…), además de EDITOR_HOST y EDITOR_LOCAL: la ruta en el contenedor y en tu máquina. Cada navegador recibe los mismos enlaces «abrir en el editor» al cargar la página, sin clics en Ajustes. También en la sección editor: de buggregator.yaml. Gracias a finagin.",
-        "cta": "Cómo definir el editor en el servidor"
+      "profileSource": {
+        "title": "Los perfiles dicen qué miden",
+        "desc": "Un perfil de Trap ahora indica su origen (XHProf, SPX, phpspy, pprof…) y el archivo del que se leyó. El profiler muestra solo las métricas que tiene el perfil y abre en la primera, así que un perfil de memoria abre en memoria. Gracias a roxblnfk.",
+        "cta": "Ver el profiler"
       },
-      "fetch": {
-        "title": "Importación de OpenAPI por URL más segura",
-        "desc": "La importación de OpenAPI por URL y la descarga de código fuente de Sentry ya no llegan a los metadatos de la nube ni a direcciones link-local. La nueva opción MOCKS_OPENAPI_FETCH limita la importación a hosts públicos (public) o la desactiva (off). Lo reportó nagarajulu.",
-        "cta": "Leer el advisory"
+      "cutBody": {
+        "title": "Una petición recortada lo dice",
+        "desc": "Cuando Trap guarda solo el principio de un cuerpo largo, el HTTP dump muestra el tamaño completo con «cut» y dónde se cortó. Copy as cURL y Raw HTTP empiezan con un comentario: el cuerpo está recortado. Gracias a roxblnfk.",
+        "cta": "Ver HTTP dumps"
       }
     },
-    "notes": "Más en las notas de las versiones:"
+    "notes": "Más en las notas de la versión:"
   },
   "harnsy": {
     "title": "Un equipo de IA desarrolla Buggregator. Las decisiones las tomamos nosotros.",
