@@ -75,6 +75,13 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     seconds: 91,
     published: PUBLISHED,
   },
+  'inspector': {
+    name: 'inspector',
+    title: 'Inspector in Buggregator',
+    description: 'A short guide to Inspector transactions in Buggregator: the request list, the request summary, the timeline, and host, headers and URL, on your machine.',
+    seconds: 60,
+    published: '2026-12-11',
+  },
   'ray': {
     name: 'ray',
     title: 'Ray in Buggregator',
@@ -88,7 +95,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // away. One line per page.
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/sentry': ['errors'],
-  '/features/request-timeline': ['traces'],
+  '/features/request-timeline': ['traces', 'inspector'],
   '/features/logs': ['logs'],
   '/features/email-testing': ['mail'],
   '/features/http-dumps': ['http-dumps'],
