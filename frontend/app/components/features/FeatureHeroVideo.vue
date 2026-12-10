@@ -5,16 +5,28 @@ import { type FeatureVideo, videoFiles, videoLength, videoSchema } from '~/data/
 // A video guide in a feature page's hero (#9501): the poster first, the video
 // loads only after a click and then plays with sound and its controls. Nothing
 // plays by itself, so reduced motion is respected as is. The 16:9 box is
-// there from the server render on, so nothing below it moves.
+// there from the server render on, so nothing below it moves. A page with
+// several videos gets a switcher above the frame; the first shows first.
 const props = defineProps<{
-  video: FeatureVideo
+  videos: FeatureVideo[]
   accentColor: string
 }>()
 
-const files = computed(() => videoFiles(props.video.name))
-const length = computed(() => videoLength(props.video.seconds))
+const current = ref(0)
+const video = computed(() => props.videos[current.value] ?? props.videos[0])
+const files = computed(() => videoFiles(video.value.name))
+const length = computed(() => videoLength(video.value.seconds))
 const playing = ref(false)
 const player = ref<HTMLVideoElement | null>(null)
+
+// Another video: its poster, nothing plays until the next click.
+const choose = (index: number) => {
+  current.value = index
+  playing.value = false
+}
+
+// «Errors in Buggregator» → «Errors», for the switcher.
+const shortTitle = (v: FeatureVideo) => v.title.replace(/ in Buggregator$/, '')
 
 const play = async () => {
   playing.value = true
@@ -29,16 +41,35 @@ const { public: { siteUrl } } = useRuntimeConfig()
 useHead({
   script: [{
     type: 'application/ld+json',
-    innerHTML: JSON.stringify(videoSchema(props.video, siteUrl)),
+    innerHTML: JSON.stringify(props.videos.map(v => videoSchema(v, siteUrl))),
   }],
 })
 </script>
 
 <template>
   <figure class="feature-video" :style="{ '--accent': accentColor }">
+    <div
+      v-if="videos.length > 1"
+      class="feature-video__switch"
+      role="group"
+      aria-label="Video guides"
+    >
+      <button
+        v-for="(v, i) in videos"
+        :key="v.name"
+        type="button"
+        class="feature-video__choice"
+        :aria-pressed="i === current"
+        data-test="feature-video-choice"
+        @click="choose(i)"
+      >
+        {{ shortTitle(v) }} <span class="feature-video__length">{{ videoLength(v.seconds) }}</span>
+      </button>
+    </div>
     <div class="feature-video__frame">
       <video
         v-if="playing"
+        :key="video.name"
         ref="player"
         class="feature-video__media"
         controls
@@ -84,6 +115,46 @@ useHead({
 .feature-video {
   margin: 2.5rem auto 0;
   max-width: 800px;
+}
+
+.feature-video__switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.feature-video__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  background: rgb(255 255 255 / 0.04);
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.feature-video__choice:hover {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.feature-video__choice[aria-pressed='true'] {
+  color: #fff;
+  border-color: var(--accent);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.feature-video__choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .feature-video__frame {
@@ -169,6 +240,7 @@ useHead({
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .feature-video__choice,
   .feature-video__play {
     transition: none;
   }

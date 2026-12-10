@@ -1,8 +1,8 @@
-// Video guides in the hero of feature pages (#9501). One line per video:
-// the page's path → the video's file name in frontend/videos/ (served at
-// /videos/ by server/middleware/videos.ts). The files there
-// are <name>.webm, <name>.mp4, <name>-poster.jpg, <name>.en.vtt (captions)
-// and <name>.chapters.vtt. Only videos the owner accepted go here.
+// Video guides in the hero of feature pages (#9501): VIDEOS describes each
+// video, FEATURE_VIDEOS puts them on pages. The files are in frontend/videos/
+// (served at /videos/ by server/middleware/videos.ts): <name>.webm,
+// <name>.mp4, <name>-poster.jpg, <name>.en.vtt (captions) and
+// <name>.chapters.vtt. Only videos the owner accepted go here.
 export type FeatureVideo = {
   /** File name in frontend/videos/, without the extension. */
   name: string
@@ -15,51 +15,88 @@ export type FeatureVideo = {
   published: string
 }
 
-export const FEATURE_VIDEOS: Record<string, FeatureVideo> = {
-  '/features/sentry': {
+const PUBLISHED = '2026-12-11'
+
+// Every video on the site, by file name.
+export const VIDEOS: Record<string, FeatureVideo> = {
+  'errors': {
     name: 'errors',
     title: 'Errors in Buggregator',
     description: 'A short guide to the Errors page: the timeline, grouped view, stack trace, breadcrumbs, request context and the full trace.',
     seconds: 84,
-    published: '2026-12-11',
+    published: PUBLISHED,
   },
-  '/features/email-testing': {
-    name: 'mail',
-    title: 'Mail in Buggregator',
-    description: 'A short guide to catching email locally: one inbox, HTML preview, text and source, insights, attachments, mail rules and SMTP stages.',
-    seconds: 109,
-    published: '2026-12-11',
+  'traces': {
+    name: 'traces',
+    title: 'Traces in Buggregator',
+    description: 'A short guide to traces: every request traced, slow requests, the waterfall, the flame graph, a failed request with its related errors, slowest first.',
+    seconds: 90,
+    published: PUBLISHED,
   },
-  '/features/dumps': {
-    name: 'var-dumps',
-    title: 'Dumps in Buggregator',
-    description: 'A short guide to dump() in Buggregator: dumps in one place, the value tree, the file and line, dumps from a request and from a command, and clean output.',
-    seconds: 56,
-    published: '2026-12-11',
-  },
-  '/features/logs': {
+  'logs': {
     name: 'logs',
     title: 'Logs in Buggregator',
     description: 'A short guide to the Logs page: one list for Monolog, Sentry and OpenTelemetry logs, source tabs, levels, search, context and all lines of one request.',
     seconds: 74,
-    published: '2026-12-11',
+    published: PUBLISHED,
   },
-  '/features/mock-server': {
+  'mail': {
+    name: 'mail',
+    title: 'Mail in Buggregator',
+    description: 'A short guide to catching email locally: one inbox, HTML preview, text and source, insights, attachments, mail rules and SMTP stages.',
+    seconds: 109,
+    published: PUBLISHED,
+  },
+  'http-dumps': {
+    name: 'http-dumps',
+    title: 'HTTP dumps in Buggregator',
+    description: 'A short guide to HTTP dumps and the HTTP proxy: what reached your app, copy as cURL, outgoing calls, request and response.',
+    seconds: 63,
+    published: PUBLISHED,
+  },
+  'mock-server': {
     name: 'mock-server',
     title: 'Mock server in Buggregator',
     description: 'A short guide to the mock server: rules, matching a request, the response to send, every call it got, requests with no match and importing an OpenAPI spec.',
     seconds: 95,
-    published: '2026-12-11',
+    published: PUBLISHED,
   },
+  'var-dumps': {
+    name: 'var-dumps',
+    title: 'Dumps in Buggregator',
+    description: 'A short guide to dump() in Buggregator: dumps in one place, the value tree, the file and line, dumps from a request and from a command, and clean output.',
+    seconds: 56,
+    published: PUBLISHED,
+  },
+  'ray': {
+    name: 'ray',
+    title: 'Ray in Buggregator',
+    description: 'A short guide to ray() in Buggregator: text and arrays, tables and queries, timing and errors, pause and continue.',
+    seconds: 68,
+    published: PUBLISHED,
+  },
+}
+
+// Page path → its videos; the first one shows first, the others are a click
+// away. One line per page.
+export const FEATURE_VIDEOS: Record<string, string[]> = {
+  '/features/sentry': ['errors'],
+  '/features/request-timeline': ['traces'],
+  '/features/logs': ['logs'],
+  '/features/email-testing': ['mail'],
+  '/features/http-dumps': ['http-dumps'],
+  '/features/http-proxy': ['http-dumps'],
+  '/features/mock-server': ['mock-server'],
+  '/features/dumps': ['var-dumps', 'ray'],
 }
 
 const LOCALE_PREFIX = /^\/(ru|es)(?=\/|$)/
 
-// The video for a page, by its path; a locale prefix or a trailing slash
-// does not matter.
-export function featureVideoFor(path: string): FeatureVideo | undefined {
+// The videos of a page, by its path; a locale prefix or a trailing slash
+// does not matter. None: an empty list.
+export function featureVideosFor(path: string): FeatureVideo[] {
   const clean = path.split(/[?#]/)[0].replace(LOCALE_PREFIX, '').replace(/\/+$/, '') || '/'
-  return FEATURE_VIDEOS[clean]
+  return (FEATURE_VIDEOS[clean] ?? []).map(name => VIDEOS[name]).filter((v): v is FeatureVideo => !!v)
 }
 
 // 84 → «1:24».

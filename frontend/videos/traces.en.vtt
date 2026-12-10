@@ -1,0 +1,115 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.687
+This is the Traces page.
+
+2
+00:00:02.687 --> 00:00:04.870
+Every request your app traces,
+
+3
+00:00:04.870 --> 00:00:07.064
+through the Sentry SDK or
+
+4
+00:00:07.064 --> 00:00:09.758
+OpenTelemetry, lands here live,
+
+5
+00:00:09.758 --> 00:00:14.375
+with its duration,
+its spans and its errors.
+
+6
+00:00:14.870 --> 00:00:19.235
+Filter by source,
+Sentry or OpenTelemetry,
+
+7
+00:00:19.235 --> 00:00:23.133
+and keep only the
+requests that failed.
+
+8
+00:00:23.631 --> 00:00:25.941
+Or show only the slow ones:
+
+9
+00:00:25.941 --> 00:00:30.454
+here, everything
+slower than one second.
+
+10
+00:00:30.950 --> 00:00:33.818
+Open a request, and the
+waterfall puts every
+
+11
+00:00:33.818 --> 00:00:38.067
+span on one timeline.
+One database query
+
+12
+00:00:38.067 --> 00:00:43.067
+takes 2.1 of the 2.2 seconds.
+
+13
+00:00:43.571 --> 00:00:46.938
+The flame graph shows
+the same time as widths,
+
+14
+00:00:46.938 --> 00:00:52.716
+and Where the time went ranks
+each operation by its own time.
+
+15
+00:00:53.212 --> 00:00:56.916
+Open a failed request, and
+the Request view lists what
+
+16
+00:00:56.916 --> 00:01:00.201
+it did: the queries,
+the cache call,
+
+17
+00:01:00.201 --> 00:01:06.119
+the declined payment call,
+its log lines and the error.
+
+18
+00:01:06.620 --> 00:01:08.791
+Related errors links
+to the exception the
+
+19
+00:01:08.791 --> 00:01:12.355
+Sentry SDK reported
+in this request,
+
+20
+00:01:12.355 --> 00:01:16.276
+with its stack trace
+one click away.
+
+21
+00:01:16.780 --> 00:01:20.263
+Back in the list,
+sort by Slowest first,
+
+22
+00:01:20.263 --> 00:01:24.114
+and the requests worth
+a look come to the top.
+
+23
+00:01:24.610 --> 00:01:26.549
+See where each
+request spends its
+
+24
+00:01:26.549 --> 00:01:29.390
+time, and what failed in it.
+
