@@ -1,0 +1,123 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.092
+This is the SMTP
+inbox in Buggregator.
+
+2
+00:00:04.092 --> 00:00:07.401
+Every mail your app
+sends is caught here,
+
+3
+00:00:07.401 --> 00:00:11.495
+live, and never
+reaches a real person.
+
+4
+00:00:11.993 --> 00:00:16.579
+Open a mail, and HTML Preview
+shows it the way the recipient
+
+5
+00:00:16.579 --> 00:00:21.742
+sees it, at desktop,
+tablet or mobile width.
+
+6
+00:00:22.240 --> 00:00:24.992
+Text shows the
+plain-text version,
+
+7
+00:00:24.992 --> 00:00:29.527
+and HTML Source shows
+the markup behind it.
+
+8
+00:00:30.030 --> 00:00:32.828
+Quick stats show size, links,
+
+9
+00:00:32.828 --> 00:00:36.207
+images and type. Insights check
+
+10
+00:00:36.207 --> 00:00:39.539
+deliverability, content,
+compatibility with
+
+11
+00:00:39.539 --> 00:00:46.698
+mail clients, and security.
+Here, one link is not HTTPS.
+
+12
+00:00:47.200 --> 00:00:52.494
+The invoice mail carries a PDF.
+Attachments list each file
+
+13
+00:00:52.494 --> 00:00:57.460
+with its name, size and
+type, ready to download.
+
+14
+00:00:57.961 --> 00:01:00.666
+Now test the unhappy path.
+
+15
+00:01:00.666 --> 00:01:03.731
+Make rule from this
+mail opens a new rule,
+
+16
+00:01:03.731 --> 00:01:08.499
+with the sender and the
+recipient already filled in.
+
+17
+00:01:08.999 --> 00:01:12.470
+Pick the step of the
+SMTP talk where the
+
+18
+00:01:12.470 --> 00:01:16.174
+server answers: AUTH, MAIL FROM,
+
+19
+00:01:16.174 --> 00:01:21.526
+RCPT TO or DATA. Then
+reply with an error,
+
+20
+00:01:21.526 --> 00:01:26.317
+drop the connection,
+or accept after a delay.
+
+21
+00:01:26.820 --> 00:01:30.407
+Create the rule, and the
+next invoice is refused with
+
+22
+00:01:30.407 --> 00:01:35.226
+452, Mailbox full.
+Your app gets the error,
+
+23
+00:01:35.226 --> 00:01:39.727
+and the attempt shows in
+the inbox, marked rejected.
+
+24
+00:01:40.229 --> 00:01:43.329
+See every mail as
+the recipient would,
+
+25
+00:01:43.329 --> 00:01:48.492
+and test how your app copes
+when the mail server says no.
+
