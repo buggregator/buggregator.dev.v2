@@ -82,6 +82,13 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     seconds: 60,
     published: '2026-12-11',
   },
+  'sms': {
+    name: 'sms',
+    title: 'SMS in Buggregator',
+    description: 'A short guide to the SMS page: texts sent to Twilio or Vonage land here instead, each card, missing fields and validation warnings, details and the message, checked before a gateway charges for it.',
+    seconds: 61,
+    published: '2026-12-11',
+  },
   'ray': {
     name: 'ray',
     title: 'Ray in Buggregator',
@@ -103,6 +110,7 @@ export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/mock-server': ['mock-server'],
   '/features/profiler': ['profiler'],
   '/features/dumps': ['var-dumps', 'ray'],
+  '/features/sms': ['sms'],
 }
 
 const LOCALE_PREFIX = /^\/(ru|es)(?=\/|$)/

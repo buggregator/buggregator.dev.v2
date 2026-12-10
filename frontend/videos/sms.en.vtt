@@ -1,0 +1,75 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.057
+This is the SMS page.
+Texts your app sends to a
+
+2
+00:00:04.057 --> 00:00:06.855
+gateway, like Twilio or Vonage,
+
+3
+00:00:06.855 --> 00:00:12.610
+land here instead, live,
+and no phone ever gets them.
+
+4
+00:00:13.111 --> 00:00:18.068
+Each card shows the sender,
+the number the text goes to,
+
+5
+00:00:18.068 --> 00:00:22.767
+the gateway, and the
+start of the message.
+
+6
+00:00:23.270 --> 00:00:25.488
+When a request leaves
+out a field the gateway
+
+7
+00:00:25.488 --> 00:00:29.458
+needs, the card says so.
+This shipping update
+
+8
+00:00:29.458 --> 00:00:32.786
+went out with no
+number to send it to.
+
+9
+00:00:33.290 --> 00:00:37.702
+Open it, and Validation
+Warnings lists each missing
+
+10
+00:00:37.702 --> 00:00:43.039
+field. Under Details,
+the To row is empty.
+
+11
+00:00:43.541 --> 00:00:47.279
+Details shows From,
+To, the gateway and the
+
+12
+00:00:47.279 --> 00:00:51.111
+date. Message shows the
+text exactly as your
+
+13
+00:00:51.111 --> 00:00:55.194
+app wrote it: here,
+a sign-in code.
+
+14
+00:00:55.691 --> 00:00:58.129
+Check every text
+your app would send,
+
+15
+00:00:58.129 --> 00:01:00.935
+before a gateway charges for it.
+
