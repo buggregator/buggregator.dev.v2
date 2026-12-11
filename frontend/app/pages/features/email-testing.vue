@@ -320,7 +320,14 @@ const worksWithItems = [
       :items="worksWithItems"
     />
 
-    <FeatureTips label="email testing" />
+    <FeatureTips label="email testing">
+      <p class="mt-6 text-sm text-on-dark-secondary">
+        Case:
+        <NuxtLink to="/cases/test-emails-in-e2e-tests" class="text-accent hover:text-accent-hover no-underline hover:underline">
+          test emails in e2e tests (Laravel Dusk and Playwright)
+        </NuxtLink>
+      </p>
+    </FeatureTips>
 
     <!-- CTA -->
     <FeatureCTA docs-url="https://docs.buggregator.dev/config/smtp.html">

@@ -56,6 +56,19 @@ export const TIP_SHOT_SIZE = { width: 1280, height: 760 } as const
 
 const md = createRenderer()
 
+// The same renderer for other Markdown pages (cases, #9860).
+export function tipMarkdown(): MarkdownIt {
+  return md
+}
+
+// Fence info after the language: `ts title="tests/a.spec.ts" group="e2e" tab="Playwright"`.
+export function fenceAttrs(info: string): { lang: string, attrs: Record<string, string> } {
+  const lang = info.trim().split(/\s+/)[0] ?? ''
+  const attrs: Record<string, string> = {}
+  for (const m of info.matchAll(/(\w+)="([^"]*)"/g)) attrs[m[1]!] = m[2]!
+  return { lang: lang.includes('=') ? '' : lang, attrs }
+}
+
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
@@ -74,10 +87,12 @@ function createRenderer(): MarkdownIt {
 
   r.renderer.rules.fence = (tokens, idx) => {
     const token = tokens[idx]!
-    const lang = token.info.trim().split(/\s+/)[0] ?? ''
+    const { lang, attrs } = fenceAttrs(token.info)
     const code = token.content.replace(/\n$/, '')
     const lines = code.split('\n').map(colourLine).join('\n')
-    const label = lang ? `<span class="tip-code-lang">${escapeHtml(lang)}</span>` : '<span></span>'
+    // A file name, when given, says more than the language.
+    const name = attrs.title || lang
+    const label = name ? `<span class="tip-code-lang">${escapeHtml(name)}</span>` : '<span></span>'
     return `<div class="tip-code">`
       + `<div class="tip-code-head">${label}<button type="button" class="tip-copy" data-copy>Copy</button></div>`
       + `<pre><code>${lines}</code></pre></div>\n`

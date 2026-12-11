@@ -34,6 +34,7 @@ export default defineEventHandler(async (event) => {
   setHeader(event, 'content-type', 'application/xml; charset=utf-8')
   // Every tip page (/tips/<slug>) comes from its content file.
   const tipPages = (await loadTips()).map(t => `/tips/${t.slug}`)
-  const urls = [...SITEMAP_PAGES, ...tipPages].map(p => `<url><loc>${base}${p}</loc></url>`).join('')
+  const casePages = (await loadCases()).map(c => `/cases/${c.slug}`)
+  const urls = [...SITEMAP_PAGES, ...tipPages, ...casePages].map(p => `<url><loc>${base}${p}</loc></url>`).join('')
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`
 })

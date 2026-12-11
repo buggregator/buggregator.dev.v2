@@ -107,6 +107,8 @@ export default defineNuxtConfig({
     // Tip pages (/tips): Markdown files read by server/utils/tips.ts.
     serverAssets: [
       { baseName: 'tips', dir: fileURLToPath(new URL('./content/tips', import.meta.url)) },
+      // Case pages (/cases, #9860): Markdown files read by server/utils/cases.ts.
+      { baseName: 'cases', dir: fileURLToPath(new URL('./content/cases', import.meta.url)) },
     ],
     experimental: {
       websocket: true,

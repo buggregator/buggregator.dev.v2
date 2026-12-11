@@ -28,6 +28,8 @@ const { tips } = await usePageTips(route.path.replace(/\/+$/, ''))
           <TipCard :tip="tip" heading-level="h3" />
         </li>
       </ul>
+      <!-- Optional line under the cards, e.g. a link to a longer case (#9860). -->
+      <slot />
     </div>
   </section>
 </template>
