@@ -23,7 +23,7 @@ The technique works with any mail receiver that exposes captured messages: route
 
 I use Buggregator for this; I build it. The examples below were run on 11 December 2026 with the released `ghcr.io/buggregator/server:2.21.0` image. They use a disposable receiver and test accounts; only messages explicitly sent to that receiver are captured.
 
-The complete runnable examples, including the two small applications, helper files, container setup and commands, are available here: [NEED: site-relative link to the downloadable verified source archive]. The code below is the central test from that bundle, not a complete application by itself.
+The complete runnable examples, including the two small applications, helper files, container setup and commands, are available here: [Download the verified examples](/downloads/buggregator-smtp-e2e-examples.zip). The code below is the central test from that bundle, not a complete application by itself. After extracting the archive, run `./run-all.sh`; Docker, curl and Python 3 are required. The script downloads dependencies and runs three clean passes of each suite and a read-only MCP session. See its README for port overrides and versions.
 
 The Playwright example uses `@playwright/test` 1.57.0 and a small Node application; the Dusk example uses Laravel 13.46.0, Dusk 8.9.0 and PHP 8.4.28 with SQLite. The test applications are demonstrations, not a claim about your application's built-in registration flow.
 
@@ -129,7 +129,7 @@ class SignupMailTest extends DuskTestCase
             $browser->visit('/register')
                 ->type('@email', $email)
                 ->click('@submit')
-                ->assertSee('Check your inbox.');
+                ->waitForText('Check your inbox.'); // the form posts: wait for the next page
 
             $mail = $this->mail->waitForMail($email, $since);
             $this->assertSame('Confirm your email', $mail['payload']['subject']);
@@ -172,7 +172,7 @@ The route and confirmation link belong to this small test app. Adapt the selecto
 
 ## What happened in the runs?
 
-The developer ran both suites three times from clean state: a fresh receiver for each run and a fresh SQLite database for Dusk. Each Playwright run reported `7 passed`; each Dusk run reported `Tests: 2 passed (11 assertions)`. The Playwright suite includes a message sent before the cursor and four concurrent registrations. These are results for this sample, not a claim that every test environment behaves identically.
+The developer ran the source archive five times from clean state: a fresh receiver for each run and a fresh SQLite database for Dusk. Each Playwright run reported `7 passed`; each Dusk run reported `Tests: 2 passed (10 assertions)`. The Playwright suite includes a message sent before the cursor and four concurrent registrations. These are results for this sample, not a claim that every test environment behaves identically.
 
 ## Keep parallel runs from deleting each other's mail
 
