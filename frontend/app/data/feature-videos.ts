@@ -89,6 +89,27 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     seconds: 61,
     published: '2026-12-11',
   },
+  'xdebug': {
+    name: 'xdebug',
+    title: 'Xdebug in Buggregator',
+    description: 'A short guide to debugging PHP in the browser: a breakpoint by file and line, the paused line, variables, the call stack, stepping line by line, continue, and function traces with the slowest functions.',
+    seconds: 89,
+    published: '2026-12-11',
+  },
+  'ai-agents': {
+    name: 'ai-agents',
+    title: 'AI agents in Buggregator',
+    description: 'A short guide to the built-in MCP server: a coding agent asked in plain words reads the last error through read-only tools, and its answer matches the same event, request and stack trace in the UI.',
+    seconds: 77,
+    published: '2026-12-11',
+  },
+  'overview': {
+    name: 'overview',
+    title: 'Buggregator overview',
+    description: 'A short tour of Buggregator: one local server for errors, traces, logs, mail and dumps, sections with counts, full event detail, the trace waterfall, logs, caught mail and Ctrl+K to jump anywhere.',
+    seconds: 82,
+    published: '2026-12-11',
+  },
   'ray': {
     name: 'ray',
     title: 'Ray in Buggregator',
@@ -111,7 +132,12 @@ export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/profiler': ['profiler'],
   '/features/dumps': ['var-dumps', 'ray'],
   '/features/sms': ['sms'],
+  '/features/xdebug': ['xdebug'],
+  '/features/mcp-api': ['ai-agents'],
 }
+
+// The tour in the home page hero (HeroTourVideo), not on any feature page.
+export const HOME_VIDEO = 'overview'
 
 const LOCALE_PREFIX = /^\/(ru|es)(?=\/|$)/
 

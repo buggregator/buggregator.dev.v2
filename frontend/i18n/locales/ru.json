@@ -42,6 +42,8 @@
     },
     "languages": "Node.js, JavaScript в браузере, Python, Go и Java шлют ошибки через свой Sentry SDK.",
     "aiAgent": "Пусть ИИ-агент всё настроит",
+    "tour": "Обзор за {length}",
+    "tourClose": "Закрыть видео",
     "trustLine": "Бесплатно, открытый код, MIT · Без аккаунта · Windows, macOS, Linux",
     "preview": {
       "label": "Интерфейс Buggregator",

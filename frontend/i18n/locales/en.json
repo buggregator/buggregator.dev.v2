@@ -42,6 +42,8 @@
     },
     "languages": "Node.js, browser JavaScript, Python, Go and Java send errors through their Sentry SDK.",
     "aiAgent": "Let an AI agent set it up",
+    "tour": "Watch the tour, {length}",
+    "tourClose": "Close the video",
     "trustLine": "Free and open source, MIT · No account · Windows, macOS, Linux",
     "preview": {
       "label": "Buggregator interface preview",

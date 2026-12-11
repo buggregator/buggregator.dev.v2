@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { FEATURE_VIDEOS, VIDEOS, featureVideosFor, videoFiles, videoLength, videoSchema } from '../app/data/feature-videos.ts'
+import { FEATURE_VIDEOS, HOME_VIDEO, VIDEOS, featureVideosFor, videoFiles, videoLength, videoSchema } from '../app/data/feature-videos.ts'
 
 const siteDir = fileURLToPath(new URL('..', import.meta.url))
 const pagesDir = fileURLToPath(new URL('../app/pages', import.meta.url))
@@ -14,7 +14,9 @@ test('a page finds its video by path, with or without a locale prefix or trailin
   assert.deepEqual(names('/features/sentry/'), ['errors'])
   assert.deepEqual(names('/ru/features/sentry'), ['errors'])
   assert.deepEqual(names('/features/sentry?x=1#setup'), ['errors'])
-  assert.deepEqual(names('/features/xdebug'), [])
+  assert.deepEqual(names('/features/xdebug'), ['xdebug'])
+  assert.deepEqual(names('/features/mcp-api'), ['ai-agents'])
+  assert.deepEqual(names('/features/ide-integration'), [])
   assert.deepEqual(names('/features/sentry-old'), [])
 })
 
@@ -37,6 +39,12 @@ test('every video has all its files', () => {
       assert.ok(existsSync(`${siteDir}${file}`), `missing ${file}`)
     }
   }
+})
+
+test('the home page tour is a known video that no feature page repeats', () => {
+  assert.equal(HOME_VIDEO, 'overview')
+  assert.ok(VIDEOS[HOME_VIDEO])
+  for (const names of Object.values(FEATURE_VIDEOS)) assert.ok(!names.includes(HOME_VIDEO))
 })
 
 test('length reads as minutes and seconds', () => {

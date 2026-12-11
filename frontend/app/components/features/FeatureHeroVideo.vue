@@ -37,6 +37,14 @@ const play = async () => {
   player.value?.play().catch(() => {})
 }
 
+// Back to the poster (a dialog closing): the video stops and unloads.
+const stop = () => {
+  player.value?.pause()
+  playing.value = false
+}
+
+defineExpose({ play, stop })
+
 const { public: { siteUrl } } = useRuntimeConfig()
 useHead({
   script: [{
