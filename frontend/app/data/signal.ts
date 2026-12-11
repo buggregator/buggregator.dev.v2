@@ -59,16 +59,15 @@ export interface Line {
 }
 
 /**
- * How the field treats the copy (#9685 rework). `quiet`: lines fade out
- * behind it (first build; the owner found the black patch empty). `dense`:
- * lines run closer and keep going under the copy, dimmed and barely moving.
- * `panel`: the copy sits on a glass panel; lines show through it, blurred.
+ * How the field treats the copy. `quiet`: lines fade out behind it (the
+ * first build; the owner found the black patch empty). `panel` (the owner's
+ * pick, #9685): the copy sits on a glass panel, lines run on under it, a
+ * little closer and still moving, and show through it blurred.
  */
-export type Look = 'quiet' | 'dense' | 'panel'
+export type Look = 'quiet' | 'panel'
 
 export const LOOKS: Record<Look, { gap: number, phoneGap: number, calm: number, floor: number }> = {
   quiet: { gap: 15, phoneGap: 13, calm: 0, floor: 0.05 },
-  dense: { gap: 12, phoneGap: 11, calm: 0.18, floor: 0.35 },
   panel: { gap: 14, phoneGap: 12, calm: 0.2, floor: 0.75 },
 }
 

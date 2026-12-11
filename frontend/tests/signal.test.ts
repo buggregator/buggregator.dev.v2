@@ -130,16 +130,16 @@ test('every event has a colour and a text that fits its label whole', () => {
   }
 })
 
-test('dense and panel keep the lines alive under the copy (#9685 rework)', () => {
+test('panel keeps the lines alive under the copy (#9685 rework)', () => {
   const quiet = layoutField(1440, 900, rng(1))
-  const dense = layoutField(1440, 900, rng(1), 'dense')
-  assert.ok(dense.gap < quiet.gap, 'dense lines run closer')
-  assert.ok(dense.lines.length > quiet.lines.length)
-  assert.ok(dense.floor > quiet.floor)
-  // Behind the copy a quiet line is flat; a dense one still moves a little.
-  const li = dense.lines.findIndex(l => l.y > 400)
-  const ys = [0, 1, 2, 3].map(t => lineY(dense, COPY, li, 720, t, [])[0])
+  const panel = layoutField(1440, 900, rng(1), 'panel')
+  assert.ok(panel.gap < quiet.gap, 'lines run closer')
+  assert.ok(panel.lines.length > quiet.lines.length)
+  assert.ok(panel.floor > quiet.floor)
+  // Behind the copy a quiet line is flat; a panel one still moves a little.
+  const li = panel.lines.findIndex(l => l.y > 400)
+  const ys = [0, 1, 2, 3].map(t => lineY(panel, COPY, li, 720, t, [])[0])
   assert.ok(new Set(ys.map(y => y.toFixed(3))).size > 1)
-  assert.ok(ys.every(y => dense.lines[li]!.y - y < 6), 'but stays low behind the text')
+  assert.ok(ys.every(y => panel.lines[li]!.y - y < 6), 'but stays low behind the text')
   assert.equal(layoutField(390, 844, rng(1), 'panel').gap, 12)
 })

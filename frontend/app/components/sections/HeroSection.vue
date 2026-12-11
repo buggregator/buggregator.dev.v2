@@ -4,10 +4,10 @@ import HeroSignal from '~/components/sections/HeroSection/HeroSignal.vue'
 import HeroTourVideo from '~/components/sections/HeroSection/HeroTourVideo.vue'
 import { HOME_VIDEO, VIDEOS, videoLength } from '~/data/feature-videos'
 import { FEATURE_RELEASE } from '~/data/features'
-import type { Look } from '~/data/signal'
 
 // First screen, «Signal» (#9685, design #9652 concept B): one full screen,
-// the copy in the centre over a field of oscilloscope lines (HeroSignal).
+// the copy in the centre on a glass panel over a field of oscilloscope
+// lines (HeroSignal).
 // Who and what, one line about other languages, one `docker run` with Copy,
 // three quiet links (the tour video, other ways to install, AI setup).
 // The real interface follows as its own block (ProductPreviewSection).
@@ -20,12 +20,6 @@ const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.html'
 
 const copy = ref<HTMLElement | null>(null)
 
-// Two backings for the copy, side by side for the owner (#9685 rework):
-// ?bg=dense — the lines keep going under the copy, dimmed;
-// ?bg=panel — the copy sits on a glass panel. Read on the server too: no mismatch.
-const route = useRoute()
-const look = computed<Look>(() => (route.query.bg === 'panel' ? 'panel' : 'dense'))
-
 // The overview video, in a dialog (HeroTourVideo, #9525).
 const tour = ref<InstanceType<typeof HeroTourVideo> | null>(null)
 const tourLength = videoLength(VIDEOS[HOME_VIDEO]!.seconds)
@@ -37,10 +31,10 @@ const watchTour = () => {
 
 <template>
   <section class="hero" aria-labelledby="hero-title">
-    <HeroSignal :copy="copy" :look="look" />
+    <HeroSignal :copy="copy" look="panel" />
 
-    <div ref="copy" class="hero__inner" :class="`hero__inner--${look}`">
-      <div v-if="look === 'panel'" class="hero__panel" aria-hidden="true" data-signal="box" />
+    <div ref="copy" class="hero__inner">
+      <div class="hero__panel" aria-hidden="true" data-signal="box" />
       <a
         :href="FEATURE_RELEASE.url"
         target="_blank"
@@ -127,7 +121,7 @@ const watchTour = () => {
   position: relative;
 }
 
-/* ?bg=panel: a glass panel under the copy; the lines show through, blurred. */
+/* A glass panel under the copy (the owner's pick, #9685); the lines show through, blurred. */
 .hero__panel {
   position: absolute;
   top: 118px;
@@ -306,10 +300,6 @@ const watchTour = () => {
 
 @media (max-width: 639px) {
   .hero__inner {
-    padding: 168px 16px 56px;
-  }
-
-  .hero__inner--panel {
     padding: 168px 24px 64px;
   }
 
