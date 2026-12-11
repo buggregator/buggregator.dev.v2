@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.757
+This is the Inspector page.
+
+2
+00:00:02.757 --> 00:00:04.823
+Every request your
+app records with the
+
+3
+00:00:04.823 --> 00:00:10.799
+Inspector client shows up here,
+live, on your own machine.
+
+4
+00:00:11.299 --> 00:00:14.271
+Each card shows when
+the request ran,
+
+5
+00:00:14.271 --> 00:00:16.883
+how long it took,
+and its result,
+
+6
+00:00:16.883 --> 00:00:19.933
+with the host that served it.
+
+7
+00:00:20.429 --> 00:00:23.111
+Open a request for its summary:
+
+8
+00:00:23.111 --> 00:00:29.435
+the duration, the result and the
+type, then the method and URL.
+
+9
+00:00:29.939 --> 00:00:32.319
+The timeline draws
+every segment of the
+
+10
+00:00:32.319 --> 00:00:34.885
+request on one time scale:
+
+11
+00:00:34.885 --> 00:00:37.242
+the database queries,
+the call to the
+
+12
+00:00:37.242 --> 00:00:40.272
+payment API, and the view.
+
+13
+00:00:40.272 --> 00:00:45.493
+Point at a bar for what it
+ran and how long it took.
+
+14
+00:00:45.990 --> 00:00:49.554
+Below are the host that
+served the request,
+
+15
+00:00:49.554 --> 00:00:55.042
+its headers, and the URL
+broken into its parts.
+
+16
+00:00:55.539 --> 00:01:00.040
+Inspector's request timeline,
+right on your machine.
+

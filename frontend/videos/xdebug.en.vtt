@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.382
+This is the Xdebug
+page. When no IDE is
+
+2
+00:00:04.382 --> 00:00:07.598
+listening, Buggregator
+takes the session,
+
+3
+00:00:07.598 --> 00:00:11.913
+and you debug PHP right
+here in the browser.
+
+4
+00:00:12.410 --> 00:00:14.953
+Add a breakpoint
+by file and line.
+
+5
+00:00:14.953 --> 00:00:18.722
+It is saved for
+every new session.
+
+6
+00:00:19.411 --> 00:00:22.128
+Run a request, here a
+cart with a discount
+
+7
+00:00:22.128 --> 00:00:26.002
+coupon, and it
+stops on that line.
+
+8
+00:00:26.610 --> 00:00:29.385
+Variables lists
+the local values:
+
+9
+00:00:29.385 --> 00:00:31.637
+the cart lines, the subtotal,
+
+10
+00:00:31.637 --> 00:00:35.941
+and the coupon, with
+its code and percent.
+
+11
+00:00:36.441 --> 00:00:40.017
+Call stack shows how
+the request got here.
+
+12
+00:00:40.017 --> 00:00:44.704
+Click a frame to see the
+calling code and its variables.
+
+13
+00:00:45.440 --> 00:00:49.016
+Click a line number
+to add a breakpoint.
+
+14
+00:00:49.016 --> 00:00:55.003
+Step over runs one line and
+marks each value that changed.
+
+15
+00:00:55.499 --> 00:00:56.950
+Continue runs on to the next
+
+16
+00:00:56.950 --> 00:01:01.254
+breakpoint, and the
+discount is now set.
+
+17
+00:01:01.760 --> 00:01:05.243
+Function traces record
+a whole request.
+
+18
+00:01:05.243 --> 00:01:07.530
+Each one opens as a call tree,
+
+19
+00:01:07.530 --> 00:01:11.694
+with the time and
+memory of every call.
+
+20
+00:01:12.190 --> 00:01:16.718
+Slowest and top ranks
+functions by their own time.
+
+21
+00:01:16.718 --> 00:01:23.239
+Here, the cover lookup, once per
+book, takes most of the search.
+
+22
+00:01:23.742 --> 00:01:29.311
+Step through PHP and read its
+traces, right in the browser.
+

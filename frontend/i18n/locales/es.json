@@ -42,6 +42,8 @@
     },
     "languages": "Node.js, JavaScript en el navegador, Python, Go y Java envían errores con su Sentry SDK.",
     "aiAgent": "Deja que un agente de IA lo configure",
+    "tour": "Ver el recorrido, {length}",
+    "tourClose": "Cerrar el vídeo",
     "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux",
     "preview": {
       "label": "Vista previa de la interfaz de Buggregator",

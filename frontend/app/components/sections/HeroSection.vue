@@ -2,6 +2,8 @@
 import HeroCommand from '~/components/sections/HeroSection/HeroCommand.vue'
 import FeatureViewer from '~/components/sections/HeroSection/FeatureViewer.vue'
 import HeroXray from '~/components/sections/HeroSection/HeroXray.vue'
+import HeroTourVideo from '~/components/sections/HeroSection/HeroTourVideo.vue'
+import { HOME_VIDEO, VIDEOS, videoLength } from '~/data/feature-videos'
 import { FEATURE_RELEASE } from '~/data/features'
 
 // First screen, «product first»: who and what in one line, one line about
@@ -14,6 +16,14 @@ const { trackEvent } = useGtag()
 
 // Docs page that walks an AI assistant through the setup.
 const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.html'
+
+// The overview video, in a dialog (HeroTourVideo, #9525).
+const tour = ref<InstanceType<typeof HeroTourVideo> | null>(null)
+const tourLength = videoLength(VIDEOS[HOME_VIDEO]!.seconds)
+const watchTour = () => {
+  trackEvent('cta_click', { cta_location: 'hero', cta_text: 'watch_tour' })
+  tour.value?.open()
+}
 </script>
 
 <template>
@@ -45,6 +55,17 @@ const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.html'
           <HeroCommand />
           <!-- Secondary ways in: ghost buttons with an icon, no arrows. -->
           <div class="hero__under">
+            <button
+              type="button"
+              class="hero__alt"
+              data-test="hero-tour"
+              @click="watchTour"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="m10 8.5 5 3.5-5 3.5v-7Z" />
+              </svg>
+              {{ t('hero.tour', { length: tourLength }) }}
+            </button>
             <a
               href="#how-it-works"
               class="hero__alt"
@@ -72,6 +93,8 @@ const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.html'
         </div>
       </div>
     </HeroXray>
+
+    <HeroTourVideo ref="tour" />
 
     <div class="hero__inner hero__inner--preview">
       <FeatureViewer class="hero__preview hero-stagger" style="--i: 4" />

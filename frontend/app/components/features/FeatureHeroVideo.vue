@@ -10,6 +10,8 @@ import { type FeatureVideo, videoFiles, videoLength, videoSchema } from '~/data/
 const props = defineProps<{
   videos: FeatureVideo[]
   accentColor: string
+  // Hidden until opened (the home tour dialog): the poster waits until shown.
+  lazyPoster?: boolean
 }>()
 
 const current = ref(0)
@@ -36,6 +38,14 @@ const play = async () => {
   // refuses, the controls are there.
   player.value?.play().catch(() => {})
 }
+
+// Back to the poster (a dialog closing): the video stops and unloads.
+const stop = () => {
+  player.value?.pause()
+  playing.value = false
+}
+
+defineExpose({ play, stop })
 
 const { public: { siteUrl } } = useRuntimeConfig()
 useHead({
@@ -96,7 +106,7 @@ useHead({
           class="feature-video__media"
           width="1280"
           height="720"
-          loading="eager"
+          :loading="lazyPoster ? 'lazy' : 'eager'"
           decoding="async"
         >
         <span class="feature-video__play" aria-hidden="true">
