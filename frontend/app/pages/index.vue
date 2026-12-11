@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import HeroSection from '~/components/sections/HeroSection.vue'
+import ProductPreviewSection from '~/components/sections/ProductPreviewSection.vue'
 import ReplacesSection from '~/components/sections/ReplacesSection.vue'
 import StepsSection from '~/components/sections/StepsSection.vue'
 import FrameworksSection from '~/components/sections/FrameworksSection.vue'
@@ -61,11 +62,12 @@ const { demoEnabled } = useRuntimeConfig().public
 </script>
 
 <template>
-  <!-- Nine blocks, each said once: what it is and the command with the real
-       UI under it (one tab per feature), what it replaces, how it works, your stack, what's new, for teams,
+  <!-- Ten blocks, each said once: what it is and the command, the real UI
+       (one tab per feature), what it replaces, how it works, your stack, what's new, for teams,
        ecosystem, open source (with sponsors), the AI team, then the assembly line band by the footer. -->
   <div>
     <HeroSection />
+    <ProductPreviewSection />
     <DemoSection v-if="demoEnabled" />
     <ReplacesSection />
     <StepsSection />

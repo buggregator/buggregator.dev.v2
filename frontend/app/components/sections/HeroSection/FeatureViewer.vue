@@ -3,11 +3,10 @@ import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import EnMarker from '~/components/ui/EnMarker.vue'
 import { FEATURE_PAGES, type FeatureId } from '~/data/features'
 
-// The real interface on the first screen, one tab per feature: the
-// screenshot of its feature page and a link to that page. It was a block of
-// its own («This is what you get») under a second, smaller window in the
-// hero; the owner merged the two (#6682). Shots: public/features/*.png with
-// WebP twins. The first shot is the page's largest image: loaded eagerly.
+// The real interface, one tab per feature: the screenshot of its feature
+// page and a link to that page. It sat in the hero (#6682); since the
+// «Signal» hero (#9685) it is the block right under it, below the first
+// screen. Shots: public/features/*.png with WebP twins, all loaded lazily.
 const { t } = useI18n()
 
 type Tab = {
@@ -98,8 +97,7 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(tabBar)
             :width="current.width"
             :height="current.height"
             class="block w-full h-auto"
-            :loading="current.id === TABS[0]!.id ? 'eager' : 'lazy'"
-            :fetchpriority="current.id === TABS[0]!.id ? 'high' : 'auto'"
+            loading="lazy"
             decoding="async"
           />
         </picture>

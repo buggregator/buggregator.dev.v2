@@ -8,17 +8,11 @@
     "getStarted": "Empezar"
   },
   "hero": {
-    "xray": {
-      "button": "X-ray",
-      "on": "sí",
-      "off": "no",
-      "saidOn": "Rayos X activados. Mueve el puntero por la imagen o usa las flechas.",
-      "saidOff": "Rayos X desactivados"
-    },
     "badge": {
       "version": "v{version} · recién lanzada",
       "free": "Gratuito y de código abierto",
-      "release": "v{version}: reglas de mock con condiciones"
+      "release": "v{version}: reglas de mock con condiciones",
+      "new": "NUEVO"
     },
     "headline": "Errores, dumps, emails y logs de tu app PHP.",
     "headlineSub": "En una sola ventana.",
@@ -42,7 +36,7 @@
     },
     "languages": "Node.js, JavaScript en el navegador, Python, Go y Java envían errores con su Sentry SDK.",
     "aiAgent": "Deja que un agente de IA lo configure",
-    "tour": "Ver el recorrido, {length}",
+    "tour": "Ver el recorrido",
     "tourClose": "Cerrar el vídeo",
     "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux",
     "preview": {
@@ -402,6 +396,7 @@
     "closeMenu": "Cerrar menú"
   },
   "realUiTabs": {
+    "title": "Míralo en acción",
     "subtitle": "La interfaz real, no un dibujo. Elige una función para ver su pantalla.",
     "tabsLabel": "Funciones",
     "open": "Abrir la página de {feature}",

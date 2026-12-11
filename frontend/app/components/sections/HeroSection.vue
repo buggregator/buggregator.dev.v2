@@ -1,21 +1,24 @@
 <script setup lang="ts">
 import HeroCommand from '~/components/sections/HeroSection/HeroCommand.vue'
-import FeatureViewer from '~/components/sections/HeroSection/FeatureViewer.vue'
-import HeroXray from '~/components/sections/HeroSection/HeroXray.vue'
+import HeroSignal from '~/components/sections/HeroSection/HeroSignal.vue'
 import HeroTourVideo from '~/components/sections/HeroSection/HeroTourVideo.vue'
 import { HOME_VIDEO, VIDEOS, videoLength } from '~/data/feature-videos'
 import { FEATURE_RELEASE } from '~/data/features'
 
-// First screen, «product first»: who and what in one line, one line about
-// other languages, one `docker run` with Copy, then the real interface:
-// one tab per feature (FeatureViewer). Behind the copy: the dimmed beetle with
-// an X-ray toggle (HeroXray, #6838, #6842).
-// Other ways to install live in «How it works», step 1.
+// First screen, «Signal» (#9685, design #9652 concept B): one full screen,
+// the copy in the centre on a glass panel over a field of oscilloscope
+// lines (HeroSignal).
+// Who and what, one line about other languages, one `docker run` with Copy,
+// three quiet links (the tour video, other ways to install, AI setup).
+// The real interface follows as its own block (ProductPreviewSection).
+// Elements marked `data-signal` are what the lines keep clear of.
 const { t } = useI18n()
 const { trackEvent } = useGtag()
 
 // Docs page that walks an AI assistant through the setup.
 const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.html'
+
+const copy = ref<HTMLElement | null>(null)
 
 // The overview video, in a dialog (HeroTourVideo, #9525).
 const tour = ref<InstanceType<typeof HeroTourVideo> | null>(null)
@@ -28,77 +31,70 @@ const watchTour = () => {
 
 <template>
   <section class="hero" aria-labelledby="hero-title">
-    <HeroXray
-      :button="t('hero.xray.button')"
-      :on="t('hero.xray.on')"
-      :off="t('hero.xray.off')"
-      :said-on="t('hero.xray.saidOn')"
-      :said-off="t('hero.xray.saidOff')"
-    >
-      <div class="hero__inner">
-        <a
-          :href="FEATURE_RELEASE.url"
-          target="_blank"
-          rel="noopener"
-          class="hero__badge hero-stagger"
-          style="--i: 0"
-        >{{ t('hero.badge.release', { version: FEATURE_RELEASE.tag }) }}</a>
+    <HeroSignal :copy="copy" look="panel" />
 
-        <h1 id="hero-title" class="hero__title hero-stagger" style="--i: 1">
-          {{ t('hero.headline') }} <span class="whitespace-nowrap">{{ t('hero.headlineSub') }}</span>
-        </h1>
+    <div ref="copy" class="hero__inner">
+      <div class="hero__panel" aria-hidden="true" data-signal="box" />
+      <a
+        :href="FEATURE_RELEASE.url"
+        target="_blank"
+        rel="noopener"
+        class="hero__badge hero-stagger"
+        style="--i: 0"
+        data-signal="box"
+      ><span class="hero__badge-new">{{ t('hero.badge.new') }}</span> {{ t('hero.badge.release', { version: FEATURE_RELEASE.tag }) }}</a>
 
-        <p class="hero__lead hero-stagger" style="--i: 2">{{ t('hero.subheadline') }}</p>
-        <p class="hero__langs hero-stagger" style="--i: 2">{{ t('hero.languages') }}</p>
+      <h1 id="hero-title" class="hero__title hero-stagger" style="--i: 1" data-signal>
+        {{ t('hero.headline') }} <span class="hero__title-sub">{{ t('hero.headlineSub') }}</span>
+      </h1>
 
-        <div class="hero__action hero-stagger" style="--i: 3">
-          <HeroCommand />
-          <!-- Secondary ways in: ghost buttons with an icon, no arrows. -->
-          <div class="hero__under">
-            <button
-              type="button"
-              class="hero__alt"
-              data-test="hero-tour"
-              @click="watchTour"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" /><path d="m10 8.5 5 3.5-5 3.5v-7Z" />
-              </svg>
-              {{ t('hero.tour', { length: tourLength }) }}
-            </button>
-            <a
-              href="#how-it-works"
-              class="hero__alt"
-              @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'other_ways' })"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" />
-              </svg>
-              {{ t('hero.install.otherWays') }}
-            </a>
-            <a
-              :href="AGENT_SETUP_URL"
-              target="_blank"
-              rel="noopener"
-              class="hero__alt"
-              @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'agent_setup' })"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><path d="m12 8 1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2L12 8Z" />
-              </svg>
-              {{ t('hero.aiAgent') }}
-            </a>
-          </div>
-          <p class="hero__trust">{{ t('hero.trustLine') }}</p>
+      <p class="hero__lead hero-stagger" style="--i: 2" data-signal>{{ t('hero.subheadline') }}</p>
+      <p class="hero__langs hero-stagger" style="--i: 2" data-signal>{{ t('hero.languages') }}</p>
+
+      <div class="hero__action hero-stagger" style="--i: 3">
+        <HeroCommand class="hero__cmd" data-signal="box" />
+        <!-- Secondary ways in: quiet links with an icon, no plates. -->
+        <div class="hero__under" data-signal>
+          <button
+            type="button"
+            class="hero__alt"
+            data-test="hero-tour"
+            @click="watchTour"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" /><path d="m10 8.5 5 3.5-5 3.5v-7Z" />
+            </svg>
+            {{ t('hero.tour') }}
+            <span class="hero__dur">{{ tourLength }}</span>
+          </button>
+          <a
+            href="#how-it-works"
+            class="hero__alt"
+            @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'other_ways' })"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" />
+            </svg>
+            {{ t('hero.install.otherWays') }}
+          </a>
+          <a
+            :href="AGENT_SETUP_URL"
+            target="_blank"
+            rel="noopener"
+            class="hero__alt"
+            @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'agent_setup' })"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><path d="m12 8 1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2L12 8Z" />
+            </svg>
+            {{ t('hero.aiAgent') }}
+          </a>
         </div>
+        <p class="hero__trust" data-signal>{{ t('hero.trustLine') }}</p>
       </div>
-    </HeroXray>
+    </div>
 
     <HeroTourVideo ref="tour" />
-
-    <div class="hero__inner hero__inner--preview">
-      <FeatureViewer class="hero__preview hero-stagger" style="--i: 4" />
-    </div>
   </section>
 </template>
 
@@ -106,46 +102,69 @@ const watchTour = () => {
 .hero {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
   background-color: theme('colors.section-dark');
-  background-image: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(59, 130, 246, 0.10), transparent 70%);
 }
 
 .hero__inner {
-  width: 100%;
-  max-width: 1040px;
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
   margin: 0 auto;
+  padding: 150px 32px 72px;
   text-align: center;
 }
 
-/* The copy over the beetle: a soft shadow keeps the big lines readable
-   over a bright X-ray spot. */
-.hero__title,
-.hero__lead {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 22px rgba(10, 11, 16, 0.85);
+.hero__inner > :not(.hero__panel) {
+  position: relative;
 }
 
-.hero__inner--preview {
-  padding: 0 32px;
+/* A glass panel under the copy (the owner's pick, #9685); the lines show through, blurred. */
+.hero__panel {
+  position: absolute;
+  top: 118px;
+  bottom: 40px;
+  /* Narrower than the block: the side bands keep room for event labels. */
+  left: 56px;
+  right: 56px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(96, 165, 250, 0.09), transparent 70%),
+    linear-gradient(180deg, rgba(22, 25, 32, 0.55), rgba(12, 14, 20, 0.72));
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(96, 165, 250, 0.05);
 }
 
-/* Small muted lines sit on a dark plate over the picture. */
-.hero__langs,
-.hero__trust {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 4px;
-  background: rgba(10, 11, 16, 0.72);
+/* A thin light along the top edge. */
+.hero__panel::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.55), transparent);
 }
 
 .hero__badge {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 26px;
-  padding: 0 10px;
+  padding: 0 10px 0 4px;
   border: 1px solid theme('colors.landing-border');
-  border-radius: 3px;
+  border-radius: 4px;
   background: theme('colors.landing-surface');
   font-family: "JetBrains Mono", monospace;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0;
   font-size: 12px;
   line-height: 24px;
   color: theme('colors.on-dark.secondary');
@@ -153,25 +172,50 @@ const watchTour = () => {
   transition: border-color 150ms ease, color 150ms ease;
 }
 
+.hero__badge-new {
+  padding: 0 5px;
+  border-radius: 3px;
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+  font-size: 10.5px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+}
+
 .hero__badge:hover {
   border-color: theme('colors.landing-border-hover');
   color: theme('colors.on-dark.primary');
 }
 
+.hero__badge:focus-visible,
+.hero__alt:focus-visible {
+  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline-offset: 2px;
+}
+
 .hero__title {
-  margin: 20px 0 16px;
+  max-width: 14em;
+  margin: 26px auto 0;
   font-family: "DM Sans", sans-serif;
-  font-size: 56px;
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(38px, 4.3vw, 62px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   color: theme('colors.on-dark.primary');
   text-wrap: balance;
 }
 
+.hero__title-sub {
+  display: block;
+  /* As wide as its words: the signal field measures the copy by its text. */
+  width: fit-content;
+  margin-inline: auto;
+  color: theme('colors.on-dark.secondary');
+}
+
 .hero__lead {
-  max-width: 700px;
-  margin: 0 auto 10px;
+  max-width: 640px;
+  margin: 22px auto 0;
   font-family: "DM Sans", sans-serif;
   font-size: 19px;
   line-height: 1.5;
@@ -179,22 +223,28 @@ const watchTour = () => {
 }
 
 .hero__langs {
-  margin: 0;
+  margin: 8px 0 0;
   font-family: "DM Sans", sans-serif;
   font-size: 15px;
+  line-height: 1.5;
   color: theme('colors.on-dark.muted');
 }
 
 .hero__action {
-  max-width: 860px;
-  margin: 28px auto 0;
+  max-width: 720px;
+  margin: 32px auto 0;
+}
+
+.hero__cmd {
+  background: rgba(13, 17, 23, 0.92);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.02);
 }
 
 .hero__under {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: 6px 22px;
   margin-top: 16px;
 }
 
@@ -202,50 +252,42 @@ const watchTour = () => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  padding: 0 14px;
-  border: 1px solid theme('colors.landing-border');
-  border-radius: 999px;
-  background: theme('colors.landing-surface');
-  color: theme('colors.on-dark.secondary');
+  min-height: 40px;
+  color: #c7cbd1;
   font-family: "DM Sans", sans-serif;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: color 150ms ease;
 }
 
 .hero__alt svg {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   flex: none;
   color: theme('colors.accent.DEFAULT');
 }
 
 .hero__alt:hover {
   color: #fff;
-  border-color: theme('colors.accent.DEFAULT');
 }
 
-.hero__alt:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
-}
-
-.hero__trust {
-  margin: 10px 0 0;
-  font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+.hero__dur {
+  padding: 1px 5px;
+  border: 1px solid theme('colors.landing-border');
+  border-radius: 3px;
+  font-family: "JetBrains Mono", monospace;
+  font-variant-ligatures: none;
+  font-size: 12px;
   color: theme('colors.on-dark.muted');
 }
 
-.hero__preview {
-  /* Wider than the text above: all eight feature tabs fit in one row
-     from 1132 px up. Below that the tab row scrolls. */
-  --preview-w: min(1100px, calc(100vw - 32px));
-  width: var(--preview-w);
-  margin-top: 8px;
-  margin-left: calc((100% - var(--preview-w)) / 2);
+.hero__trust {
+  margin: 4px 0 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: theme('colors.on-dark.muted');
 }
 
 /* ── Stagger ─────────────────────────────────────────────── */
@@ -260,12 +302,22 @@ const watchTour = () => {
 }
 
 @media (max-width: 639px) {
-  .hero__inner--preview {
-    padding: 0 16px;
+  .hero__inner {
+    padding: 168px 24px 64px;
+  }
+
+  .hero__panel {
+    top: 140px;
+    bottom: 36px;
+    left: 8px;
+    right: 8px;
+    border-radius: 18px;
   }
 
   .hero__title {
-    font-size: 36px;
+    font-size: 38px;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
   }
 
   .hero__lead {
@@ -277,11 +329,7 @@ const watchTour = () => {
   }
 
   .hero__alt {
-    height: 44px;
-  }
-
-  .hero__preview {
-    margin-top: 0;
+    min-height: 44px;
   }
 }
 
