@@ -11,7 +11,7 @@
     "badge": {
       "version": "v{version} · recién lanzada",
       "free": "Gratuito y de código abierto",
-      "release": "v{version}: reglas de mock con condiciones",
+      "release": "v{version}: trazas y todos los logs en un lugar",
       "new": "NUEVO"
     },
     "headline": "Errores, dumps, emails y logs de tu app PHP.",
