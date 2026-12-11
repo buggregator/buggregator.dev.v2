@@ -55,7 +55,24 @@ export interface Line {
   ph2: number
 }
 
+/**
+ * How the field treats the copy (#9685 rework). `quiet`: lines fade out
+ * behind it (first build; the owner found the black patch empty). `dense`:
+ * lines run closer and keep going under the copy, dimmed and barely moving.
+ * `panel`: the copy sits on a glass panel; lines show through it, blurred.
+ */
+export type Look = 'quiet' | 'dense' | 'panel'
+
+export const LOOKS: Record<Look, { gap: number, phoneGap: number, calm: number, floor: number }> = {
+  quiet: { gap: 15, phoneGap: 13, calm: 0, floor: 0.05 },
+  dense: { gap: 12, phoneGap: 11, calm: 0.18, floor: 0.35 },
+  panel: { gap: 14, phoneGap: 12, calm: 0.2, floor: 0.75 },
+}
+
 export interface Field {
+  /** Least movement and brightness of a line behind the copy. */
+  calm: number
+  floor: number
   w: number
   h: number
   phone: boolean
@@ -66,9 +83,10 @@ export interface Field {
   lines: Line[]
 }
 
-export function layoutField(w: number, h: number, rand: () => number): Field {
+export function layoutField(w: number, h: number, rand: () => number, look: Look = 'quiet'): Field {
   const phone = w < 640
-  const gap = phone ? 13 : 15
+  const { calm, floor } = LOOKS[look]
+  const gap = phone ? LOOKS[look].phoneGap : LOOKS[look].gap
   const top = phone ? 70 : 84
   const count = Math.max(2, Math.ceil((h - top + 30) / gap))
   const lines: Line[] = []
@@ -76,7 +94,7 @@ export function layoutField(w: number, h: number, rand: () => number): Field {
     const d = n / (count - 1)
     lines.push({ y: top + (h + 20 - top) * Math.pow(d, 1.25), d, ph: rand() * 100, ph2: rand() * 100 })
   }
-  return { w, h, phone, gap, step: phone ? 5 : 6, lines }
+  return { calm, floor, w, h, phone, gap, step: phone ? 5 : 6, lines }
 }
 
 /** The copy's bounding box inside the hero. */
@@ -107,7 +125,7 @@ export interface Peak {
 /** Height of a line at x and time t, and which event colours it there. */
 export function lineY(field: Field, box: Box, li: number, x: number, t: number, peaks: readonly Peak[]): [number, SignalKind | null] {
   const line = field.lines[li]!
-  const open = openness(box, x, line.y)
+  const open = Math.max(field.calm, openness(box, x, line.y))
   const p = (Math.sin(x * 0.011 + line.ph + t * 0.45) + Math.sin(x * 0.029 + line.ph2 - t * 0.33) * 0.6 + 1.6) / 3.2
   let y = line.y - open * (1.5 + 10 * p * p) * (0.55 + 0.9 * line.d)
   let kind: SignalKind | null = null

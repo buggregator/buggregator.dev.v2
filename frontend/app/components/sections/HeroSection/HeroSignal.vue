@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  type Box, type Field, NO_BOX, PREWARM, SIGNAL_COLORS, SignalClock,
+  type Look, type Box, type Field, NO_BOX, PREWARM, SIGNAL_COLORS, SignalClock,
   alive, clip, labelAlpha, layoutField, lineY, rng,
 } from '~/data/signal'
 
@@ -13,6 +13,7 @@ import {
 const props = defineProps<{
   /** The copy block; its children with `data-signal` are kept clear of lines and labels. */
   copy: HTMLElement | null
+  look: Look
 }>()
 
 const BG = '#0c0e14'
@@ -45,7 +46,7 @@ function measure() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   rand = rng(11)
   clock = new SignalClock(rand)
-  field = layoutField(r.width, r.height, rand)
+  field = layoutField(r.width, r.height, rand, props.look)
   box = { ...NO_BOX }
   props.copy?.querySelectorAll<HTMLElement>('[data-signal]').forEach((n) => {
     let b = n.getBoundingClientRect()
@@ -105,7 +106,7 @@ function draw(t: number) {
     const grey = (v: number) => `rgba(139,145,154,${v.toFixed(3)})`
     if (far < 1) {
       // Level with the copy: fade the line out behind it.
-      const dim = a * (0.05 + 0.95 * far * far)
+      const dim = a * (field.floor + (1 - field.floor) * far * far)
       const g = ctx.createLinearGradient(0, 0, w, 0)
       g.addColorStop(0, grey(a))
       g.addColorStop(Math.max(0, (box.x0 - 150) / w), grey(a))
@@ -213,6 +214,8 @@ onMounted(async () => {
   })
   ro.observe(root.value)
 })
+
+watch(() => props.look, () => { if (ctx) restart() })
 
 onBeforeUnmount(() => {
   clearTimeout(resizeTimer)

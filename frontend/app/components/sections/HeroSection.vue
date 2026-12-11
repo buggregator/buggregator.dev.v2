@@ -4,6 +4,7 @@ import HeroSignal from '~/components/sections/HeroSection/HeroSignal.vue'
 import HeroTourVideo from '~/components/sections/HeroSection/HeroTourVideo.vue'
 import { HOME_VIDEO, VIDEOS, videoLength } from '~/data/feature-videos'
 import { FEATURE_RELEASE } from '~/data/features'
+import type { Look } from '~/data/signal'
 
 // First screen, «Signal» (#9685, design #9652 concept B): one full screen,
 // the copy in the centre over a field of oscilloscope lines (HeroSignal).
@@ -19,6 +20,12 @@ const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.html'
 
 const copy = ref<HTMLElement | null>(null)
 
+// Two backings for the copy, side by side for the owner (#9685 rework):
+// ?bg=dense — the lines keep going under the copy, dimmed;
+// ?bg=panel — the copy sits on a glass panel. Read on the server too: no mismatch.
+const route = useRoute()
+const look = computed<Look>(() => (route.query.bg === 'panel' ? 'panel' : 'dense'))
+
 // The overview video, in a dialog (HeroTourVideo, #9525).
 const tour = ref<InstanceType<typeof HeroTourVideo> | null>(null)
 const tourLength = videoLength(VIDEOS[HOME_VIDEO]!.seconds)
@@ -30,9 +37,10 @@ const watchTour = () => {
 
 <template>
   <section class="hero" aria-labelledby="hero-title">
-    <HeroSignal :copy="copy" />
+    <HeroSignal :copy="copy" :look="look" />
 
-    <div ref="copy" class="hero__inner">
+    <div ref="copy" class="hero__inner" :class="`hero__inner--${look}`">
+      <div v-if="look === 'panel'" class="hero__panel" aria-hidden="true" data-signal="box" />
       <a
         :href="FEATURE_RELEASE.url"
         target="_blank"
@@ -113,6 +121,42 @@ const watchTour = () => {
   margin: 0 auto;
   padding: 150px 32px 72px;
   text-align: center;
+}
+
+.hero__inner > :not(.hero__panel) {
+  position: relative;
+}
+
+/* ?bg=panel: a glass panel under the copy; the lines show through, blurred. */
+.hero__panel {
+  position: absolute;
+  top: 118px;
+  bottom: 40px;
+  /* Narrower than the block: the side bands keep room for event labels. */
+  left: 48px;
+  right: 48px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(96, 165, 250, 0.09), transparent 70%),
+    linear-gradient(180deg, rgba(22, 25, 32, 0.55), rgba(12, 14, 20, 0.72));
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(96, 165, 250, 0.05);
+}
+
+/* A thin light along the top edge. */
+.hero__panel::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.55), transparent);
 }
 
 .hero__badge {
@@ -263,6 +307,18 @@ const watchTour = () => {
 @media (max-width: 639px) {
   .hero__inner {
     padding: 168px 16px 56px;
+  }
+
+  .hero__inner--panel {
+    padding: 168px 24px 64px;
+  }
+
+  .hero__panel {
+    top: 140px;
+    bottom: 36px;
+    left: 8px;
+    right: 8px;
+    border-radius: 18px;
   }
 
   .hero__title {
