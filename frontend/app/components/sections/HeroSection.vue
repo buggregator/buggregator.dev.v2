@@ -127,8 +127,8 @@ const watchTour = () => {
   top: 118px;
   bottom: 40px;
   /* Narrower than the block: the side bands keep room for event labels. */
-  left: 48px;
-  right: 48px;
+  left: 56px;
+  right: 56px;
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.07);
   background:
@@ -207,6 +207,9 @@ const watchTour = () => {
 
 .hero__title-sub {
   display: block;
+  /* As wide as its words: the signal field measures the copy by its text. */
+  width: fit-content;
+  margin-inline: auto;
   color: theme('colors.on-dark.secondary');
 }
 

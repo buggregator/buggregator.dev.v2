@@ -59,6 +59,8 @@ export function useFrameLoop(target: Ref<HTMLElement | null>, tick: (t: number, 
   return {
     start() { started = true; sync() },
     stop() { started = false; sync() },
+    /** Set the loop's clock back to 0 (e.g. when the scene is rebuilt). */
+    reset() { clock = 0 },
     get running() { return raf !== 0 },
   }
 }

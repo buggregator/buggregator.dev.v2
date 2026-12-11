@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  type Box, EDGE, LABEL_W, NO_BOX, PEAK_LIFE, SIGNAL_COLORS, SIGNAL_EVENTS, SignalClock,
+  type Box, CHIP_W, EDGE, LABEL_W, NO_BOX, PEAK_LIFE, SIGNAL_COLORS, SIGNAL_EVENTS, SignalClock,
   alive, clip, labelAlpha, layoutField, lineY, openness, placeEvent, placeRipple, rng,
 } from '../app/data/signal.ts'
 
@@ -75,7 +75,7 @@ test('labelled events stay clear of the copy, the header and each other', () => 
     if (!pk) continue
     const l = pk.label!
     assert.ok(l.y >= 70, 'below the header')
-    assert.ok(l.x >= EDGE && l.x + LABEL_W <= 1440 - EDGE, 'off the sides')
+    assert.ok(l.x >= EDGE && l.x + l.w <= 1440 - EDGE, 'off the sides')
     assert.ok(l.x + LABEL_W < COPY.x0 - 16 || l.x > COPY.x1 + 16 || l.y + l.h < COPY.y0 - 16 || l.y > COPY.y1 + 16, 'off the copy')
     assert.ok(openness(COPY, pk.x, f.lines[pk.line]!.y) >= 0.6, 'peak away from the copy')
     assert.ok(pk.x >= l.x + 24 && pk.x <= l.x + LABEL_W - 24, 'peak under its label')
@@ -142,4 +142,24 @@ test('panel keeps the lines alive under the copy (#9685 rework)', () => {
   assert.ok(new Set(ys.map(y => y.toFixed(3))).size > 1)
   assert.ok(ys.every(y => panel.lines[li]!.y - y < 6), 'but stays low behind the text')
   assert.equal(layoutField(390, 844, rng(1), 'panel').gap, 12)
+})
+
+test('narrow side bands get the type chip only; no band, no label', () => {
+  // 1280 px with the glass panel (864 px): 192 px bands, too narrow for LABEL_W.
+  const f = layoutField(1280, 860, rng(2), 'panel')
+  const box: Box = { x0: 208, x1: 1072, y0: 118, y1: 820 }
+  const rand = rng(5)
+  const got = []
+  for (let n = 0; n < 40; n++) {
+    const pk = placeEvent(f, box, got, SIGNAL_EVENTS[n % SIGNAL_EVENTS.length]!, n, 0, rand)
+    if (pk) got.push(pk)
+  }
+  assert.ok(got.length >= 2)
+  for (const pk of got) {
+    assert.equal(pk.label!.w, CHIP_W)
+    assert.ok(pk.label!.x + CHIP_W < box.x0 - 16 || pk.label!.x > box.x1 + 16)
+  }
+  // 1024 px: the panel leaves no band at all.
+  const g = layoutField(1024, 800, rng(2), 'panel')
+  assert.equal(placeEvent(g, { x0: 80, x1: 944, y0: 118, y1: 760 }, [], SIGNAL_EVENTS[0]!, 1, 0, rng(3)), null)
 })

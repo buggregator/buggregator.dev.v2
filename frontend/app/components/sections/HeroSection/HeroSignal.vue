@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  type Look, type Box, type Field, EDGE, NO_BOX, PREWARM, SIGNAL_COLORS, SignalClock,
+  type Look, type Box, type Field, EDGE, LABEL_W, NO_BOX, PREWARM, SIGNAL_COLORS, SignalClock,
   alive, clip, labelAlpha, layoutField, lineY, rng,
 } from '~/data/signal'
 
@@ -31,6 +31,7 @@ let rand = rng(11)
 let clock = new SignalClock(rand)
 let lastW = 0
 let lastH = 0
+let disposed = false
 
 /** Measure the hero and the copy; size the canvas. */
 function measure() {
@@ -150,7 +151,9 @@ function draw(t: number) {
     ctx.font = `600 10.5px ${MONO}`
     const chip = ctx.measureText(type).width + 10
     ctx.font = `400 12px ${MONO}`
-    const bw = chip + 10 + ctx.measureText(body).width + 14
+    // A narrow band gets the type chip only.
+    const full = pk.label.w >= LABEL_W
+    const bw = full ? chip + 10 + ctx.measureText(body).width + 14 : chip + 14
     const x = pk.label.right ? w - EDGE - bw : EDGE
     const y = pk.label.y + 14
     ctx.fillStyle = 'rgba(12,14,20,.94)'
@@ -166,7 +169,7 @@ function draw(t: number) {
     ctx.fillText(type, x + 12.5, y + 0.5)
     ctx.fillStyle = '#c7cbd1'
     ctx.font = `400 12px ${MONO}`
-    ctx.fillText(body, x + 7 + chip + 10, y + 0.5)
+    if (full) ctx.fillText(body, x + 7 + chip + 10, y + 0.5)
     // A thin stem from the label down to the top of the peak.
     const top = lineY(field, box, pk.line, pk.x, t, peaks)[0]
     ctx.strokeStyle = 'rgba(199,203,209,.35)'
@@ -189,6 +192,8 @@ const loop = useFrameLoop(root, (t) => {
 function restart() {
   measure()
   warm(PREWARM)
+  // The loop's clock starts again with the warmed field, so its peaks live on.
+  loop.reset()
   draw(PREWARM)
 }
 
@@ -200,6 +205,8 @@ onMounted(async () => {
   if (!ctx || !root.value) return
   still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   await document.fonts?.ready
+  // Left before the fonts loaded (a link away): nothing to draw into.
+  if (disposed || !root.value || !canvas.value) return
   restart()
   shown.value = true
   if (!still) loop.start()
@@ -218,6 +225,7 @@ onMounted(async () => {
 watch(() => props.look, () => { if (ctx) restart() })
 
 onBeforeUnmount(() => {
+  disposed = true
   clearTimeout(resizeTimer)
   ro?.disconnect()
 })

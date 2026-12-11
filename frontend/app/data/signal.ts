@@ -39,6 +39,8 @@ export const SIGNAL_COLORS: Record<SignalKind, string> = {
 export const PEAK_LIFE = 5
 /** Label box width, px. */
 export const LABEL_W = 250
+/** A compact label: the type chip only, for side bands too narrow for LABEL_W. */
+export const CHIP_W = 96
 /** Labels keep this far from the hero's sides, px. */
 export const EDGE = 24
 /** Simulated seconds before the first drawn frame, so the field starts full. */
@@ -153,14 +155,15 @@ export function alive(peaks: readonly Peak[], t: number): Peak[] {
   return peaks.filter(p => t >= p.t0 && t - p.t0 < PEAK_LIFE)
 }
 
-function boxesMeet(a: { x: number, y: number }, b: { x: number, y: number }): boolean {
-  return Math.abs(a.x - b.x) < LABEL_W + 10 && Math.abs(a.y - b.y) < 44
+function boxesMeet(a: { x: number, y: number, w: number }, b: { x: number, y: number, w: number }): boolean {
+  return Math.abs(a.x - b.x) < Math.max(a.w, b.w) + 10 && Math.abs(a.y - b.y) < 44
 }
 
 /**
  * Try to place a labelled event at time t: on a line away from the copy,
  * its label in a side band, clear of the copy and of other live labels.
- * Phones have no room for labels: null.
+ * A band too narrow for the full label gets the type chip only (CHIP_W);
+ * narrower still, or on phones: null.
  */
 export function placeEvent(field: Field, box: Box, peaks: readonly Peak[], event: SignalEvent, n: number, t: number, rand: () => number): Peak | null {
   if (field.phone) return null
@@ -171,12 +174,15 @@ export function placeEvent(field: Field, box: Box, peaks: readonly Peak[], event
     const y = lines[li]!.y
     if (openness(box, x, y) < 0.6) continue
     const right = x > w / 2
-    const lx = right ? w - EDGE - LABEL_W : EDGE
-    if (x < lx + 24 || x > lx + LABEL_W - 24) continue
-    const label = { x: lx, y: y - 110, w: LABEL_W, h: 28, right }
+    const band = right ? w - EDGE - (box.x1 + 16) : box.x0 - 16 - EDGE
+    const lw = band > LABEL_W ? LABEL_W : band > CHIP_W ? CHIP_W : 0
+    if (!lw) return null
+    const lx = right ? w - EDGE - lw : EDGE
+    if (x < lx + 24 || x > lx + lw - 24) continue
+    const label = { x: lx, y: y - 110, w: lw, h: 28, right }
     if (label.y < 70) continue
     if (peaks.some(p => p.label && t - p.t0 < PEAK_LIFE && boxesMeet(p.label, label))) continue
-    const clear = label.x + LABEL_W < box.x0 - 16 || label.x > box.x1 + 16 || label.y + label.h < box.y0 - 16 || label.y > box.y1 + 16
+    const clear = label.x + lw < box.x0 - 16 || label.x > box.x1 + 16 || label.y + label.h < box.y0 - 16 || label.y > box.y1 + 16
     if (!clear) continue
     return { line: li, x, t0: t, event, label, amp: 58 + rand() * 26 }
   }
