@@ -172,7 +172,7 @@ The route and confirmation link belong to this small test app. Adapt the selecto
 
 ## What happened in the runs?
 
-The developer ran the source archive five times from clean state: a fresh receiver for each run and a fresh SQLite database for Dusk. Each Playwright run reported `7 passed`; each Dusk run reported `Tests: 2 passed (10 assertions)`. The Playwright suite includes a message sent before the cursor and four concurrent registrations. These are results for this sample, not a claim that every test environment behaves identically.
+The developer ran these examples five times from clean state: a fresh receiver for each run and a fresh SQLite database for Dusk. Each Playwright run reported `7 passed`; each Dusk run reported `Tests: 2 passed (10 assertions)`. The Playwright suite includes a message sent before the cursor and four concurrent registrations. These are results for this sample, not a claim that every test environment behaves identically.
 
 ## Keep parallel runs from deleting each other's mail
 
