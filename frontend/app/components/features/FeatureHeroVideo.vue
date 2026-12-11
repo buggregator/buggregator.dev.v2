@@ -10,6 +10,8 @@ import { type FeatureVideo, videoFiles, videoLength, videoSchema } from '~/data/
 const props = defineProps<{
   videos: FeatureVideo[]
   accentColor: string
+  // Hidden until opened (the home tour dialog): the poster waits until shown.
+  lazyPoster?: boolean
 }>()
 
 const current = ref(0)
@@ -104,7 +106,7 @@ useHead({
           class="feature-video__media"
           width="1280"
           height="720"
-          loading="eager"
+          :loading="lazyPoster ? 'lazy' : 'eager'"
           decoding="async"
         >
         <span class="feature-video__play" aria-hidden="true">

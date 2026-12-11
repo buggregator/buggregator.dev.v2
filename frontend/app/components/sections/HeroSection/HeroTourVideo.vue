@@ -45,7 +45,7 @@ defineExpose({ open })
         <path d="M6 6l12 12M18 6 6 18" />
       </svg>
     </button>
-    <FeatureHeroVideo ref="player" class="hero-tour__video" :videos="[video]" accent-color="#60a5fa" />
+    <FeatureHeroVideo ref="player" class="hero-tour__video" :videos="[video]" lazy-poster accent-color="#60a5fa" />
   </dialog>
 </template>
 
