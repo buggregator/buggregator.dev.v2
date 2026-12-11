@@ -177,4 +177,29 @@ async function onClick(e: MouseEvent) {
 .tip-prose :deep(.tip-c-prompt) { color: var(--code-prompt); user-select: none; }
 .tip-prose :deep(.tip-c-key) { color: var(--code-keyword); }
 .tip-prose :deep(.tip-c-value) { color: var(--code-string); }
+
+/* Tables (cases, #9860): a reference list of API calls. Scrolls on a phone. */
+.tip-prose :deep(table) {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  overflow-wrap: normal;
+}
+.tip-prose :deep(th),
+.tip-prose :deep(td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid theme('colors.landing-border-subtle');
+  text-align: left;
+  vertical-align: top;
+}
+.tip-prose :deep(th) {
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tip-prose :deep(td code) {
+  white-space: nowrap;
+}
 </style>
