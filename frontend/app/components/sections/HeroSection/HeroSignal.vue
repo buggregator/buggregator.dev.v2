@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  type Look, type Box, type Field, NO_BOX, PREWARM, SIGNAL_COLORS, SignalClock,
+  type Look, type Box, type Field, EDGE, NO_BOX, PREWARM, SIGNAL_COLORS, SignalClock,
   alive, clip, labelAlpha, layoutField, lineY, rng,
 } from '~/data/signal'
 
@@ -151,7 +151,7 @@ function draw(t: number) {
     const chip = ctx.measureText(type).width + 10
     ctx.font = `400 12px ${MONO}`
     const bw = chip + 10 + ctx.measureText(body).width + 14
-    const x = pk.label.right ? w - 16 - bw : 16
+    const x = pk.label.right ? w - EDGE - bw : EDGE
     const y = pk.label.y + 14
     ctx.fillStyle = 'rgba(12,14,20,.94)'
     ctx.fillRect(x, y - 13, bw, 26)

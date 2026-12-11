@@ -8,19 +8,20 @@
 export type SignalEvent = readonly [kind: SignalKind, label: string, text: string]
 export type SignalKind = 'sentry' | 'dump' | 'mail' | 'log' | 'trace' | 'http' | 'ray' | 'sms'
 
+// Texts fit the label whole (≤ 22 characters): a cut label looks sloppy.
 export const SIGNAL_EVENTS: readonly SignalEvent[] = [
-  ['sentry', 'EXCEPTION', 'DivisionByZeroError: Division by zero'],
-  ['dump', 'DUMP', '$order = App\\Models\\Order {#1824 id: 731}'],
+  ['sentry', 'EXCEPTION', 'DivisionByZeroError'],
+  ['dump', 'DUMP', '$order = Order #731'],
   ['mail', 'MAIL', 'Welcome aboard, Anna'],
-  ['log', 'LOG', 'payment.failed  card_declined'],
-  ['trace', 'TRACE', 'GET /api/orders  412 ms'],
-  ['sentry', 'ERROR', 'TypeError: Cannot read properties of undefined'],
-  ['http', 'HTTP', 'POST /webhooks/payments  200'],
-  ['sentry', 'EXCEPTION', 'ZeroDivisionError: division by zero'],
-  ['ray', 'RAY', 'User #42 loaded in 3 ms'],
-  ['sentry', 'PANIC', 'runtime error: index out of range [3]'],
-  ['sms', 'SMS', 'Your login code is 4821'],
-  ['dump', 'DUMP', 'array:3 ["id" => 731, "total" => 129.9, ...]'],
+  ['log', 'LOG', 'payment.failed'],
+  ['trace', 'TRACE', 'GET /api/orders 412 ms'],
+  ['sentry', 'ERROR', 'TypeError in cart.js'],
+  ['http', 'HTTP', 'POST /webhooks/stripe'],
+  ['sentry', 'EXCEPTION', 'ZeroDivisionError'],
+  ['ray', 'RAY', 'User #42 loaded, 3 ms'],
+  ['sentry', 'PANIC', 'index out of range [3]'],
+  ['sms', 'SMS', 'Your login code: 4821'],
+  ['dump', 'DUMP', 'array:3 ["id" => 731]'],
 ]
 
 export const SIGNAL_COLORS: Record<SignalKind, string> = {
@@ -38,6 +39,8 @@ export const SIGNAL_COLORS: Record<SignalKind, string> = {
 export const PEAK_LIFE = 5
 /** Label box width, px. */
 export const LABEL_W = 250
+/** Labels keep this far from the hero's sides, px. */
+export const EDGE = 24
 /** Simulated seconds before the first drawn frame, so the field starts full. */
 export const PREWARM = 6
 
@@ -169,7 +172,7 @@ export function placeEvent(field: Field, box: Box, peaks: readonly Peak[], event
     const y = lines[li]!.y
     if (openness(box, x, y) < 0.6) continue
     const right = x > w / 2
-    const lx = right ? w - 16 - LABEL_W : 16
+    const lx = right ? w - EDGE - LABEL_W : EDGE
     if (x < lx + 24 || x > lx + LABEL_W - 24) continue
     const label = { x: lx, y: y - 110, w: LABEL_W, h: 28, right }
     if (label.y < 70) continue

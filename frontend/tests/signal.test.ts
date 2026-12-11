@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  type Box, LABEL_W, NO_BOX, PEAK_LIFE, SIGNAL_COLORS, SIGNAL_EVENTS, SignalClock,
+  type Box, EDGE, LABEL_W, NO_BOX, PEAK_LIFE, SIGNAL_COLORS, SIGNAL_EVENTS, SignalClock,
   alive, clip, labelAlpha, layoutField, lineY, openness, placeEvent, placeRipple, rng,
 } from '../app/data/signal.ts'
 
@@ -75,6 +75,7 @@ test('labelled events stay clear of the copy, the header and each other', () => 
     if (!pk) continue
     const l = pk.label!
     assert.ok(l.y >= 70, 'below the header')
+    assert.ok(l.x >= EDGE && l.x + LABEL_W <= 1440 - EDGE, 'off the sides')
     assert.ok(l.x + LABEL_W < COPY.x0 - 16 || l.x > COPY.x1 + 16 || l.y + l.h < COPY.y0 - 16 || l.y > COPY.y1 + 16, 'off the copy')
     assert.ok(openness(COPY, pk.x, f.lines[pk.line]!.y) >= 0.6, 'peak away from the copy')
     assert.ok(pk.x >= l.x + 24 && pk.x <= l.x + LABEL_W - 24, 'peak under its label')
@@ -122,8 +123,11 @@ test('labels: cut to fit, fade in and out, solid when still', () => {
   assert.equal(labelAlpha(0, true), 1)
 })
 
-test('every event kind has a colour', () => {
-  for (const [kind] of SIGNAL_EVENTS) assert.match(SIGNAL_COLORS[kind], /^#[0-9a-f]{6}$/)
+test('every event has a colour and a text that fits its label whole', () => {
+  for (const [kind, , text] of SIGNAL_EVENTS) {
+    assert.match(SIGNAL_COLORS[kind], /^#[0-9a-f]{6}$/)
+    assert.equal(clip(text), text, text)
+  }
 })
 
 test('dense and panel keep the lines alive under the copy (#9685 rework)', () => {
