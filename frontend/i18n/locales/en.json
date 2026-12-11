@@ -8,17 +8,11 @@
     "getStarted": "Get Started"
   },
   "hero": {
-    "xray": {
-      "button": "X-ray",
-      "on": "on",
-      "off": "off",
-      "saidOn": "X-ray on. Move the pointer over the picture, or use the arrow keys.",
-      "saidOff": "X-ray off"
-    },
     "badge": {
       "version": "v{version} · just released",
       "free": "Free & Open Source",
-      "release": "v{version}: mock rules with conditions"
+      "release": "v{version}: mock rules with conditions",
+      "new": "NEW"
     },
     "headline": "Errors, dumps, emails and logs from your PHP app.",
     "headlineSub": "In one window.",
@@ -42,7 +36,7 @@
     },
     "languages": "Node.js, browser JavaScript, Python, Go and Java send errors through their Sentry SDK.",
     "aiAgent": "Let an AI agent set it up",
-    "tour": "Watch the tour, {length}",
+    "tour": "Watch the tour",
     "tourClose": "Close the video",
     "trustLine": "Free and open source, MIT · No account · Windows, macOS, Linux",
     "preview": {
@@ -402,6 +396,7 @@
     "closeMenu": "Close menu"
   },
   "realUiTabs": {
+    "title": "See it in action",
     "subtitle": "The real interface, not a drawing. Pick a feature to see its screen.",
     "tabsLabel": "Features",
     "open": "Open the {feature} page",

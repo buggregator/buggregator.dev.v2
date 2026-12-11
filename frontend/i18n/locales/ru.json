@@ -8,17 +8,11 @@
     "getStarted": "Начать"
   },
   "hero": {
-    "xray": {
-      "button": "X-ray",
-      "on": "вкл",
-      "off": "выкл",
-      "saidOn": "Рентген включён. Водите курсором по картинке или нажимайте стрелки.",
-      "saidOff": "Рентген выключен"
-    },
     "badge": {
       "version": "v{version} · только что вышла",
       "free": "Бесплатный и open source",
-      "release": "v{version}: правила моков с условиями"
+      "release": "v{version}: правила моков с условиями",
+      "new": "NEW"
     },
     "headline": "Ошибки, дампы, письма и логи вашего PHP-приложения.",
     "headlineSub": "В одном окне.",
@@ -42,7 +36,7 @@
     },
     "languages": "Node.js, JavaScript в браузере, Python, Go и Java шлют ошибки через свой Sentry SDK.",
     "aiAgent": "Пусть ИИ-агент всё настроит",
-    "tour": "Обзор за {length}",
+    "tour": "Смотреть обзор",
     "tourClose": "Закрыть видео",
     "trustLine": "Бесплатно, открытый код, MIT · Без аккаунта · Windows, macOS, Linux",
     "preview": {
@@ -402,6 +396,7 @@
     "closeMenu": "Закрыть меню"
   },
   "realUiTabs": {
+    "title": "Как это выглядит",
     "subtitle": "Настоящий интерфейс, а не рисунок. Выберите функцию, чтобы увидеть её экран.",
     "tabsLabel": "Возможности",
     "open": "Открыть страницу {feature}",
