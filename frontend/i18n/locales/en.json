@@ -11,7 +11,7 @@
     "badge": {
       "version": "v{version} · just released",
       "free": "Free & Open Source",
-      "release": "v{version}: Sentry, trace and Xdebug fixes",
+      "release": "v{version}: one view for traces and logs",
       "new": "NEW"
     },
     "headline": "Errors, dumps, emails and logs from your PHP app.",
