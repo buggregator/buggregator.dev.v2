@@ -115,11 +115,11 @@ jobs:
             if [ "$(id -u)" -ne 0 ]; then SUDO="sudo -n"; fi
             $SUDO nginx -t
 
-            # Pull latest images
-            docker compose pull app frontend
+            # Pull latest images (buggregator = the demo at test.buggregator.dev)
+            docker compose pull app frontend buggregator
 
-            # Restart app + frontend with new images
-            docker compose up -d app frontend
+            # Restart app, frontend and the demo with new images and config
+            docker compose up -d app frontend buggregator
 
             # Apply the pulled nginx config (graceful: open connections finish)
             $SUDO systemctl reload nginx
