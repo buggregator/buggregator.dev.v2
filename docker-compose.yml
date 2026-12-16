@@ -53,6 +53,9 @@ services:
     ports:
       - ${BUGGREGATOR_DEMO_PORT_HTTP:-7072}:8000
     image: ghcr.io/buggregator/server:latest
+    environment:
+      # 2.22+: the UI opened by a DNS name must be listed (else 403 host_not_allowed).
+      ALLOWED_HOSTS: ${BUGGREGATOR_ALLOWED_HOSTS:-test.buggregator.dev}
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.buggregator.rule=Host(`buggregator.app.localhost`)"

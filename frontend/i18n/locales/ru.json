@@ -11,7 +11,7 @@
     "badge": {
       "version": "v{version} · только что вышла",
       "free": "Бесплатный и open source",
-      "release": "v{version}: правила моков с условиями",
+      "release": "v{version}: трассы и все логи в одном месте",
       "new": "NEW"
     },
     "headline": "Ошибки, дампы, письма и логи вашего PHP-приложения.",
