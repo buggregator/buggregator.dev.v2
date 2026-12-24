@@ -1,0 +1,40 @@
+/* The periscope of the 404 page (design #12474). Loaded with the game: data/not-found-games.ts. */
+.game-periscope { --d:min(62dvh,45vw,640px);width:calc(var(--d)*1.32);display:grid;justify-items:center }
+.game-periscope .scope { position:relative;width:var(--d);height:var(--d);border-radius:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent }
+.game-periscope .scope:focus-visible { outline-offset:8px }
+.game-periscope .scope canvas { position:absolute;inset:0;width:100%;height:100%;border-radius:50%;cursor:none }
+.game-periscope .scope.over canvas { cursor:default }
+.game-periscope .scope::after { content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--line);pointer-events:none }
+.game-periscope .grip { position:absolute;top:50%;height:104%;width:auto;color:var(--action);pointer-events:none;overflow:visible }
+.game-periscope .grip.l { right:calc(100% - var(--d)*.115) }
+.game-periscope .grip.r { left:calc(100% - var(--d)*.115) }
+.game-periscope .end { position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;border-radius:50%;padding:0 14%;background:color-mix(in srgb,var(--bg) 78%,transparent) }
+.game-periscope .end b { font-size:clamp(26px,calc(var(--d)*.07),44px);line-height:1.08;letter-spacing:-.035em }
+.game-periscope .end p { color:var(--text-2) }
+.game-periscope .end .btn { margin-top:14px }
+.game-periscope .desk { display:flex;justify-content:space-between;align-items:center;gap:24px;width:calc(var(--d)*1.02);margin-top:26px }
+.game-periscope .lamps { display:grid;grid-template-columns:repeat(10,auto);gap:5px }
+.game-periscope .lamp { width:15px;height:26px;border-radius:3px 3px 8px 8px;background:var(--link);display:grid;place-items:center;transition:background .2s }
+.game-periscope .lamp svg { width:9px;height:9px;opacity:0;color:var(--link) }
+.game-periscope .lamp.run { background:var(--line-strong) }
+.game-periscope .lamp.miss, .game-periscope .lamp.hit { background:none;box-shadow:inset 0 0 0 2px var(--line) }
+.game-periscope .lamp.hit { box-shadow:inset 0 0 0 2px var(--link) }
+.game-periscope .lamp.hit svg { opacity:1 }
+.game-periscope .score { font:500 15px/20px var(--mono);color:var(--text-2);white-space:nowrap }
+.game-periscope .score b { color:var(--text);font-weight:500 }
+.game-periscope .hint { margin-top:14px;font-size:14px;line-height:20px;color:var(--text-3);font-weight:500;text-align:center }
+.game-periscope .touch { display:none }
+@media (hover:none) {
+.game-periscope .touch { display:inline }
+.game-periscope .mouse { display:none }
+}
+.game-periscope .sr { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%) }
+@media (max-width:900px) {
+.game-periscope { --d:min(calc(100vw - 100px),56dvh,560px);width:100% }
+.game-periscope .desk { width:100%;max-width:560px;margin-top:20px }
+}
+@media (max-width:360px) {
+.game-periscope .lamps { gap:3px }
+.game-periscope .lamp { width:13px }
+}
+@media (prefers-reduced-motion: reduce) { .game-periscope * { transition: none !important } }

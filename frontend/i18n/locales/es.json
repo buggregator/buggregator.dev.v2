@@ -212,7 +212,17 @@
     "catch": "Atrapar al escarabajo",
     "caught": "atrapados",
     "errorTitle": "Algo se rompió",
-    "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento."
+    "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.",
+    "games": {
+      "switch": "Elige un juego",
+      "plane": "Avión",
+      "periscope": "Periscopio",
+      "shelves": "Estantes",
+      "sound": "Sonido",
+      "loading": "El juego se está cargando",
+      "failed": "El juego no se cargó. Los enlaces funcionan.",
+      "soon": "Este juego llegará pronto."
+    }
   },
   "home": {
     "pay": {

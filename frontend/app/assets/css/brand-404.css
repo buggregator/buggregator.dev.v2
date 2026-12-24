@@ -4,7 +4,7 @@
   /* One unit of the aeroplane's drawing; its hull is `--hull` high from the spine down. */
   --u: clamp(.62px, min(100cqw / 1440, 100svh / 880), 1.5px);
   --hull: calc(var(--u) * 190);
-  position: relative; overflow: hidden; isolation: isolate; min-height: calc(100svh - 64px); margin-top: 64px;
+  position: relative; overflow: hidden; isolation: isolate; min-height: calc(100svh - 64px - var(--games-bar));
   display: grid; grid-template-rows: 1fr auto; touch-action: manipulation; user-select: none;
 }
 .b .yard { position: absolute; inset: 0; z-index: 2; pointer-events: none }

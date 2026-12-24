@@ -212,7 +212,17 @@
     "catch": "Catch the beetle",
     "caught": "caught",
     "errorTitle": "Something broke",
-    "errorLine": "Something went wrong on our side. Try again in a moment."
+    "errorLine": "Something went wrong on our side. Try again in a moment.",
+    "games": {
+      "switch": "Choose a game",
+      "plane": "Plane",
+      "periscope": "Periscope",
+      "shelves": "Shelves",
+      "sound": "Sound",
+      "loading": "The game is loading",
+      "failed": "The game did not load. The links work.",
+      "soon": "This game is on its way."
+    }
   },
   "home": {
     "pay": {
