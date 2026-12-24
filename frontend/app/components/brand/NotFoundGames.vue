@@ -31,6 +31,7 @@ function choose(game: GameId, event: MouseEvent) {
   if (game === chosen.value) return
   // A mouse starts the round at once. A key keeps the focus on the button, and on a phone the game may be below the screen.
   isByMouse.value = event.detail > 0 && (event as PointerEvent).pointerType === 'mouse'
+  if (starCall.value === 'shown') starCall.value = 'closed' // the tally starts anew, the call does not come back
   chosen.value = game
   trackEvent('game_open', { game, game_choice: 'hand' })
 }
@@ -83,6 +84,13 @@ function onCaught(count: number) {
   .is-waiting .games__stage {
     visibility: hidden;
     animation: games-show 0s 3s forwards;
+  }
+}
+
+/* Buttons that nothing would answer. */
+@media (scripting: none) {
+  .games__list {
+    display: none;
   }
 }
 

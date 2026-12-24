@@ -159,7 +159,7 @@ function finish() {
     if (!over) return
     const title = n === 0 ? say('endNone') : n === TORPEDOES ? say('endAll') : say('endSome', { n, all: TORPEDOES })
     const result = say(record ? 'endRecord' : 'endBest', { points, best })
-    ended = true; scope.classList.add('over'); show(); sound('end')
+    ended = true; overAt = now; scope.classList.add('over'); show(); sound('end')
     tell(title + ' ' + result); onOver?.({ title, result })
   }, 1300)
 }
@@ -335,7 +335,7 @@ function frame(t) {
 }
 function run() { const go = !document.hidden && seen; if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; keys.clear() } }
 on(document, 'visibilitychange', run)
-const eyes = new IntersectionObserver(e => { seen = e[0].isIntersecting; run() }), tape = new ResizeObserver(size); eyes.observe(scope); tape.observe(scope)
+const eyes = new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; run() }), tape = new ResizeObserver(size); eyes.observe(scope); tape.observe(scope)
 
 // ---- hands
 let drag = null
@@ -353,7 +353,7 @@ on(cv, 'pointerdown', e => {
 on(cv, 'pointerup', e => { if (drag && drag.id === e.pointerId) { if (!drag.moved) fire(); drag = null } })
 on(cv, 'pointercancel', () => { drag = null })
 const KEY = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' }
-const mine = e => root.contains(e.target) || pageKeys && e.target === document.body
+const mine = e => seen && (root.contains(e.target) || pageKeys && e.target === document.body) // off the screen the keys are the page's
 on(document, 'keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || !mine(e)) return
   if (KEY[e.code]) { keys.add(KEY[e.code]); e.preventDefault(); return }

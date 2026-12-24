@@ -216,7 +216,7 @@ export function mount(root, { texts: T, theme = 'dark', sound = false, onOver, o
   function release(d) { if (d && d !== held) return; held = 0; cap[-1].classList.remove('down'); cap[1].classList.remove('down') }
   function holding(t) { if (held && t > heldAt) { heldAt = t + 130; game.move(held) } }
   const ARROW = { ArrowLeft: -1, ArrowRight: 1, KeyA: -1, KeyD: 1 }
-  const mine = () => box.contains(document.activeElement) || !document.activeElement || document.activeElement === document.body
+  const mine = () => seen && (box.contains(document.activeElement) || !document.activeElement || document.activeElement === document.body) // off the screen the keys are the page's
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || !mine()) return
     if (ARROW[e.code]) { e.preventDefault(); if (!e.repeat) press(ARROW[e.code]); return }
