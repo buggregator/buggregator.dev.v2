@@ -71,7 +71,7 @@ const words = computed<{ icon: SiteIconName, title: string, text: string }>(() =
   font-weight: 400;
 }
 
-@media (max-width: 999px) {
+@media (max-width: 1023px) {
   .real-api {
     gap: 8px;
     height: auto;

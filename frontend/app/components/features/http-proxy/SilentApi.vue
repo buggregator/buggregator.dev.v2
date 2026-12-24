@@ -26,7 +26,7 @@ const MINUTES = [0, 1, 2, 3, 4, 5]
         <div><span v-for="m in MINUTES" :key="m" :style="{ left: `${m * 20}%` }">{{ m === 5 ? '5 min' : m }}</span></div>
       </div>
       <div class="silent__key">
-        <span><i />gave up by itself</span>
+        <span><i />has its own limit</span>
         <span><i class="silent__bar--endless" />waited until the proxy hung up</span>
       </div>
     </div>

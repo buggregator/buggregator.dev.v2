@@ -10,12 +10,11 @@ import ShopPage from '~/components/features/http-proxy/ShopPage.vue'
 import { usePaymentClock } from '~/components/features/http-proxy/usePaymentClock'
 import measuredRuns from '~/data/mocks/http-proxy-runs.json'
 import { APPS, STORIES, STORY_WAITING, type RunSet } from '~/data/proxy-demo'
-import { apiStateAt, apiWireAt, appWireAt, duration, outcomeOf } from '~/shared/lib/proxy/payment-run'
+import { apiStateAt, apiTook, apiWireAt, appWireAt, duration, outcomeOf } from '~/shared/lib/proxy/payment-run'
 
 // The hero of /features/http-proxy: one payment between a shop, a rule and
 // the real API. Ten measured runs, played in real time.
 const runs = measuredRuns as RunSet
-const API_ANSWERS_IN = duration(runs.real.plain.total)
 
 const stage = ref<HTMLElement | null>(null)
 const { rule, app, run, time, hop, isOver, calls, openCall, restart } = usePaymentClock(stage, runs)
@@ -58,7 +57,7 @@ const story = computed(() => {
           <PaymentWire v-bind="apiWire" />
           <div class="stage__api">
             <h2 class="stage__title">The real API</h2>
-            <RealApi :state="apiState" :answered-in="API_ANSWERS_IN" :is-held="rule === 'slow'" />
+            <RealApi :state="apiState" :answered-in="duration(apiTook(run))" :is-held="rule === 'slow'" />
           </div>
         </div>
 
@@ -162,7 +161,7 @@ const story = computed(() => {
 
 /* No wires: the customer, the rule and the API stand under each other, so the
    result stays in view over the buttons. */
-@media (max-width: 999px) {
+@media (max-width: 1023px) {
   .stage__line {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 16px;
@@ -170,6 +169,10 @@ const story = computed(() => {
 
   .stage__api {
     grid-column: 1 / -1;
+  }
+
+  .stage__story {
+    min-height: 71px;
   }
 }
 

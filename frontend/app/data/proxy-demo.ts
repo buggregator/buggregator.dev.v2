@@ -59,7 +59,7 @@ export const STORIES: Record<RuleId, Record<AppId, string>> = {
   },
 }
 
-/** `seconds`: how long it waited; `gaveUp`: by itself, not because the proxy hung up after five minutes. */
+/** `seconds`: how long it waited; `gaveUp`: it has a limit of its own. */
 export type HttpClient = {
   name: string
   limit: string
@@ -84,7 +84,7 @@ export const HTTP_CLIENTS: HttpClient[] = [
   { name: 'PHP Guzzle', limit: 'no timeout set', seconds: 300, gaveUp: false, text: 'The default is 0: wait for ever.', lang: 'php', code: 'new Client([\'timeout\' => 5]);', error: 'cURL error 52: Empty reply from server' },
   { name: 'PHP curl', limit: 'no timeout set', seconds: 300, gaveUp: false, text: 'Only the connection has a limit, the answer has none.', lang: 'php', code: 'curl_setopt($ch, CURLOPT_TIMEOUT, 5);', mark: 'CURLOPT_TIMEOUT', error: 'Empty reply from server' },
   { name: 'Node.js axios', limit: 'no timeout set', seconds: 300, gaveUp: false, text: 'The default is 0: wait for ever.', lang: 'js', code: 'axios.post(url, order, { timeout: 5000 })', mark: 'timeout', error: 'ECONNRESET: socket hang up' },
-  { name: 'Node.js fetch', limit: '300 s built in', seconds: 300, gaveUp: true, text: 'undici, the library under fetch, has a limit of 300 seconds. That is as long as the rule holds a call.', lang: 'js', code: 'fetch(url, {\n  signal: AbortSignal.timeout(5000),\n})', mark: 'signal', error: 'TypeError: fetch failed (other side closed)' },
+  { name: 'Node.js fetch', limit: '300 s built in', seconds: 300, gaveUp: true, text: 'undici, the library under fetch, has a limit of 300 seconds. The rule hangs up after the same time, and here it was first.', lang: 'js', code: 'fetch(url, {\n  signal: AbortSignal.timeout(5000),\n})', mark: 'signal', error: 'TypeError: fetch failed (other side closed)' },
   { name: 'Python requests', limit: 'no timeout set', seconds: 300, gaveUp: false, text: 'Without the argument it waits for ever.', lang: 'python', code: 'requests.post(url, json=order, timeout=5)', mark: 'timeout', error: 'ProxyError: Remote end closed connection' },
   { name: 'Go net/http', limit: 'no timeout set', seconds: 300, gaveUp: false, text: '`http.DefaultClient` has no timeout.', lang: 'go', code: 'client := &http.Client{\n    Timeout: 5 * time.Second,\n}', mark: 'Timeout', error: 'EOF' },
 ]

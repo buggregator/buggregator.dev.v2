@@ -85,6 +85,12 @@ export function apiWireAt(run: PaymentRun, t: number, hop: number): Wire {
   return { state: t > call.to - 60 ? 'back' : 'hold', above, below: '' }
 }
 
+/** How long the real API itself took: without the time the rule held the call. */
+export function apiTook({ rule, calls }: PaymentRun): number {
+  const { from, to } = calls[0]!
+  return to - from - (rule === 'slow' ? HOLD_MS : 0)
+}
+
 export function apiStateAt(run: PaymentRun, t: number, hop: number): ApiState {
   const { state } = apiWireAt(run, t, hop)
   if (state === 'off') return 'off'

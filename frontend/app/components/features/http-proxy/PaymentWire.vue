@@ -156,7 +156,7 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   }
 }
 
-@media (max-width: 999px) {
+@media (max-width: 1023px) {
   .wire {
     display: none;
   }

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { CERTIFICATES, HTTP_CLIENTS, ODDS_SEED, ORDER, PROXY_HOLDS_S, RULES, paymentRun, type RunSet } from '../app/data/proxy-demo.ts'
 import {
-  HOP_MS, answerText, apiStateAt, apiWireAt, appWireAt, callRowAt, callTone, callsSeen, clock, duration, endOf,
+  HOP_MS, answerText, apiStateAt, apiTook, apiWireAt, appWireAt, callRowAt, callTone, callsSeen, clock, duration, endOf,
   outcomeOf, reachesApi, requestText, scaleAt, scaleTicks, statusLine, type AppId, type RuleId,
 } from '../app/shared/lib/proxy/payment-run.ts'
 import { countResults, drawLuck, orderResults } from '../app/shared/lib/proxy/retry-odds.ts'
@@ -100,6 +100,11 @@ test('the API is called without a rule, and not at all by one that answers itsel
   assert.deepEqual(apiWireAt(r, 1e4, HOP_MS), { state: 'done', tone: 'ok', above: 'POST', below: '201 Created' })
   assert.deepEqual(apiWireAt(run('429', 'plain'), 0, HOP_MS), { state: 'off', above: '', below: 'not called' })
   assert.equal(apiStateAt(run('hang', 'plain'), 9e4, HOP_MS), 'off')
+})
+
+test('the API card and the captured call show the same time', () => {
+  for (const app of APPS) assert.equal(duration(apiTook(run('real', app))), callRowAt(run('real', app), run('real', app).calls[0]!, 1e3).time)
+  assert.deepEqual(APPS.map(app => apiTook(run('slow', app))), [257, 256])
 })
 
 test('with reduced motion no dot travels', () => {

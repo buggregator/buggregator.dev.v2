@@ -226,7 +226,7 @@ const text = computed(() => {
   }
 }
 
-@media (max-width: 999px) {
+@media (max-width: 1023px) {
   .captured {
     grid-template-columns: minmax(0, 1fr);
   }

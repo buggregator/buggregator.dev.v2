@@ -176,6 +176,24 @@ watch(() => props.outcome, async () => {
   outline-offset: 2px;
 }
 
+/* The narrow column: «Your order is saved…» stays on two lines, so «Pay again»
+   is inside the box. */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .shop__page {
+    padding: 8px 12px 10px;
+  }
+
+  .shop__order {
+    line-height: 1.6;
+  }
+
+  .shop__message {
+    gap: 7px;
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 767px) {
   .shop {
     height: auto;
