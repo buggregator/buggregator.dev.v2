@@ -6,6 +6,8 @@ defineProps<{
   title: string
   // Plain text; the slot `lead` takes one with code in it.
   lead?: string
+  // A short line above the heading.
+  eyebrow?: string
   tone?: 'deep' | 'mid'
   // Max width of the content, 1280 by default.
   width?: number
@@ -22,6 +24,7 @@ const headingId = useId()
     <div class="feature-section__wrap" :style="width ? { maxWidth: `${width}px` } : undefined">
       <div :class="{ 'feature-section__split': split }">
         <div>
+          <p v-if="eyebrow" class="feature-section__eyebrow">{{ eyebrow }}</p>
           <h2 :id="headingId" class="feature-section__title">{{ title }}</h2>
           <p v-if="lead || $slots.lead" class="feature-section__lead"><slot name="lead">{{ lead }}</slot></p>
         </div>
@@ -51,6 +54,15 @@ const headingId = useId()
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 32px;
+}
+
+.feature-section__eyebrow {
+  margin-bottom: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: theme('colors.accent.DEFAULT');
 }
 
 .feature-section__title {
