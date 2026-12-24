@@ -58,7 +58,7 @@ onUnmounted(() => observer?.disconnect())
   z-index: 2;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 32px 72px;
+  padding: 0 32px 64px;
   scroll-margin-top: 80px;
 }
 

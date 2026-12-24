@@ -20,7 +20,7 @@
 /* Closer than on the feature pages: twelve blocks have to stay a short page. */
 @media (min-width: 768px) {
   .home .feature-section {
-    padding: 72px 0;
+    padding: 64px 0;
   }
 }
 
