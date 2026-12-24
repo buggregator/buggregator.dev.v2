@@ -3,12 +3,13 @@ import type { FeatureIconName } from '~/data/feature-icons'
 // The feature pages of the site. They are English only
 // (defineI18nRoute(false)): the path has no locale prefix in any locale.
 export type FeatureId =
-  | 'sentry' | 'traces' | 'csp' | 'profiler' | 'metrics' | 'xdebug'
+  | 'sentry' | 'opentelemetry' | 'traces' | 'csp' | 'profiler' | 'inspector' | 'metrics' | 'xdebug'
   | 'httpDumps' | 'proxy' | 'mock'
   | 'email' | 'sms' | 'broadcast'
   | 'dumps' | 'logs' | 'cron'
   | 'requestTimeline' | 'queues' | 'feedFilters'
   | 'llm' | 'mcp' | 'testing' | 'htmlPages'
+  | 'teams'
   | 'webhooks'
   | 'jetbrains'
 
@@ -22,10 +23,12 @@ export type FeaturePage = {
 
 export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   sentry: { label: 'Sentry', to: '/features/sentry', icon: 'sentry' },
+  opentelemetry: { label: 'OpenTelemetry', to: '/features/opentelemetry', icon: 'opentelemetry', isNew: true },
   traces: { label: 'Traces', to: '/features/traces', icon: 'trace' },
   csp: { label: 'CSP reports', to: '/features/csp-reports', icon: 'shield' },
   requestTimeline: { label: 'Request timeline', to: '/features/request-timeline', icon: 'view-timeline' },
   profiler: { label: 'Profiler', to: '/features/profiler', icon: 'profiler' },
+  inspector: { label: 'Inspector', to: '/features/inspector', icon: 'inspector' },
   metrics: { label: 'Metrics', to: '/features/metrics', icon: 'metrics', isNew: true },
   xdebug: { label: 'Xdebug', to: '/features/xdebug', icon: 'bug' },
   httpDumps: { label: 'HTTP dumps', to: '/features/http-dumps', icon: 'http-dump' },
@@ -41,6 +44,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   cron: { label: 'Cron monitoring', to: '/features/cron-monitoring', icon: 'clock' },
   feedFilters: { label: 'Feed filters', to: '/features/feed-filters', icon: 'filter' },
   jetbrains: { label: 'JetBrains plugin', to: '/features/jetbrains-plugin', icon: 'puzzle' },
+  teams: { label: 'For a team', to: '/features/teams', icon: 'users-group' },
   llm: { label: 'LLM calls', to: '/features/llm-calls', icon: 'llm', isNew: true },
   mcp: { label: 'MCP & API', to: '/features/mcp-api', icon: 'agent', isNew: true },
   testing: { label: 'Testing API', to: '/features/testing-api', icon: 'testing', isNew: true },
@@ -53,8 +57,8 @@ export type FeatureGroup = { id: string, features: FeatureId[] }
 // Group titles: nav.menu.groups.<id>.
 export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   [
-    { id: 'errors', features: ['sentry', 'traces', 'requestTimeline', 'csp'] },
-    { id: 'perf', features: ['profiler', 'metrics', 'xdebug'] },
+    { id: 'errors', features: ['sentry', 'opentelemetry', 'traces', 'requestTimeline', 'csp'] },
+    { id: 'perf', features: ['profiler', 'inspector', 'metrics', 'xdebug'] },
   ],
   [
     { id: 'http', features: ['httpDumps', 'proxy', 'mock'] },
@@ -63,7 +67,7 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   [
     { id: 'mail', features: ['email', 'sms', 'broadcast'] },
     { id: 'agents', features: ['llm', 'mcp', 'testing'] },
-    { id: 'team', features: ['feedFilters', 'webhooks', 'jetbrains'] },
+    { id: 'team', features: ['feedFilters', 'teams', 'webhooks', 'jetbrains'] },
   ],
 ]
 

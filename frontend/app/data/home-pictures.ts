@@ -1,7 +1,7 @@
 import type { SiteIconName } from './feature-icons'
 import type { HomeFeatureId } from './home-features'
 
-// The small pictures of the 22 feature cards that are plain data: lines of
+// The small pictures of the feature cards that are plain data: lines of
 // text and coloured bars. The others are drawn in FeaturePicture.vue. All are
 // decoration, hidden from screen readers.
 
@@ -21,6 +21,11 @@ export const PICTURE_LINES: Partial<Record<HomeFeatureId, PictureLine[]>> = {
     { tone: 'dim', text: '63  $order->markAs(…);' },
     { tone: 'plain', text: '64  throw new PaymentTimeout', lit: 'error' },
     { tone: 'dim', text: '65 }' },
+  ],
+  opentelemetry: [
+    { tone: 'dim', text: 'gRPC  ', word: { text: ':4317', tone: 'plain', isLast: true } },
+    { tone: 'dim', text: 'HTTP  ', word: { text: ':4318', tone: 'plain', isLast: true } },
+    { tone: 'ok', text: 'no code to change', icon: 'check' },
   ],
   xdebug: [
     { tone: 'dim', text: '18  $total += $item->price;' },
@@ -57,6 +62,11 @@ export const PICTURE_LINES: Partial<Record<HomeFeatureId, PictureLine[]>> = {
     { tone: 'ok', text: '0.8 s, code 482913', icon: 'check' },
     { tone: 'ok', text: '0 errors', icon: 'check' },
   ],
+  teams: [
+    { tone: 'ok', text: 'max@northwind.example', icon: 'check' },
+    { tone: 'ok', text: 'tom@studio.example', icon: 'check' },
+    { tone: 'error', text: 'eve@mail.example', icon: 'times' },
+  ],
 }
 
 const BLUE = '#338ced'
@@ -88,6 +98,12 @@ export const PICTURE_BARS: Partial<Record<HomeFeatureId, { label?: string, bars:
     { bars: [bar(0, 18, GREY), bar(20, 80, BLUE)] },
     { bars: [bar(20, 58, ORANGE), bar(80, 18, BLUE)] },
     { bars: [bar(20, 46, RED)] },
+  ],
+  // Memory of the export, three ways: the first one fails.
+  inspector: [
+    { label: 'get', bars: [bar(0, 93, RED)] },
+    { label: 'part', bars: [bar(0, 21, BLUE)] },
+    { label: 'one', bars: [bar(0, 20, GREEN)] },
   ],
 }
 

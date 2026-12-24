@@ -309,10 +309,12 @@
       },
       "items": {
         "sentry": "La línea, la petición y los pasos previos",
+        "opentelemetry": "Tu SDK o Collector, con otra dirección",
         "traces": "En qué se fue el tiempo, entre servicios",
         "requestTimeline": "Todo lo que hizo una petición, en orden",
         "csp": "Qué bloqueó el navegador y por qué",
         "profiler": "Las funciones más lentas de una petición",
+        "inspector": "Tiempo y memoria de cada ejecución",
         "metrics": "Un gráfico para cada métrica que envías",
         "xdebug": "PHP paso a paso en el navegador",
         "httpDumps": "El webhook tal como llegó",
@@ -330,6 +332,7 @@
         "mcp": "55 herramientas para tu asistente de IA",
         "testing": "Un test que espera el SMS",
         "feedFilters": "Solo tus eventos en un servidor compartido",
+        "teams": "Un servidor y una lista de quién puede entrar",
         "webhooks": "Cada error llega a tu n8n o a tu script",
         "jetbrains": "Los eventos en un panel de tu IDE"
       }
@@ -438,6 +441,7 @@
     "team": {
       "title": "Una instancia para todo tu equipo",
       "lead": "Un archivo junto al binario. Todas sus líneas son opcionales.",
+      "page": "Un servidor para todo el equipo",
       "all": "Todas las opciones de configuración",
       "label": "Qué necesita el equipo",
       "items": {

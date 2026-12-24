@@ -83,7 +83,7 @@ const steps: FeatureStep[] = [
       :links="[
         { feature: 'dumps', text: 'Ray and VarDumper, with the line they came from' },
         { feature: 'xdebug', text: 'Step through the code from the same UI' },
-        { feature: 'sentry', text: 'The error with its code and its request' },
+        { feature: 'teams', text: 'One server for all the panels' },
         { feature: 'mcp', text: 'Your AI assistant reads the same events' },
       ]"
     />
