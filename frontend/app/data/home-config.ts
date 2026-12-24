@@ -50,7 +50,7 @@ export const TEAM_CONFIG: { id: Exclude<TeamNeed, 'k8s'>, yaml: string }[] = [
     name: Payments` },
   { id: 'hook', yaml: `webhooks:
   - event: sentry
-    url: https://chat.northwind.example/hooks/bugs` },
+    url: http://n8n:5678/webhook/buggregator` },
   { id: 'prom', yaml: `metrics:
   enabled: true` },
 ]
