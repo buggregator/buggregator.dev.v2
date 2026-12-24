@@ -2,7 +2,7 @@
 // strings, keywords and the shell prompt. It needs no library, so the page
 // stays light, and the server renders the same pieces as the browser.
 
-export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'config' | 'php' | 'js' | 'json' | 'ini' | 'python' | 'go'
+export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'config' | 'php' | 'js' | 'json' | 'ini' | 'python' | 'ruby' | 'go'
 export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt'
 export type CodePiece = { text: string, kind?: CodeKind, isMarked?: boolean }
 
@@ -22,6 +22,7 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   json: [['string', QUOTED]],
   ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`]],
   python: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`\b(?:from|import|def|return|with|as|for|in|if|None|True|False)\b`]],
+  ruby: [['comment', HASH], ['string', QUOTED]],
   go: [['comment', String.raw`//[^\n]*`], ['string', `${QUOTED}|` + '`[^`]*`'], ['keyword', String.raw`\b(?:package|import|func|return|if|nil|defer|var|const)\b`]],
 }
 
