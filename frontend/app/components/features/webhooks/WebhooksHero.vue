@@ -90,7 +90,7 @@ const hasArrived = computed(() => !flight.value)
 
 <style scoped>
 .hooks-hero {
-  --title-width: 30em;
+  --title-width: 14em;
 
   padding: var(--feature-hero-top) 0 40px;
 }
@@ -151,13 +151,6 @@ const hasArrived = computed(() => !flight.value)
 .hooks-hero__n8n {
   justify-content: flex-start;
   min-height: 232px;
-}
-
-/* One line over the buttons, which stand lower. */
-@media (min-width: 1200px) {
-  .hooks-hero :deep(.feature-intro__title) {
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 1199px) {

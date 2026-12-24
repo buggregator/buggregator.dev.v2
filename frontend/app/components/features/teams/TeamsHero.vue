@@ -75,7 +75,7 @@ watch(index, async () => {
 
 <style scoped>
 .teams-hero {
-  --title-width: 26em;
+  --title-width: 13em;
 
   padding: var(--feature-hero-top) 0 40px;
 }
@@ -222,21 +222,6 @@ watch(index, async () => {
   from {
     opacity: 0;
     transform: translateY(8px);
-  }
-}
-
-/* The heading runs over the buttons: on one line, as designed. */
-@media (min-width: 1200px) {
-  .teams-hero :deep(.feature-intro--row) {
-    row-gap: 0;
-  }
-
-  .teams-hero :deep(.feature-intro--row > div:first-child) {
-    display: contents;
-  }
-
-  .teams-hero :deep(:is(.feature-intro__name, .feature-intro__title)) {
-    grid-column: 1 / -1;
   }
 }
 
