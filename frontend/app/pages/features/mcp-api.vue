@@ -50,6 +50,7 @@ const steps: FeatureStep[] = [
     code: [
       { id: 'claude', label: 'Claude Code', code: 'claude mcp add buggregator -- buggregator mcp' },
       { id: 'claude-docker', label: 'Claude Code, Docker', code: 'claude mcp add --transport http buggregator http://localhost:8001/mcp' },
+      { id: 'codex', label: 'Codex', code: 'codex mcp add buggregator -- buggregator mcp' },
       {
         id: 'cursor',
         label: 'Cursor',
@@ -79,7 +80,7 @@ const steps: FeatureStep[] = [
     </FeatureSection>
 
     <FeatureSection
-      :title="`${toolCount} tools, and you decide what they may change`"
+      :title="`${toolCount} tools by default, and you decide what they may change`"
       lead="Most tools only read. Some change rules, delete events or send a request again. One setting takes all of those away."
     >
       <McpTools />
