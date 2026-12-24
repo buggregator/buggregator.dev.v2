@@ -116,7 +116,7 @@ const talk = (end: TalkLine, secondAddress: TalkLine = { from: 'S', text: taken(
   secondAddress,
   { from: 'C', text: 'data' },
   { from: 'S', text: '354 Go ahead. End your data with <CR><LF>.<CR><LF>' },
-  { from: 'C', text: '(the mail, 19.6 KB)' },
+  { from: 'C', text: '(the mail)' },
   end,
 ]
 const QUEUED: TalkLine = { from: 'S', text: '250 2.0.0 OK: queued' }

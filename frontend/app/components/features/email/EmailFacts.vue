@@ -72,7 +72,7 @@ const counts = computed(() => [
 /* Two lines are kept: a warning does not move the page. */
 @media (min-width: 1280px) {
   .email-facts {
-    min-height: 82px;
+    min-height: 92px;
   }
 }
 

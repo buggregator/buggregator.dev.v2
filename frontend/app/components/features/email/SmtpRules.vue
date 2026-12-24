@@ -109,6 +109,8 @@ const yaml = computed<CodeTab[]>(() => [{ id: 'yaml', label: 'buggregator.yaml',
   gap: 14px;
   align-content: start;
   min-width: 0;
+  /* The longest outcome fits: another case does not move the page. */
+  min-height: 443px;
 }
 
 .rules__outcome > div {
