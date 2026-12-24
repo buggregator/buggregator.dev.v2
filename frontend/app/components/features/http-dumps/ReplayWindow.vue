@@ -3,7 +3,7 @@ import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import { CAPTURED_AT, REPLAY_CHOICES } from '~/data/http-dumps-demo'
 import ReplayBody from './ReplayBody.vue'
 import ReplayHeaders from './ReplayHeaders.vue'
-import StatusCode from './StatusCode.vue'
+import StatusCode from '~/components/features/page/StatusCode.vue'
 import type { useReplay } from './useReplay'
 
 // The replay dialog of the app, with four examples and two handlers.

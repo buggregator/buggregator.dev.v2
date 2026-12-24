@@ -27,11 +27,18 @@
     "test:email": "node --test tests/email.test.ts",
     "test:llm-calls": "node --test tests/llm-calls.test.ts",
     "test:traces": "node --test tests/traces.test.ts",
+    "test:broadcast": "node --test tests/broadcast.test.ts",
+    "test:mock": "node --test tests/mock-server.test.ts",
+    "test:xdebug": "node --test tests/xdebug.test.ts",
     "test:logs": "node --test tests/logs.test.ts",
     "test:timeline": "node --test tests/request-timeline.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
     "test:feed-filters": "node --test tests/feed-filters.test.ts",
+    "test:opentelemetry": "node --test tests/opentelemetry.test.ts",
     "test:http-dumps": "node --test tests/http-dumps.test.ts",
+    "test:html-pages": "node --test tests/html-pages.test.ts",
+    "test:dumps": "node --test tests/dumps.test.ts",
+    "test:webhooks": "node --test tests/webhooks.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },
   "dependencies": {

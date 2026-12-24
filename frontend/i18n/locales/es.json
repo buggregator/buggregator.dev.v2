@@ -12,7 +12,7 @@
       "release": "v{version}: conversaciones con modelos, métricas y pruebas de API",
       "new": "NUEVO"
     },
-    "headline": "Errores, dumps, emails y logs de tu app PHP.",
+    "headline": "Errores, dumps, emails y logs de tu app.",
     "headlineSub": "En una sola ventana.",
     "subheadline": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, apunta tu app hacia él y mira llegar los eventos en directo.",
     "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
@@ -28,7 +28,7 @@
       "otherWays": "Docker Compose, descarga manual",
       "os": "Sistema operativo"
     },
-    "languages": "Node.js, JavaScript en el navegador, Python, Go y Java envían errores con su Sentry SDK.",
+    "languages": "PHP, Node.js, JavaScript en el navegador, Python, Go y Java envían errores con su Sentry SDK.",
     "aiAgent": "Deja que un agente de IA lo configure",
     "tour": "Ver el recorrido",
     "tourClose": "Cerrar el vídeo",
@@ -130,7 +130,7 @@
     }
   },
   "footer": {
-    "tagline": "Errores, dumps, emails y logs de tu app PHP en una sola ventana. Gratis y de código abierto.",
+    "tagline": "Errores, dumps, emails y logs de tu app en una sola ventana. Gratis y de código abierto.",
     "community": "Comunidad",
     "resources": "Recursos",
     "links": {
@@ -309,6 +309,7 @@
       },
       "items": {
         "sentry": "La línea, la petición y los pasos previos",
+        "opentelemetry": "Tu SDK o Collector, con otra dirección",
         "traces": "En qué se fue el tiempo, entre servicios",
         "requestTimeline": "Todo lo que hizo una petición, en orden",
         "csp": "Qué bloqueó el navegador y por qué",
@@ -330,7 +331,8 @@
         "llm": "Chats completos con un modelo, con su coste",
         "mcp": "55 herramientas para tu asistente de IA",
         "testing": "Un test que espera el SMS",
-        "feedFilters": "Solo tus eventos en un servidor compartido"
+        "feedFilters": "Solo tus eventos en un servidor compartido",
+        "webhooks": "Cada error llega a tu n8n o a tu script"
       }
     },
     "screens": {

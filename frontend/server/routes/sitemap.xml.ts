@@ -4,6 +4,7 @@
 export const SITEMAP_PAGES = [
   '/',
   '/features/sentry',
+  '/features/opentelemetry',
   '/features/traces',
   '/features/email-testing',
   '/features/profiler',
@@ -24,6 +25,7 @@ export const SITEMAP_PAGES = [
   '/features/request-timeline',
   '/features/queue-jobs',
   '/features/feed-filters',
+  '/features/webhooks',
   '/features/html-pages',
   '/features/csp-reports',
   '/tips',

@@ -249,7 +249,7 @@ const rowStyle = computed(() => {
   }
 
   .run__story-room {
-    min-height: 137px;
+    min-height: 114px;
   }
 }
 
