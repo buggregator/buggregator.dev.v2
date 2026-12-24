@@ -157,7 +157,7 @@
     "language": "Язык",
     "license": "Лицензия MIT",
     "builtWith": "Сделано на",
-    "creator": "Автор",
+    "creator": "Автор Buggregator",
     "logo": "Buggregator. Попробуйте кликнуть по жуку",
     "egg": {
       "type": "bug",

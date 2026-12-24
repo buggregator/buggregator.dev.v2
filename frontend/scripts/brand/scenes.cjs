@@ -280,16 +280,13 @@ const S = {
   },
 }
 
-// The sea at the end of every page: braces lying on their side are the waves, the same brace turned over is a hull.
+// The sea at the end of every page: braces lying on their side are the waves.
 // A wave is a tile (AppFooter repeats, stacks and rocks them), one brace long, filled with the ground, so that a row hides the one behind it.
 const SEA = { w: 416, h: 160, ground: '#11151E' }
 const wave = (c, o) => LONG(SEA.w / 2, 3, 386, 62, c, 2, { fill: SEA.ground, o }) + `<path d="M0 65H${SEA.w}V${SEA.h}H0z" fill="${SEA.ground}"/>`
-const hull = (len, deep, t) => LONG(len / 2, deep - 2, len - 4, deep - 4, t.bug, 2, { a: 180, fill: t.panel }) + line(`M2 2H${len - 2}`, t.bug, 2, 'stroke-opacity=".45"')
 const FOOT = {
   wave: [SEA.w, SEA.h, t => wave(t.brace, .75)],
   'wave-2': [SEA.w, SEA.h, t => wave(t.bug, .5)],
-  boat: [264, 112, t => hull(264, 112, t)],
-  raft: [264, 64, t => hull(264, 64, t)],
 }
 
 // Home: one pair of braces holds the words, its echo goes out to the edges and breathes; the beetle stands on top.

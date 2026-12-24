@@ -63,7 +63,8 @@ const { short, exact } = useServerStars()
   color: theme('colors.on-dark.primary');
 }
 
-@media (max-width: 639px) {
+/* Touch: phones and tablets. */
+@media (max-width: 1279px) {
   .ft-stars {
     height: 44px;
   }
