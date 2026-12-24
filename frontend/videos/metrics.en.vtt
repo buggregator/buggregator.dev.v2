@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.941
+Sentry Metrics puts the
+numbers your services
+
+2
+00:00:03.941 --> 00:00:08.817
+send on one wall of charts,
+a row per service.
+
+3
+00:00:08.817 --> 00:00:12.835
+Here, the five services
+of the Northwind shop.
+
+4
+00:00:12.939 --> 00:00:16.416
+Each card names the metric
+and its type,
+
+5
+00:00:16.416 --> 00:00:19.214
+with the latest value on top.
+
+6
+00:00:19.214 --> 00:00:23.684
+Hover one, and every chart
+marks the same moment.
+
+7
+00:00:23.789 --> 00:00:28.113
+Click a card to open its chart,
+with the last, average,
+
+8
+00:00:28.113 --> 00:00:31.934
+lowest and highest value
+of every line.
+
+9
+00:00:32.029 --> 00:00:37.236
+Split it by an attribute, and
+each route gets its own line.
+
+10
+00:00:37.236 --> 00:00:40.220
+Only the checkout route
+slowed down.
+
+11
+00:00:40.320 --> 00:00:44.354
+Click the spike to see the
+traces from that moment,
+
+12
+00:00:44.354 --> 00:00:47.211
+errors and slowest first.
+
+13
+00:00:47.310 --> 00:00:48.836
+Open one.
+
+14
+00:00:48.836 --> 00:00:51.913
+Checkout gave up on payments
+after five seconds,
+
+15
+00:00:51.913 --> 00:00:54.294
+and the payment finished later.
+
+16
+00:00:54.389 --> 00:00:59.770
+Metrics arrive from Sentry SDKs
+and from OpenTelemetry.
+
+17
+00:00:59.770 --> 00:01:03.741
+Filter them by source,
+type or service.
