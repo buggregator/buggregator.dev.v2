@@ -39,7 +39,7 @@ test('the line under the IDE: how far, how close, done', () => {
   assert.equal(captionAfter(payWith(5), 1).title, 'Gave up after 5.00 s. The provider needed 6.17 s')
   assert.match(captionAfter(payWith(5), 1).text, /Raise the number/)
   assert.equal(captionAfter(payWith(6), 2).text, 'So close: 0.17 s short. One more step.')
-  assert.deepEqual(captionAfter(payWith(7), 2), { tone: 'ok', title: 'Captured after 6.17 s', text: 'One number, 3 runs, and you are still in the same window.' })
+  assert.deepEqual(captionAfter(payWith(7), 3), { tone: 'ok', title: 'Captured after 6.17 s', text: 'One number, 3 runs, and you are still in the same window.' })
 })
 
 test('the examples: server, team, Trap', () => {

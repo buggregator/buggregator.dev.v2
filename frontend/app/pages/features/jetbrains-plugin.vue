@@ -34,7 +34,7 @@ const steps: FeatureStep[] = [
   },
   {
     title: 'Send a dump',
-    text: 'Your app needs one line of configuration, the same as without the plugin.',
+    text: 'Your app needs two lines of configuration, the same as without the plugin.',
     code: { id: 'env', label: '.env', lang: 'env', code: '# .env, for dump() of Symfony and Laravel\nVAR_DUMPER_FORMAT=server\nVAR_DUMPER_SERVER=127.0.0.1:9912' },
   },
 ]

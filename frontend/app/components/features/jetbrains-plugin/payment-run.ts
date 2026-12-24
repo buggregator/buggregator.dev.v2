@@ -38,11 +38,11 @@ export function addEvents(events: readonly PanelEvent[], kinds: readonly PanelEv
 
 export type RunCaption = { tone: 'plain' | 'failed' | 'ok', title: string, text: string }
 
-/** The line under the IDE once a request is over; `failures` counts this one too. */
-export function captionAfter({ isPaid, waited, missing }: PaymentResult, failures: number): RunCaption {
+/** The line under the IDE once a request is over; `runs` counts this one too. */
+export function captionAfter({ isPaid, waited, missing }: PaymentResult, runs: number): RunCaption {
   const seconds = `${waited.toFixed(2)} s`
   if (isPaid) {
-    return { tone: 'ok', title: `Captured after ${seconds}`, text: `One number, ${failures + 1} runs, and you are still in the same window.` }
+    return { tone: 'ok', title: `Captured after ${seconds}`, text: `One number, ${runs} runs, and you are still in the same window.` }
   }
   return {
     tone: 'failed',

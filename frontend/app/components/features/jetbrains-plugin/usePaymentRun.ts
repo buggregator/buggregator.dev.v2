@@ -24,8 +24,8 @@ export function usePaymentRun(stage: Ref<HTMLElement | null>) {
     title: 'Order NW-20418 failed: no answer from payments after 5.00 s',
     text: 'The provider needs a little longer. Raise the number in line 13, press Run and watch the panel.',
   })
+  // After the one that is there at first.
   let runs = 0
-  let failures = 1
 
   const loop = useFrameLoop(stage, (t) => {
     const { waited } = payWith(timeout.value)
@@ -57,11 +57,10 @@ export function usePaymentRun(stage: Ref<HTMLElement | null>) {
   function finish() {
     loop.stop()
     const result = payWith(timeout.value)
-    if (!result.isPaid) failures++
     elapsed.value = result.waited
     outcome.value = result.isPaid ? 'paid' : 'failed'
     events.value = addEvents(events.value, eventsAfter(result), timeOfRun(runs), result.waited)
-    caption.value = captionAfter(result, failures)
+    caption.value = captionAfter(result, runs + 1)
     isBusy.value = false
   }
 

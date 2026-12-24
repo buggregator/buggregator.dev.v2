@@ -22,7 +22,7 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
       <h2 id="trap-ports-title">Two projects open? Give Trap two ports</h2>
       <p class="ports__lead">Dumps of the payment service in the window of the shop: that is one port for two Traps.</p>
       <SegmentedButtons v-model="hasOwnPorts" :options="PORT_OPTIONS" label="Ports of Trap" />
-      <p class="ports__hint">Close a window and see who gets the port. With a server there is nothing to share out: each app sends to its own project.</p>
+      <p class="ports__hint">Close a window and see who gets the port. For a port of its own, set Port and URL in the settings of that project, and send its dumps there. With a server there is no port to share: all apps send to one server.</p>
     </div>
     <div class="ports__bench">
       <div v-for="(ide, i) in windows" :key="ide.name" class="window" :class="{ 'window--closed': !ide.isOpen }">
