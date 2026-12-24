@@ -187,11 +187,11 @@ button.terminal__read[aria-pressed="true"] {
 }
 
 .terminal__claim:hover {
-  background: rgba(96, 165, 250, 0.28);
+  background-color: rgba(96, 165, 250, 0.28);
 }
 
 .terminal__claim[aria-pressed="true"] {
-  background: var(--mcp-mark);
+  background-color: var(--mcp-mark);
   box-shadow: none;
   font-weight: 500;
   color: var(--mcp-on-mark);
@@ -222,7 +222,6 @@ button.terminal__read[aria-pressed="true"] {
   }
 
   .terminal__claim[aria-pressed="true"] {
-    background-clip: content-box;
     text-decoration: none;
   }
 }

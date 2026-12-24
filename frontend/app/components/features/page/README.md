@@ -23,7 +23,7 @@ Title, description, social cards, font preload, schema.org article and breadcrum
 ## FeatureIntro
 
 The words of the hero: icon and name, `h1`, text and two buttons, the same on every page: «Get started» (to `#setup`), then «Watch the guide» (to `#video`) when the page has its video, else «See it in the app» (to `#screen`).
-So every page has `id="screen"` on the block with its real screens. Buttons of the demo in the hero have a border and no blue fill: the only filled one is «Get started».
+So every page has `id="screen"` on the block with its real screens. Buttons of the demo in the hero have a border and no blue fill: the only filled one is «Get started». The exception is a button drawn as in the app, Continue on the Xdebug page.
 
 | Prop | Type | |
 |---|---|---|
@@ -176,6 +176,7 @@ The menu loads that file on every page. An icon only your page has stays in your
 - Tips stand in the block they belong to. A section «Good to know» of its own only where the tips belong to no block: the JetBrains plugin and For a team have one.
 - In the phone menu the current group opens in its own place, it does not move to the top.
 - On a phone (under 768 px) everything to tap is 44 px high; no text under 12 px.
+  Less only where the same thing has a 44 px control beside it (a bar of the request timeline and its list, the runs of a cron job and its name) or in a line of text (the claims on MCP).
 
 - Global CSS of a page: `<style src="~/components/features/<slug>/x.css">`, never `import './x.css'` in the script: that one is missing from the server HTML.
 - Nothing random, no time and no window size during rendering: the server and the browser must draw the same.
