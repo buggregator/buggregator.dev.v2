@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES, type FeatureId } from '../app/data/features.ts'
 import { FEATURE_ICONS, SITE_ICONS } from '../app/data/feature-icons.ts'
+import { featureVideosFor } from '../app/data/feature-videos.ts'
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const pages = Object.values(FEATURE_PAGES)
@@ -102,5 +103,32 @@ test('no v-show in a v-for over a constant: Vue never updates it', () => {
     for (const [tag] of readFileSync(new URL(file, dir), 'utf8').matchAll(/<\w+\s[^>]*v-for="[^"]*? in [A-Z][A-Z_]*"[^>]*>/g)) {
       assert.doesNotMatch(tag, /v-show/, file)
     }
+  }
+})
+
+// One look on all pages (#12308): the rules a new page would break first.
+const partsOf = (dir: string) => readdirSync(new URL(`../${dir}`, import.meta.url), { recursive: true, encoding: 'utf8' })
+  .filter(f => f.endsWith('.vue')).map(f => `${dir}/${f}`)
+
+test('the ground of a section comes from its place, no page sets it', () => {
+  const withTone = [...partsOf('app/pages/features'), ...partsOf('app/components/features')]
+    .filter(f => /<FeatureSection\b[^>]*\btone=/.test(read(f)))
+  assert.deepEqual(withTone, [])
+})
+
+test('every hero starts at the same height', () => {
+  const heroes = partsOf('app/components/features').filter(f => /\/[\w-]+\/\w+Hero\.vue$/.test(f) && read(f).includes('<FeatureIntro'))
+  assert.ok(heroes.length >= 26)
+  assert.deepEqual(heroes.filter(f => !read(f).includes('padding: var(--feature-hero-top) 0')), [])
+  assert.deepEqual(heroes.filter(f => /hero \{[^}]*padding(-top)?: \d/.test(read(f))), [])
+})
+
+test('the second button of a hero has a place to go: the video or the screens', () => {
+  const shown = pages.filter(p => read(`app/pages${p.to}.vue`).includes('FeatureSetupSteps'))
+  for (const { to } of shown) {
+    const page = read(`app/pages${to}.vue`)
+    // The page and the parts it is made of.
+    const parts = [...page.matchAll(/from '~\/(components\/features\/[^']+\.vue)'/g)].map(m => read(`app/${m[1]}`))
+    assert.ok(featureVideosFor(to).length || [page, ...parts].some(t => t.includes('id="screen"')), to)
   }
 })

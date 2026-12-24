@@ -22,7 +22,8 @@ Title, description, social cards, font preload, schema.org article and breadcrum
 
 ## FeatureIntro
 
-The words of the hero: icon and name, `h1`, text, «Get started» (to `#setup`), and «Watch the guide» once the page has a video.
+The words of the hero: icon and name, `h1`, text and two buttons, the same on every page: «Get started» (to `#setup`), then «Watch the guide» (to `#video`) when the page has its video, else «See it in the app» (to `#screen`).
+So every page has `id="screen"` on the block with its real screens. Buttons of the demo in the hero have a border and no blue fill: the only filled one is «Get started».
 
 | Prop | Type | |
 |---|---|---|
@@ -30,14 +31,13 @@ The words of the hero: icon and name, `h1`, text, «Get started» (to `#setup`),
 | `title` | `string` | required; the only `h1` of the page |
 | `text` | `string` | the paragraph; the slot `text` takes one with `<code>` in it |
 | `layout` | `'stack' \| 'row'` | `row`: buttons on the right of the text |
-| `appHref` | `string` | «See it in the app» to this anchor while the page has no video |
-| `appLabel` | `string` | other words on that button |
 
 ```vue
 <FeatureIntro feature="sms" title="See the SMS as your customer will" text="…" layout="row" />
 ```
 
-It draws no background and no width: the page's own hero component does.
+It draws no background and no width: the page's own hero component does. The space above is the same everywhere: `padding: var(--feature-hero-top) 0 …`, one value for a phone and one for a desktop in `landing.css`.
+`--intro-title-gap` on the hero: the space between title and text (14px by default).
 
 ## FeatureSection
 
@@ -46,14 +46,15 @@ It draws no background and no width: the page's own hero component does.
 | `title` | `string` | required, `h2` |
 | `eyebrow` | `string` | a short line above the heading |
 | `lead` | `string` | text under the title; the slot `lead` takes one with `<code>` in it |
-| `tone` | `'deep' \| 'mid'` | ground; alternate them, `deep` by default |
+| `tone` | `'deep' \| 'mid'` | not on a feature page: there the ground alternates by itself, by the place among the children of the page. Home has an order of its own and sets it |
 | `width` | `number` | max width in px, 1280 by default |
 | `split` | `boolean` | heading on the left, content on the right; the slot `aside` stands under the heading, `below` takes the whole width under both; other widths: `--split-columns` |
 
-A longer title: set `--title-width` on it (22em by default).
+A longer title: set `--title-width` on it (22em by default). `--section-ground`: the colour of the ground, for a part that needs a rim of it.
+The alternation needs the page flat: one root, the hero first, then the sections as its direct children.
 
 ```vue
-<FeatureSection title="The chart fits the metric" lead="…" tone="mid"><MetricKinds /></FeatureSection>
+<FeatureSection title="The chart fits the metric" lead="…"><MetricKinds /></FeatureSection>
 ```
 
 ## AppShot
@@ -122,7 +123,8 @@ On or off, `v-model` of a `boolean`; the slot says what is switched.
 
 ## FeatureSetupSteps
 
-The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your steps, three at most.
+The `#setup` section: step 1 starts Buggregator (Binary first, then Docker), then your steps, three at most in all.
+Four steps only when something is installed before the start (`before`), as the plugin on the JetBrains page.
 
 | Prop | Type | |
 |---|---|---|
@@ -169,6 +171,10 @@ The menu loads that file on every page. An icon only your page has stays in your
 ↑ and ↓ in a list of buttons (`page/row-keys.ts`): `const row = focusSibling(event, '.my-list__row')` on the list's `keydown`.
 
 ## Rules that are easy to miss
+
+- Tips stand in the block they belong to. A section «Good to know» of its own only where the tips belong to no block: the JetBrains plugin and For a team have one.
+- In the phone menu the current group opens in its own place, it does not move to the top.
+- On a phone (under 768 px) everything to tap is 44 px high; no text under 12 px.
 
 - Global CSS of a page: `<style src="~/components/features/<slug>/x.css">`, never `import './x.css'` in the script: that one is missing from the server HTML.
 - Nothing random, no time and no window size during rendering: the server and the browser must draw the same.
