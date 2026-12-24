@@ -298,7 +298,7 @@
     },
     "features": {
       "title": "¿Qué necesitas averiguar?",
-      "lead": "22 herramientas en un servidor. Empieza por la pregunta.",
+      "lead": "{count} herramientas en un servidor. Empieza por la pregunta.",
       "groups": {
         "broke": "¿Qué se rompió?",
         "slow": "¿Por qué va lento?",
