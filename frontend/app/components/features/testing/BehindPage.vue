@@ -23,10 +23,10 @@ defineProps<{ events: BehindEvent[], gaveUp: boolean }>()
 <style scoped>
 .behind {
   /* The app's own dark surfaces. */
-  --app-line: #374151;
-  --app-card: #1f2937;
-  --app-text: #f3f4f6;
-  --app-muted: #aab2bf;
+  --app-line: var(--line);
+  --app-card: var(--surface-2);
+  --app-text: var(--text);
+  --app-muted: var(--text-3);
 }
 
 .behind h2 {
@@ -82,15 +82,15 @@ defineProps<{ events: BehindEvent[], gaveUp: boolean }>()
 }
 
 .behind__event--error {
-  border-color: #9f1239;
-  background: #3b1d2a;
-  color: #fff;
+  border-color: var(--err-line);
+  background: var(--err-bg);
+  color: var(--text);
 }
 
 .behind__event--error small,
 .behind__event--error .feature-icon,
 .behind__event--error .behind__time {
-  color: #fecdd3;
+  color: var(--err);
 }
 
 .behind__empty {

@@ -16,12 +16,12 @@ const size = props.isNarrow
 
 const x = (ms: number) => size.left + ms / END_MS * (size.width - size.left - 6)
 const lanes = [
-  { name: 'checkout', y: size.checkout, from: 12, to: gaveUpAt, fill: '#3b4a63', end: '#fb7185', text: 'gave up at 5.05 s' },
-  { name: 'payments', y: size.payments, from: 58, to: capturedAt, fill: '#2f6b4b', end: '#4ade80', text: 'captured at 6.26 s' },
+  { name: 'checkout', y: size.checkout, from: 12, to: gaveUpAt, fill: 'var(--blue-900)', end: 'var(--err)', text: 'gave up at 5.05 s' },
+  { name: 'payments', y: size.payments, from: 58, to: capturedAt, fill: 'var(--ok-line)', end: 'var(--ok)', text: 'captured at 6.26 s' },
 ]
 const marks = LOG.slice(0, size.marks).map(line => ({
   d: `M${x(line.ms)} ${(line.service === 'checkout' ? size.checkout : size.payments) - 6}l6 6l-6 6l-6-6z`,
-  fill: line.level === 'warn' ? '#fbbf24' : '#cbd5e1',
+  fill: line.level === 'warn' ? 'var(--warn)' : 'var(--text-2)',
 }))
 const ticks = Array.from({ length: Math.floor(6 / size.tick) + 1 }, (_, i) => i * size.tick)
 const isGap = computed(() => props.evidence === 'gap')
@@ -34,22 +34,22 @@ const isGap = computed(() => props.evidence === 'gap')
     <template v-if="hasEvents">
       <rect
         :x="x(gaveUpAt)" :y="size.checkout - 24" :width="x(capturedAt) - x(gaveUpAt)" :height="size.payments - size.checkout + 48"
-        rx="5" stroke="#fbbf24" :fill="isGap ? '#fbbf24' : 'rgba(251,191,36,.2)'"
+        rx="5" stroke="var(--accent)" :style="{ fill: isGap ? 'var(--accent)' : 'var(--accent-soft)' }"
       />
       <rect v-for="lane in lanes" :key="lane.name" :x="x(lane.from)" :y="lane.y - 11" :width="x(lane.to) - x(lane.from)" height="22" rx="4" :fill="lane.fill" />
       <text v-for="lane in lanes" :key="lane.name" class="lanes__end" :x="x(gaveUpAt) - 9" :y="lane.y + 5" text-anchor="end">{{ lane.text }}</text>
       <text
         class="lanes__name" :x="x((gaveUpAt + capturedAt) / 2)" :y="(size.checkout + size.payments) / 2 + 5"
-        text-anchor="middle" :style="{ fill: isGap ? '#1a1300' : '#fcd34d' }"
+        text-anchor="middle" :style="{ fill: isGap ? 'var(--on-accent)' : 'var(--accent-text)' }"
       >{{ (GAP_MS / 1000).toFixed(1) }} s</text>
       <path v-for="lane in lanes" :key="lane.name" :d="`M${x(lane.to) - 1} ${lane.y - 11}v22`" :stroke="lane.end" stroke-width="4" />
-      <path v-for="(mark, i) in marks" :key="i" :d="mark.d" :fill="mark.fill" stroke="#1a1d24" stroke-width="2" />
-      <path v-if="evidence === 'mail'" :d="`M${x(LOG[EVIDENCE.mail.marks[0]!]!.ms)} ${size.checkout - 24}v-6`" stroke="#fbbf24" stroke-width="2" />
+      <path v-for="(mark, i) in marks" :key="i" :d="mark.d" :fill="mark.fill" stroke="var(--surface)" stroke-width="2" />
+      <path v-if="evidence === 'mail'" :d="`M${x(LOG[EVIDENCE.mail.marks[0]!]!.ms)} ${size.checkout - 24}v-6`" stroke="var(--accent)" stroke-width="2" />
     </template>
     <template v-else>
       <rect
         v-for="lane in lanes" :key="lane.name" :x="size.left" :y="lane.y - 11" :width="size.width - size.left - 6"
-        height="22" rx="4" fill="none" stroke="#4b5563" stroke-dasharray="4 4"
+        height="22" rx="4" fill="none" stroke="var(--line-strong)" stroke-dasharray="4 4"
       />
     </template>
 
@@ -76,11 +76,11 @@ const isGap = computed(() => props.evidence === 'gap')
 
 .lanes .lanes__name {
   font-weight: 600;
-  fill: #fff;
+  fill: var(--text);
 }
 
 .lanes .lanes__end {
-  fill: #fff;
+  fill: var(--text);
 }
 
 .lanes .lanes__axis {

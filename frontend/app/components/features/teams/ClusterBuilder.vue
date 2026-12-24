@@ -60,7 +60,7 @@ const tabs = computed<CodeTab[]>(() => [
   padding: 18px;
   border: 1px dashed theme('colors.landing-border-hover');
   border-radius: 16px;
-  background: #0c1018;
+  background: var(--surface);
 }
 
 .cluster__name {
@@ -122,22 +122,22 @@ const tabs = computed<CodeTab[]>(() => [
 
 .cluster__map li.is-pod {
   grid-column: 1 / -1;
-  border-color: #2b4a80;
-  background: #142036;
+  border-color: var(--info-line);
+  background: var(--info-bg);
 }
 
 .cluster__map li.is-pod p,
 .cluster__map li.is-pod b > span:last-child {
-  color: #a8b3c7;
+  color: var(--text-2);
 }
 
 .cluster__map li.is-added {
-  border-color: #2f8f57;
+  border-color: var(--ok-line);
 }
 
 .cluster__error {
   border-color: theme('colors.err.DEFAULT');
-  background: #1f1118;
+  background: var(--err-bg);
 }
 
 .cluster__error b .feature-icon {
@@ -152,7 +152,7 @@ const tabs = computed<CodeTab[]>(() => [
   font-variant-ligatures: none;
   line-height: 1.7;
   overflow-wrap: anywhere;
-  color: #fecdd3;
+  color: var(--err);
 }
 
 .cluster__code {

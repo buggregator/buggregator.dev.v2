@@ -83,7 +83,7 @@ const emptyLog = computed(() => (props.isForChat ? state.value.emptyLog : undefi
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
-  color: #fff;
+  color: var(--text);
 }
 
 .report__tries {

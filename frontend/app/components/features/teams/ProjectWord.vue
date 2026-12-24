@@ -68,7 +68,7 @@ function onInput(event: Event) {
   align-items: center;
   margin-top: 8px;
   padding: 0 14px;
-  border: 1px solid #6b7280;
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: theme('colors.landing-deepest');
   color: theme('colors.on-dark.secondary');
@@ -89,7 +89,7 @@ function onInput(event: Event) {
   font-family: "JetBrains Mono", monospace;
   font-size: 17px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .word__examples {
@@ -124,8 +124,9 @@ function onInput(event: Event) {
 }
 
 .word__examples button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
 }
 
 .word__examples button:focus-visible {
@@ -146,7 +147,7 @@ function onInput(event: Event) {
 .word__note b {
   font-weight: 600;
   overflow-wrap: anywhere;
-  color: #fff;
+  color: var(--text);
 }
 
 .word__note .feature-icon {
@@ -197,14 +198,13 @@ function onInput(event: Event) {
   margin: 0 -1px;
   padding: 2px 5px;
   border-radius: 4px;
-  background: #1d3b73;
-  color: #fff;
-  box-shadow: inset 0 0 0 1px #60a5fa;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .word__addresses mark.is-number {
-  background: #451a03;
-  color: #fde68a;
+  background: var(--warn-bg);
+  color: var(--warn);
   box-shadow: inset 0 0 0 1px theme('colors.warn.DEFAULT');
 }
 

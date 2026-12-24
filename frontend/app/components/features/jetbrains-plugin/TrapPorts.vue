@@ -89,9 +89,9 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
 
 .window {
   overflow: hidden;
-  border: 1px solid #3a3d45;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #1e2025;
+  background: var(--surface);
 }
 
 .window--closed {
@@ -106,7 +106,7 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
   align-items: center;
   min-height: 44px;
   padding: 0 6px 0 14px;
-  background: #292c33;
+  background: var(--surface-2);
   font-size: 13px;
   font-weight: 600;
 }
@@ -120,12 +120,12 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
   height: 36px;
   margin-left: auto;
   border-radius: 7px;
-  color: #a6abb5;
+  color: var(--text-3);
 }
 
 .window__head button:hover {
-  background: #3a3d45;
-  color: #fff;
+  background: var(--line);
+  color: var(--text);
 }
 
 .window__head button:focus-visible {
@@ -149,13 +149,13 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
 .window__code i {
   height: 7px;
   border-radius: 4px;
-  background: #363a43;
+  background: var(--line);
 }
 
 .window__panel {
   padding: 12px;
-  border-left: 1px solid #16171b;
-  background: #111827;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
   font-size: 12.5px;
   line-height: 1.5;
 }
@@ -173,7 +173,7 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
   padding: 6px 8px;
   overflow-wrap: anywhere;
   border-radius: 5px;
-  background: #1f2937;
+  background: var(--surface-2);
 }
 
 .window__closed {

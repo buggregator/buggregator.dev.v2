@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import McpLanes from '~/components/features/mcp/McpLanes.vue'
 import { CODE, CODE_FILE, CODE_FIRST_LINE, EVIDENCE, evidenceText, LOG, type EvidenceId } from '~/data/mcp-demo'
 import { seconds } from '~/shared/lib/mcp/correlation'
@@ -22,7 +23,7 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
     <div v-if="isCode" class="proof__code">
       <p>{{ CODE_FILE }}</p>
       <div v-for="(line, i) in CODE" :key="i" class="proof__line" :class="{ 'proof__line--marked': isMarked(CODE_FIRST_LINE + i) }">
-        <span>{{ CODE_FIRST_LINE + i }}</span><code>{{ line || ' ' }}</code>
+        <span>{{ CODE_FIRST_LINE + i }}</span><code><CodeText v-if="line" :code="line" lang="php" /><template v-else>{{ ' ' }}</template></code>
       </div>
     </div>
     <ul v-else class="proof__log">
@@ -58,7 +59,7 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
   border: 1px solid var(--mcp-line);
   border-radius: 9px;
   list-style: none;
-  background: #111827;
+  background: var(--surface);
 }
 
 .proof__log li {
@@ -69,7 +70,7 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
   border-top: 1px solid var(--mcp-line);
   font-size: 14px;
   line-height: 1.45;
-  color: #f3f4f6;
+  color: var(--text);
 }
 
 .proof__log li:first-child {
@@ -85,7 +86,7 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
 }
 
 .proof__entry--error span:last-child {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .proof__log .proof__entry--marked,
@@ -103,7 +104,7 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
 .proof__log .proof__entry--marked time,
 .proof__log .proof__entry--marked time + span {
   font-weight: 400;
-  color: #3b2c00;
+  color: inherit;
 }
 
 .proof__code {
@@ -145,12 +146,12 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
   color: theme('colors.code.comment');
 }
 
-.proof__line--marked {
-  color: var(--mcp-on-mark);
+.proof__line--marked code :deep(span) {
+  color: inherit;
 }
 
 .proof__line--marked span {
-  color: #3b2c00;
+  color: inherit;
 }
 
 @media (max-width: 599px) {

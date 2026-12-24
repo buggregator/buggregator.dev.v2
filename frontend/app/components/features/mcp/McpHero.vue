@@ -48,11 +48,11 @@ async function show(id: EvidenceId) {
 
 <style scoped>
 .mcp-hero {
-  /* The app's own dark surfaces, and the mark of a proof: the same on /features/llm-calls. */
-  --mcp-line: #374151;
-  --mcp-muted: #aab2bf;
-  --mcp-mark: theme('colors.warn.DEFAULT');
-  --mcp-on-mark: #1a1300;
+  /* The app's own dark surfaces, and the mark of a proof: the one orange thing of the picture. */
+  --mcp-line: var(--line);
+  --mcp-muted: var(--text-3);
+  --mcp-mark: var(--accent);
+  --mcp-on-mark: var(--on-accent);
 
   padding: var(--feature-hero-top) 0 72px;
 }

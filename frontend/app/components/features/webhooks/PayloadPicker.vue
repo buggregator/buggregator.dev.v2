@@ -17,6 +17,8 @@ const picked = computed(() => rows.value.find(row => row.path === path.value))
 const message = computed(() => chatLine(body.value.project, picked.value?.path === undefined ? '' : picked.value.value))
 const n8nPath = computed(() => `{{ $json.body.${path.value} }}`)
 
+const isString = (value: string) => value.startsWith('"')
+
 watch(type, (next) => {
   path.value = eventOf(next).startPath
   if (list.value) list.value.scrollTop = 0
@@ -35,7 +37,7 @@ const NOTE = 'Without an exception the text is in `payload.message`, in `payload
       <ol ref="list" class="picker__json" aria-label="JSON body">
         <li v-for="(row, i) in rows" :key="`${type}-${i}`" :style="{ '--depth': row.depth }">
           <template v-if="row.path === undefined"><template v-if="row.key !== undefined">"{{ row.key }}": </template>{{ row.text }}{{ row.comma }}</template>
-          <button v-else type="button" :aria-pressed="row.path === path" @click="path = row.path"><template v-if="row.key !== undefined"><b>"{{ row.key }}"</b>: </template>{{ row.text }}</button>
+          <button v-else type="button" :aria-pressed="row.path === path" @click="path = row.path"><template v-if="row.key !== undefined"><b>"{{ row.key }}"</b>: </template><span :class="{ 'picker__plain': !isString(row.text) }">{{ row.text }}</span></button>
         </li>
       </ol>
     </div>
@@ -115,11 +117,15 @@ const NOTE = 'Without an exception the text is in `payload.message`, in `payload
 
 .picker__json b {
   font-weight: 400;
+  color: theme('colors.code.keyword');
+}
+
+.picker__plain {
   color: theme('colors.code.number');
 }
 
 .picker__json button:hover {
-  background: #1c2430;
+  background: var(--surface-2);
 }
 
 .picker__json button:focus-visible {
@@ -128,13 +134,8 @@ const NOTE = 'Without an exception the text is in `payload.message`, in `payload
 }
 
 .picker__json button[aria-pressed="true"] {
-  background: #1d3b73;
-  box-shadow: inset 0 0 0 1px theme('colors.accent.DEFAULT');
-  color: #fff;
-}
-
-.picker__json [aria-pressed="true"] b {
-  color: #e4d0ff;
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .picker__result {
@@ -173,7 +174,7 @@ const NOTE = 'Without an exception the text is in `payload.message`, in `payload
   height: 28px;
   border-radius: 7px;
   background: theme('colors.accent.strong-press');
-  color: #fff;
+  color: var(--text);
 }
 
 .picker__note {

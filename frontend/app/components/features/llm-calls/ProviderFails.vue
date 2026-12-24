@@ -88,14 +88,14 @@ const current = computed(() => FAILURES.find(f => f.id === selected.value)!)
 
 .provider-fails__choice:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .provider-fails__choice[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .provider-fails__choice[aria-pressed="true"] small {

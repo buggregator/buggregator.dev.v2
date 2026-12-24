@@ -34,7 +34,7 @@ defineProps<{ title: string, parts: Array<{ tool?: string, value: unknown }> }>(
 
 .exchange b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .exchange__comment { color: theme('colors.code.comment'); }

@@ -46,7 +46,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: #1e2025;
+  background: var(--surface);
 }
 
 .editor__file {
@@ -55,8 +55,8 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   display: flex;
   flex: none;
   height: 38px;
-  border-bottom: 1px solid #16171b;
-  background: #24262c;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
   font-size: 13px;
 }
 
@@ -65,9 +65,9 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   gap: 7px;
   align-items: center;
   padding: 0 14px;
-  background: #1e2025;
+  background: var(--surface);
   box-shadow: inset 0 -2px theme('colors.accent.DEFAULT');
-  color: #fff;
+  color: var(--text);
 }
 
 .editor__code {
@@ -100,34 +100,34 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 }
 
 .editor__line--timeout {
-  background: #262d3d;
+  background: var(--info-bg);
 }
 
 .editor__line--failed {
-  background: #3b1820;
+  background: var(--err-bg);
 }
 
 .editor__line--paid {
-  background: #12301f;
+  background: var(--ok-bg);
 }
 
 .editor__no {
   padding-right: 16px;
   text-align: right;
   user-select: none;
-  color: #9aa1ad;
+  color: var(--text-3);
 }
 
 .editor__keyword {
-  color: #ff9d6e;
+  color: var(--code-key);
 }
 
 .editor__string {
-  color: #9fd69a;
+  color: var(--code-str);
 }
 
 .editor__name {
-  color: #7cb7ff;
+  color: var(--code-num);
 }
 
 .editor__stepper {
@@ -138,7 +138,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   vertical-align: middle;
   border: 1px solid theme('colors.accent.DEFAULT');
   border-radius: 7px;
-  background: #16233c;
+  background: var(--info-bg);
 }
 
 .editor__stepper button {
@@ -147,12 +147,12 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
-  color: #bfdbfe;
+  color: var(--info);
 }
 
 .editor__stepper button:hover {
   background: theme('colors.accent.strong-hover');
-  color: #fff;
+  color: var(--text);
 }
 
 .editor__stepper button:focus-visible {
@@ -164,18 +164,18 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 .editor__stepper button[aria-disabled="true"] {
   background: none;
   cursor: default;
-  color: #5b6472;
+  color: var(--line-strong);
 }
 
 .editor__stepper b {
   min-width: 34px;
   padding: 0 5px;
-  border: solid #2b416b;
+  border: solid var(--info-line);
   border-width: 0 1px;
   font-weight: 500;
   line-height: 25px;
   text-align: center;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 1199px) {

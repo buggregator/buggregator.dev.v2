@@ -41,7 +41,7 @@ const dots = computed(() => {
 
 .wires path {
   fill: none;
-  stroke: #2a303b;
+  stroke: var(--line);
   stroke-width: 2;
   stroke-dasharray: 2 7;
 }
@@ -57,7 +57,7 @@ const dots = computed(() => {
 }
 
 .wires circle {
-  fill: #fff;
+  fill: var(--text);
   stroke: theme('colors.accent.DEFAULT');
   stroke-width: 4;
 }

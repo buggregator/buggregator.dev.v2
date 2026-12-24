@@ -95,8 +95,8 @@ const number = (n: number) => n.toLocaleString('en-US')
 }
 
 .hook-queue__floods button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
 }
 
 .hook-queue__floods span {
@@ -106,7 +106,7 @@ const number = (n: number) => n.toLocaleString('en-US')
 }
 
 .hook-queue__floods [aria-pressed="true"] span {
-  color: #bfdbfe;
+  color: var(--info);
 }
 
 .hook-queue__note {
@@ -162,7 +162,7 @@ const number = (n: number) => n.toLocaleString('en-US')
   height: 12px;
   overflow: hidden;
   border-radius: 6px;
-  background: #252a34;
+  background: var(--surface-2);
 }
 
 .hook-queue__bar div {
@@ -196,7 +196,7 @@ const number = (n: number) => n.toLocaleString('en-US')
 }
 
 .hook-queue__lost dd {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .hook-queue__key {
@@ -205,10 +205,10 @@ const number = (n: number) => n.toLocaleString('en-US')
   height: 10px;
   margin-right: 7px;
   border-radius: 2px;
-  background: #60a5fa;
+  background: var(--link);
 }
 
 .hook-queue__key--work {
-  background: theme('colors.warn.DEFAULT');
+  background: var(--accent);
 }
 </style>

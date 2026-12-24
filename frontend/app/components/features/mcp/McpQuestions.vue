@@ -52,13 +52,13 @@ const question = computed(() => PLAIN_QUESTIONS[current.value]!)
 
 .questions__question:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .questions__question[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
-  color: #fff;
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
+  color: var(--text);
 }
 
 .questions__question:focus-visible {

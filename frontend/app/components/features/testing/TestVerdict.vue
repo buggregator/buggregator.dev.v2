@@ -45,7 +45,7 @@ const state = computed(() => (props.isRunning ? 'running' : props.verdict.state)
 
 .verdict b {
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .verdict__mark {
@@ -57,12 +57,12 @@ const state = computed(() => (props.isRunning ? 'running' : props.verdict.state)
   border-radius: 7px;
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
-.verdict__mark--passed { background: #166534; }
-.verdict__mark--failed { background: #9f1239; }
-.verdict__mark--running { background: #1e3a8a; }
+.verdict__mark--passed { background: var(--ok-line); }
+.verdict__mark--failed { background: var(--err-line); }
+.verdict__mark--running { background: var(--info-line); }
 
 .verdict__clock {
   font-variant-numeric: tabular-nums;

@@ -90,7 +90,7 @@ async function moveRow(id: number) {
   font-size: 14.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--text);
 }
 
 .live-feed__button:hover {
@@ -100,8 +100,8 @@ async function moveRow(id: number) {
 .live-feed__button--paused,
 .live-feed__button--paused:hover {
   border-color: theme('colors.warn.DEFAULT');
-  background: #3a2f1a;
-  color: #fcd34d;
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 
 .live-feed__message {
@@ -111,8 +111,8 @@ async function moveRow(id: number) {
 }
 
 .live-feed__top {
-  border-bottom: 1px solid #2b4a86;
-  background: #1b2b4b;
+  border-bottom: 1px solid var(--info-line);
+  background: var(--info-bg);
 }
 
 .live-feed__top h3 {
@@ -120,7 +120,7 @@ async function moveRow(id: number) {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.6;
-  color: #bfdbfe;
+  color: var(--info);
 }
 
 .live-feed__list {

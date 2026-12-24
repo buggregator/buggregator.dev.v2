@@ -30,7 +30,7 @@ defineEmits<{ keep: [id: number], favorite: [id: number] }>()
 
 .row-actions button:hover {
   background: var(--a-line);
-  color: #fff;
+  color: var(--text);
 }
 
 .row-actions button:focus-visible {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { TIMES_ICON } from '~/components/features/testing/testing-icons'
 import type { RunStep, StepState } from '~/shared/lib/testing/run'
@@ -22,7 +23,7 @@ const WORDS: Record<StepState, string> = {
       <FeatureIcon v-if="step.state === 'passed'" name="check" class="steps__passed" />
       <FeatureIcon v-else-if="step.state === 'failed'" :svg="TIMES_ICON" />
       <span v-else class="steps__dot" aria-hidden="true" />
-      <code>{{ step.code }}<span class="sr-only">, {{ WORDS[step.state] }}</span></code>
+      <code><CodeText :code="step.code" lang="js" /><span class="sr-only">, {{ WORDS[step.state] }}</span></code>
       <span class="steps__time">{{ step.time }}</span>
       <button v-if="canEdit && i === steps.length - 1" type="button" class="steps__edit" @click="$emit('toggle')">
         {{ hasCheck ? 'Delete this line' : 'Put the line back' }}
@@ -78,7 +79,7 @@ const WORDS: Record<StepState, string> = {
   width: 12px;
   height: 12px;
   margin: 3px;
-  border: 2px solid #6b7484;
+  border: 2px solid var(--text-3);
   border-radius: 50%;
 }
 
@@ -87,7 +88,7 @@ const WORDS: Record<StepState, string> = {
 }
 
 .steps__line--now {
-  background: rgba(96, 165, 250, 0.14);
+  background: var(--info-bg);
 }
 
 .steps__line--now .steps__dot {
@@ -97,12 +98,16 @@ const WORDS: Record<StepState, string> = {
 }
 
 .steps__line--failed {
-  background: #3b1d2a;
-  color: #fff;
+  background: var(--err-bg);
+  color: var(--text);
 }
 
 .steps__line--failed .steps__time {
-  color: #fecdd3;
+  color: var(--err);
+}
+
+.steps__line:is(.steps__line--deleted, .steps__line--waiting) code :deep(span) {
+  color: inherit;
 }
 
 .steps__line--deleted code {
@@ -121,7 +126,7 @@ const WORDS: Record<StepState, string> = {
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .steps__edit:hover {

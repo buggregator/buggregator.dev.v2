@@ -113,7 +113,7 @@ const summary = computed(() => {
   height: 42px;
   background: none;
   font-size: 15px;
-  color: #fff;
+  color: var(--text);
   outline: 0;
 }
 
@@ -197,14 +197,14 @@ const summary = computed(() => {
 }
 
 .tool--found {
-  border-color: theme('colors.warn.DEFAULT');
-  background: theme('colors.warn.DEFAULT');
+  border-color: var(--accent);
+  background: var(--accent);
   font-weight: 500;
-  color: #1a1300;
+  color: var(--on-accent);
 }
 
 .tool--found :deep(.feature-icon) {
-  color: #1a1300;
+  color: var(--on-accent);
 }
 
 .tools__legend {

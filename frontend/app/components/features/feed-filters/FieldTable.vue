@@ -100,13 +100,14 @@ const without = computed(() => rows.value.filter(r => r.fate !== 'compared').len
 
 .field-table thead button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .field-table thead button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
-  color: #fff;
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
+  color: var(--text);
 }
 
 .field-table thead button:focus-visible {
@@ -150,7 +151,7 @@ const without = computed(() => rows.value.filter(r => r.fate !== 'compared').len
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: #4b6a94;
+  background: var(--line-strong);
   vertical-align: -1px;
 }
 
@@ -167,7 +168,7 @@ const without = computed(() => rows.value.filter(r => r.fate !== 'compared').len
 }
 
 .field-table__gone th {
-  color: #8f959e;
+  color: var(--text-3);
 }
 
 .field-table__gone th > span > span:last-child {

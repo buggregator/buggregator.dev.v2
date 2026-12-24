@@ -140,7 +140,7 @@ const shown = computed(() => inProject(props.feed, project.value))
   from {
     opacity: 0;
     transform: translateY(-22px);
-    background: #1d4ed8;
+    background: var(--action);
   }
 }
 

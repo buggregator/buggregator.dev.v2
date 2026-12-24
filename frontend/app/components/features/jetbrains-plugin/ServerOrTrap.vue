@@ -96,7 +96,7 @@ const ROWS = [
     padding: 18px 0 4px;
     border: 0;
     font-weight: 600;
-    color: #fff;
+    color: var(--text);
   }
 
   .compare tbody td {

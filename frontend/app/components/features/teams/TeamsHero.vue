@@ -91,7 +91,7 @@ watch(index, async () => {
   margin-top: 22px;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: linear-gradient(180deg, #181c25, #10131a);
+  background: var(--surface);
 }
 
 .story__steps {
@@ -100,7 +100,7 @@ watch(index, async () => {
   padding: 12px;
   overflow-x: auto;
   border-bottom: 1px solid theme('colors.landing-border');
-  background: theme('colors.landing-surface');
+  background: theme('colors.landing-elevated');
 }
 
 .story__steps button {
@@ -132,14 +132,15 @@ watch(index, async () => {
 
 .story__steps button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .story__steps button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .story__steps button[aria-pressed="true"] span {
@@ -209,7 +210,7 @@ watch(index, async () => {
 .story__message u {
   overflow-wrap: anywhere;
   text-decoration-thickness: 1px;
-  color: #1d4ed8;
+  color: var(--blue-600);
 }
 
 .story__message.is-new {

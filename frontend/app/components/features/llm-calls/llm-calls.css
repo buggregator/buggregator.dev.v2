@@ -1,17 +1,17 @@
-/* Colours of the app's LLM calls page (design #12110). */
+/* The app's LLM calls page in the roles of the brand book. */
 .llm-page {
-  --a-bg: #111827;
-  --a-card: #1f2937;
-  --a-line: #374151;
-  --a-text: #f3f4f6;
-  --a-muted: #aab2bf;
-  --a-tag-line: #4b5563;
-  --a-input: #3b82f6;
-  --a-output: #8b5cf6;
-  --a-error: #fda4af;
-  --a-error-line: #9f1239;
-  --a-error-bg: #3b1d2a;
-  --a-note: #1b2130;
+  --a-bg: var(--surface);
+  --a-card: var(--surface-2);
+  --a-line: var(--line);
+  --a-text: var(--text);
+  --a-muted: var(--text-3);
+  --a-tag-line: var(--line);
+  --a-input: var(--action);
+  --a-output: var(--event-profiler);
+  --a-error: var(--err);
+  --a-error-line: var(--err-line);
+  --a-error-bg: var(--err-bg);
+  --a-note: var(--surface-2);
 }
 
 .llm-page code {

@@ -44,9 +44,9 @@ const isBehind = (number: number) => props.explanation.calls.includes(number)
 <style scoped>
 .app-chat {
   overflow: hidden;
-  border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
   background: var(--a-bg);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-window);
 }
 
 .app-chat__totals {
@@ -87,7 +87,7 @@ const isBehind = (number: number) => props.explanation.calls.includes(number)
 
 .app-chat__why > :first-child {
   margin-top: 1px;
-  color: theme('colors.warn.DEFAULT');
+  color: var(--accent-text);
 }
 
 .app-chat__calls {

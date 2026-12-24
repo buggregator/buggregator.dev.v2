@@ -140,7 +140,7 @@ const hasArrived = computed(() => !flight.value)
   gap: 14px 72px;
   align-items: center;
   padding: 16px 22px;
-  background: radial-gradient(#252b36 1.1px, transparent 1.2px) 10px 10px / 20px 20px;
+  background: radial-gradient(var(--surface-2) 1.1px, transparent 1.2px) 10px 10px / 20px 20px;
 }
 
 .hooks-hero__event {

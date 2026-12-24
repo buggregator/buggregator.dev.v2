@@ -39,7 +39,7 @@ const IDE_SHOT = null as (ShotImage & { alt: string, text: string }) | null
 
 .ide-shot img {
   overflow: hidden;
-  border: 1px solid #3a3d45;
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 
@@ -63,9 +63,9 @@ const IDE_SHOT = null as (ShotImage & { alt: string, text: string }) | null
 
 .screens__panel {
   overflow: hidden;
-  border: 1px solid #3a3d45;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .screens__head {
@@ -74,7 +74,7 @@ const IDE_SHOT = null as (ShotImage & { alt: string, text: string }) | null
   align-items: center;
   height: 38px;
   padding: 0 12px;
-  background: #24262c;
+  background: var(--surface-2);
   font-size: 13px;
   font-weight: 600;
 }

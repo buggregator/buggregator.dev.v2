@@ -89,8 +89,9 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
 }
 
 .examples button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
 }
 
 .examples button:focus-visible,
@@ -108,24 +109,24 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
 
 .dialog {
   overflow: hidden;
-  border: 1px solid #3a3d45;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #24262c;
-  color: #d5d8de;
+  background: var(--surface-2);
+  color: var(--text-2);
 }
 
 .dialog__path {
   padding: 13px 20px;
-  border-bottom: 1px solid #16171b;
-  background: #292c33;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
   font-size: 13px;
   line-height: 1.6;
-  color: #a6abb5;
+  color: var(--text-3);
 }
 
 .dialog__path b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .dialog__body {
@@ -149,7 +150,7 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
   content: "";
   flex: 1;
   height: 1px;
-  background: #3a3d45;
+  background: var(--line);
 }
 
 .dialog__check {
@@ -170,7 +171,7 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
   place-items: center;
   width: 20px;
   height: 20px;
-  border: 2px solid #8b929e;
+  border: 2px solid var(--text-3);
   border-radius: 5px;
 }
 
@@ -199,25 +200,25 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
   margin-bottom: 10px;
   font-size: 14px;
   line-height: 1.6;
-  color: #b9bec8;
+  color: var(--text-2);
 }
 
 .dialog__row span {
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
-  color: #9aa1ad;
+  color: var(--text-3);
 }
 
 .dialog__row input {
   width: 100%;
   height: 40px;
   padding: 0 11px;
-  border: 1px solid #4b505b;
+  border: 1px solid var(--line-strong);
   border-radius: 7px;
-  background: #1e2025;
+  background: var(--surface);
   font-family: "JetBrains Mono", monospace;
   font-size: 14px;
-  color: #fff;
+  color: var(--text);
 }
 
 .dialog__row input:focus {
@@ -231,7 +232,7 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
+  background: var(--bg-soft);
 }
 
 .result__head {
@@ -241,8 +242,8 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
   gap: 9px;
   align-items: center;
   padding: 12px 16px;
-  border-bottom: 1px solid #16171b;
-  background: #24262c;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.6;
@@ -257,7 +258,7 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
   font-weight: 400;
   font-variant-ligatures: none;
   text-align: right;
-  color: #a6abb5;
+  color: var(--text-3);
 }
 
 .result__page {
@@ -274,7 +275,7 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
 }
 
 .result__page > .feature-icon {
-  color: #93c5fd;
+  color: var(--link);
 }
 
 .result__page--nothing > .feature-icon {
@@ -282,11 +283,11 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
 }
 
 .result__page--trap > .feature-icon {
-  color: #5eead4;
+  color: var(--ok);
 }
 
 .result__page--trapOff > .feature-icon {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .result__page h3 {
@@ -300,7 +301,7 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
   max-width: 27em;
   font-size: 14.5px;
   line-height: 1.55;
-  color: #a8b3c7;
+  color: var(--text-2);
 }
 
 .result__note {
@@ -311,8 +312,8 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
   gap: 10px;
   min-height: 74px;
   padding: 14px 18px;
-  border-top: 1px solid #374151;
-  background: #1f2937;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
   font-size: 14px;
   line-height: 1.55;
 }

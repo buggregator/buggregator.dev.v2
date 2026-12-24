@@ -48,8 +48,8 @@ const TYPES: Record<PanelEventKind, { label: string, icon: FeatureIconName, type
 <style scoped>
 .event {
   padding: 10px 12px 12px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .event__meta {
@@ -69,8 +69,8 @@ const TYPES: Record<PanelEventKind, { label: string, icon: FeatureIconName, type
 .event__meta > span {
   padding: 0 6px;
   border-radius: 4px;
-  background: #374151;
-  color: #d1d5db;
+  background: var(--line);
+  color: var(--text-2);
 }
 
 .event__meta .event__type {
@@ -80,38 +80,38 @@ const TYPES: Record<PanelEventKind, { label: string, icon: FeatureIconName, type
 }
 
 .event__meta .event__type--sentry {
-  background: #4c1522;
-  color: #fecdd3;
+  background: var(--err-bg);
+  color: var(--err);
 }
 
 .event__meta .event__type--smtp {
-  background: #451a03;
-  color: #fde68a;
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 
 .event__meta .event__type--dump {
-  background: #0c3a52;
-  color: #bae6fd;
+  background: var(--info-bg);
+  color: var(--info);
 }
 
 .event__meta .event__type--monolog {
-  background: #134e4a;
-  color: #99f6e4;
+  background: var(--ok-bg);
+  color: var(--ok);
 }
 
 .event__body {
   padding: 9px 11px;
   overflow-wrap: anywhere;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background: #111827;
+  background: var(--bg-soft);
 }
 
 .event__title {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.6;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .event__text,
@@ -121,11 +121,11 @@ const TYPES: Record<PanelEventKind, { label: string, icon: FeatureIconName, type
   font-size: 12px;
   font-variant-ligatures: none;
   line-height: 1.6;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .event__place {
-  color: #93c5fd;
+  color: var(--link);
 }
 
 .event pre {
@@ -136,11 +136,11 @@ const TYPES: Record<PanelEventKind, { label: string, icon: FeatureIconName, type
 
 .event pre i {
   font-style: normal;
-  color: #93c5fd;
+  color: var(--link);
 }
 
 .event pre b {
   font-weight: 400;
-  color: #86efac;
+  color: var(--code-str);
 }
 </style>

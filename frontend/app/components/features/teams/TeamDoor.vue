@@ -126,11 +126,11 @@ useMovingCards(box, () => state.value)
 
 .door__room {
   padding: 18px;
-  background: #0a0c11;
+  background: var(--code-bg);
 }
 
 .door__room--inside {
-  background: #142036;
+  background: var(--info-bg);
 }
 
 .door__room h3 {
@@ -146,7 +146,7 @@ useMovingCards(box, () => state.value)
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-weight: 500;
-  color: #a8b3c7;
+  color: var(--text-2);
 }
 
 .door__room > p {
@@ -193,20 +193,20 @@ useMovingCards(box, () => state.value)
 }
 
 .door__room--inside li {
-  border-color: #2b416b;
-  background: #1a2945;
+  border-color: var(--info-line);
+  background: var(--info-bg);
 }
 
 .door__room--inside small {
-  color: #a8b3c7;
+  color: var(--text-2);
 }
 
 .door__room li.is-stranger {
-  border-color: #b45309;
+  border-color: var(--warn-line);
 }
 
 .door__room li.is-stranger small {
-  color: #fcd34d;
+  color: var(--warn);
 }
 
 .door__wall {
@@ -230,7 +230,7 @@ useMovingCards(box, () => state.value)
 }
 
 .door__wall.is-open > span {
-  background: #b45309;
+  background: var(--warn-line);
 }
 
 @media (max-width: 1199px) {

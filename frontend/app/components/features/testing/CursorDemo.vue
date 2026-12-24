@@ -74,34 +74,34 @@ const code = computed(() => hasCursor.value
   gap: 14px;
   align-items: center;
   padding: 13px 16px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #1f2937;
+  background: var(--surface-2);
   font-size: 15.5px;
-  color: #f3f4f6;
+  color: var(--text);
 }
 
 .cursor__sms b {
   font-family: "JetBrains Mono", monospace;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .cursor__time {
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .cursor__sms--picked {
-  border-color: theme('colors.warn.DEFAULT');
-  background: theme('colors.warn.DEFAULT');
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .cursor__sms--picked,
 .cursor__sms--picked b,
 .cursor__sms--picked .cursor__time {
-  color: #1a1300;
+  color: var(--on-accent);
 }
 
 .cursor__sms--old {
@@ -119,7 +119,7 @@ const code = computed(() => hasCursor.value
 }
 
 .cursor__line {
-  --line-color: #4b5563;
+  --line-color: var(--line);
 
   display: flex;
   gap: 10px;

@@ -56,10 +56,9 @@ const services = new Set(LOG.map(line => line.service)).size
 <style scoped>
 .terminal {
   overflow: hidden;
-  border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #0b0f16;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-window);
 }
 
 .terminal__bar {
@@ -99,8 +98,8 @@ const services = new Set(LOG.map(line => line.service)).size
   margin: 0 -4px 16px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #1a2130;
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .terminal__question span:first-child {
@@ -129,12 +128,12 @@ const services = new Set(LOG.map(line => line.service)).size
 }
 
 .terminal__read--empty::before {
-  background: #6b7484;
+  background: var(--text-3);
 }
 
 .terminal__read b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .terminal__read span {
@@ -144,12 +143,12 @@ const services = new Set(LOG.map(line => line.service)).size
 }
 
 button.terminal__read:hover {
-  background: #161d2a;
+  background: var(--surface-2);
 }
 
 button.terminal__read[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
 }
 
 .terminal__read:focus-visible,
@@ -165,7 +164,7 @@ button.terminal__read[aria-pressed="true"] {
   font-family: "DM Sans", sans-serif;
   font-size: 15.5px;
   line-height: 1.7;
-  color: #e6e9ee;
+  color: var(--text);
 }
 
 .terminal__answer code {
@@ -178,16 +177,16 @@ button.terminal__read[aria-pressed="true"] {
   margin: 0 -3px;
   padding: 1px 3px;
   border-radius: 4px;
-  background: rgba(96, 165, 250, 0.13);
+  background: var(--info-bg);
   box-shadow: inset 0 -2px 0 theme('colors.accent.DEFAULT');
-  color: #fff;
+  color: var(--text);
   text-decoration: none;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 .terminal__claim:hover {
-  background-color: rgba(96, 165, 250, 0.28);
+  background-color: var(--info-line);
 }
 
 .terminal__claim[aria-pressed="true"] {

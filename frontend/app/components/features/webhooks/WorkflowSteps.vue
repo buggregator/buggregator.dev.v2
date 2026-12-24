@@ -45,18 +45,18 @@ defineProps<{ state: 'idle' | 'passed' | 'failed' }>()
 }
 
 .workflow--passed span:not(.feature-icon) {
-  border-color: #2f8f57;
-  background: #12241b;
-  color: #fff;
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+  color: var(--text);
 }
 
 .workflow--passed :deep(.feature-icon) { color: theme('colors.ok.DEFAULT'); }
-.workflow--passed i { background: #2f8f57; }
+.workflow--passed i { background: var(--ok-line); }
 
 .workflow--failed span:first-child:not(.feature-icon) {
   border-color: theme('colors.err.DEFAULT');
-  background: #2b161c;
-  color: #fff;
+  background: var(--err-bg);
+  color: var(--text);
 }
 
 .workflow--failed span:first-child :deep(.feature-icon) { color: theme('colors.err.DEFAULT'); }

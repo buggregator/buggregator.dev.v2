@@ -18,9 +18,9 @@ const uid = useId()
         <mask :id="`${uid}-${id}`"><rect :width="columns" :height="PLACES / columns" :fill="`url(#${uid}-${id}-square)`" /></mask>
       </defs>
       <g :mask="`url(#${uid}-${id})`">
-        <rect :width="columns" :height="PLACES / columns" fill="#252a34" />
-        <rect v-for="(block, i) in filledBlocks(working + waiting, columns)" :key="i" :x="block.x" :y="block.y" :width.attr="block.width" :height.attr="block.height" fill="#60a5fa" />
-        <rect :width.attr="working" height="1" fill="#fbbf24" />
+        <rect :width="columns" :height="PLACES / columns" fill="var(--surface-2)" />
+        <rect v-for="(block, i) in filledBlocks(working + waiting, columns)" :key="i" :x="block.x" :y="block.y" :width.attr="block.width" :height.attr="block.height" fill="var(--link)" />
+        <rect :width.attr="working" height="1" fill="var(--accent)" />
       </g>
     </svg>
   </div>

@@ -22,7 +22,7 @@ defineProps<{ event: WebhookEvent }>()
   padding: 14px;
   border: 1px solid theme('colors.landing-border-hover');
   border-radius: 12px;
-  background: #14171e;
+  background: var(--surface);
 }
 
 .event-card__type {

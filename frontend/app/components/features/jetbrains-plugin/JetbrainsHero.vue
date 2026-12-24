@@ -83,11 +83,11 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
 
   margin-top: 22px;
   overflow: hidden;
-  border: 1px solid #3a3d45;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #1e2025;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-  color: #d5d8de;
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
+  color: var(--text-2);
 }
 
 .ide__top {
@@ -96,8 +96,8 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   align-items: center;
   height: 50px;
   padding: 0 12px 0 16px;
-  border-bottom: 1px solid #16171b;
-  background: #292c33;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
   font-size: 13px;
 }
 
@@ -127,7 +127,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   display: flex;
   gap: 6px;
   align-items: center;
-  color: #a6abb5;
+  color: var(--text-3);
 }
 
 .ide__elapsed {
@@ -135,7 +135,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   font-family: "JetBrains Mono", monospace;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: #a6abb5;
+  color: var(--text-3);
 }
 
 .ide__run {
@@ -144,23 +144,23 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   align-items: center;
   min-height: 36px;
   padding: 0 16px 0 12px;
-  border: 1px solid #2f8f57;
+  border: 1px solid var(--ok-line);
   border-radius: 8px;
-  background: #14532d;
+  background: var(--ok-bg);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .ide__run:hover {
-  background: #166534;
+  background: var(--ok-line);
 }
 
 .ide__run:active {
-  background: #0f3f22;
+  background: var(--ok-bg);
 }
 
 .ide__run[aria-disabled="true"] {
-  background: #14532d;
+  background: var(--ok-bg);
   cursor: progress;
   opacity: 0.65;
 }
@@ -184,7 +184,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
 
 .ide__divider {
   position: relative;
-  background: #16171b;
+  background: var(--line);
   cursor: col-resize;
   touch-action: none;
 }
@@ -198,7 +198,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   height: 34px;
   margin-top: -17px;
   border-radius: 2px;
-  background: #5b6472;
+  background: var(--line-strong);
 }
 
 .ide__divider:hover::after,
@@ -214,9 +214,9 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   gap: 6px;
   align-items: center;
   padding: 8px 0;
-  border-left: 1px solid #16171b;
-  background: #292c33;
-  color: #8b929e;
+  border-left: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-3);
 }
 
 .ide__stripe > span {
@@ -229,7 +229,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
 
 .ide__stripe > span:last-child {
   background: theme('colors.accent.strong');
-  color: #fff;
+  color: var(--text);
 }
 
 .ide__bottom {
@@ -238,15 +238,15 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   justify-content: space-between;
   height: 30px;
   padding: 0 16px;
-  border-top: 1px solid #16171b;
-  background: #292c33;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
   font-size: 12px;
-  color: #a6abb5;
+  color: var(--text-3);
 }
 
 .ide__bottom b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .caption {
@@ -271,7 +271,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
-  color: #fff;
+  color: var(--text);
 }
 
 .caption--failed > .feature-icon {

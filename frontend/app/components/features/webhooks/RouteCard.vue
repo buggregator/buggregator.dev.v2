@@ -26,7 +26,7 @@ const event = computed(() => (props.route.event === '*' ? '"*"' : props.route.ev
   overflow: hidden;
   border: 1px solid theme('colors.landing-border-hover');
   border-radius: 12px;
-  background: #14171e;
+  background: var(--surface);
   transition: border-color 200ms ease;
 }
 
@@ -71,20 +71,20 @@ const event = computed(() => (props.route.event === '*' ? '"*"' : props.route.ev
 
 .route-card--taken {
   border-color: theme('colors.accent.DEFAULT');
-  background: #121b2b;
 }
 
 .route-card--taken i { color: theme('colors.code.keyword'); }
 .route-card--taken b { color: theme('colors.code.string'); }
 
 .route-card--taken mark {
-  background: #1d4ed8;
-  color: #fff;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px var(--info-line);
+  color: var(--info);
 }
 
 .route-card--taken .route-card__verdict {
-  border-color: #23406b;
-  color: #bfdbfe;
+  border-color: var(--info-line);
+  color: var(--info);
 }
 
 .route-card--missed .route-card__yaml {

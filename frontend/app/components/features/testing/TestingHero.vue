@@ -58,7 +58,7 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 .testing-hero {
   padding: var(--feature-hero-top) 0 72px;
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .testing-hero__wrap {
@@ -105,14 +105,15 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 
 .lab__scenario:hover {
   background: theme('colors.landing-surface');
-  color: #fff;
+  color: var(--text);
 }
 
 .lab__scenario[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .lab__run {

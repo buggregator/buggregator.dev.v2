@@ -41,7 +41,7 @@ const { copied, copy } = useClipboardCopy()
 
 .path-result button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .path-result button:focus-visible {

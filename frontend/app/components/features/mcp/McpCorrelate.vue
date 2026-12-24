@@ -93,10 +93,8 @@ const MATCHES: Record<MatchedBy, string> = { anchor: 'you started here', trace: 
 }
 
 .signal--cause {
-  border-radius: 7px;
-  outline: 1px solid #a87b14;
-  outline-offset: -1px;
-  background: rgba(251, 191, 36, 0.09);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .signal__time {
@@ -118,7 +116,7 @@ const MATCHES: Record<MatchedBy, string> = { anchor: 'you started here', trace: 
 
 .signal--failed .signal__icon,
 .signal--failed .signal__title {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .signal__title {
@@ -142,33 +140,33 @@ const MATCHES: Record<MatchedBy, string> = { anchor: 'you started here', trace: 
 }
 
 .signal--failed .signal__track i {
-  background: #eb6263;
+  background: var(--err);
 }
 
 .signal__tag {
   display: inline-flex;
   justify-self: start;
   padding: 0 6px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line);
   border-radius: 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .signal__tag--warm {
-  border-color: #854d0e;
-  background: #3a2f1a;
-  color: #fcd34d;
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 
 .signal__tag--sure {
-  border-color: #166534;
-  background: #12291c;
-  color: #86efac;
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+  color: var(--ok);
 }
 
 .correlate__text {
@@ -180,7 +178,7 @@ const MATCHES: Record<MatchedBy, string> = { anchor: 'you started here', trace: 
 
 .correlate__text b {
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .correlate__text code {

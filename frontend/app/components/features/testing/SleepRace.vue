@@ -60,7 +60,7 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
   font-size: 26px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--text);
 }
 
 .race__row {
@@ -114,15 +114,15 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
 
 .race__bar {
   left: 0;
-  background: #3b82f6;
+  background: var(--action);
 }
 
 .race__bar--failed {
-  background: #eb6263;
+  background: var(--err);
 }
 
 .race__waste {
-  background: repeating-linear-gradient(45deg, #3b4a63 0 6px, #2b374b 6px 12px);
+  background: repeating-linear-gradient(45deg, var(--line) 0 6px, var(--surface-2) 6px 12px);
 }
 
 /* The moment the SMS is there. */
@@ -131,7 +131,7 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
   top: -6px;
   width: 2px;
   height: 42px;
-  background: theme('colors.warn.DEFAULT');
+  background: var(--accent);
 }
 
 .race__result {
