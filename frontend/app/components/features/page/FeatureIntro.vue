@@ -9,7 +9,8 @@ import { featureVideosFor } from '~/data/feature-videos'
 const props = defineProps<{
   feature: FeatureId
   title: string
-  text: string
+  // Plain text; the slot `text` takes one with code in it.
+  text?: string
   // `row`: the buttons stand on the right of the text.
   layout?: 'stack' | 'row'
   // No video yet: the second button leads to the real screens at this anchor.
@@ -25,7 +26,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
     <div>
       <p class="feature-intro__name"><FeatureIcon :name="page.icon" />{{ page.label }}</p>
       <h1 class="feature-intro__title">{{ title }}</h1>
-      <p class="feature-intro__text">{{ text }}</p>
+      <p class="feature-intro__text"><slot name="text">{{ text }}</slot></p>
     </div>
     <div class="feature-intro__actions">
       <a href="#setup" class="feature-intro__button">Get started</a>
@@ -59,7 +60,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
 
 .feature-intro__title {
   max-width: var(--title-width, 15em);
-  margin: 16px 0 14px;
+  margin: var(--intro-title-margin, 16px 0 14px);
   font-size: 44px;
   font-weight: 700;
   line-height: 1.1;
@@ -71,6 +72,13 @@ const hasVideo = featureVideosFor(page.to).length > 0
   font-size: 17px;
   line-height: 1.6;
   color: theme('colors.on-dark.secondary');
+}
+
+.feature-intro__text :slotted(code) {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92em;
+  font-variant-ligatures: none;
+  color: theme('colors.code.text');
 }
 
 .feature-intro__actions {

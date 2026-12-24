@@ -1,0 +1,175 @@
+{
+ "real": {
+  "plain": {
+   "total": 368,
+   "calls": [
+    {
+     "from": 0,
+     "to": 368,
+     "status": 201,
+     "headers": {
+      "Content-Type": "application/json",
+      "Date": "Thu, 24 Dec 2026 10:38:10 GMT",
+      "X-Request-Id": "req_6k8"
+     },
+     "body": "{\"id\":\"ch_72\",\"order\":\"NW-20418\",\"amount\":8450,\"currency\":\"EUR\",\"status\":\"paid\",\"card\":{\"brand\":\"visa\",\"last4\":\"4242\"}}"
+    }
+   ]
+  },
+  "careful": {
+   "total": 281,
+   "calls": [
+    {
+     "from": 0,
+     "to": 281,
+     "status": 201,
+     "headers": {
+      "Content-Type": "application/json",
+      "Date": "Thu, 24 Dec 2026 10:38:12 GMT",
+      "X-Request-Id": "req_6kf"
+     },
+     "body": "{\"id\":\"ch_73\",\"order\":\"NW-20418\",\"amount\":8450,\"currency\":\"EUR\",\"status\":\"paid\",\"card\":{\"brand\":\"visa\",\"last4\":\"4242\"}}"
+    }
+   ]
+  }
+ },
+ "429": {
+  "plain": {
+   "total": 80,
+   "calls": [
+    {
+     "from": 0,
+     "to": 80,
+     "status": 429,
+     "headers": {
+      "Content-Type": "application/json",
+      "Date": "Thu, 24 Dec 2026 10:38:14 GMT",
+      "Retry-After": "2"
+     },
+     "body": "{\"error\": \"Too many requests\"}"
+    }
+   ]
+  },
+  "careful": {
+   "total": 2084,
+   "calls": [
+    {
+     "from": 0,
+     "to": 80,
+     "status": 429,
+     "headers": {
+      "Content-Type": "application/json",
+      "Date": "Thu, 24 Dec 2026 10:38:17 GMT",
+      "Retry-After": "2"
+     },
+     "body": "{\"error\": \"Too many requests\"}"
+    },
+    {
+     "from": 2081,
+     "to": 2084,
+     "status": 429,
+     "headers": {
+      "Content-Type": "application/json",
+      "Date": "Thu, 24 Dec 2026 10:38:19 GMT",
+      "Retry-After": "2"
+     },
+     "body": "{\"error\": \"Too many requests\"}"
+    }
+   ]
+  }
+ },
+ "slow": {
+  "plain": {
+   "total": 3257,
+   "calls": [
+    {
+     "from": 0,
+     "to": 3257,
+     "status": 201,
+     "headers": {
+      "Content-Type": "application/json",
+      "Date": "Thu, 24 Dec 2026 10:38:24 GMT",
+      "X-Request-Id": "req_6km"
+     },
+     "body": "{\"id\":\"ch_74\",\"order\":\"NW-20418\",\"amount\":8450,\"currency\":\"EUR\",\"status\":\"paid\",\"card\":{\"brand\":\"visa\",\"last4\":\"4242\"}}"
+    }
+   ]
+  },
+  "careful": {
+   "total": 3256,
+   "calls": [
+    {
+     "from": 0,
+     "to": 3256,
+     "status": 201,
+     "headers": {
+      "Content-Type": "application/json",
+      "Date": "Thu, 24 Dec 2026 10:38:29 GMT",
+      "X-Request-Id": "req_6kt"
+     },
+     "body": "{\"id\":\"ch_75\",\"order\":\"NW-20418\",\"amount\":8450,\"currency\":\"EUR\",\"status\":\"paid\",\"card\":{\"brand\":\"visa\",\"last4\":\"4242\"}}"
+    }
+   ]
+  }
+ },
+ "drop": {
+  "plain": {
+   "total": 125,
+   "calls": [
+    {
+     "from": 0,
+     "to": 125,
+     "status": 0,
+     "error": "cURL error 56: Recv failure: Connection reset by peer"
+    }
+   ]
+  },
+  "careful": {
+   "total": 1155,
+   "calls": [
+    {
+     "from": 0,
+     "to": 102,
+     "status": 0,
+     "error": "cURL error 56: Recv failure: Connection reset by peer"
+    },
+    {
+     "from": 1102,
+     "to": 1155,
+     "status": 0,
+     "error": "cURL error 56: Recv failure: Connection reset by peer"
+    }
+   ]
+  }
+ },
+ "hang": {
+  "careful": {
+   "total": 11037,
+   "calls": [
+    {
+     "from": 0,
+     "to": 5033,
+     "status": 0,
+     "error": "cURL error 28: Operation timed out after 5001 milliseconds with 0 bytes received"
+    },
+    {
+     "from": 6034,
+     "to": 11037,
+     "status": 0,
+     "error": "cURL error 28: Operation timed out after 5001 milliseconds with 0 bytes received"
+    }
+   ]
+  },
+  "plain": {
+   "total": 300000,
+   "calls": [
+    {
+     "from": 0,
+     "to": 300000,
+     "status": 0,
+     "error": "cURL error 52: Empty reply from server"
+    }
+   ]
+  }
+ }
+}

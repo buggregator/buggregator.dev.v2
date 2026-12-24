@@ -27,7 +27,8 @@ The words of the hero: icon and name, `h1`, text, «Get started» (to `#setup`),
 | Prop | Type | |
 |---|---|---|
 | `feature` | `FeatureId` | required |
-| `title`, `text` | `string` | required; `title` is the only `h1` of the page |
+| `title` | `string` | required; the only `h1` of the page |
+| `text` | `string` | the paragraph; the slot `text` takes one with `<code>` in it |
 | `layout` | `'stack' \| 'row'` | `row`: buttons on the right of the text |
 | `appHref` | `string` | «See it in the app» to this anchor while the page has no video |
 
@@ -90,8 +91,9 @@ A code box with a copy button; several samples are tabs with arrow keys. All sam
 | `label` | `string` | required; accessible name of the tab list |
 | `ctaLocation` | `string` | only for install commands: counts the copy |
 | `isWrapped` | `boolean` | long lines break instead of scrolling |
+| `@pick` | `id` | the tab now shown, for a page with something beside it |
 
-`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `php`, `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
+`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `config` (YAML with coloured keys, comments and strings), `php`, `phpFull` (variables and names of functions too), `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
 In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 
 ```vue
@@ -101,7 +103,15 @@ In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 ]" />
 ```
 
-`CodeSample` (`code`, `lang`, `isWrapped`) is the highlighted text alone, without box and button.
+`CodeSample` (`code`, `lang`, `isWrapped`, `mark`) is the highlighted text alone, without box and button. `mark`: the words to look at, coloured with `--mark-color` and `--mark-bg`.
+
+## FeatureSwitch
+
+On or off, `v-model` of a `boolean`; the slot says what is switched.
+
+```vue
+<FeatureSwitch v-model="hasCursor">Pass <code>since</code></FeatureSwitch>
+```
 
 ## FeatureSetupSteps
 
@@ -110,9 +120,11 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 | Prop | Type | |
 |---|---|---|
 | `startText` | `string` | required; under «Start Buggregator» |
-| `startTitle`, `startTabs` | `string`, `CodeTab[]` | another first step instead of Binary and Docker, for example Compose |
+| `startTitle`, `startTabs` | `string`, `CodeTab[]` | another first step instead of Binary and Docker, for example Compose; a tab `binary` without `code` is the install command |
 | `ports` | `number[]` | required; published by the Docker command on 127.0.0.1 |
-| `env` | `Record<string, string>` | variables of the Docker command; the Binary tab does not show them, so name them in `startText` |
+| `env` | `Record<string, string>` | variables of the Docker command; the Binary tab does not show them: give `binaryEnv` or name them in `startText`. `host.docker.internal` in one adds the `--add-host` line for Linux |
+| `binaryEnv` | `Record<string, string>` | variables of the binary's run command; one of its own addresses, for example `PROXY_ADDR`, is replaced |
+| `volume`, `binaryArgs` | `string` | a folder of the Docker command (`./data:/data`) and flags of the binary (`-db buggregator.db`), for a page that needs a database file |
 | `steps` | `FeatureStep[]` | required; `{ title, text, code? }`, `code` is one `CodeTab` or a list (tabs) |
 | `docs` | `{ href, label }` | required; link under the steps |
 

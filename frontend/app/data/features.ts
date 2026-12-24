@@ -8,7 +8,7 @@ export type FeatureId =
   | 'email' | 'sms' | 'broadcast'
   | 'dumps' | 'logs' | 'cron'
   | 'requestTimeline' | 'queues' | 'feedFilters'
-  | 'llm' | 'mcp' | 'htmlPages'
+  | 'llm' | 'mcp' | 'testing' | 'htmlPages'
 
 export type FeaturePage = {
   label: string
@@ -40,11 +40,12 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   feedFilters: { label: 'Feed filters', to: '/features/feed-filters', icon: 'filter' },
   llm: { label: 'LLM calls', to: '/features/llm-calls', icon: 'llm', isNew: true },
   mcp: { label: 'MCP & API', to: '/features/mcp-api', icon: 'agent', isNew: true },
+  testing: { label: 'Testing API', to: '/features/testing-api', icon: 'testing', isNew: true },
 }
 
 export type FeatureGroup = { id: string, features: FeatureId[] }
 
-// «Features» menu: grouped by the visitor's task, two groups a column.
+// «Features» menu: grouped by the visitor's task, two or three groups a column.
 // Group titles: nav.menu.groups.<id>.
 export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   [
@@ -57,7 +58,8 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   ],
   [
     { id: 'mail', features: ['email', 'sms', 'broadcast'] },
-    { id: 'agents', features: ['llm', 'mcp', 'feedFilters'] },
+    { id: 'agents', features: ['llm', 'mcp', 'testing'] },
+    { id: 'team', features: ['feedFilters'] },
   ],
 ]
 

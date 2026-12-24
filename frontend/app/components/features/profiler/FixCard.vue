@@ -11,7 +11,7 @@ const isOn = defineModel<boolean>({ required: true })
 
 const titleId = useId()
 const KINDS = { '−': 'minus', '+': 'plus', ' ': 'same' } as const
-const lines = props.fix.diff.map(({ mark, code }) => ({ mark, kind: KINDS[mark], pieces: codePieces(code, 'php') }))
+const lines = props.fix.diff.map(({ mark, code }) => ({ mark, kind: KINDS[mark], pieces: codePieces(code, 'phpFull') }))
 
 // A line wider than its box scrolls with the keyboard too.
 const box = ref<HTMLElement | null>(null)
@@ -140,6 +140,8 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
 
 .fix__string { color: theme('colors.code.string'); }
 .fix__keyword { color: theme('colors.code.keyword'); }
+.fix__variable { color: #79c0ff; }
+.fix__name { color: #d2a8ff; }
 
 .fix__saved {
   display: flex;
