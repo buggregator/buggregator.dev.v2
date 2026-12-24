@@ -27,6 +27,8 @@
     "test:llm-calls": "node --test tests/llm-calls.test.ts",
     "test:traces": "node --test tests/traces.test.ts",
     "test:broadcast": "node --test tests/broadcast.test.ts",
+    "test:mock": "node --test tests/mock-server.test.ts",
+    "test:xdebug": "node --test tests/xdebug.test.ts",
     "test:logs": "node --test tests/logs.test.ts",
     "test:timeline": "node --test tests/request-timeline.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",

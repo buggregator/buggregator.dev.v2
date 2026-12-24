@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{
-  type: 'sentry' | 'profiler' | 'smtp' | 'monolog' | 'http-dump' | 'ray' | 'inspector' | 'sms' | 'var-dump' | 'mock-server' | 'xdebug'
+  type: 'sentry' | 'profiler' | 'smtp' | 'monolog' | 'http-dump' | 'ray' | 'inspector' | 'sms' | 'var-dump' | 'mock-server'
   label: string
   time: string
   noBorder?: boolean
@@ -17,7 +17,6 @@ const colorMap: Record<string, string> = {
   sms: '#a855f7',
   'var-dump': '#ef4444',
   'mock-server': '#0ea5e9',
-  xdebug: '#f97316',
 }
 </script>
 

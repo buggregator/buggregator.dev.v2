@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import ChatCall from '~/components/features/llm-calls/ChatCall.vue'
-import RichLine from '~/components/features/llm-calls/RichLine.vue'
+import RichLine from '~/components/features/page/RichLine.vue'
 import type { Explanation, LlmDemo } from '~/data/llm-calls-demo'
 import { chatTotals } from '~/shared/lib/llm/chat'
 import { formatCost, formatCount, formatMs } from '~/shared/lib/llm/format'

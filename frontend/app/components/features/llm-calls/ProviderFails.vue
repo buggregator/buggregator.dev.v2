@@ -2,7 +2,7 @@
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import CodeTabs from '~/components/features/page/CodeTabs.vue'
 import ProviderTries from '~/components/features/llm-calls/ProviderTries.vue'
-import RichLine from '~/components/features/llm-calls/RichLine.vue'
+import RichLine from '~/components/features/page/RichLine.vue'
 import { FAILURES, type FailureId, type LlmDemo } from '~/data/llm-calls-demo'
 
 // The provider fails on purpose: pick how, read the proxy rule, see every
