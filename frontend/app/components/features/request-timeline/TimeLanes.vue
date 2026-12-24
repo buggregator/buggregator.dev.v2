@@ -189,8 +189,18 @@ const place = (bar: LaneBar) => ({
     --lane-height: 44px;
   }
 
+  /* Under the bars: a bar never loses its own place to a neighbour. */
+  .lanes__track {
+    isolation: isolate;
+  }
+
   .bar--pickable::after {
+    z-index: -1;
     inset: -13px -4px;
+  }
+
+  .bar--pickable.bar--request {
+    overflow: visible;
   }
 
   .bar--dot::after {
