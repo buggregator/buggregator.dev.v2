@@ -21,8 +21,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('llm', {
-  title: 'See every LLM call your app makes, on your machine — Buggregator',
-  description: 'Read what your app sent to OpenAI, Anthropic, Gemini or Ollama: whole chats with prompts, tool calls, errors, retries, tokens and cost. Through a local proxy or your traces. Free and open source.',
+  title: 'Inspect LLM Calls Locally — Buggregator',
+  description: 'Inspect LLM chats, prompts, tool calls, errors, tokens and costs locally through a proxy or your application traces.',
   // The numbers in the hero: without it a line of them breaks anew.
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium', 'JetBrainsMono-SemiBold'],
 })

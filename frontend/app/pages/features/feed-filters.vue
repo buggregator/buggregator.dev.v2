@@ -21,8 +21,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('feedFilters', {
-  title: 'Shared Dev Server Feed Filters: by Machine, Environment, User, Channel — Buggregator',
-  description: 'One Buggregator for the whole team? Filter the event feed by machine, environment, user, Monolog channel, level, release or Sentry tag. Filters go into the link you share. Same filters in the API and MCP. Free and open source.',
+  title: 'Filter a Shared Event Feed — Buggregator',
+  description: 'Filter a shared development feed by machine, environment, user, level or tag, and share the filtered view by link.',
   // The address and the machines in the hero.
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })

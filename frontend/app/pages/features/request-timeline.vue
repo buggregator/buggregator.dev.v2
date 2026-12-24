@@ -20,8 +20,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('requestTimeline', {
-  title: 'Request timeline and N+1 query detection for Laravel, locally — Buggregator',
-  description: 'See everything one request did on one time scale: SQL queries, cache, logs, mails, outgoing calls, jobs and errors. Buggregator finds N+1 queries and names the line. From Sentry traces, on your machine. Free and open source.',
+  title: 'Request Timeline and N+1 Queries — Buggregator',
+  description: 'Inspect queries, logs, mail and other events on one request timeline. Find N+1 queries and their source when available.',
 })
 
 const hasVideo = featureVideosFor('/features/request-timeline').length > 0

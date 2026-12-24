@@ -21,8 +21,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('metrics', {
-  title: 'OpenTelemetry and Sentry metrics on your machine — Buggregator',
-  description: 'Send OpenTelemetry or Sentry metrics to a local server and get a chart for each one: counters, gauges, p50, p95 and p99, split by any attribute. No dashboards to build. Free and open source.',
+  title: 'OpenTelemetry and Sentry Metrics — Buggregator',
+  description: 'Send OpenTelemetry or Sentry metrics to a local server. View charts for counters, gauges and histograms, split by attribute.',
 })
 
 const set = metricSet as MetricSet

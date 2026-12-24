@@ -170,9 +170,9 @@
   },
   "seo": {
     "home": {
-      "title": "Buggregator — servidor de depuración gratuito para PHP",
-      "description": "Depura todo en tu app PHP. Excepciones, dumps, emails, profiling, logs — todo en una sola interfaz. Un solo comando, Docker o un único binario. Funciona con Sentry, VarDumper, Monolog, XHProf. Gratis y de código abierto.",
-      "ogTitle": "Buggregator — depura todo en tu app PHP",
+      "title": "Buggregator — servidor de depuración de código abierto",
+      "description": "Consulta errores, dumps, emails y logs en una ventana. Ejecuta Buggregator en local con Docker o un solo binario. Gratis y de código abierto.",
+      "ogTitle": "Buggregator — depura tu app en local",
       "ogDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Sin cuenta en la nube. Gratis para siempre.",
       "twitterDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Gratis para siempre."
     },
