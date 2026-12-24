@@ -3,6 +3,7 @@ import HeroSection from '~/components/sections/HeroSection.vue'
 import HomeCommunity from '~/components/home/HomeCommunity.vue'
 import HomeEcosystem from '~/components/home/HomeEcosystem.vue'
 import HomeFeatures from '~/components/home/HomeFeatures.vue'
+import HomeLast from '~/components/home/HomeLast.vue'
 import HomeNews from '~/components/home/HomeNews.vue'
 import HomePay from '~/components/home/HomePay.vue'
 import HomeReplaces from '~/components/home/HomeReplaces.vue'
@@ -82,7 +83,7 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
   <!-- One failed payment leads through the page (#12114): the product in use,
        what happened, then what each tool is for, how it looks, what it
        replaces, how to start, what is new, for teams, partners, community. -->
-  <div class="home">
+  <div class="home b page">
     <HeroSection ref="hero" />
     <HomePay @open="story?.open($event)" />
     <HomeStory ref="story" />
@@ -95,8 +96,10 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
     <HomeTeam />
     <HomeEcosystem />
     <HomeCommunity />
+    <HomeLast />
   </div>
 </template>
 
+<style src="~/assets/css/brand-pages.css"></style>
 <style src="~/components/home/home.css"></style>
 <style src="~/components/home/story/story.css"></style>

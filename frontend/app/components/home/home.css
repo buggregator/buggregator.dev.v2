@@ -14,6 +14,32 @@
   font-family: var(--font-ui);
 }
 
+/* The menu of the site lies over the page: the first screen starts under it. */
+.b.home .home-hero {
+  padding-top: 132px;
+}
+
+.b.home .home-hero .win {
+  top: 386px;
+}
+
+@container (max-width: 1239px) {
+  .b.home .home-hero .win {
+    top: 0;
+  }
+}
+
+@container (max-width: 760px) {
+  .b.home .home-hero {
+    padding-top: 230px !important;
+  }
+
+  /* A phone gets the phone's screenshot, as wide as its window. */
+  .b.home .home-hero .win img {
+    width: 100% !important;
+  }
+}
+
 /* Closer than on the feature pages: twelve blocks have to stay a short page. */
 @media (min-width: 768px) {
   .home .feature-section {

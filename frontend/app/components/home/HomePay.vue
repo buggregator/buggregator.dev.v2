@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import HomeHead from '~/components/home/HomeHead.vue'
 import PayFeed from '~/components/home/PayFeed.vue'
 import PayShop from '~/components/home/PayShop.vue'
 import type { StepId } from '~/data/home-story'
@@ -36,97 +37,15 @@ onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-  <section id="pay" class="home-pay" aria-labelledby="home-pay-title">
-    <div class="home-pay__stage">
-      <div class="home-pay__head">
-        <h2 id="home-pay-title">{{ t('home.pay.title') }}</h2>
-        <button type="button" class="site-button home-pay__play" :aria-disabled="isWaiting" @click="onPay">{{ buttonText }}</button>
-      </div>
-      <div ref="stage" class="home-pay__columns">
-        <PayShop :state="state" :button-text="buttonText" @pay="onPay" />
-        <PayFeed :events="events" :is-ended="isEnded" @open="$emit('open', $event)">
-          <p>{{ t('home.pay.end') }}</p>
-          <a class="site-button" href="#story">{{ t('home.pay.cta') }}<FeatureIcon name="chevron-down" /></a>
-        </PayFeed>
-      </div>
+  <section id="pay" class="sec soft" aria-labelledby="home-pay-title">
+    <HomeHead id="home-pay-title" :title="t('home.pay.title')" />
+    <div ref="stage" class="pay">
+      <PayShop :state="state" :button-text="buttonText" @pay="onPay" />
+      <PayFeed :events="events" @open="$emit('open', $event)" />
+    </div>
+    <div class="after" :class="{ 'is-on': isEnded }">
+      <p>{{ t('home.pay.end') }}</p>
+      <a class="btn" href="#story">{{ t('home.pay.cta') }}<FeatureIcon name="chevron-down" /></a>
     </div>
   </section>
 </template>
-
-<style scoped>
-.home-pay {
-  position: relative;
-  z-index: 2;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px 64px;
-  scroll-margin-top: 80px;
-}
-
-.home-pay__stage {
-  padding: 0 18px 18px;
-  border: 1px solid var(--border-default);
-  border-radius: 16px;
-  background: var(--bg-base);
-  box-shadow: 0 -24px 80px rgba(0, 0, 0, 0.55), 0 30px 80px rgba(0, 0, 0, 0.4);
-}
-
-.home-pay__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 72px;
-}
-
-.home-pay__head h2 {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.home-pay__play {
-  min-height: 38px;
-}
-
-.home-pay__columns {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  gap: 16px;
-}
-
-@media (max-width: 1199px) {
-  .home-pay__columns {
-    grid-template-columns: 280px minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 767px) {
-  .home-pay {
-    padding: 0 8px 56px;
-  }
-
-  .home-pay__stage {
-    padding: 0 10px 10px;
-  }
-
-  .home-pay__head {
-    min-height: 0;
-    padding: 14px 4px;
-  }
-
-  .home-pay__head h2 {
-    font-size: 20px;
-  }
-
-  /* The shop has the same button right below. */
-  .home-pay__play {
-    display: none;
-  }
-
-  .home-pay__columns {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-}
-</style>

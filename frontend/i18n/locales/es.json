@@ -32,7 +32,8 @@
     "aiAgent": "Deja que un agente de IA lo configure",
     "tour": "Ver el recorrido",
     "tourClose": "Cerrar el vídeo",
-    "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux"
+    "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux",
+    "shotAlt": "Traza de un pago en Buggregator"
   },
   "languages": {
     "docker": "En Docker, usa el nombre del servicio de Buggregator en lugar de {host}, por ejemplo {example}."
@@ -502,5 +503,9 @@
       "cta": "Visitar harnsy.dev",
       "operator": "Contrata al operador de Buggregator para tu proyecto"
     }
+  },
+  "closing": {
+    "title": "Cada bug de tu app, atrapado en una sola línea",
+    "sub": "Ejecuta un comando y mira llegar excepciones, dumps, emails y logs en el momento en que ocurren."
   }
 }

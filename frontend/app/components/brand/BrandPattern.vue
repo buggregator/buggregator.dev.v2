@@ -1,0 +1,81 @@
+<script setup lang="ts">
+// A pattern of the brand book behind a block: public/brand/<name>.svg and
+// <name>-phone.svg (scripts/brand/patterns.ts), centred on the page. The
+// picture is still; with `isAlive` the beetles near the orange one can be
+// clicked. For that the drawing goes into the page, after the page is loaded
+// and only when the block comes near, so the first screen pays nothing for it.
+const props = defineProps<{ name: string, isAlive?: boolean, away?: 'left' | 'right' | '', isEager?: boolean }>()
+
+const PHONE = '(max-width: 760px)'
+const box = ref<HTMLElement | null>(null)
+const drawing = ref('')
+let stop: (() => void) | undefined
+let observer: IntersectionObserver | undefined
+let phone: MediaQueryList | undefined
+
+async function wake() {
+  stop?.()
+  stop = undefined
+  const isPhone = phone!.matches
+  const [svg, { beetles }] = await Promise.all([
+    $fetch<string>(`/brand/${props.name}${isPhone ? '-phone' : ''}.svg`, { responseType: 'text' }),
+    import('~/shared/lib/brand/beetles.js'),
+  ])
+  drawing.value = svg
+  await nextTick()
+  const el = box.value?.querySelector('svg')
+  if (el) stop = beetles(el, { away: isPhone ? 'bottom' : props.away ?? 'left' })
+}
+
+onMounted(() => {
+  if (!props.isAlive) return
+  phone = window.matchMedia(PHONE)
+  onNuxtReady(() => {
+    if (!box.value) return
+    observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return
+      observer?.disconnect()
+      phone?.addEventListener('change', wake)
+      wake()
+    }, { rootMargin: '200px' })
+    observer.observe(box.value)
+  })
+})
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  phone?.removeEventListener('change', wake)
+  stop?.()
+})
+</script>
+
+<template>
+  <div ref="box" class="pattern" aria-hidden="true">
+    <!-- eslint-disable-next-line vue/no-v-html -->
+    <div v-if="drawing" class="pattern__live" v-html="drawing" />
+    <picture v-else>
+      <source :media="PHONE" :srcset="`/brand/${name}-phone.svg`">
+      <img :src="`/brand/${name}.svg`" alt="" :loading="isEager ? 'eager' : 'lazy'" decoding="async" fetchpriority="low">
+    </picture>
+  </div>
+</template>
+
+<style scoped>
+.pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pattern img,
+.pattern__live :deep(svg) {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+}
+</style>
