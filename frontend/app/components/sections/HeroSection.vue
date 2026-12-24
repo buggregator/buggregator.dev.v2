@@ -5,12 +5,12 @@ import HeroTourVideo from '~/components/sections/HeroSection/HeroTourVideo.vue'
 import { HOME_VIDEO, VIDEOS, videoLength } from '~/data/feature-videos'
 import { FEATURE_RELEASE } from '~/data/features'
 
-// First screen, «Signal» (#9685, design #9652 concept B): one full screen,
+// First screen, «Signal» (#9685, design #9652 concept B): almost a full screen,
 // the copy in the centre on a glass panel over a field of oscilloscope
 // lines (HeroSignal).
 // Who and what, one line about other languages, one `docker run` with Copy,
 // three quiet links (the tour video, other ways to install, AI setup).
-// The real interface follows as its own block (ProductPreviewSection).
+// The real interface follows as its own block (HomePay).
 // Elements marked `data-signal` are what the lines keep clear of.
 const { t } = useI18n()
 const { trackEvent } = useGtag()
@@ -23,10 +23,12 @@ const copy = ref<HTMLElement | null>(null)
 // The overview video, in a dialog (HeroTourVideo, #9525).
 const tour = ref<InstanceType<typeof HeroTourVideo> | null>(null)
 const tourLength = videoLength(VIDEOS[HOME_VIDEO]!.seconds)
-const watchTour = () => {
-  trackEvent('cta_click', { cta_location: 'hero', cta_text: 'watch_tour' })
+const watchTour = (location = 'hero') => {
+  trackEvent('cta_click', { cta_location: location, cta_text: 'watch_tour' })
   tour.value?.open()
 }
+// The first tab of «See it in action» (HomeScreens) opens the same video.
+defineExpose({ watchTour })
 </script>
 
 <template>
@@ -59,7 +61,7 @@ const watchTour = () => {
             type="button"
             class="hero__alt"
             data-test="hero-tour"
-            @click="watchTour"
+            @click="watchTour()"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" /><path d="m10 8.5 5 3.5-5 3.5v-7Z" />
@@ -103,8 +105,9 @@ const watchTour = () => {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  min-height: 100vh;
-  min-height: 100svh;
+  /* The top of «Press Pay» (HomePay) shows on the first screen. */
+  min-height: calc(100vh - 92px);
+  min-height: calc(100svh - 92px);
   background-color: theme('colors.section-dark');
 }
 

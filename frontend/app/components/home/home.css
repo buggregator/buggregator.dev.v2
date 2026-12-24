@@ -1,0 +1,188 @@
+/* What the blocks of the home page share: the colours of the app in its
+   pictures, links, buttons, chips and code boxes. Loaded by pages/index.vue. */
+.home {
+  --home-line: #3a404b;
+  --home-text: #c9d1d9;
+  --app-bg: #111827;
+  --app-bar: #1f2937;
+  --app-line: #374151;
+  --app-dim: #9ca3af;
+  --app-text: #e5e7eb;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --err: #fb7185;
+  --teal: #5eead4;
+  --sky: #93c5fd;
+
+  font-family: var(--font-ui);
+}
+
+/* Closer than on the feature pages: twelve blocks have to stay a short page. */
+@media (min-width: 768px) {
+  .home .feature-section {
+    padding: 64px 0;
+  }
+}
+
+.home h3 {
+  text-wrap: balance;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 10px;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-button {
+  --icon-size: 18px;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent-blue-strong);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.home-button:hover {
+  background: var(--accent-blue-strong-hover);
+}
+
+.home-button[aria-disabled="true"] {
+  cursor: progress;
+  background: var(--accent-blue-strong-hover);
+}
+
+.home-button--ghost {
+  border-color: var(--home-line);
+  background: none;
+}
+
+.home-button--ghost:hover {
+  background: var(--bg-elevated);
+}
+
+.home-note {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-on-dark-secondary);
+}
+
+.home-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.home-chips button {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--home-line);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--home-text);
+  background: var(--bg-surface);
+}
+
+.home-chips button:hover {
+  color: #fff;
+  background: var(--bg-elevated);
+}
+
+.home-chips button[aria-pressed="true"] {
+  border-color: var(--accent-blue);
+  color: #fff;
+  background: var(--accent-blue-subtle);
+}
+
+.home-code {
+  overflow: hidden;
+  border: 1px solid var(--code-border);
+  border-radius: 12px;
+  background: var(--code-bg);
+}
+
+.home-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 8px 0 18px;
+  border-bottom: 1px solid var(--code-border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--code-comment);
+}
+
+.home-pre {
+  margin: 0;
+  padding: 18px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-ligatures: none;
+  line-height: 1.7;
+  color: var(--code-text);
+}
+
+.home-pre .is-key { color: var(--code-keyword); }
+.home-pre .is-string { color: var(--code-string); }
+.home-pre .is-comment { color: var(--code-comment); }
+
+.home-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid #4b5563;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+  color: #d1d5db;
+}
+
+.home-tag--error {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+@media (max-width: 767px) {
+  .home-link,
+  .home-chips button {
+    min-height: 44px;
+  }
+
+  .home-pre {
+    padding: 14px;
+    font-size: 12px;
+  }
+}
