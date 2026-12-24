@@ -119,7 +119,8 @@ $ curl -s 127.0.0.1:8000/api/mocks/import/openapi \\
 .openapi__rule em {
   padding: 1px 6px;
   border-radius: 4px;
-  background: theme('colors.landing-border-hover');
+  background: theme('colors.landing-elevated');
+  box-shadow: inset 0 0 0 1px theme('colors.landing-border-hover');
   font-size: 12px;
   font-style: normal;
   font-weight: 600;

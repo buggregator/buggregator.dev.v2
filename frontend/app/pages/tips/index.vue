@@ -31,9 +31,9 @@ const { active, features, visible } = useTipFilter(tips)
   <div class="bg-section-dark">
     <section class="pt-24 lg:pt-32 pb-8 lg:pb-10">
       <div class="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 font-sans">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent mb-4">Tips</p>
+        <p class="text-base font-medium text-accent mb-4">Tips</p>
         <h1 class="text-hero-sm lg:text-hero font-bold text-white mb-4 max-w-[800px]">Local debugging tips</h1>
-        <p class="text-lg text-on-dark-secondary leading-relaxed max-w-[700px]">
+        <p class="text-xl text-on-dark-secondary leading-normal max-w-[700px]">
           Short how-tos, one task each: the answer first, then the steps with code you can copy, then a link to the docs.
         </p>
       </div>

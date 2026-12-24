@@ -52,8 +52,8 @@ defineProps<{
   transition: color 150ms, border-color 150ms;
 }
 .tip-chip:hover {
-  color: #fff;
-  border-color: theme('colors.landing-border');
+  color: theme('colors.on-dark.primary');
+  border-color: theme('colors.accent.DEFAULT');
 }
 .tip-chip:focus-visible {
   outline: 3px solid var(--focus);

@@ -41,8 +41,8 @@ async function onClick(e: MouseEvent) {
 <style scoped>
 .tip-prose {
   font-family: theme('fontFamily.sans');
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 17px;
+  line-height: 1.6;
   color: theme('colors.on-dark.secondary');
   /* Long URLs and identifiers in the text wrap instead of widening a phone screen. */
   overflow-wrap: anywhere;
@@ -52,7 +52,7 @@ async function onClick(e: MouseEvent) {
 }
 .tip-prose-lead {
   font-size: 1.125rem;
-  color: #e5e7eb;
+  color: theme('colors.on-dark.primary');
 }
 .tip-prose :deep(> * + *) {
   margin-top: 1rem;
@@ -91,7 +91,7 @@ async function onClick(e: MouseEvent) {
   padding: 0.1em 0.35em;
   border-radius: 0.25rem;
   background: theme('colors.landing-surface');
-  color: #e5e7eb;
+  color: theme('colors.on-dark.primary');
 }
 .tip-prose :deep(.tip-code) {
   border: 1px solid var(--code-border);
@@ -114,8 +114,8 @@ async function onClick(e: MouseEvent) {
   min-width: 44px;
   padding: 0 0.75rem;
   border-radius: 0.375rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.06);
+  border: 0;
+  background: none;
   color: theme('colors.on-dark.secondary');
   font-family: theme('fontFamily.mono');
   font-size: 0.75rem;
@@ -123,7 +123,7 @@ async function onClick(e: MouseEvent) {
 }
 .tip-prose :deep(.tip-copy:hover) {
   color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+  background: theme('colors.landing-elevated');
 }
 .tip-prose :deep(.tip-copy:focus-visible) {
   outline: 3px solid var(--focus);

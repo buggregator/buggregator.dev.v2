@@ -89,9 +89,9 @@ export default {
       },
       fontSize: {
         '2xs': ['0.7rem', { lineHeight: '1.1rem' }],
-        hero: ['3.5rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
-        'hero-sm': ['2.25rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
-        section: ['2rem', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        hero: ['3.75rem', { lineHeight: '1.02', letterSpacing: '-0.048em' }],
+        'hero-sm': ['2.625rem', { lineHeight: '1.02', letterSpacing: '-0.048em' }],
+        section: ['2.5rem', { lineHeight: '1.06', letterSpacing: '-0.04em' }],
       },
       animation: {
         fadeInUp: 'fadeInUp 400ms ease-out both',
