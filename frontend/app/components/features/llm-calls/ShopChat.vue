@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
-import RichLine from '~/components/features/llm-calls/RichLine.vue'
+import RichLine from '~/components/features/page/RichLine.vue'
 import { EXPLANATIONS } from '~/data/llm-calls-demo'
 import type { Turn } from '~/shared/lib/llm/chat'
 
