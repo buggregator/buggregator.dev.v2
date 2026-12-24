@@ -73,7 +73,7 @@ const look = computed(() => props.looks[chosen.value]!)
   margin-right: 4px;
   font-size: 30px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .looks__count code {
@@ -90,21 +90,21 @@ const look = computed(() => props.looks[chosen.value]!)
 
 .looks__grid button {
   height: 40px;
-  border: 1.5px solid #6b7280;
+  border: 1.5px solid var(--line-strong);
   border-radius: 7px;
 }
 
 .looks__grid .looks__hit {
-  border-color: #ff7474;
-  background: #ff7474;
+  border-color: var(--err);
+  background: var(--err);
 }
 
 .looks__grid button:hover {
-  border-color: #fff;
+  border-color: var(--text);
 }
 
 .looks__grid button[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px theme('colors.landing-surface'), 0 0 0 4px #fff;
+  box-shadow: 0 0 0 2px theme('colors.landing-surface'), 0 0 0 4px var(--text);
 }
 
 .looks__grid button:focus-visible {
@@ -132,13 +132,13 @@ const look = computed(() => props.looks[chosen.value]!)
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 1.75;
-  color: #c3cad5;
+  color: var(--text-2);
   list-style: none;
 }
 
 .looks__stack li:first-child {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .looks__ways {

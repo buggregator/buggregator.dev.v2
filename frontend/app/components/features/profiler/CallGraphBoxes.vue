@@ -61,7 +61,7 @@ onMounted(() => {
   overflow: auto;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .graph:focus-visible {
@@ -81,7 +81,7 @@ onMounted(() => {
 
 .graph path {
   fill: none;
-  stroke: #6b7280;
+  stroke: var(--line-strong);
   stroke-width: 1.5;
 }
 
@@ -93,14 +93,14 @@ onMounted(() => {
 .graph__box {
   position: absolute;
   padding: 4px 8px;
-  border: 1.5px solid #4b5563;
+  border: 1.5px solid var(--line-strong);
   border-radius: 6px;
   line-height: 1.3;
   text-align: center;
 }
 
 .graph__box:hover {
-  border-color: #fff;
+  border-color: var(--text);
 }
 
 .graph__box--on {

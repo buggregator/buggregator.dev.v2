@@ -33,10 +33,10 @@ defineExpose({ focusFirst: () => row.value?.querySelector('button')?.focus({ pre
 
 .chips--app {
   padding: 12px 16px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
   font-size: 14px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .chips button {
@@ -49,24 +49,24 @@ defineExpose({ focusFirst: () => row.value?.querySelector('button')?.focus({ pre
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .chips--app button {
-  border-color: #4b5563;
-  background: #111827;
+  border-color: var(--line-strong);
+  background: var(--surface);
 }
 
 .chips button:hover {
-  background: #273244;
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .chips button[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
-  background: #1c3354;
+  background: var(--info-bg);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .chips button:focus-visible {

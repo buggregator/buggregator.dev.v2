@@ -79,7 +79,7 @@ async function showAll() {
 <style scoped>
 .trace-list {
   min-width: 0;
-  border-right: 1px solid #374151;
+  border-right: 1px solid var(--line);
 }
 
 .trace-list__head {
@@ -88,9 +88,9 @@ async function showAll() {
   align-items: center;
   height: 40px;
   padding: 0 14px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
   font-size: 13px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .trace-list__rows {
@@ -107,16 +107,17 @@ async function showAll() {
   width: 100%;
   min-height: 52px;
   padding: 8px 14px;
-  border-bottom: 1px solid #273142;
+  border-bottom: 1px solid var(--line);
   text-align: left;
 }
 
 .trace-row:hover {
-  background: #1f2937;
+  background: var(--surface-2);
 }
 
 .trace-row[aria-pressed="true"] {
-  background: #1c3354;
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
 }
 
 .trace-row:focus-visible {
@@ -137,13 +138,13 @@ async function showAll() {
   line-height: 1.45;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #fff;
+  color: var(--text);
 }
 
 .trace-row__name i {
   font-style: normal;
   font-weight: 400;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .trace-row__info {
@@ -154,11 +155,11 @@ async function showAll() {
   font-size: 12.5px;
   line-height: 1.6;
   white-space: nowrap;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .trace-row[aria-pressed="true"] :is(.trace-row__info, .trace-row__name i) {
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .trace-row__services {
@@ -176,7 +177,7 @@ async function showAll() {
   font-size: 13px;
   font-weight: 500;
   text-align: right;
-  color: #fff;
+  color: var(--text);
 }
 
 .trace-row__bar {
@@ -184,7 +185,7 @@ async function showAll() {
   height: 4px;
   margin-top: 6px;
   border-radius: 2px;
-  background: #374151;
+  background: var(--line);
 }
 
 .trace-row__bar i {
@@ -192,7 +193,7 @@ async function showAll() {
   height: 100%;
   margin-left: auto;
   border-radius: 2px;
-  background: #9ca3af;
+  background: var(--ink-400);
 }
 
 .trace-row--failed .trace-row__bar i {
@@ -206,7 +207,7 @@ async function showAll() {
   padding: 36px 20px;
   font-size: 15px;
   text-align: center;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .trace-list__reset {
@@ -216,7 +217,7 @@ async function showAll() {
   border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .trace-list__reset:hover {
@@ -242,7 +243,7 @@ async function showAll() {
 @media (max-width: 899px) {
   .trace-list {
     border-right: 0;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid var(--line);
   }
 
   .trace-list:not(.trace-list--all) li:nth-child(n + 5) {
@@ -253,13 +254,13 @@ async function showAll() {
     display: block;
     width: 100%;
     min-height: 46px;
-    background: #1f2937;
+    background: var(--surface-2);
     font-size: 14px;
     font-weight: 500;
   }
 
   .trace-list__more:hover {
-    background: #273244;
+    background: var(--surface-2);
   }
 }
 

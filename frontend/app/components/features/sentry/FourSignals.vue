@@ -152,7 +152,7 @@ const SIGNALS: Signal[] = [
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 1099px) {

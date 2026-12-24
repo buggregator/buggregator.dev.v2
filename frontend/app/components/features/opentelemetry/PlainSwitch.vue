@@ -22,11 +22,11 @@ const model = defineModel<boolean>({ required: true })
   border-radius: 6px;
   background: none;
   font: inherit;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .plain-switch :deep(button[role="switch"][aria-checked]:hover) {
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 767px) {

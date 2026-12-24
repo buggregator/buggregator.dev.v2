@@ -91,7 +91,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .timeline-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .timeline-page__video {

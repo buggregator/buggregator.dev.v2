@@ -55,7 +55,7 @@ const rows = props.functions.map(f => ({
   padding: 14px 20px;
   border-bottom: 1px solid theme('colors.landing-border');
   font-size: 14px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .comparison__runs i {
@@ -64,12 +64,12 @@ const rows = props.functions.map(f => ({
   height: 12px;
   margin-right: 7px;
   border-radius: 50%;
-  background: #ff7474;
+  background: var(--err);
   vertical-align: -1px;
 }
 
 .comparison__runs .comparison__second {
-  background: #60a5fa;
+  background: var(--blue-400);
 }
 
 .comparison table {
@@ -145,7 +145,7 @@ const rows = props.functions.map(f => ({
 }
 
 .comparison-note b {
-  color: #fff;
+  color: var(--text);
 }
 
 .comparison-note code {

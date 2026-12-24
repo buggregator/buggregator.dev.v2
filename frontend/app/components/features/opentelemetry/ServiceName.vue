@@ -56,7 +56,7 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
   font-weight: 500;
   font-variant-ligatures: none;
   line-height: 1;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .service-name input {
@@ -70,7 +70,7 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
   font-size: 15px;
   font-weight: 500;
   font-variant-ligatures: none;
-  color: #fff;
+  color: var(--text);
 }
 
 .service-name input::placeholder {
@@ -106,7 +106,7 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .service-name__screens > div {
@@ -115,7 +115,7 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
   gap: 16px;
   align-items: center;
   padding: 15px 18px;
-  border-top: 1px solid #273142;
+  border-top: 1px solid var(--line);
 }
 
 .service-name__screens > div:first-child {
@@ -125,7 +125,7 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
 .service-name dt {
   font-size: 14px;
   font-weight: 500;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .service-name dd {
@@ -139,7 +139,7 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 1.6;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .service-name dd > * {
@@ -150,28 +150,28 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
 .service-name mark {
   padding: 1px 6px;
   border-radius: 4px;
-  background: #1c3354;
-  color: #fff;
+  background: var(--info-bg);
+  color: var(--text);
 }
 
 .is-unnamed mark {
-  background: #3b2a10;
-  color: #fde68a;
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 
 .service-name__source {
   padding: 0 5px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   font-size: 11.5px;
   font-weight: 500;
   line-height: 17px;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .is-failed { color: theme('colors.err.DEFAULT'); }
-.is-error { color: #fda4af; }
-.is-dim { color: #aab2bf; }
+.is-error { color: var(--err); }
+.is-dim { color: var(--text-3); }
 
 @media (max-width: 899px) {
   .service-name {

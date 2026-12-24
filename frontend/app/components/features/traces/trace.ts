@@ -43,7 +43,7 @@ export const NO_FILTERS: Readonly<TraceFilters> = { source: 'all', slowerThan: 0
 
 export const SOURCE_LABELS: Record<TraceSource, string> = { otel: 'OTel', sentry: 'Sentry SDK' }
 
-const PALETTE = ['#a78bfa', '#22d3ee', '#fb923c', '#34d399']
+const PALETTE = ['#a78bfa', '#22d3ee', 'var(--accent)', '#34d399']
 const REPEATED = 5
 
 const endOf = (span: TraceSpan) => span.startMs + span.durationMs

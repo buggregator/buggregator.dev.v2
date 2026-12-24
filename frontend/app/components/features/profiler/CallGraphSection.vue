@@ -101,7 +101,7 @@ function choose(id: number) {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #ff7474;
+  background: var(--err);
 }
 
 .graph-section__path li:not(:last-child)::after {
@@ -111,7 +111,7 @@ function choose(id: number) {
   bottom: -4px;
   left: 7px;
   width: 1px;
-  background: #6b7280;
+  background: var(--ink-500);
 }
 
 .graph-section__path b {

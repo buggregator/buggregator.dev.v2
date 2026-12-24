@@ -26,7 +26,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
       <FeatureIntro
         feature="profiler"
         layout="row"
-        title="Find the slow function. Fix it. Prove it"
+        title="Find the slow function. Fix&nbsp;it. Prove&nbsp;it"
         text="Buggregator draws what every PHP function of a request cost: time, CPU, memory, calls."
       />
 
@@ -80,7 +80,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
   overflow: clip;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .report__top {
@@ -99,7 +99,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
   font-size: 18px;
   font-weight: 600;
   line-height: 1;
-  color: #ffb2b2;
+  color: var(--err);
   transition: color 300ms ease;
 }
 
@@ -123,7 +123,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
 
 .report__story b {
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .report__top .segments {

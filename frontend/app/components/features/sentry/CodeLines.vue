@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { codePieces } from '~/shared/lib/code/code-pieces'
+import CodeText from '~/components/ui/CodeText.vue'
 import type { CodeLine } from './checkout-story'
 
 // PHP with its line numbers, as in a stack frame: the thrown line is marked,
 // a line may carry a note.
-const props = defineProps<{ lines: CodeLine[], label: string, size?: 'large' }>()
-const rows = computed(() => props.lines.map(line => ({ ...line, pieces: codePieces(line.text, 'php') })))
+defineProps<{ lines: CodeLine[], label: string, size?: 'large' }>()
 
 // Lines wider than the box scroll with the keyboard too.
 const box = ref<HTMLElement | null>(null)
@@ -16,8 +15,8 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 <template>
   <div ref="box" class="code-lines" :class="{ 'code-lines--large': size === 'large' }" role="region" :aria-label="label" :tabindex="isScrollable ? 0 : undefined">
     <div class="code-lines__sheet">
-      <div v-for="row in rows" :key="row.no" class="code-lines__line" :class="row.tone && `code-lines__line--${row.tone}`">
-        <span class="code-lines__no">{{ row.no }}</span><span v-for="(piece, i) in row.pieces" :key="i" :class="piece.kind && `code-lines__${piece.kind}`">{{ piece.text }}</span><em v-if="row.note">{{ row.note }}</em>
+      <div v-for="row in lines" :key="row.no" class="code-lines__line" :class="row.tone && `code-lines__line--${row.tone}`">
+        <span class="code-lines__no">{{ row.no }}</span><CodeText :code="row.text" lang="php" /><em v-if="row.note">{{ row.note }}</em>
       </div>
     </div>
   </div>
@@ -30,12 +29,12 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 
   padding: 8px 0;
   overflow-x: auto;
-  background: #0d1420;
+  background: var(--code-bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 23px;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .code-lines:focus-visible {
@@ -55,35 +54,39 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 .code-lines__no {
   display: inline-block;
   width: var(--number-width);
-  color: #8b95a5;
+  color: var(--text-3);
   user-select: none;
 }
 
-.code-lines__string { color: theme('colors.code.string'); }
-.code-lines__keyword { color: #ff9b92; }
-
-.code-lines__line--thrown {
-  background: #1e3a75;
-  color: #fff;
+/* One lit line: the thrown one, or the wrong one where both are shown. */
+.code-lines__line--thrown,
+.code-lines__line--wrong {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--text);
 }
 
-.code-lines__line--wrong { background: #451a25; }
-.code-lines__line--fixed { background: #12351f; }
+.code-lines__sheet:has(.code-lines__line--wrong) .code-lines__line--thrown {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--line-strong);
+}
 
-.code-lines__line--thrown .code-lines__no { color: #dbeafe; }
+.code-lines__line--fixed { background: var(--ok-bg); }
+
+.code-lines__line--thrown .code-lines__no { color: var(--text); }
 .code-lines__line--wrong .code-lines__no,
-.code-lines__line--fixed .code-lines__no { color: #d1d5db; }
+.code-lines__line--fixed .code-lines__no { color: var(--text-2); }
 
 .code-lines em {
   margin-left: 22px;
   padding: 3px 8px;
   border-radius: 4px;
-  background: #3b4558;
+  background: var(--surface-2);
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
   font-style: normal;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .code-lines--large {

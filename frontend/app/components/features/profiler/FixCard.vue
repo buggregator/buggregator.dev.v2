@@ -56,9 +56,9 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
   flex: none;
   width: 50px;
   height: 28px;
-  border: 1px solid #6b7280;
+  border: 1px solid var(--line-strong);
   border-radius: 14px;
-  background: #374151;
+  background: var(--line);
   transition: background-color 150ms ease;
 }
 
@@ -70,7 +70,7 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--text);
   transition: left 150ms ease;
 }
 
@@ -82,7 +82,7 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
 }
 
 .fix__switch:hover {
-  background: #4b5563;
+  background: var(--line-strong);
 }
 
 .fix__switch[aria-checked="true"] {
@@ -125,13 +125,13 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
   width: 18px;
   font-style: normal;
   text-align: center;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
-.fix__line--minus { background: rgba(251, 113, 133, 0.13); }
-.fix__line--plus { background: rgba(74, 222, 128, 0.07); }
-.fix--on .fix__line--minus { background: rgba(251, 113, 133, 0.07); }
-.fix--on .fix__line--plus { background: rgba(74, 222, 128, 0.16); }
+.fix__line--minus { background: var(--err-bg); }
+.fix__line--plus { background: var(--ok-bg); }
+.fix--on .fix__line--minus { background: var(--err-bg); }
+.fix--on .fix__line--plus { background: var(--ok-bg); }
 
 .fix:not(.fix--on) .fix__line--plus,
 .fix--on .fix__line--minus {

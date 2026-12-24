@@ -32,7 +32,7 @@ const total = computed(() => ways.value[props.load.isEager ? 1 : 0]!.ms)
 <style scoped>
 .cost {
   padding: 16px 20px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
 
@@ -51,7 +51,7 @@ const total = computed(() => ways.value[props.load.isEager ? 1 : 0]!.ms)
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .cost__way {
@@ -62,24 +62,24 @@ const total = computed(() => ways.value[props.load.isEager ? 1 : 0]!.ms)
   margin-top: 5px;
   font-size: 13px;
   line-height: 1.6;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .cost__way i {
   height: 9px;
   border-radius: 2px;
-  background: #8b95a5;
+  background: var(--ink-400);
   transition: width 250ms ease;
 }
 
-.cost__way .cost__bar--slow { background: theme('colors.warn.DEFAULT'); }
+.cost__way .cost__bar--slow { background: var(--accent); }
 .cost__way .cost__bar--good { background: theme('colors.ok.DEFAULT'); }
 
 .cost__way b {
   font-family: "JetBrains Mono", monospace;
   font-weight: 500;
   text-align: right;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 639px) {

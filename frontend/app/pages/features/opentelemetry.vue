@@ -97,7 +97,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .otel-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .otel-page__video {

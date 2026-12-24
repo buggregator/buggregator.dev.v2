@@ -24,17 +24,17 @@ const ORDERS = [{ value: 'duration', label: 'Slowest first' }, { value: 'recent'
   min-height: 32px;
   padding: 0 8px;
   border-radius: 6px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .trace-sort button:hover {
-  background: #273244;
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .trace-sort button[aria-pressed="true"] {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .trace-sort button:focus-visible {

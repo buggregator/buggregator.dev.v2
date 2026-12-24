@@ -51,7 +51,7 @@ const facts = computed(() => {
 .item-detail dt {
   font-size: 12.5px;
   line-height: 1.6;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .item-detail dd {

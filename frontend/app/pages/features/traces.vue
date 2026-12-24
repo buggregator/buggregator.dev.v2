@@ -98,7 +98,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .traces-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .traces-page__video {

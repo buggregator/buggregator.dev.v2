@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CodeTabs, { type CodeTab } from '~/components/features/page/CodeTabs.vue'
+import CodeText from '~/components/ui/CodeText.vue'
 import { CART_SCRIPT } from '~/data/csp-demo'
 
 // The header an app sends, next to the report it brings and the line that
@@ -77,7 +78,7 @@ const REPORT = [
     <div>
       <h3>Your app sends one header</h3>
       <CodeTabs :tabs="SEND" label="Ways to set the header" />
-      <pre class="csp-code__source"><span v-for="row in SOURCE" :key="row.line" :class="{ 'csp-code__blocked': row.isBlocked }"><i>{{ row.line }}</i>{{ row.code }}</span></pre>
+      <pre class="csp-code__source"><span v-for="row in SOURCE" :key="row.line" :class="{ 'csp-code__blocked': row.isBlocked }"><i>{{ row.line }}</i><CodeText :code="row.code" lang="js" /></span></pre>
     </div>
     <div>
       <h3>Buggregator shows</h3>
@@ -122,7 +123,7 @@ const REPORT = [
   color: theme('colors.code.text');
 }
 
-.csp-code__source span {
+.csp-code__source > span {
   display: block;
   padding: 0 18px;
   white-space: pre-wrap;
@@ -138,11 +139,12 @@ const REPORT = [
 
 .csp-code__source .csp-code__blocked,
 .csp-code__blocked i {
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-code__source .csp-code__blocked {
-  background: rgba(251, 191, 36, 0.16);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .csp-code__report {
@@ -166,7 +168,7 @@ const REPORT = [
 
 .csp-code__report p span {
   padding: 2px 7px;
-  border: 1px solid rgba(96, 165, 250, 0.6);
+  border: 1px solid var(--info-line);
   border-radius: 4px;
   font-size: 12px;
   line-height: 18px;

@@ -60,14 +60,14 @@ const fieldId = useId()
 
 .csp-policy__modes button:hover {
   background: theme('colors.landing-surface');
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-policy__modes button[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
   background: theme('colors.accent.subtle');
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-policy__modes button:focus-visible {

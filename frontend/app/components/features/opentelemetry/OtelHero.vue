@@ -64,8 +64,8 @@ function fix(change: Partial<Address>) {
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .otel-hero__parts {

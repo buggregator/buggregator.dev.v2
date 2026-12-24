@@ -65,12 +65,12 @@ const drawn = computed(() => props.bars.map(bar => ({
   position: absolute;
   top: 9px;
   padding-left: 6px;
-  border-left: 1px solid #4b5563;
+  border-left: 1px solid var(--line-strong);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 1.6;
   white-space: nowrap;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .flame__bars {
@@ -125,9 +125,9 @@ const drawn = computed(() => props.bars.map(bar => ({
   display: grid;
   place-items: center;
   margin-left: 10px;
-  border: 1.5px dashed rgba(74, 222, 128, 0.55);
+  border: 1.5px dashed var(--ok-line);
   border-radius: 6px;
-  background: repeating-linear-gradient(-45deg, rgba(74, 222, 128, 0.07) 0 10px, transparent 10px 20px);
+  background: repeating-linear-gradient(-45deg, var(--ok-bg) 0 10px, transparent 10px 20px);
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.01em;

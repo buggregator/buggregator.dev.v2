@@ -82,27 +82,27 @@ throw new PaymentTimeout('No answer from payments after 5.00 s');`
 
 .groups__card {
   padding: 9px 12px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #1f2937;
+  background: var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   font-variant-ligatures: none;
   line-height: 1.45;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .groups__card b {
   display: block;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .groups__card mark {
   padding: 0 2px;
   border-radius: 3px;
-  background: #57471d;
-  color: #fde68a;
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 
 .groups__card--one {
@@ -127,7 +127,7 @@ throw new PaymentTimeout('No answer from payments after 5.00 s');`
   flex: 1;
   max-width: 56px;
   border-radius: 3px 3px 0 0;
-  background: #eb6263;
+  background: var(--err);
 }
 
 .groups__times {
@@ -136,14 +136,14 @@ throw new PaymentTimeout('No answer from payments after 5.00 s');`
   max-width: 428px;
   margin-top: 6px;
   font-size: 12.5px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .groups__more {
   display: none;
   font-size: 14px;
   line-height: 1.6;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .groups__code {

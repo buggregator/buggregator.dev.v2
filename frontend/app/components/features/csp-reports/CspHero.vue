@@ -44,7 +44,7 @@ const step = computed(() => stepOf(verdict.value))
 .csp-hero {
   padding: var(--feature-hero-top) 0 56px;
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-hero__wrap {
@@ -96,14 +96,14 @@ const step = computed(() => stepOf(verdict.value))
 
 .csp-hero__story button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-hero__story button[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
   background: theme('colors.accent.subtle');
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-hero__story button:focus-visible {

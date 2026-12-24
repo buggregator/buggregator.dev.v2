@@ -106,8 +106,8 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .browser__filters {
@@ -116,31 +116,31 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
   gap: 10px 14px;
   align-items: center;
   padding: 12px 16px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .browser__errors {
   min-height: 38px;
   padding: 0 14px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 9px;
-  background: #111827;
+  background: var(--surface);
   font-size: 13px;
   font-weight: 500;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .browser__errors:hover {
-  background: #273244;
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .browser__errors[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
-  background: #1c3354;
+  background: var(--info-bg);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .browser__errors:focus-visible {
@@ -158,12 +158,12 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
   flex-direction: column;
   min-width: 0;
   scroll-margin-top: 72px;
-  background: #141c2b;
+  background: var(--bg-soft);
 }
 
 .browser__head {
   padding: 14px 18px 12px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
 }
 
 .browser__head h2 {
@@ -183,17 +183,17 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
 .browser__chips span {
   padding: 1px 7px;
   border-radius: 4px;
-  background: #273244;
+  background: var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 500;
   line-height: 19px;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .browser__chips .browser__chip--error {
-  background: #4c1d2b;
-  color: #fecdd3;
+  background: var(--err-bg);
+  color: var(--err);
 }
 
 .browser__detail {

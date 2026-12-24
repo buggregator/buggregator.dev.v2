@@ -48,14 +48,14 @@ const icon = computed(() => {
   font-size: 14px;
   font-variant-ligatures: none;
   line-height: 1.5;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .route__address mark {
   padding: 1px 3px;
   border-radius: 4px;
-  background: #1c3354;
-  color: #bfdbfe;
+  background: var(--info-bg);
+  color: var(--info);
 }
 
 .route__verdict {

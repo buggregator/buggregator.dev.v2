@@ -29,9 +29,9 @@ const page = FEATURE_PAGES[props.feature]
   gap: 4px 14px;
   align-items: center;
   padding: 11px 16px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #1b2434;
+  background: var(--surface);
 }
 
 .signal h3 {
@@ -44,7 +44,7 @@ const page = FEATURE_PAGES[props.feature]
 }
 
 .signal h3 .feature-icon {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .signal__body {
@@ -54,7 +54,7 @@ const page = FEATURE_PAGES[props.feature]
   font-variant-ligatures: none;
   line-height: 1.65;
   overflow-wrap: anywhere;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .signal a {
@@ -64,11 +64,11 @@ const page = FEATURE_PAGES[props.feature]
   min-height: 32px;
   font-size: 14px;
   white-space: nowrap;
-  color: #93c5fd;
+  color: var(--link);
 }
 
 .signal a:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .signal a:focus-visible {
@@ -85,7 +85,7 @@ const page = FEATURE_PAGES[props.feature]
 .signal--empty .signal__body {
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 @media (max-width: 767px) {

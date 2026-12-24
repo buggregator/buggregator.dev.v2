@@ -92,7 +92,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .sentry-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .sentry-page__groups {

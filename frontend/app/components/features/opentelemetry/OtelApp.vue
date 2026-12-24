@@ -77,7 +77,7 @@ const printed = computed(() => props.outcome === 'arrives' || (canBeQuiet.value 
   gap: 12px;
   min-width: 0;
   padding: 18px 18px 16px;
-  border-right: 1px solid #374151;
+  border-right: 1px solid var(--line);
 }
 
 .otel-app__head {
@@ -95,7 +95,7 @@ const printed = computed(() => props.outcome === 'arrives' || (canBeQuiet.value 
 
 .otel-app__env,
 .otel-app__console {
-  border: 1px solid #2b3545;
+  border: 1px solid var(--line);
   border-radius: 10px;
   font-family: "JetBrains Mono", monospace;
   font-variant-ligatures: none;
@@ -107,10 +107,11 @@ const printed = computed(() => props.outcome === 'arrives' || (canBeQuiet.value 
   background: theme('colors.code.bg');
   font-size: 12px;
   line-height: 1.75;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .otel-app__env p {
+  color: theme('colors.code.keyword');
   padding-left: 14px;
   text-indent: -14px;
 }
@@ -122,11 +123,11 @@ const printed = computed(() => props.outcome === 'arrives' || (canBeQuiet.value 
 .otel-app__env b {
   padding: 1px 4px;
   border-radius: 4px;
-  background: #1c3354;
+  background: var(--info-bg);
   font-weight: 500;
   white-space: nowrap;
   text-indent: 0;
-  color: #fff;
+  color: var(--text);
 }
 
 .otel-app__env .otel-app__unset {
@@ -143,7 +144,7 @@ const printed = computed(() => props.outcome === 'arrives' || (canBeQuiet.value 
 
 .otel-app__choices > span {
   font-size: 13px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .otel-app__choices fieldset {
@@ -163,7 +164,7 @@ const printed = computed(() => props.outcome === 'arrives' || (canBeQuiet.value 
   flex: 1;
   min-height: 126px;
   padding: 12px 14px;
-  background: #0b0e14;
+  background: var(--code-bg);
   font-size: 12.5px;
   line-height: 1.6;
   color: theme('colors.code.text');
@@ -185,25 +186,25 @@ const printed = computed(() => props.outcome === 'arrives' || (canBeQuiet.value 
   width: 46px;
 }
 
-.is-info { color: #86efac; }
-.is-warn { color: #fde68a; }
-.is-error { color: #fda4af; }
+.is-info { color: var(--ok); }
+.is-warn { color: var(--warn); }
+.is-error { color: var(--err); }
 
 .otel-app__printed,
 .otel-app__quiet {
   margin-top: 9px;
   padding-top: 9px;
-  border-top: 1px dashed #3a4456;
+  border-top: 1px dashed var(--line-strong);
 }
 
 .otel-app__printed {
-  color: #fecdd3;
+  color: var(--err);
 }
 
 .otel-app__quiet {
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .otel-app__verbose {
@@ -216,7 +217,7 @@ const printed = computed(() => props.outcome === 'arrives' || (canBeQuiet.value 
 @media (max-width: 899px) {
   .otel-app {
     border-right: 0;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid var(--line);
   }
 
   .otel-app__console {

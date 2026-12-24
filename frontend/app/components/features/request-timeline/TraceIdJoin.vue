@@ -54,8 +54,8 @@ function toggle(id: keyof Sent, isOn: boolean) {
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .join__head {
@@ -65,8 +65,8 @@ function toggle(id: keyof Sent, isOn: boolean) {
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .join__head h3 {
@@ -81,18 +81,18 @@ function toggle(id: keyof Sent, isOn: boolean) {
 }
 
 .join__switches .join__switch {
-  border-color: #4b5563;
-  background: #111827;
+  border-color: var(--line-strong);
+  background: var(--surface);
   font-size: 14px;
 }
 
 .join__switches .join__switch:hover {
-  background: #273244;
+  background: var(--surface-2);
 }
 
 .join__switches .join__switch[aria-checked="true"] {
   border-color: theme('colors.accent.DEFAULT');
-  background: #1c3354;
+  background: var(--info-bg);
 }
 
 .join__lanes {
@@ -106,7 +106,7 @@ function toggle(id: keyof Sent, isOn: boolean) {
   padding: 0 18px 16px;
   font-size: 14.5px;
   line-height: 1.5;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .join__limit {

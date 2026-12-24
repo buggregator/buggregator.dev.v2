@@ -24,7 +24,7 @@ const isCut = computed(() => current.value.rows.length > 1)
       <div class="wire"><span>traceparent: 00-7c1e…9a64-a1a1…a1a1-01</span><em>trace id, span id</em></div>
       <div class="service"><i style="background: #22d3ee" />checkout<small>place_order</small></div>
       <div class="wire" :class="{ 'wire--cut': isCut }"><span>{{ current.header }}</span><em>{{ current.hint }}</em></div>
-      <div class="service"><i style="background: #fb923c" />payments<small>{{ current.callee }}</small></div>
+      <div class="service"><i style="background: var(--accent)" />payments<small>{{ current.callee }}</small></div>
     </div>
 
     <table class="rows">
@@ -172,9 +172,9 @@ const isCut = computed(() => current.value.rows.length > 1)
   display: block;
   margin-top: 26px;
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #111827;
+  background: var(--surface);
   font-size: 13px;
 }
 
@@ -193,8 +193,8 @@ const isCut = computed(() => current.value.rows.length > 1)
 
 .rows thead tr {
   min-height: 34px;
-  background: #1f2937;
-  color: #aab2bf;
+  background: var(--surface-2);
+  color: var(--text-3);
 }
 
 .rows th {
@@ -203,7 +203,7 @@ const isCut = computed(() => current.value.rows.length > 1)
 }
 
 .rows tbody tr + tr {
-  border-top: 1px solid #273142;
+  border-top: 1px solid var(--line);
 }
 
 .rows td {
@@ -222,7 +222,7 @@ const isCut = computed(() => current.value.rows.length > 1)
 
 .rows__services,
 .rows__muted {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .rows__errors {
@@ -241,7 +241,7 @@ const isCut = computed(() => current.value.rows.length > 1)
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 899px) {

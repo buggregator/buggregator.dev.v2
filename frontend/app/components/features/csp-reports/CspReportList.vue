@@ -47,12 +47,12 @@ function allow(part: CheckoutPart) {
 }
 
 .csp-reports__count--enforce {
-  border-color: rgba(251, 113, 133, 0.6);
-  color: #fda4af;
+  border-color: var(--err-line);
+  color: var(--err);
 }
 
 .csp-reports__count--report {
-  border-color: rgba(96, 165, 250, 0.6);
+  border-color: var(--info-line);
   color: theme('colors.accent.hover');
 }
 
@@ -128,13 +128,13 @@ function allow(part: CheckoutPart) {
 }
 
 .csp-reports__row--stranger {
-  border-color: rgba(251, 113, 133, 0.6);
-  background: rgba(251, 113, 133, 0.08);
+  border-color: var(--err-line);
+  background: var(--err-bg);
 }
 
 .csp-reports__row--stranger small {
   font-weight: 500;
-  color: #fda4af;
+  color: var(--err);
 }
 
 .csp-reports__none {

@@ -77,14 +77,14 @@ function show(example: typeof EXAMPLES[number]) {
 
 .same__examples button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .same__examples button[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
   background: theme('colors.accent.subtle');
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .same__examples button:focus-visible,
@@ -120,7 +120,7 @@ function show(example: typeof EXAMPLES[number]) {
   font-size: 14px;
   font-variant-ligatures: none;
   line-height: 1.55;
-  color: #fff;
+  color: var(--text);
 }
 
 .same__pair p {
@@ -137,8 +137,8 @@ function show(example: typeof EXAMPLES[number]) {
 .same__pair mark {
   padding: 0 3px;
   border-radius: 3px;
-  background: #1e3a75;
-  color: #fff;
+  background: var(--info-bg);
+  color: var(--text);
 }
 
 .same__answer {
