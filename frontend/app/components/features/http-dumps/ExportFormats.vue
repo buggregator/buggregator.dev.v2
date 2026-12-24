@@ -177,6 +177,11 @@ function download() {
     text-align: center;
   }
 
+  /* Side by side: the line of the chosen one is under it. */
+  .export__formats button[aria-pressed="true"] {
+    background: linear-gradient(var(--link), var(--link)) 50% 100% / calc(100% - 24px) 3px no-repeat, var(--info-bg);
+  }
+
   .export__formats b {
     font-size: 15px;
   }
