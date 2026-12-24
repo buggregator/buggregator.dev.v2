@@ -18,6 +18,9 @@ const props = defineProps<{
   ports: number[]
   // Variables the feature needs in the container, for example MCP_ENABLED.
   env?: Record<string, string>
+  // A folder for the container, and flags for the binary: a database file.
+  volume?: string
+  binaryArgs?: string
   steps: FeatureStep[]
   docs: { href: string, label: string }
 }>()
@@ -26,6 +29,7 @@ const imageTag = useServerImageTag()
 const options = [
   ...props.ports.map(port => `-p 127.0.0.1:${port}:${port}`),
   ...Object.entries(props.env ?? {}).map(([name, value]) => `-e ${name}=${value}`),
+  ...(props.volume ? [`-v ${props.volume}`] : []),
 ].join(' ')
 const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
   { id: 'binary', label: 'Binary' },
@@ -43,7 +47,7 @@ const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
           <p>{{ startText }}</p>
           <CodeTabs :tabs="firstTabs" label="How to run" cta-location="feature_setup">
             <template v-if="!startTabs" #binary>
-              <div class="feature-steps__binary"><BinaryInstall bare cta-location="feature_setup" /></div>
+              <div class="feature-steps__binary"><BinaryInstall bare :args="binaryArgs" cta-location="feature_setup" /></div>
             </template>
           </CodeTabs>
         </div>

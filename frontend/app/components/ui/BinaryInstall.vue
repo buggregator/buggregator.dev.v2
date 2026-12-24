@@ -9,10 +9,12 @@ const props = defineProps<{
   ctaLocation: string
   // Inside a tab panel that already draws the code background.
   bare?: boolean
+  // Flags for the run line, for example a database file.
+  args?: string
 }>()
 
 const { t } = useI18n()
-const { os, commands, prompt, copyText } = useBinaryPlatform()
+const { os, commands, prompt, copyText } = useBinaryPlatform(props.args)
 const { copied, copy } = useClipboardCopy()
 const { trackEvent } = useGtag()
 

@@ -127,10 +127,10 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // HTTP proxy too: its page had the `http-dumps` video, which says nothing of rules.
 // LLM calls too: '/features/llm-calls': ['llm-calls'].
 // Sentry too, the `errors` video is of the old screen: '/features/sentry': ['errors'].
+// HTTP dumps too, the `http-dumps` video has no Replay: '/features/http-dumps': ['http-dumps'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/request-timeline': ['traces', 'inspector'],
   '/features/logs': ['logs'],
-  '/features/http-dumps': ['http-dumps'],
   '/features/mock-server': ['mock-server'],
   '/features/profiler': ['profiler'],
   '/features/dumps': ['var-dumps', 'ray'],

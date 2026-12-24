@@ -14,6 +14,11 @@ test('every page has an icon of its own', () => {
   assert.equal(new Set(pages.map(p => FEATURE_ICONS[p.icon])).size, pages.length)
 })
 
+test('no shared icon is written twice: merges of the pages do that', () => {
+  const names = [...read('app/data/feature-icons.ts').matchAll(/^  '([^']+)':/gm)].map(m => m[1])
+  assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), [])
+})
+
 test('the menu shows every page once, and only pages that exist', () => {
   const ids = FEATURE_MENU_COLUMNS.flat().flatMap(g => g.features)
   assert.deepEqual([...ids].sort(), (Object.keys(FEATURE_PAGES) as FeatureId[]).sort())

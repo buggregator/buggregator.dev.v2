@@ -49,3 +49,12 @@ test('binary tabs show install + start, start bound to 127.0.0.1 on one line', (
   assert.doesNotMatch(binaryOneLiners('windows')[1], /VAR_DUMPER/)
   assert.match(binaryOneLiners('windows')[1], /; & "\$env:LOCALAPPDATA\\Programs\\buggregator\\buggregator\.exe"$/)
 })
+
+test('flags of a feature page go to the end of the run line only', () => {
+  for (const os of ['unix', 'windows'] as const) {
+    const plain = binaryCommands(os)
+    const flagged = binaryCommands(os, '-db buggregator.db')
+    assert.deepEqual(flagged.slice(0, -1), plain.slice(0, -1))
+    assert.equal(flagged.at(-1), `${plain.at(-1)} -db buggregator.db`)
+  }
+})

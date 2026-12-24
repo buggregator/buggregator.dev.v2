@@ -62,18 +62,19 @@ export function binaryInstallCommand(os: BinaryOs): string {
 /**
  * Install, then start it on 127.0.0.1: one entry per command as it is shown
  * (no prompt). A shell line continued with «\» stays one entry with newlines
- * inside. Copy joins the entries with newlines.
+ * inside. Copy joins the entries with newlines. `args`: flags of the run line.
  */
-export function binaryCommands(os: BinaryOs): string[] {
+export function binaryCommands(os: BinaryOs, args = ''): string[] {
+  const flags = args && ` ${args}`
   if (os === 'windows') {
     return [
       binaryInstallCommand(os),
       ...LOCAL_BINDS.filter(b => b.windows).map(b => `$env:${b.env} = "127.0.0.1:${b.port}"`),
-      `& ${WINDOWS_EXE}`,
+      `& ${WINDOWS_EXE}${flags}`,
     ]
   }
   const binds = LOCAL_BINDS.map(b => `${b.env}=127.0.0.1:${b.port}`)
-  return [binaryInstallCommand(os), [...binds, UNIX_BIN].join(' \\\n  ')]
+  return [binaryInstallCommand(os), [...binds, `${UNIX_BIN}${flags}`].join(' \\\n  ')]
 }
 
 /** Prompt shown before each command: PowerShell on Windows, sh elsewhere. */
@@ -106,7 +107,7 @@ export function detectBinaryOs(userAgent: string, platformHint = ''): BinaryOs {
  * renders the default; the visitor's OS is applied after mount, so server
  * and client HTML match on hydration.
  */
-export function useBinaryPlatform() {
+export function useBinaryPlatform(args = '') {
   const os = useState<BinaryOs>('binary-os', () => DEFAULT_BINARY_OS)
   const detected = useState<boolean>('binary-os-detected', () => false)
 
@@ -117,7 +118,7 @@ export function useBinaryPlatform() {
     os.value = detectBinaryOs(nav.userAgent, nav.userAgentData?.platform ?? '')
   })
 
-  const commands = computed(() => binaryCommands(os.value))
+  const commands = computed(() => binaryCommands(os.value, args))
   const installCommand = computed(() => binaryInstallCommand(os.value))
   const prompt = computed(() => binaryPrompt(os.value))
   const copyText = computed(() => commands.value.join('\n'))
@@ -187,4 +188,10 @@ export function useInstallTarget() {
   })
 
   return { target, select }
+}
+
+/** The third way to run it: a service for docker-compose.yml, on 127.0.0.1 only. */
+export function composeFile(imageTag: string): string {
+  const ports = LOCAL_BINDS.map(b => `      - 127.0.0.1:${b.port}:${b.port}`).join('\n')
+  return `services:\n  buggregator:\n    image: ghcr.io/buggregator/server:${imageTag}\n    ports:\n${ports}`
 }

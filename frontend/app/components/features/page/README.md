@@ -29,6 +29,8 @@ The words of the hero: icon and name, `h1`, text, «Get started» (to `#setup`),
 | `feature` | `FeatureId` | required |
 | `title`, `text` | `string` | required; `title` is the only `h1` of the page |
 | `layout` | `'stack' \| 'row'` | `row`: buttons on the right of the text |
+| `appHref` | `string` | no video yet: «See it in the app» leads to this anchor |
+| `appHref` | `string` | «See it in the app» to this anchor while the page has no video |
 
 ```vue
 <FeatureIntro feature="sms" title="See the SMS as your customer will" text="…" layout="row" />
@@ -41,6 +43,7 @@ It draws no background and no width: the page's own hero component does.
 | Prop | Type | |
 |---|---|---|
 | `title` | `string` | required, `h2` |
+| `eyebrow` | `string` | a short line above the heading |
 | `lead` | `string` | text under the title; the slot `lead` takes one with `<code>` in it |
 | `tone` | `'deep' \| 'mid'` | ground; alternate them, `deep` by default |
 | `width` | `number` | max width in px, 1280 by default |
@@ -111,6 +114,7 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 | `startTitle`, `startTabs` | `string`, `CodeTab[]` | another first step instead of Binary and Docker, for example Compose |
 | `ports` | `number[]` | required; published by the Docker command on 127.0.0.1 |
 | `env` | `Record<string, string>` | variables of the Docker command; the Binary tab does not show them, so name them in `startText` |
+| `volume`, `binaryArgs` | `string` | a folder of the Docker command (`./data:/data`) and flags of the binary (`-db buggregator.db`), for a page that needs a database file |
 | `steps` | `FeatureStep[]` | required; `{ title, text, code? }`, `code` is one `CodeTab` or a list (tabs) |
 | `docs` | `{ href, label }` | required; link under the steps |
 
