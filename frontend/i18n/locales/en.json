@@ -217,11 +217,10 @@
       "switch": "Choose a game",
       "plane": "Plane",
       "periscope": "Periscope",
-      "shelves": "Shelves",
+      "shelves": "Bug catcher",
       "sound": "Sound",
       "loading": "The game is loading",
-      "failed": "The game did not load. The links work.",
-      "soon": "This game is on its way."
+      "failed": "The game did not load. The links work."
     }
   },
   "home": {

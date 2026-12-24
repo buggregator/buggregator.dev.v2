@@ -19,9 +19,13 @@ defineProps<{ game: GameId }>()
       <path d="M7 5C4 6 4 9 4 12s-1 4-3 4c2 0 3 1 3 4s0 6 3 7M41 5c3 1 3 4 3 7s1 4 3 4c-2 0-3 1-3 4s0 6-3 7" />
     </template>
     <template v-else>
-      <rect x="3" y="3" width="42" height="26" rx="5" />
-      <path d="M8 9l9 4M8 18l9 4M40 9l-9 4M40 18l-9 4M20 20c0 4 8 4 8 0" />
-      <circle cx="13" cy="7.500" r="2" fill="var(--accent)" stroke="none" />
+      <rect x="1.500" y="3" width="45" height="26" rx="6.500" />
+      <rect x="12" y="7.500" width="24" height="17" rx="2" />
+      <path d="M14.500 10.500l6 1.600M33.500 13.500l-4.500 1.200" />
+      <path d="M20.500 17c-1.200 0-1 1.100-1 2 0 .600-.300 1-.900 1 .600 0 .900.400.900 1 0 .900-.200 1.500 1 1.500M27.500 17c1.200 0 1 1.100 1 2 0 .600.300 1 .900 1-.600 0-.900.400-.900 1 0 .900.200 1.500-1 1.500" stroke-width="1.500" />
+      <circle cx="24" cy="14" r="2.300" fill="var(--accent)" stroke="none" />
+      <circle cx="6.700" cy="16" r="2" fill="currentColor" stroke="none" />
+      <circle cx="41.300" cy="16" r="2" fill="currentColor" stroke="none" />
     </template>
   </svg>
 </template>

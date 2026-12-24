@@ -217,11 +217,10 @@
       "switch": "Elige un juego",
       "plane": "Avión",
       "periscope": "Periscopio",
-      "shelves": "Estantes",
+      "shelves": "Cazabugs",
       "sound": "Sonido",
       "loading": "El juego se está cargando",
-      "failed": "El juego no se cargó. Los enlaces funcionan.",
-      "soon": "Este juego llegará pronto."
+      "failed": "El juego no se cargó. Los enlaces funcionan."
     }
   },
   "home": {

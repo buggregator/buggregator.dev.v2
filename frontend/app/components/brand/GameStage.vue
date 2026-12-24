@@ -5,7 +5,7 @@ import { gameStage } from '~/shared/lib/brand/games/stage'
 // One game of the 404 page beside its text (the slot). The game is a module: it
 // comes when this component is mounted and leaves nothing when it goes. The
 // component owns the place, the loading and failed states and nothing of the game.
-const props = defineProps<{ source: StageGame, name: string, hasSound: boolean, isFocused?: boolean }>()
+const props = defineProps<{ source: StageGame, name: string, hasSound: boolean, isStarted?: boolean }>()
 const { t, locale } = useI18n()
 
 const root = ref<HTMLElement | null>(null)
@@ -32,8 +32,7 @@ onMounted(async () => {
     )
     if (!isPlaying) return
     state.value = 'playing'
-    // Chosen with a pointer: the keys belong to the game at once.
-    if (props.isFocused) stage.begin()
+    if (props.isStarted) stage.begin()
   }
   catch { state.value = 'failed' }
 })

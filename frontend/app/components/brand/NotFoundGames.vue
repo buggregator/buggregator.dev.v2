@@ -12,9 +12,9 @@ const { t } = useI18n()
 
 const chosen = ref<GameId>(DEFAULT_GAME)
 const isReady = ref(false)
-const isByPointer = ref(false)
+const isByMouse = ref(false)
 const hasSound = ref(false)
-const source = computed(() => (chosen.value in STAGE_GAMES ? STAGE_GAMES[chosen.value as keyof typeof STAGE_GAMES] : undefined))
+const source = computed(() => (chosen.value === 'plane' ? undefined : STAGE_GAMES[chosen.value]))
 
 onMounted(() => {
   chosen.value = readGame(() => localStorage)
@@ -22,7 +22,8 @@ onMounted(() => {
 })
 
 function choose(game: GameId, event: MouseEvent) {
-  isByPointer.value = event.detail > 0 // 0: the button was pressed with a key, the focus stays on it
+  // A mouse starts the round at once. A key keeps the focus on the button, and on a phone the game may be below the screen.
+  isByMouse.value = event.detail > 0 && (event as PointerEvent).pointerType === 'mouse'
   chosen.value = game
   keepGame(() => localStorage, game)
 }
@@ -37,7 +38,7 @@ function choose(game: GameId, event: MouseEvent) {
           {{ t(`notFound.games.${game}`) }}
         </button>
       </div>
-      <button v-if="source?.hasSound" type="button" class="games__sound" :aria-pressed="hasSound" :aria-label="t('notFound.games.sound')" :title="t('notFound.games.sound')" @click="hasSound = !hasSound">
+      <button v-if="source" type="button" class="games__sound" :aria-pressed="hasSound" :aria-label="t('notFound.games.sound')" :title="t('notFound.games.sound')" @click="hasSound = !hasSound">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z" />
           <path v-if="hasSound" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400" />
@@ -46,11 +47,7 @@ function choose(game: GameId, event: MouseEvent) {
       </button>
     </div>
     <BugYard v-if="chosen === 'plane'" :is-on="isReady"><slot /></BugYard>
-    <GameStage v-else-if="source" :key="chosen" :source="source" :name="t(`notFound.games.${chosen}`)" :has-sound="hasSound" :is-focused="isByPointer"><slot /></GameStage>
-    <section v-else class="games__soon">
-      <slot />
-      <p>{{ t('notFound.games.soon') }}</p>
-    </section>
+    <GameStage v-else-if="source" :key="chosen" :source="source" :name="t(`notFound.games.${chosen}`)" :has-sound="hasSound" :is-started="isByMouse"><slot /></GameStage>
   </div>
 </template>
 
@@ -114,16 +111,6 @@ function choose(game: GameId, event: MouseEvent) {
 .games__sound svg {
   width: 22px;
   height: 22px;
-}
-
-.games__soon {
-  display: grid;
-  gap: 20px;
-  align-content: center;
-  justify-items: center;
-  min-height: calc(100svh - 64px - var(--games-bar));
-  padding: 24px 20px;
-  text-align: center;
 }
 
 @media (max-width: 700px) {

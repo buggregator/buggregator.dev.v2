@@ -49,12 +49,12 @@ test('the choice is kept; an unknown one or a closed storage gives the first gam
   assert.doesNotThrow(() => keepGame(closed, 'plane'))
 })
 
-test('every game has its name, and the words of the periscope are the same set, in three languages', () => {
+test('every game has its name, and the words of a game are the same set, in three languages', () => {
   const read = (path: string) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
-  const words = read('app/shared/lib/brand/games/periscope.texts.json')
+  const sets = ['periscope', 'shelves'].map(game => read(`app/shared/lib/brand/games/${game}.texts.json`))
   for (const lang of ['en', 'ru', 'es']) {
     const { games } = read(`i18n/locales/${lang}.json`).notFound
     for (const game of GAMES) assert.ok(games[game], `${lang} ${game}`)
-    assert.deepEqual(Object.keys(words[lang]), Object.keys(words.en), lang)
+    for (const words of sets) assert.deepEqual(Object.keys(words[lang]), Object.keys(words.en), lang)
   }
 })
