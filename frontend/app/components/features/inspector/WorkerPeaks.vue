@@ -30,7 +30,7 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
           <i class="worker__shown" :style="{ bottom: height(job.shown) }" />
         </div>
         <p :class="{ 'worker__foreign': job.isForeign }">
-          <b>{{ job.shown.toFixed(2) }} MB</b>{{ job.isForeign ? `needed ${job.needed.toFixed(2)} MB` : 'its own peak' }}
+          <b>{{ job.shown.toFixed(2) }} MB</b>{{ job.isOwn ? 'its own peak' : `needed ${job.needed.toFixed(2)} MB` }}
         </p>
       </li>
     </ol>

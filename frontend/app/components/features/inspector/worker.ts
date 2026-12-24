@@ -1,8 +1,9 @@
+// `isForeign`: far above what the job needed, worth a warning colour.
 // Three jobs in one plain PHP process, measured with the Inspector SDK
 // (#12159, 50 000 rows in the export). Not true of Laravel's queue:work: it
 // resets the peak before each job itself.
 export type WorkerOrder = 'first' | 'second' | 'last'
-export type JobPeak = { name: string, needed: number, shown: number, isForeign: boolean }
+export type JobPeak = { name: string, needed: number, shown: number, isOwn: boolean, isForeign: boolean }
 
 export const WORKER_ORDERS: { value: WorkerOrder, label: string }[] = [
   { value: 'first', label: 'first' },
@@ -27,7 +28,7 @@ export function jobPeaks(order: WorkerOrder, isReset: boolean): JobPeak[] {
   let highest = 0
   return JOBS[order].map(({ name, needed }) => {
     highest = Math.max(isReset ? 0 : highest, needed)
-    return { name, needed, shown: highest, isForeign: highest > needed * 2 }
+    return { name, needed, shown: highest, isOwn: highest === needed, isForeign: highest > needed * 2 }
   })
 }
 

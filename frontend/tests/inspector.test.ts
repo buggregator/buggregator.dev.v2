@@ -90,6 +90,7 @@ test('the peak of a worker is the highest so far, as measured', () => {
   assert.deepEqual(shown('second'), [0.67, 39.64, 39.64])
   assert.deepEqual(shown('last'), [0.67, 0.67, 39.64])
   for (const { value } of WORKER_ORDERS) assert.ok(jobPeaks(value, true).every(j => j.shown === j.needed && !j.isForeign))
+  assert.deepEqual(jobPeaks('last', false).map(j => j.isOwn), [true, false, true], '0.67 MB belongs to the first invoice')
   assert.deepEqual(WORKER_ORDERS.map(o => jobPeaks(o.value, false).filter(j => j.isForeign).length), [2, 1, 0])
 })
 

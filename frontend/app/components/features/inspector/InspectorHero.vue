@@ -26,7 +26,7 @@ const ordersId = useId()
         feature="inspector"
         layout="row"
         title="The time and the memory of every run"
-        text="One export of a shop, written three ways, each run for real in Laravel at 128 MB. Change the way and the number of orders. The file is the same, the memory is not."
+        text="One export of a shop, written three ways, each run for real in Laravel at 128 MB. Change the way and the number of orders. The orders are the same, the memory is not."
         app-href="#screen"
       />
 
@@ -46,7 +46,7 @@ const ordersId = useId()
         <div class="export__body">
           <RunResult class="export__run" :run="run" :way="way" :story="story" />
           <div class="export__cause">
-            <LitCode :lines="code" label="The code of the export" />
+            <LitCode class="export__code" :lines="code" label="The code of the export" />
             <div class="export__chart">
               <h2>Memory peak by number of orders</h2>
               <MemoryChart :exports="exports" :way="way" :count-index="countIndex" />
@@ -189,6 +189,11 @@ const ordersId = useId()
   .export__chart svg {
     max-width: 560px;
   }
+
+  /* Room for the four lines of chunkById(): the chart below stands still. */
+  .export__code {
+    min-height: 119px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -202,6 +207,10 @@ const ordersId = useId()
 }
 
 @media (max-width: 599px) {
+  .export__code {
+    min-height: 108px;
+  }
+
   .export__controls {
     gap: 10px;
     padding: 12px 14px;

@@ -55,7 +55,7 @@ const steps: FeatureStep[] = [
     >
       <UnnamedStretch :invoice="invoice" />
       <p class="inspector-note">
-        Many equal steps in a row are an N+1 query. <NuxtLink :to="FEATURE_PAGES.requestTimeline.to">Request timeline</NuxtLink> shows how it looks and which line causes it.
+        Many equal steps in a row are often an N+1 query. <NuxtLink :to="FEATURE_PAGES.requestTimeline.to">Request timeline</NuxtLink> shows how it looks and which line causes it.
       </p>
     </FeatureSection>
 
