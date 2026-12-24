@@ -8,7 +8,8 @@ feature_page: /features/sentry
 docs: https://docs.buggregator.dev/config/sentry.html#python
 requires: "v2.10.0"
 related: [django-errors-and-traces, python-cron-monitor-decorator, sentry-dsn-for-local-dev, python-opentelemetry-fastapi]
-checked: { date: 2026-11-22, version: v2.13.0 }
+published: 2026-11-22
+checked: { date: 2026-12-24, version: v2.23.0 }
 ---
 Run `pip install sentry-sdk` and call `sentry_sdk.init(dsn="http://sentry@127.0.0.1:8000/1")` at the top of your script. A crash is then reported to Buggregator before the script exits, with its stack trace. In a worker loop, catch the error, call `sentry_sdk.capture_exception()` and keep going. Everything shows up on the Sentry page at http://127.0.0.1:8000, with no Sentry account.
 
@@ -24,14 +25,13 @@ docker run --pull always \
 ```
 
 ### 2. Init the SDK at the top of the script
-`enable_logs=True` also sends the logs you write with `sentry_sdk.logger`. When the script runs in Docker Compose, replace `127.0.0.1` with the Buggregator service name.
+The logs you write with `sentry_sdk.logger` are sent too, with no extra option. Checked with `sentry-sdk` 2.78 and 3.1. When the script runs in Docker Compose, replace `127.0.0.1` with the Buggregator service name.
 
 ```python
 import sentry_sdk
 
 sentry_sdk.init(
     dsn="http://sentry@127.0.0.1:8000/1",
-    enable_logs=True,
 )
 ```
 

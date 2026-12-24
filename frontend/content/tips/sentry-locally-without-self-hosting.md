@@ -8,7 +8,8 @@ feature_page: /features/sentry
 docs: https://docs.buggregator.dev/config/sentry.html#configuration
 requires: "v2.10.0"
 related: [laravel-errors-without-sentry-account, sentry-dsn-for-local-dev, projects-per-service, sentry-traces-as-waterfall]
-checked: { date: 2026-11-22, version: v2.13.0 }
+published: 2026-11-22
+checked: { date: 2026-12-24, version: v2.23.0 }
 ---
 For local development you do not need to host a Sentry server. Run one Buggregator container and set your DSN to `http://sentry@127.0.0.1:8000/1`. Your app keeps the Sentry SDK it already uses, and its errors, traces and logs show up in Buggregator on your machine. Only the DSN changes.
 
@@ -38,13 +39,16 @@ Set the trace sample rate to `1.0`, or traces are sampled away and never sent. I
 
 ```python
 import sentry_sdk
+from sentry_sdk.integrations.logging import LoggingIntegration
 
 sentry_sdk.init(
     dsn="http://sentry@127.0.0.1:8000/1",
     traces_sample_rate=1.0,
-    enable_logs=True,
+    integrations=[LoggingIntegration()],
 )
 ```
+
+`LoggingIntegration()` sends records from Python's `logging` too. That is for `sentry-sdk` 3.x. In 2.35 and later 2.x versions, write `enable_logs=True` instead of the `integrations` line: version 3 stops with an error on that option, and version 2 sends no logs without it.
 
 ### 4. Give each service its own project
 With the PHP SDK, put a project key in the DSN path: `http://sentry@127.0.0.1:8000/shop`. SDKs that accept only a number there take the key before `@` instead, for a project that already exists:

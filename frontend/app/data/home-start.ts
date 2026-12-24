@@ -26,7 +26,13 @@ nodemailer.createTransport({ host: "127.0.0.1", port: 1025, secure: false });` }
   integrations: [Sentry.browserTracingIntegration()],
   tracesSampleRate: 1.0,
 });` },
-  { id: 'python', label: 'Python', file: 'app.py', code: `sentry_sdk.init(dsn="http://sentry@127.0.0.1:8000/1", traces_sample_rate=1.0, enable_logs=True)
+  { id: 'python', label: 'Python', file: 'app.py', code: `from sentry_sdk.integrations.logging import LoggingIntegration
+
+# sentry-sdk 3.x; in 2.x: enable_logs=True instead of integrations
+sentry_sdk.init(
+    dsn="http://sentry@127.0.0.1:8000/1", traces_sample_rate=1.0,
+    integrations=[LoggingIntegration()],
+)
 
 smtplib.SMTP("127.0.0.1", 1025)` },
   { id: 'go', label: 'Go', file: 'main.go', code: `sentry.Init(sentry.ClientOptions{
