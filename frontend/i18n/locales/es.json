@@ -174,7 +174,8 @@
       "description": "Depura todo en tu app PHP. Excepciones, dumps, emails, profiling, logs — todo en una sola interfaz. Un solo comando, Docker o un único binario. Funciona con Sentry, VarDumper, Monolog, XHProf. Gratis y de código abierto.",
       "ogTitle": "Buggregator — depura todo en tu app PHP",
       "ogDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Sin cuenta en la nube. Gratis para siempre.",
-      "twitterDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Gratis para siempre."
+      "twitterDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Gratis para siempre.",
+      "imageAlt": "Errores, dumps, emails y logs de tu app. En una sola ventana. Escarabajos entre llaves, uno de ellos naranja"
     },
     "sponsors": {
       "title": "Patrocina Buggregator — apoya la depuración PHP gratuita y abierta",
@@ -209,13 +210,7 @@
     "home": "Inicio",
     "docs": "Documentación",
     "errorTitle": "Algo se rompió",
-    "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.",
-    "alt": "Brazos robóticos ensamblan escarabajos mecánicos en una línea de montaje luminosa"
-  },
-  "assemblyLine": {
-    "title": "Cada bug de tu app, atrapado en una sola línea",
-    "sub": "Ejecuta un comando y mira llegar excepciones, dumps, emails y logs en el momento en que ocurren.",
-    "alt": "Brazos robóticos ensamblan escarabajos mecánicos en una línea de montaje luminosa"
+    "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento."
   },
   "home": {
     "pay": {

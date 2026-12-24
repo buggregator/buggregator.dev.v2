@@ -7,8 +7,7 @@ import SegmentedPicker from '~/components/ui/SegmentedPicker.vue'
 // shows install + start (bound to 127.0.0.1), Docker one `docker run`.
 // Top row: the tabs, Copy on the right at the tabs' size; the command
 // takes the whole width below. The lines scroll sideways; they are copied, not read.
-// The same box closes the home page (the assembly line band): ctaLocation
-// tells the two apart in analytics. «Get started» adds Docker Compose as one
+// ctaLocation tells the places of the box apart in analytics. «Get started» adds Docker Compose as one
 // more tab of this box (`hasCompose`); it is not remembered as the visitor's OS.
 const props = withDefaults(defineProps<{ ctaLocation?: string, hasCompose?: boolean }>(), { ctaLocation: 'hero' })
 

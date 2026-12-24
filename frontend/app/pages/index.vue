@@ -11,7 +11,6 @@ import HomeStart from '~/components/home/HomeStart.vue'
 import HomeStory from '~/components/home/HomeStory.vue'
 import HomeTeam from '~/components/home/HomeTeam.vue'
 import DemoSection from '~/components/sections/DemoSection.vue'
-import AssemblyLineSection from '~/components/sections/AssemblyLineSection.vue'
 import { FIRST_SCREEN_FONTS } from '~/components/features/page/useFeatureHead'
 
 definePageMeta({ layout: 'landing' })
@@ -24,18 +23,18 @@ useSeoMeta({
   description: () => t('seo.home.description'),
   ogTitle: () => t('seo.home.ogTitle'),
   ogDescription: () => t('seo.home.ogDescription'),
-  // public/og/home.jpg: drawn by scripts/home-og-image.ts (#6831).
+  // public/og/home.jpg: drawn by scripts/home-og-image.ts.
   ogImage: `${siteUrl}/og/home.jpg`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: () => t('assemblyLine.alt'),
+  ogImageAlt: () => t('seo.home.imageAlt'),
   ogType: 'website',
   ogSiteName: 'Buggregator',
   twitterCard: 'summary_large_image',
   twitterTitle: () => t('seo.home.title'),
   twitterDescription: () => t('seo.home.twitterDescription'),
   twitterImage: `${siteUrl}/og/home.jpg`,
-  twitterImageAlt: () => t('assemblyLine.alt'),
+  twitterImageAlt: () => t('seo.home.imageAlt'),
 })
 
 // What the page shows, for search engines: no ratings or reviews (there are none).
@@ -96,7 +95,6 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
     <HomeTeam />
     <HomeEcosystem />
     <HomeCommunity />
-    <AssemblyLineSection />
   </div>
 </template>
 
