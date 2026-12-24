@@ -17,8 +17,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('csp', {
-  title: 'Catch CSP Violation Reports Locally: report-uri and report-to — Buggregator',
-  description: 'See what your Content Security Policy blocks while you write it. Buggregator catches report-uri and Reporting API (report-to) reports from the browser: the page, the rule, what was blocked and where. Free and open source.',
+  title: 'Inspect CSP Violation Reports Locally — Buggregator',
+  description: 'Catch report-uri and report-to reports of your Content Security Policy locally. See the page, the rule and what was blocked.',
 })
 
 const steps: FeatureStep[] = [

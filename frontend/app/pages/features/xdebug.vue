@@ -25,8 +25,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('xdebug', {
-  title: 'Debug PHP with Xdebug in your browser, IDE or AI agent — Buggregator',
-  description: 'Pause a PHP script at a breakpoint and step through it in the browser, from your IDE, or let your AI agent do it over MCP. Record a whole request as a call tree. Local, free and open source.',
+  title: 'Debug PHP with Xdebug Locally — Buggregator',
+  description: 'Step through PHP with Xdebug in a browser, IDE or MCP client. Record a request as a call tree and inspect it locally.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })
 

@@ -20,8 +20,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('proxy', {
-  title: 'HTTP proxy: see outgoing API calls and test failures — Buggregator',
-  description: 'See every HTTP and HTTPS call your app makes, with its answer. Then make that API busy, slow or silent with one rule and watch what your app does. PHP, Node.js, Python, Go. Free and open source.',
+  title: 'Inspect and Test HTTP Calls with a Proxy — Buggregator',
+  description: 'Inspect outgoing HTTP and HTTPS calls, then test failures and delays with proxy rules. Works with PHP, Node.js, Python and Go.',
 })
 
 const steps: FeatureStep[] = [

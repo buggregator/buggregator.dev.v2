@@ -19,8 +19,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('testing', {
-  title: 'Testing API: wait for SMS, mail and webhooks in E2E tests — Buggregator',
-  description: 'Your end-to-end test waits for the SMS, the mail or the webhook, then checks that no job failed behind the page. Playwright, PHPUnit, Go or plain curl. Free and open source.',
+  title: 'Testing API for SMS, Email and Webhooks — Buggregator',
+  description: 'Wait for SMS, email or webhooks in end-to-end tests, then check for failed jobs. Use TypeScript, PHP, Go or curl.',
 })
 
 const steps: FeatureStep[] = [

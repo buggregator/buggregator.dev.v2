@@ -23,7 +23,7 @@ defineI18nRoute(false)
 
 useFeatureHead('mcp', {
   title: 'MCP server for errors, logs, traces and mail — Buggregator',
-  description: 'Claude Code, Cursor and any MCP client read the errors, logs, traces, mail and HTTP calls of your app from a local server. Read-only if you want. The same data over HTTP. Free and open source.',
+  description: 'Let MCP clients read local errors, logs, traces, mail and HTTP calls. Read-only if you want. The same data over HTTP.',
 })
 
 const toolCount = countTools(shownAreas(MCP_TOOL_AREAS, { isReadOnly: false, hasXdebugProxy: false }))

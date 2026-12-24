@@ -27,7 +27,7 @@ const inputId = useId()
       <span><i class="chat-growth__new" />new in this call</span>
       <span><i class="chat-growth__old" />sent again</span>
     </div>
-    <p class="chat-growth__note">A chat about a tent, 20 questions, gpt-4o-mini. Buggregator shows it as one conversation, each message once, with the real numbers on every call. If the provider charges less for a cached part, you see that part too.</p>
+    <p class="chat-growth__note">A chat of 20 questions, gpt-4o-mini. Buggregator shows it as one conversation, each message once, with the real numbers on every call. If the provider charges less for a cached part, you see that part too.</p>
   </div>
 </template>
 
