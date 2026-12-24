@@ -58,11 +58,11 @@ onUnmounted(() => {
 
         <!-- Desktop nav links -->
         <div class="hidden md:flex items-center gap-9">
-          <a :href="howItWorksHref" class="nav-link braced">
+          <a :href="howItWorksHref" class="nav-link marked">
             {{ t('nav.howItWorks') }}
           </a>
           <FeaturesMenu />
-          <a :href="docsUrl" target="_blank" rel="noopener" class="nav-link braced">
+          <a :href="docsUrl" target="_blank" rel="noopener" class="nav-link marked">
             {{ t('nav.docs') }}
           </a>
         </div>
@@ -163,6 +163,8 @@ onUnmounted(() => {
 }
 
 .nav-link {
+  --mark-bottom: -6px;
+
   font-family: var(--font-ui);
   font-size: 16px;
   font-weight: 500;

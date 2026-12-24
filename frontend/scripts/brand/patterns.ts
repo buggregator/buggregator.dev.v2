@@ -38,3 +38,8 @@ function row(w: number, h: number, pitch: number): string {
 }
 writeFileSync(join(out, 'home-row.svg'), row(2560, 356, 236))
 writeFileSync(join(out, 'home-row-phone.svg'), row(760, 232, 150))
+
+// A pair of braces that holds a whole team, at the right edge; wide screens only.
+const TEAM = { w: 2560, h: 480, x: 454, y: 176, pitch: 300 }
+const team = motif({ mode: 'group', tone: 'dark', w: TEAM.w, h: TEAM.h, x: 0.5 + TEAM.x / TEAM.w, y: TEAM.y / TEAM.h, size: TEAM.pitch / TEAM.h })
+writeFileSync(join(out, 'home-team.svg'), svg(TEAM.w, TEAM.h, team, `width="${TEAM.w}" height="${TEAM.h}"`))

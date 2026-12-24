@@ -1,83 +1,40 @@
 <script setup lang="ts">
-// Step 1: the exception, down to the line that marks the order as failed.
-const CODE = [
-  { n: 61, text: '    return $this->http->post(\'/charges\', $order->toCharge(), timeout: 5.0);' },
-  { n: 62, text: '} catch (ConnectTimeout $e) {' },
-  { n: 63, text: '    $order->markAs(\'payment_failed\');', look: 'is-marked' },
-  { n: 64, text: '    throw new PaymentTimeout(\'No answer from payments after 5.00 s\');', look: 'is-thrown' },
-  { n: 65, text: '}' },
-]
+import HomeWindow from '~/components/home/HomeWindow.vue'
+import { codePieces } from '~/shared/lib/code/code-pieces'
+
+// Step 1: the exception, down to the line that throws it.
+const FIRST_LINE = 61
+const THROWN = 64
+const CODE = `    return $this->http->post('/charges', $order->toCharge(), timeout: 5.0);
+} catch (ConnectTimeout $e) {
+    $order->markAs('payment_failed');
+    throw new PaymentTimeout('No answer from payments after 5.00 s');
+}`
+const lines = CODE.split('\n').map((text, i) => ({ number: FIRST_LINE + i, pieces: codePieces(text, 'php') }))
+const COLOUR = { keyword: 'k', string: 's', comment: 'c' } as Record<string, string>
 </script>
 
 <template>
-  <div class="story-app">
-    <div class="story-app__head">
-      <span class="home-tag home-tag--error">Error</span><span class="home-tag">POST /api/checkout</span><span class="home-tag">checkout</span>
+  <HomeWindow class="pane" address="src/Payment/PaymentClient.php:64">
+    <div class="in">
+      <div class="row"><span class="tag err">Error</span><span class="tag">POST /api/checkout</span><span class="tag">checkout</span></div>
+      <h4 class="error__type">App\Payment\PaymentTimeout</h4>
+      <p class="error__message">No answer from payments after 5.00 s</p>
+      <div class="cmd">
+        <pre class="code" tabindex="0" aria-label="src/Payment/PaymentClient.php" :style="{ counterReset: `l ${FIRST_LINE - 1}` }"><span v-for="l in lines" :key="l.number" :class="{ hit: l.number === THROWN }"><span v-for="(p, i) in l.pieces" :key="i" :class="p.kind && COLOUR[p.kind]">{{ p.text }}</span></span></pre>
+      </div>
     </div>
-    <p class="story-error__type">App\Payment\PaymentTimeout</p>
-    <p class="story-error__message">No answer from payments after 5.00 s</p>
-    <p class="story-app__file">src/Payment/PaymentClient.php:64</p>
-    <div class="story-error__code" tabindex="0" role="group" aria-label="src/Payment/PaymentClient.php">
-      <p v-for="line in CODE" :key="line.n" :class="line.look"><span>{{ line.n }}</span>{{ line.text }}</p>
-    </div>
-  </div>
+  </HomeWindow>
 </template>
 
 <style scoped>
-.story-error__type {
-  margin-top: 12px;
-  font-size: 20px;
-  font-weight: 700;
+.error__type {
+  margin-top: 16px;
   overflow-wrap: anywhere;
 }
 
-.story-error__message {
+.error__message {
   margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  color: #d1d5db;
-}
-
-.story-error__code {
-  margin: 8px -20px -18px;
-  padding: 10px 0;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-variant-ligatures: none;
-  line-height: 1.9;
-  color: var(--app-dim);
-  background: var(--code-bg);
-}
-
-.story-error__code p {
-  width: max-content;
-  min-width: 100%;
-  padding: 0 20px;
-  white-space: pre;
-}
-
-.story-error__code span {
-  margin-right: 14px;
-}
-
-.story-error__code .is-marked {
-  color: #fff;
-}
-
-.story-error__code .is-thrown {
-  color: #fff;
-  background: rgba(251, 113, 133, 0.2);
-}
-
-@media (max-width: 767px) {
-  .story-error__code {
-    margin: 8px -14px -14px;
-    font-size: 12px;
-  }
-
-  .story-error__code p {
-    padding: 0 14px;
-  }
+  color: var(--text-2);
 }
 </style>

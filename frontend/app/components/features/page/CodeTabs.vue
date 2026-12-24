@@ -54,7 +54,7 @@ async function copyCode() {
           :ref="el => setTabRef(tab.id, el)"
           type="button"
           role="tab"
-          class="code-tabs__tab braced"
+          class="code-tabs__tab marked"
           :aria-selected="active === tab.id"
           :aria-controls="`${uid}-panel-${tab.id}`"
           :tabindex="tabindex(tab.id)"

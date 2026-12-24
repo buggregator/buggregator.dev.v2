@@ -1,19 +1,5 @@
-/* What the blocks of the home page share: the colours of the app in its
-   pictures, links, buttons, chips and code boxes. Loaded by pages/index.vue. */
-.home {
-  --home-line: var(--line-strong);
-  --home-text: var(--text-2);
-  --app-bg: #111827;
-  --app-bar: #1f2937;
-  --app-line: #374151;
-  --app-dim: #9ca3af;
-  --app-text: #e5e7eb;
-  --teal: #5eead4;
-  --sky: #93c5fd;
-
-  font-family: var(--font-ui);
-}
-
+/* What the pages of the design (brand-pages.css) need changed on the home page.
+   Loaded by pages/index.vue. */
 /* The menu of the site lies over the page: the first screen starts under it. */
 .b.home .home-hero {
   padding-top: 132px;
@@ -40,134 +26,12 @@
   }
 }
 
-/* Closer than on the feature pages: twelve blocks have to stay a short page. */
-@media (min-width: 768px) {
-  .home .feature-section {
-    padding: 64px 0;
-  }
+/* The icons of the site at the sizes of the design. */
+.home .ico {
+  --icon-size: 24px;
+  --icon-accent: var(--link);
 }
 
-.home h3 {
-  text-wrap: balance;
-}
-
-.home-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  margin-top: 10px;
-}
-
-.home-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--accent-blue);
-  text-decoration: none;
-}
-
-.home-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.home-note {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--text-on-dark-secondary);
-}
-
-.home-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.home-chips button {
-  min-height: 38px;
-  padding: 0 13px;
-  border: 1px solid var(--home-line);
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--home-text);
-  background: var(--bg-surface);
-}
-
-.home-chips button:hover {
-  color: #fff;
-  background: var(--bg-elevated);
-}
-
-.home-chips button[aria-pressed="true"] {
-  border-color: var(--accent-blue);
-  color: #fff;
-  background: var(--accent-blue-subtle);
-}
-
-.home-code {
-  overflow: hidden;
-  border: 1px solid var(--code-border);
-  border-radius: 12px;
-  background: var(--code-bg);
-}
-
-.home-code__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 46px;
-  padding: 0 8px 0 18px;
-  border-bottom: 1px solid var(--code-border);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--code-comment);
-}
-
-.home-pre {
-  margin: 0;
-  padding: 18px;
-  overflow: auto;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-variant-ligatures: none;
-  line-height: 1.7;
-  color: var(--code-text);
-}
-
-.home-pre .is-key { color: var(--code-keyword); }
-.home-pre .is-string { color: var(--code-string); }
-.home-pre .is-comment { color: var(--code-comment); }
-
-.home-tag {
-  display: inline-block;
-  padding: 1px 8px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 20px;
-  color: var(--text-2);
-}
-
-.home-tag--error {
-  border-color: var(--err);
-  color: var(--err);
-}
-
-@media (max-width: 767px) {
-  .home-link,
-  .home-chips button {
-    min-height: 44px;
-  }
-
-  .home-pre {
-    padding: 14px;
-    font-size: 12px;
-  }
+.home .ui {
+  --icon-size: 1.15em;
 }

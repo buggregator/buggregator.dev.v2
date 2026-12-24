@@ -17,11 +17,11 @@
 
 /* Braces hold the thing that is chosen: hover, current, active. */
 .b .hold { position: relative }
-.b .hold::before, .b .hold::after { content: ""; position: absolute; top: 50%; width: .55em; height: 1.7em; background: currentColor; -webkit-mask: var(--brace) center / contain no-repeat; mask: var(--brace) center / contain no-repeat; opacity: 0; transition: transform .18s ease-out, opacity .18s ease-out }
-.b .hold::after { right: -.75em; transform: translate(-5px, -50%) }
-.b .hold::before { left: -.75em; transform: translate(5px, -50%) scaleX(-1) }
-.b .hold:is(:hover, .is-hover, .is-on, [aria-current], [aria-selected="true"])::after { opacity: 1; transform: translate(0, -50%) }
-.b .hold:is(:hover, .is-hover, .is-on, [aria-current], [aria-selected="true"])::before { opacity: 1; transform: translate(0, -50%) scaleX(-1) }
+
+
+
+
+
 
 /* Button */
 .b .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--r); font-weight: 600; font-size: 16px; line-height: 1; white-space: nowrap; background: var(--action); color: var(--on-action); transition: background .15s, box-shadow .15s, color .15s }

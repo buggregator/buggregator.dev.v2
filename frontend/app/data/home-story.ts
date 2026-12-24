@@ -44,7 +44,7 @@ export type PayEvent = {
   type: 'error' | 'trace' | 'info' | 'warn' | 'mail' | 'llm'
   title: string
   note: string
-  // Lands this many ms after the click.
+  // Leaves the shop this many ms after the click.
   after: number
   isAnswer?: boolean
 }
@@ -56,7 +56,7 @@ export const OLDER_EVENTS: PayEvent[] = [
   { id: 'old-log', step: 'logs', time: '12:31:41', type: 'info', title: 'Payment captured for NW-20417: 31.00 EUR', note: 'payments', after: 0 },
 ]
 
-// In the order they land.
+// In the order they leave the shop.
 export const PAY_EVENTS: PayEvent[] = [
   { id: 'started', step: 'logs', time: '12:32:04', type: 'info', title: 'Checkout started for order NW-20418, 84.50 EUR', note: 'checkout', after: 150 },
   { id: 'slow', step: 'logs', time: '12:32:07', type: 'warn', title: 'payments is slow: no answer after 3 s', note: 'checkout', after: 1000 },
@@ -67,9 +67,11 @@ export const PAY_EVENTS: PayEvent[] = [
   { id: 'llm', step: 'llm', time: '12:34:09', type: 'llm', title: 'Did you take my money for order NW-20418?', note: 'gpt-4o-mini, 2 calls, 418 / 50 tokens', after: 4900 },
 ]
 
+/** An event leaves the shop at its `after` and walks to the feed this long. */
+export const PAY_WALK_MS = 560
 /** When the shop says «not charged», and when the bar with the way on shows. */
-export const PAY_FAILS_AFTER = 2050
-export const PAY_ENDS_AFTER = 5500
+export const PAY_FAILS_AFTER = 2500
+export const PAY_ENDS_AFTER = 5900
 
 export type FeedFilter = StepId | 'all'
 

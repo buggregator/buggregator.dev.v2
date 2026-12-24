@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HomeWindow from '~/components/home/HomeWindow.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import { STORY_LOGS } from '~/data/home-story'
 
@@ -13,74 +14,42 @@ const lines = computed(() => isErrorsOnly.value ? STORY_LOGS.filter(l => l.level
 </script>
 
 <template>
-  <div>
-    <SegmentedButtons v-model="isErrorsOnly" class="story-logs__levels" :options="levels" :label="t('home.story.level')" />
-    <div class="story-app story-logs">
-      <div v-for="line in lines" :key="line.time" class="story-logs__line" :class="[`is-${line.level.toLowerCase()}`, { 'is-answer': line.isAnswer }]">
-        <time>{{ line.time }}</time><b>{{ line.level }}</b><span>{{ line.service }}</span><p>{{ line.text }}</p>
+  <div class="logs">
+    <SegmentedButtons v-model="isErrorsOnly" :options="levels" :label="t('home.story.level')" />
+    <HomeWindow class="pane" address="trace 6.3 s">
+      <div class="in">
+        <div class="loglines">
+          <div v-for="line in lines" :key="line.time" :class="[line.level, { hit: line.isAnswer }]">
+            <time>{{ line.time }}</time><b>{{ line.level }}</b><span>{{ line.service }}</span><p>{{ line.text }}</p>
+          </div>
+        </div>
+        <p class="small-note" aria-live="polite">{{ isErrorsOnly ? t('home.story.hidden') : '' }}</p>
       </div>
-      <p class="story-logs__hidden" aria-live="polite">{{ isErrorsOnly ? t('home.story.hidden') : '' }}</p>
-    </div>
+    </HomeWindow>
   </div>
 </template>
 
 <style scoped>
-.story-logs__levels {
-  margin-bottom: 12px;
+.logs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 
-.story-app.story-logs {
-  min-height: 260px;
+.logs .pane {
+  flex: 1;
+  width: 100%;
+}
+
+.small-note:empty {
   padding: 0;
 }
 
-.story-logs__line {
-  display: grid;
-  grid-template-columns: 104px 50px 78px minmax(0, 1fr);
-  gap: 10px;
-  padding: 9px 18px;
-  border-bottom: 1px solid var(--app-bar);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--app-text);
-}
-
-.story-logs__line time,
-.story-logs__line span {
-  color: var(--app-dim);
-}
-
-.story-logs__line b { font-weight: 500; }
-.is-info b { color: var(--sky); }
-.is-warn b { color: var(--warn); }
-.is-error b { color: var(--err); }
-
-.story-logs__line.is-answer {
-  background: rgba(74, 222, 128, 0.13);
-  box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.55);
-}
-
-.story-logs__hidden:not(:empty) {
-  padding: 14px 18px;
-  font-size: 15px;
-  color: #d1d5db;
-}
-
-@media (max-width: 767px) {
-  .story-app.story-logs {
-    min-height: 420px;
-  }
-
-  .story-logs__line {
-    grid-template-columns: 96px 44px minmax(0, 1fr);
-    gap: 3px 8px;
-    padding: 9px 14px;
-    font-size: 12.5px;
-  }
-
-  .story-logs__line p {
-    grid-column: 1 / 4;
+/* The phone keeps the height of the full list, so that nothing jumps. */
+@container (max-width: 760px) {
+  .logs .pane {
+    min-height: 480px;
   }
 }
 </style>

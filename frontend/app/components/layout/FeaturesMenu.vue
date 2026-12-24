@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
     <button
       ref="trigger"
       type="button"
-      class="features-menu__trigger braced"
+      class="features-menu__trigger marked"
       :aria-expanded="open"
       aria-controls="features-menu-panel"
       @click="onTriggerClick"
@@ -179,8 +179,9 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   height: 64px;
-  /* Room for the focus ring; the braces stay next to the word. */
-  --braces-out: 2px;
+  /* Room for the focus ring; the mark stays under the word. */
+  --mark-side: 14px;
+  --mark-bottom: 14px;
 
   margin: 0 -14px;
   padding: 0 14px;

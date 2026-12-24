@@ -1,6 +1,6 @@
 /*
  * The parts every page is made of, by the brand book (#12290): headings,
- * buttons, tags, chips, the braces around the chosen thing. The book's own
+ * buttons, tags, chips, the mark of the chosen thing. The book's own
  * classes (brand-components.css) work only inside a block with the class `b`.
  */
 
@@ -89,39 +89,43 @@
   box-shadow: none;
 }
 
-/* ── Braces hold the thing that is chosen: hover, current, selected ── */
-.braced { position: relative; }
+/* ── The mark of the chosen thing, one for the whole site: a line under it; in
+   a list on its side a soft ground with the line at the edge. On hover the
+   line is faint. `.hold` is its name in the pages of the design. ── */
+.marked,
+.b .hold { position: relative; }
 
-.braced::before,
-.braced::after {
+.marked::after,
+.b .hold::after {
   content: "";
   position: absolute;
-  top: 50%;
-  width: 0.55em;
-  height: 1.7em;
-  background: currentColor;
-  mask: var(--brace) center / contain no-repeat;
+  right: var(--mark-side, 0);
+  bottom: var(--mark-bottom, 0);
+  left: var(--mark-side, 0);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--link);
   opacity: 0;
   pointer-events: none;
-  transition: transform 180ms ease-out, opacity 180ms ease-out;
+  transition: opacity 180ms ease-out;
 }
 
-.braced::before {
-  left: var(--braces-out, -0.75em);
-  transform: translate(5px, -50%) scaleX(-1);
-}
+:is(.marked, .b .hold):hover::after { opacity: 0.4; }
 
-.braced::after {
-  right: var(--braces-out, -0.75em);
-  transform: translate(-5px, -50%);
-}
-
-.braced:is(:hover, [aria-current="page"], [aria-selected="true"], [aria-expanded="true"])::before {
+:is(.marked, .b .hold):is([aria-current="page"], [aria-selected="true"], [aria-pressed="true"], [aria-expanded="true"])::after {
   opacity: 1;
-  transform: translate(0, -50%) scaleX(-1);
 }
 
-.braced:is(:hover, [aria-current="page"], [aria-selected="true"], [aria-expanded="true"])::after {
-  opacity: 1;
-  transform: translate(0, -50%);
+.b .picks .hold::after {
+  top: 10px;
+  right: auto;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  height: auto;
+}
+
+.b .picks .hold:is([aria-selected="true"], [aria-pressed="true"]) {
+  color: var(--text);
+  background: var(--surface-2);
 }

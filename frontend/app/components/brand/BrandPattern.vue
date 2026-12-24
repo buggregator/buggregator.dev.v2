@@ -4,19 +4,23 @@
 // picture is still; with `isAlive` the beetles near the orange one can be
 // clicked. For that the drawing goes into the page, after the page is loaded
 // and only when the block comes near, so the first screen pays nothing for it.
-const props = defineProps<{ name: string, isAlive?: boolean, away?: 'left' | 'right' | '', isEager?: boolean }>()
+// `isWideOnly`: a phone shows none and loads none.
+const props = defineProps<{ name: string, isAlive?: boolean, away?: 'left' | 'right' | '', isEager?: boolean, isWideOnly?: boolean }>()
 
 const PHONE = '(max-width: 760px)'
 const box = ref<HTMLElement | null>(null)
 const drawing = ref('')
 let stop: (() => void) | undefined
-let observer: IntersectionObserver | undefined
 let phone: MediaQueryList | undefined
 
 async function wake() {
   stop?.()
   stop = undefined
   const isPhone = phone!.matches
+  if (isPhone && props.isWideOnly) {
+    drawing.value = ''
+    return
+  }
   const [svg, { beetles }] = await Promise.all([
     $fetch<string>(`/brand/${props.name}${isPhone ? '-phone' : ''}.svg`, { responseType: 'text' }),
     import('~/shared/lib/brand/beetles.js'),
@@ -27,33 +31,27 @@ async function wake() {
   if (el) stop = beetles(el, { away: isPhone ? 'bottom' : props.away ?? 'left' })
 }
 
+const { start } = useSeenOnce(box, () => {
+  phone?.addEventListener('change', wake)
+  wake()
+}, { rootMargin: '200px', isManual: true })
 onMounted(() => {
   if (!props.isAlive) return
   phone = window.matchMedia(PHONE)
-  onNuxtReady(() => {
-    if (!box.value) return
-    observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return
-      observer?.disconnect()
-      phone?.addEventListener('change', wake)
-      wake()
-    }, { rootMargin: '200px' })
-    observer.observe(box.value)
-  })
+  onNuxtReady(start)
 })
 onBeforeUnmount(() => {
-  observer?.disconnect()
   phone?.removeEventListener('change', wake)
   stop?.()
 })
 </script>
 
 <template>
-  <div ref="box" class="pattern" aria-hidden="true">
+  <div ref="box" class="pattern" :class="{ 'pattern--wide': isWideOnly }" aria-hidden="true">
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div v-if="drawing" class="pattern__live" v-html="drawing" />
     <picture v-else>
-      <source :media="PHONE" :srcset="`/brand/${name}-phone.svg`">
+      <source v-if="!isWideOnly" :media="PHONE" :srcset="`/brand/${name}-phone.svg`">
       <img :src="`/brand/${name}.svg`" alt="" :loading="isEager ? 'eager' : 'lazy'" decoding="async" fetchpriority="low">
     </picture>
   </div>
@@ -77,5 +75,11 @@ onBeforeUnmount(() => {
   max-width: none;
   height: auto;
   transform: translateX(-50%);
+}
+
+@media (max-width: 760px) {
+  .pattern--wide {
+    display: none;
+  }
 }
 </style>

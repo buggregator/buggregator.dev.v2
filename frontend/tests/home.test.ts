@@ -7,12 +7,12 @@ import { parse } from 'yaml'
 import { composeFile } from '../app/composables/useServerBinary.ts'
 import { SITE_ICONS } from '../app/data/feature-icons.ts'
 import { FEATURE_PAGES } from '../app/data/features.ts'
-import { HELM_COMMAND, PROXY_RULES, proxyConfig, TEAM_CONFIG, TEAM_NEEDS, yamlPieces } from '../app/data/home-config.ts'
-import { HOME_FEATURE_GROUPS, homeFeature, nextOpenTab, REPLACED_TOOLS } from '../app/data/home-features.ts'
+import { HELM_COMMAND, PROXY_RULES, PROXY_WALKS, proxyConfig, TEAM_CONFIG, TEAM_NEEDS, yamlPieces } from '../app/data/home-config.ts'
+import { HOME_FEATURE_COLUMNS, HOME_FEATURE_GROUPS, homeFeature, nextOpenTab, REPLACED_TOOLS } from '../app/data/home-features.ts'
 import { PORTS, portPieces, portsOf, STACKS } from '../app/data/home-start.ts'
 import {
   FAILED_PAYMENTS, FEED_FILTERS, feedAfter, filterFeed, GAVE_UP_MS, MOST_DECLINED, onAxis, ORDER, PAY_ENDS_AFTER, PAY_EVENTS,
-  PAY_FAILS_AFTER, spanLength, stepAnchor, stepOfAnchor, STORY_LOGS, STORY_SPANS, STORY_STEPS, TIMEOUTS, TRACE_SCALE_MS,
+  PAY_FAILS_AFTER, PAY_WALK_MS, spanLength, stepAnchor, stepOfAnchor, STORY_LOGS, STORY_SPANS, STORY_STEPS, TIMEOUTS, TRACE_SCALE_MS,
 } from '../app/data/home-story.ts'
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -27,8 +27,8 @@ test('events land in order; the shop gives up before the money is captured', () 
   const times = PAY_EVENTS.map(e => e.after)
   assert.deepEqual(times, [...times].sort((a, b) => a - b))
   const captured = PAY_EVENTS.find(e => e.isAnswer)!
-  assert.ok(PAY_EVENTS.find(e => e.id === 'timeout')!.after < PAY_FAILS_AFTER && PAY_FAILS_AFTER < captured.after)
-  assert.ok(PAY_ENDS_AFTER > times.at(-1)!)
+  assert.ok(PAY_EVENTS.find(e => e.id === 'timeout')!.after + PAY_WALK_MS <= PAY_FAILS_AFTER && PAY_FAILS_AFTER < captured.after)
+  assert.ok(PAY_ENDS_AFTER > times.at(-1)! + PAY_WALK_MS)
 })
 
 test('the feed is newest first, never empty, and filters by kind', () => {
@@ -77,16 +77,16 @@ test('failed payments are the ones of the Metrics page', () => {
   assert.equal(MOST_DECLINED, 7)
 })
 
-test('every feature, each once; one with a page is a link to it, one without is not', () => {
+test('every feature, each once, with a link to its page, in three columns', () => {
   const ids = HOME_FEATURE_GROUPS.flatMap(g => g.features)
   assert.equal(new Set(ids).size, ids.length)
   for (const id of Object.keys(FEATURE_PAGES)) assert.ok(ids.includes(id as never), id)
   for (const id of ids) {
     const feature = homeFeature(id)
-    assert.equal(feature.to, (FEATURE_PAGES as Record<string, { to: string }>)[id]?.to, id)
+    assert.equal(feature.to, FEATURE_PAGES[id].to, id)
     assert.ok(SITE_ICONS[feature.icon], id)
   }
-  assert.throws(() => homeFeature('nope' as never), /No feature nope/)
+  assert.deepEqual(HOME_FEATURE_COLUMNS.map(c => c.map(g => g.id)), [['broke', 'send'], ['slow', 'back'], ['talk', 'team']])
 })
 
 test('closing a tab moves the focus on, after the last one there is none', () => {
@@ -126,6 +126,15 @@ test('the configs are valid YAML, and the pieces are the text', () => {
   }
   assert.deepEqual(yamlPieces('a:\n  - b_c: d'), [{ text: 'a', kind: 'key' }, { text: ':\n' }, { text: '  - b_c', kind: 'key' }, { text: ': d' }])
   assert.match(HELM_COMMAND, /^helm install/)
+})
+
+test('a request walks to the API only without a rule', () => {
+  for (const { id } of PROXY_RULES) {
+    const walk = PROXY_WALKS[id]
+    assert.equal(walk[0]!.at, 'app', id)
+    assert.equal(walk.some(s => s.at === 'api'), id === 'off', id)
+  }
+  assert.equal(PROXY_WALKS.answer500.at(-1)!.at, 'app')
 })
 
 test('every language has every text of the page', () => {
