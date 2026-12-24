@@ -59,7 +59,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
 
 .feature-intro__title {
   max-width: var(--title-width, 15em);
-  margin: 16px 0 14px;
+  margin: var(--intro-title-margin, 16px 0 14px);
   font-size: 44px;
   font-weight: 700;
   line-height: 1.1;

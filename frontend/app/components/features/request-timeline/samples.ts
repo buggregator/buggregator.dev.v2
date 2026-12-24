@@ -43,7 +43,11 @@ $inspector->addSegment(fn () => $orders->load(),
 INSPECTOR_API_KEY=test
 INSPECTOR_INGESTION_KEY=test
 INSPECTOR_ENABLE=true` },
-  { id: 'laravel-web', label: 'bootstrap/app.php', lang: 'php', code: `// Laravel 11 and newer: without it no web request arrives
+  { id: 'laravel-web', label: 'bootstrap/app.php', lang: 'php', code: `use Illuminate\\Foundation\\Configuration\\Middleware;
+use Inspector\\Laravel\\Middleware\\WebRequestMonitoring;
+
+// Laravel 11 and newer: without it no web request arrives
+// inside the Application::configure(...) chain
 ->withMiddleware(function (Middleware $middleware): void {
     $middleware
         ->appendToGroup('web', WebRequestMonitoring::class)

@@ -21,7 +21,11 @@ const props = defineProps<{
   isWrapped?: boolean
 }>()
 
+// `pick`: the tab now shown, for a page that has something beside it.
+const emit = defineEmits<{ pick: [id: string] }>()
+
 const active = ref(props.tabs[0]!.id)
+watch(active, id => emit('pick', id))
 const { setTabRef, tabindex, onKeydown } = useRovingTabs(props.tabs.map(t => t.id), active)
 // For a page that opens the sample of what the visitor has just switched on.
 defineExpose({ open: (id: string) => { active.value = id } })
