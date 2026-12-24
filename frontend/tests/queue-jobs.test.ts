@@ -117,8 +117,13 @@ test('the answers in the samples are those of the jobs on the page', () => {
   assert.ok(ASK[2]!.code!.includes(`"duration_ms": ${refund.attempts.at(-1)!.ranMs}`))
 })
 
+test('the longest wait is looked for in more than the first page of 50 jobs', () => {
+  assert.match(ASK[0]!.code!, /window=1h&limit=500'/)
+})
+
 test('Setup switches traces and queue tracing on', () => {
   assert.match(SETUP[0]!.code!, /^SENTRY_TRACES_SAMPLE_RATE=1$/m)
   assert.match(SETUP[0]!.code!, /^SENTRY_TRACE_QUEUE_ENABLED=true$/m)
+  assert.match(SETUP[2]!.code!, /\\Sentry\\init\(.*'traces_sample_rate' => 1\.0/)
   assert.match(SETUP[1]!.code!, /'queue_job_transactions' => env\('SENTRY_TRACE_QUEUE_ENABLED', true\)/)
 })

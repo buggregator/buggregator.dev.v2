@@ -102,7 +102,7 @@ const steps: FeatureStep[] = [
             address="127.0.0.1:8000/sentry/queues"
           />
         </FeatureVideoBlock>
-        <p>Filter the list by queue, or show only the failed or the retried jobs. The average run of the period stands over the column.</p>
+        <p>Show only the failed or the retried jobs; with more than one queue, filter by queue too. The average run of the period stands over the column.</p>
         <h3>The refund, opened</h3>
         <AppShot
           :wide="{ src: '/features/queue-refund.webp', width: 1500, height: 792 }"

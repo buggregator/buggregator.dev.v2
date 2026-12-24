@@ -6,8 +6,8 @@ export const ASK: CodeTab[] = [
   {
     id: 'longest',
     label: 'Longest wait',
-    code: `# the job that waited longest before its first try
-$ curl -s '127.0.0.1:8000/api/sentry/queues/jobs?window=1h' \\
+    code: `# of the last 500 jobs tried once, the one that waited longest
+$ curl -s '127.0.0.1:8000/api/sentry/queues/jobs?window=1h&limit=500' \\
   | jq -r '[.data[] | select(.attempts==1)] | max_by(.latency_ms)
     | "\\(.job) waited \\(.latency_ms) ms, ran \\(.duration_ms) ms"'
 
@@ -65,7 +65,10 @@ SENTRY_TRACE_QUEUE_ENABLED=true`,
     code: `use Sentry\\SentrySdk;
 use Sentry\\Tracing\\{SpanContext, SpanStatus};
 
-// where you queue the job
+// in the app and in the worker: without the rate no job is sent
+\\Sentry\\init(['dsn' => 'http://sentry@127.0.0.1:8000/1', 'traces_sample_rate' => 1.0]);
+
+// where you queue the job; $request is the open transaction of the request
 $span = $request->startChild(SpanContext::make()->setOp('queue.publish')
     ->setData(['messaging.message.id' => $job['id']]));
 $job['trace'] = $span->toTraceparent();
