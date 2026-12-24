@@ -1,11 +1,14 @@
 import { FEATURE_PAGES, type FeatureId } from '~/data/features'
 
+// The fonts of the first screen: loaded early, so its lines do not break anew.
+const FIRST_SCREEN_FONTS = ['DMSans-Regular', 'DMSans-Medium', 'DMSans-SemiBold', 'DMSans-Bold']
+
 /**
- * Title, description, cards and schema.org data of a feature page: the page
+ * Title, description, cards, fonts and schema.org data of a feature page: the page
  * itself (TechArticle, as on the tips) and the way to it from the home page.
  * The video adds its own VideoObject (FeatureHeroVideo).
  */
-export function useFeatureSeo(feature: FeatureId, { title, description }: { title: string, description: string }) {
+export function useFeatureHead(feature: FeatureId, { title, description }: { title: string, description: string }) {
   const { siteUrl } = useRuntimeConfig().public
   const { label, to } = FEATURE_PAGES[feature]
   const url = `${siteUrl}${to}`
@@ -25,6 +28,7 @@ export function useFeatureSeo(feature: FeatureId, { title, description }: { titl
   })
 
   useHead({
+    link: FIRST_SCREEN_FONTS.map(name => ({ rel: 'preload', as: 'font', type: 'font/woff2', href: `/fonts/${name}.woff2`, crossorigin: 'anonymous' as const })),
     script: [{
       type: 'application/ld+json',
       innerHTML: JSON.stringify([

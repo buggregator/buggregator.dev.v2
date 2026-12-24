@@ -4,7 +4,7 @@ import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
-import { useFeatureSeo } from '~/components/features/page/useFeatureSeo'
+import { useFeatureHead } from '~/components/features/page/useFeatureHead'
 import SmsCodeFirst from '~/components/features/sms/SmsCodeFirst.vue'
 import SmsHero from '~/components/features/sms/SmsHero.vue'
 import SmsInCode from '~/components/features/sms/SmsInCode.vue'
@@ -17,7 +17,7 @@ definePageMeta({ layout: 'landing' })
 // English only: no /ru or /es copies of this page (they would be duplicates).
 defineI18nRoute(false)
 
-useFeatureSeo('sms', {
+useFeatureHead('sms', {
   title: 'Test SMS on an iPhone and Android screen — Buggregator',
   description: `See the SMS your app sends on a phone before a customer does: notification, parts, one-time code. A local gateway for ${SMS_PROVIDERS.length} providers, no real messages. Free and open source.`,
 })

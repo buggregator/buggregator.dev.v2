@@ -113,7 +113,9 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 
 .phones__row {
   display: grid;
-  grid-template-columns: repeat(3, auto);
+  /* As wide as the phones, whatever the font of the headings. */
+  grid-template-columns: repeat(3, calc(var(--phone-width) * 1px));
+  align-items: start;
   justify-content: space-between;
   gap: 20px;
 }
@@ -177,6 +179,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 
   .phones__item {
     flex: none;
+    width: calc(var(--phone-width) * 1px);
     scroll-snap-align: start;
   }
 }

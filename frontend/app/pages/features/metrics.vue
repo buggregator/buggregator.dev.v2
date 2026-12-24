@@ -4,7 +4,7 @@ import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
-import { useFeatureSeo } from '~/components/features/page/useFeatureSeo'
+import { useFeatureHead } from '~/components/features/page/useFeatureHead'
 import MetricKinds from '~/components/features/metrics/MetricKinds.vue'
 import MetricSources from '~/components/features/metrics/MetricSources.vue'
 import MetricSplit from '~/components/features/metrics/MetricSplit.vue'
@@ -21,7 +21,7 @@ definePageMeta({ layout: 'landing' })
 // English only: no /ru or /es copies of this page (they would be duplicates).
 defineI18nRoute(false)
 
-useFeatureSeo('metrics', {
+useFeatureHead('metrics', {
   title: 'OpenTelemetry and Sentry metrics on your machine — Buggregator',
   description: 'Send OpenTelemetry or Sentry metrics to a local server and get a chart for each one: counters, gauges, p50, p95 and p99, split by any attribute. No dashboards to build. Free and open source.',
 })
