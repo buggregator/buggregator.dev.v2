@@ -14,6 +14,11 @@ const props = defineProps<{
   label: string
   // Set on install commands: where the copy happened, for the analytics.
   ctaLocation?: string
+  // A name for the box of one sample (its file), and a few words beside it.
+  title?: string
+  note?: string
+  // Long lines break instead of scrolling.
+  isWrapped?: boolean
 }>()
 
 const active = ref(props.tabs[0]!.id)
@@ -35,7 +40,7 @@ async function copyCode() {
 </script>
 
 <template>
-  <div class="code-tabs" :class="{ 'code-tabs--single': !isTabbed }">
+  <div class="code-tabs" :class="{ 'code-tabs--single': !isTabbed && !title }">
     <div class="code-tabs__bar">
       <div v-if="isTabbed" class="code-tabs__list" role="tablist" :aria-label="label" @keydown="onKeydown">
         <button
@@ -54,6 +59,7 @@ async function copyCode() {
           {{ tab.label }}
         </button>
       </div>
+      <p v-else-if="title" class="code-tabs__title">{{ title }}<span v-if="note">{{ note }}</span></p>
       <button v-if="code" type="button" class="code-tabs__copy" :aria-label="copied ? 'Copied' : 'Copy the code'" @click="copyCode">
         <FeatureIcon :name="copied ? 'check' : 'copy'" />
       </button>
@@ -66,7 +72,7 @@ async function copyCode() {
       :role="isTabbed ? 'tabpanel' : undefined"
       :aria-labelledby="isTabbed ? `${uid}-tab-${tab.id}` : undefined"
     >
-      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" />
+      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" :is-wrapped="isWrapped" />
       <slot v-else :name="tab.id" />
     </div>
   </div>
@@ -120,6 +126,26 @@ async function copyCode() {
 .code-tabs__copy:focus-visible {
   outline: 2px solid theme('colors.accent.DEFAULT');
   outline-offset: -2px;
+}
+
+.code-tabs__title {
+  display: flex;
+  flex: 1;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-left: 18px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.code-tabs__title span {
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: theme('colors.code.comment');
 }
 
 .code-tabs__copy {
