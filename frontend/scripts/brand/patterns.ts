@@ -14,8 +14,6 @@ const out = join(import.meta.dirname, '../../public/brand')
 type Pattern = { w: number, h: number, x: number, y: number, pitch: number, seed: number, free: string, edge: number, tone?: string, power?: number, hot?: boolean }
 
 const PATTERNS: Record<string, Pattern> = {
-  'home-hero': { w: 2560, h: 350, x: 528, y: 104, pitch: 140, seed: 4, free: 'left', edge: 0.556, tone: 'blue' },
-  'home-hero-phone': { w: 760, h: 158, x: 67, y: 66, pitch: 92, seed: 4, free: 'none', edge: 0.5, tone: 'blue' },
   'home-screens': { w: 2560, h: 1200, x: 374, y: 118, pitch: 132, seed: 4, free: 'left', edge: 0.5, tone: 'blue', power: 0.9 },
   'home-screens-phone': { w: 760, h: 900, x: 117, y: 62, pitch: 92, seed: 4, free: 'bottom', edge: 0.84, tone: 'blue' },
 }
