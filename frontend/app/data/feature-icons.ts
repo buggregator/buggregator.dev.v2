@@ -50,6 +50,11 @@ export const UI_ICONS = {
   'check': outline('M5 12l5 5l10 -10'),
   'cut': outline('M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M8.6 8.6l10.4 10.4', 'M8.6 15.4l10.4 -10.4'),
   'alert': outline('M12 9v4', 'M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0', 'M12 16h.01'),
+  'pause': outline('M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z', 'M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z'),
+  'failed': outline('M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M10 10l4 4m0 -4l-4 4'),
+  'running': outline('M12 3a9 9 0 1 0 9 9'),
+  'circle': outline('M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'),
+  'info': outline('M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 9h.01', 'M11 12h1v4h1'),
 } as const
 
 export type UiIconName = keyof typeof UI_ICONS
