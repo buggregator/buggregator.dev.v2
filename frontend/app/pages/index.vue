@@ -12,10 +12,11 @@ import HomeStory from '~/components/home/HomeStory.vue'
 import HomeTeam from '~/components/home/HomeTeam.vue'
 import DemoSection from '~/components/sections/DemoSection.vue'
 import AssemblyLineSection from '~/components/sections/AssemblyLineSection.vue'
+import { FIRST_SCREEN_FONTS } from '~/components/features/page/useFeatureHead'
 
 definePageMeta({ layout: 'landing' })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { siteUrl } = useRuntimeConfig().public
 
 useSeoMeta({
@@ -58,6 +59,12 @@ useHead({
     ]),
   }],
 })
+// The fonts of the first screen, so that nothing moves when they arrive.
+const fonts = [...FIRST_SCREEN_FONTS, 'JetBrainsMono-Regular', ...(locale.value === 'ru' ? ['Manrope-Cyrillic'] : [])]
+useHead({
+  link: [...new Set(fonts)].map(name => ({ rel: 'preload', as: 'font', type: 'font/woff2', href: `/fonts/${name}.woff2`, crossorigin: 'anonymous' as const })),
+})
+
 // Without JavaScript the steps of the story stand under each other.
 useHead({
   noscript: [{

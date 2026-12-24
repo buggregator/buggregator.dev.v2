@@ -1,7 +1,7 @@
 import { FEATURE_PAGES, type FeatureId } from '~/data/features'
 
 // The fonts of the first screen: loaded early, so its lines do not break anew.
-const FIRST_SCREEN_FONTS = ['DMSans-Regular', 'DMSans-Medium', 'DMSans-SemiBold', 'DMSans-Bold']
+export const FIRST_SCREEN_FONTS = ['DMSans-Regular', 'DMSans-Medium', 'DMSans-SemiBold', 'DMSans-Bold']
 
 /**
  * Title, description, cards, fonts and schema.org data of a feature page: the page
