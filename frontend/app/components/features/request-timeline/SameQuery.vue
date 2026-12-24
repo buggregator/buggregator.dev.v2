@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
-import { outlineIcon } from '~/data/feature-icons'
 import { compareQueries, EXAMPLES, normalizeSql, type Verdict } from './normalize-sql'
 
 // Two queries and whether the server counts them as one. What the visitor
 // types stays in the page and is drawn as text only.
-const CROSS = outlineIcon('M18 6l-12 12', 'M6 6l12 12')
 const MAX_LENGTH = 300
 
 const ANSWERS: Record<Exclude<Verdict, 'empty'>, { title: string, text: string }> = {
@@ -44,7 +42,7 @@ function show(example: typeof EXAMPLES[number]) {
     </div>
     <p class="same__answer" :class="`same__answer--${verdict}`" aria-live="polite">
       <template v-if="answer">
-        <FeatureIcon v-if="verdict === 'same'" name="check" /><FeatureIcon v-else :svg="CROSS" />{{ answer.title }} <span>{{ answer.text }}</span>
+        <FeatureIcon :name="verdict === 'same' ? 'check' : 'times'" />{{ answer.title }} <span>{{ answer.text }}</span>
       </template>
       <span v-else>Type two queries.</span>
     </p>
