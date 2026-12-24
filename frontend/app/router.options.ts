@@ -17,8 +17,9 @@ function anchor(hash: string) {
 export default {
   scrollBehavior(to, from, saved): ReturnType<RouterScrollBehavior> {
     if (clean(to.path) === clean(from.path) && from.matched.length) {
-      if (saved) return { ...saved, behavior: 'instant' }
+      // The anchor before `saved`: a click on an in-page link brings a saved place too.
       if (to.hash) return anchor(to.hash) ?? false
+      if (saved) return { ...saved, behavior: 'instant' }
       return from.hash ? { left: 0, top: 0 } : false
     }
     const place = () => ({ ...(saved || (to.hash && anchor(to.hash)) || { left: 0, top: 0 }), behavior: 'instant' as const })

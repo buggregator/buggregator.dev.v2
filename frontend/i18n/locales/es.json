@@ -372,7 +372,7 @@
       }
     },
     "screens": {
-      "title": "Míralo en acción",
+      "title": "Mira Buggregator en acción",
       "lead": "El mismo pago en la interfaz real, versión 2.23.0.",
       "tabs": "Pantallas",
       "alt": "{name} en Buggregator 2.23.0: el pago del pedido NW-20418"

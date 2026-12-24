@@ -372,7 +372,7 @@
       }
     },
     "screens": {
-      "title": "See it in action",
+      "title": "See Buggregator in action",
       "lead": "The same payment in the real interface, version 2.23.0.",
       "tabs": "Screens",
       "alt": "{name} in Buggregator 2.23.0: the payment of order NW-20418"
