@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { TIMES_ICON } from '~/components/features/testing/testing-icons'
-import { SCALE_SECONDS, shortSeconds, sleepRace, type Outcome } from '~/shared/lib/testing/sleep-race'
+import { SCALE_SECONDS, sleepRace, type Outcome } from '~/shared/lib/testing/sleep-race'
 
 // A fixed pause next to a waiting call: the visitor moves the SMS.
 const arrival = ref(0.3)
@@ -13,7 +13,7 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
 
 <template>
   <div class="race">
-    <label :for="sliderId" class="race__label">The SMS arrives after <b>{{ shortSeconds(arrival) }} s</b></label>
+    <label :for="sliderId" class="race__label">The SMS arrives after <b>{{ arrival.toFixed(1) }} s</b></label>
     <div class="race__row race__row--slider">
       <input
         :id="sliderId"
@@ -23,7 +23,7 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
         :max="SCALE_SECONDS"
         step="0.1"
         autocomplete="off"
-        :aria-valuetext="`${shortSeconds(arrival)} seconds`"
+        :aria-valuetext="`${arrival.toFixed(1)} seconds`"
       >
     </div>
     <div v-for="row in race.rows" :key="row.code" class="race__row">

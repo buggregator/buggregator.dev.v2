@@ -97,4 +97,10 @@ defineProps<{ events: BehindEvent[], gaveUp: boolean }>()
   border-style: dashed;
   color: theme('colors.on-dark.secondary');
 }
+
+@media (max-width: 599px) {
+  .behind ul {
+    min-height: 199px;
+  }
+}
 </style>

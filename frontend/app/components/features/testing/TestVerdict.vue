@@ -68,11 +68,18 @@ const state = computed(() => (props.isRunning ? 'running' : props.verdict.state)
   font-variant-numeric: tabular-nums;
 }
 
+/* Two lines of the result. */
+@media (max-width: 1199px) {
+  .verdict {
+    min-height: 66px;
+  }
+}
+
 @media (max-width: 599px) {
   /* Room for the longest result, so the page does not jump after a run. */
   .verdict {
     align-items: flex-start;
-    min-height: 151px;
+    min-height: 153px;
   }
 
   .verdict__line {

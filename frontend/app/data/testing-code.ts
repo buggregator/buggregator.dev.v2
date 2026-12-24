@@ -98,6 +98,8 @@ curl -s -G http://127.0.0.1:8000/api/events/wait \\
   --data-urlencode "since=$CURSOR" \\
   -d type=http-dump -d q=order.paid
 
+sleep 1  # an error may arrive late
+
 curl --fail-with-body -G http://127.0.0.1:8000/api/assert/no-errors \\
   --data-urlencode "since=$CURSOR" -d fail_status=417`,
     output: `{"error_count":1,"ok":false,"violations":[{"source":"sentry",

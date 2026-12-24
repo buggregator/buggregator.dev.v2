@@ -30,7 +30,8 @@ export const STEPS = [
   'bg.waitForSms({ to, since })',
   'page: type the code, see “Thank you”',
   'bg.waitForEvent({ q: \'order.paid\', since })',
-  'bg.expectNoErrors({ since })',
+  // The job fails after the webhook: without `settle` this check would miss it.
+  'bg.expectNoErrors({ since, settle: 500 })',
 ]
 
 // Not NW-20418: that order fails on the other pages, this one is paid.

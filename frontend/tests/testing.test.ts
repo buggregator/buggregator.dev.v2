@@ -3,7 +3,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { ERROR_CASES, ERROR_SOURCES, RUNS } from '../app/data/testing-demo.ts'
+import { LANGUAGE_SAMPLES } from '../app/data/testing-code.ts'
+import { ERROR_CASES, ERROR_SOURCES, RUNS, STEPS } from '../app/data/testing-demo.ts'
 import { endOf, eventsAt, momentsOf, seconds, shopStageAt, stepsAt, verdictOf, type RunOptions } from '../app/shared/lib/testing/run.ts'
 import { shortSeconds, sleepRace } from '../app/shared/lib/testing/sleep-race.ts'
 import { codePieces } from '../app/shared/lib/code/code-pieces.ts'
@@ -20,6 +21,13 @@ test('a failed job fails the test at its last line, which sees the error', () =>
   assert.equal(verdictOf(job).state, 'failed')
   assert.deepEqual(eventsAt(job, Infinity).map(e => e.icon), ['sms', 'http-dump', 'sentry'])
   assert.deepEqual(eventsAt(job, Infinity).filter(e => e.isError).map(e => e.icon), ['sentry'])
+})
+
+test('the check waits for a late error, in the hero and in every sample', () => {
+  const { steps, error } = RUNS.job
+  assert.match(STEPS.at(-1)!, /settle: 500/)
+  assert.ok(error! > steps[4]! && error! < steps[4]! + 500, 'only the pause lets the check see the error')
+  for (const { id, code } of LANGUAGE_SAMPLES) assert.match(code, /settle: (?:500|0\.5)|Settle: 500|sleep 1/, id)
 })
 
 test('without that line the same run is green, and the error is still there', () => {
