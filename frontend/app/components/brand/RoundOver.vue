@@ -10,16 +10,16 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="over">
-    <p class="over__title">{{ end.title }}</p>
-    <p class="over__result">{{ end.result }}</p>
+  <div class="round-over">
+    <p class="round-over__title">{{ end.title }}</p>
+    <p class="round-over__result">{{ end.result }}</p>
     <button type="button" class="btn" @click="$emit('again')">{{ t('notFound.games.again') }}</button>
     <StarButton :place="place" />
   </div>
 </template>
 
 <style scoped>
-.over {
+.round-over {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -36,7 +36,7 @@ const { t } = useI18n()
   translate: -50% -50%;
 }
 
-.over__title {
+.round-over__title {
   font-size: 28px;
   font-weight: 700;
   line-height: 1.1;
@@ -44,7 +44,7 @@ const { t } = useI18n()
   text-wrap: balance;
 }
 
-.over__result {
+.round-over__result {
   margin-bottom: 8px;
   color: var(--text-2);
 }
