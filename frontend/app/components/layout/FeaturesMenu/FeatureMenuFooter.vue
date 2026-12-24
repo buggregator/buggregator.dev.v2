@@ -36,7 +36,7 @@ const { t } = useI18n()
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 10px 38px 12px;
+  padding: 8px 32px 10px;
   border-top: 1px solid theme('colors.landing-border');
   font-family: "DM Sans", sans-serif;
   font-size: 0.8125rem;
@@ -45,7 +45,7 @@ const { t } = useI18n()
 .menu-footer__link {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 36px;
   color: theme('colors.on-dark.secondary');
   text-decoration: none;
   transition: color 150ms ease;

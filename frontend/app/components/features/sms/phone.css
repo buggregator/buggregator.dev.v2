@@ -1,0 +1,179 @@
+/* The drawn phones of /features/sms (design #12089, from the app's
+ * phone-tokens). Laid out at the phone's own width and scaled as a whole by
+ * --phone-width, so the lines break the same at any size on the page. */
+.ph {
+  --k: calc(var(--phone-width, 258) / var(--natural-width));
+
+  flex: none;
+  width: calc(var(--natural-width) * var(--k) * 1px);
+  height: calc(var(--natural-height) * var(--k) * 1px);
+}
+
+.ph-body {
+  width: calc(var(--natural-width) * 1px);
+  height: calc(var(--natural-height) * 1px);
+  padding: 10px;
+  border-radius: 54px;
+  background: #0b0d12;
+  box-shadow: 0 0 0 1px #4b5563, 0 14px 30px rgba(0, 0, 0, 0.4);
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+
+.ph-body--android {
+  padding: 8px;
+  border-radius: 44px;
+}
+
+.ph-theme {
+  --p-bg: #fff;
+  --p-t: #000;
+  --p-s: #66666b;
+  --p-b: #e9e9eb;
+  --p-a: #0060c7;
+  --p-l: #d8d8dc;
+  --p-f: #eeeef0;
+  --p-n: rgba(244, 245, 248, 0.95);
+  --p-nt: #111;
+  --p-ns: #55565c;
+  --p-av: #667085;
+  --p-avt: #fff;
+  --p-w: linear-gradient(168deg, #1c3557 0%, #2b5a78 45%, #5a8f94 78%, #a9b99a 100%);
+
+  text-align: left;
+  color: var(--p-t);
+}
+
+.ph-theme--dark {
+  --p-bg: #000;
+  --p-t: #fff;
+  --p-s: #9d9da5;
+  --p-b: #26262a;
+  --p-a: #5eb0ff;
+  --p-l: #2c2c30;
+  --p-f: #1c1c1f;
+  --p-n: rgba(40, 41, 48, 0.95);
+  --p-nt: #fff;
+  --p-ns: #b9bac2;
+  --p-w: linear-gradient(168deg, #0b1526 0%, #14304a 50%, #24505a 80%, #46604f 100%);
+}
+
+.ph-theme--android {
+  --p-bg: #f7f9fc;
+  --p-t: #1a1c1f;
+  --p-s: #45484e;
+  --p-b: #e1e5ec;
+  --p-a: #17529b;
+  --p-l: #dfe3ea;
+  --p-f: #e9edf4;
+  --p-n: #fbfcff;
+  --p-nt: #1a1c1f;
+  --p-ns: #45484e;
+  --p-av: #d5e3fb;
+  --p-avt: #0b2f5e;
+  --p-w: #c9d3e3;
+}
+
+.ph-theme--android.ph-theme--dark {
+  --p-bg: #111418;
+  --p-t: #e3e5ea;
+  --p-s: #c0c4cc;
+  --p-b: #282c33;
+  --p-a: #a9c8fb;
+  --p-l: #2b2f36;
+  --p-f: #1e2229;
+  --p-n: #24282f;
+  --p-nt: #e3e5ea;
+  --p-ns: #c0c4cc;
+  --p-av: #27456f;
+  --p-avt: #d5e3fb;
+  --p-w: #0c0f14;
+}
+
+.ph-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 45px;
+  background: var(--p-bg);
+}
+
+.ph-body--android .ph-screen { border-radius: 37px; }
+.ph-screen--wall { background: var(--p-w); }
+.ph-body--ios .ph-screen--wall { color: #fff; }
+
+.ph-status {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 6px 26px 0 34px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ph-status svg { height: 13px; }
+
+.ph-body--android .ph-status {
+  height: 42px;
+  padding: 4px 22px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ph-camera {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 112px;
+  height: 32px;
+  border-radius: 16px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.ph-body--android .ph-camera {
+  width: 20px;
+  height: 20px;
+}
+
+.ph-home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.75;
+  transform: translateX(-50%);
+}
+
+.ph-avatar {
+  --icon-size: 20px;
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--avatar, 40px);
+  height: var(--avatar, 40px);
+  border-radius: 50%;
+  background: var(--p-av);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--p-avt);
+}
+
+/* Clamped text: --lines before «…». */
+.ph-text {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+}

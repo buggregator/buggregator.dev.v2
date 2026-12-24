@@ -36,20 +36,22 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 38px;
   padding: 6px 10px;
   border-radius: 8px;
   font-family: "DM Sans", sans-serif;
   font-size: 0.875rem;
   white-space: nowrap;
-  color: theme('colors.on-dark.secondary');
+  color: theme('colors.code.text');
   text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .feature-link__icon {
+  --icon-size: 20px;
+
   margin-right: 4px;
-  color: theme('colors.on-dark.muted');
+  color: theme('colors.on-dark.secondary');
   transition: color 150ms ease;
 }
 
@@ -58,7 +60,8 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
   color: theme('colors.on-dark.primary');
 }
 
-.feature-link:hover .feature-link__icon {
+.feature-link:hover .feature-link__icon,
+.feature-link:focus-visible .feature-link__icon {
   color: theme('colors.on-dark.primary');
 }
 
@@ -92,11 +95,12 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
   font-weight: 600;
   line-height: 16px;
   letter-spacing: 0.02em;
-  color: theme('colors.on-dark.secondary');
+  color: theme('colors.code.text');
 }
 
 .feature-link__here {
-  font-size: 11px;
+  margin-left: auto;
+  font-size: 12px;
   font-weight: 500;
   color: theme('colors.on-dark.muted');
 }
@@ -110,7 +114,6 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
 }
 
 .feature-link--sheet .feature-link__icon {
-  width: 18px;
-  height: 18px;
+  --icon-size: 22px;
 }
 </style>

@@ -8,7 +8,8 @@ feature_page: /features/sentry
 docs: https://docs.buggregator.dev/guides/django.html#errors-traces-and-logs-sentry
 requires: "v2.9.0"
 related: [django-mail-to-local-inbox, sentry-traces-as-waterfall, sentry-logs-on-your-machine, python-opentelemetry-fastapi]
-checked: { date: 2026-11-22, version: v2.13.0 }
+published: 2026-11-22
+checked: { date: 2026-12-24, version: v2.23.0 }
 ---
 Install `sentry-sdk`, call `sentry_sdk.init()` in `settings.py` with a DSN that points at Buggregator, and turn on traces and logs. Django errors, request traces and your `logging` records then show up in a local UI. You need no Sentry account, and nothing leaves your machine.
 
@@ -31,18 +32,21 @@ Run `pip install sentry-sdk`. Then add this to `settings.py`. The SDK turns on i
 
 ```python
 import sentry_sdk
+from sentry_sdk.integrations.logging import LoggingIntegration
 
 sentry_sdk.init(
     dsn="http://sentry@127.0.0.1:8000/1",
     traces_sample_rate=1.0,
-    enable_logs=True,
+    integrations=[LoggingIntegration()],
 )
 ```
+
+That is for `sentry-sdk` 3.x. In 2.35 and later 2.x versions, write `enable_logs=True` instead of the `integrations` line: version 3 stops with an error on that option, and version 2 sends no logs without it.
 
 `traces_sample_rate=1.0` sends every trace, not a sample. In Docker Compose, replace `127.0.0.1` with the Buggregator service name, for example `buggregator`.
 
 ### 3. Let INFO records through
-With `enable_logs=True`, records from Python's standard `logging` go to Buggregator, at INFO and above. But Python's default level is WARNING, so INFO records are dropped before the SDK sees them. Set the root level in `settings.py`:
+With that line, records from Python's standard `logging` go to Buggregator, at INFO and above. But Python's default level is WARNING, so INFO records are dropped before the SDK sees them. Set the root level in `settings.py`:
 
 ```python
 LOGGING = {

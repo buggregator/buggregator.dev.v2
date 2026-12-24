@@ -1,0 +1,10 @@
+/* Series colours of the app's charts (design #12089). */
+.metrics-page {
+  --m-1: #338ced;
+  --m-2: #e76624;
+  --m-3: #00a888;
+  --m-error: #eb6263;
+  --m-p50: #1f7ae0;
+  --m-p95: #519ced;
+  --m-p99: #a9cff7;
+}

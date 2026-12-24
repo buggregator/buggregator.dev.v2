@@ -1,194 +1,161 @@
 <script setup lang="ts">
-import FeatureTips from '~/components/tips/FeatureTips.vue'
-import FeatureHero from '~/components/features/FeatureHero.vue'
-import FeatureSetup from '~/components/features/FeatureSetup.vue'
-import FeatureScreenshot from '~/components/features/FeatureScreenshot.vue'
-import FeatureHighlights from '~/components/features/FeatureHighlights.vue'
-import FeatureWorksWithSection from '~/components/features/FeatureWorksWithSection.vue'
-import FeatureCTA from '~/components/features/FeatureCTA.vue'
-import FeatureRelatedLink from '~/components/features/FeatureRelatedLink.vue'
-import HttpDumpVisual from '~/components/features/visuals/HttpDumpVisual.vue'
+import AppShot from '~/components/features/page/AppShot.vue'
+import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeatureSection from '~/components/features/page/FeatureSection.vue'
+import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
+import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
+import { useFeatureHead } from '~/components/features/page/useFeatureHead'
+import DumpsHero from '~/components/features/http-dumps/DumpsHero.vue'
+import DumpsInCode from '~/components/features/http-dumps/DumpsInCode.vue'
+import ExportFormats from '~/components/features/http-dumps/ExportFormats.vue'
+import ReencodedBody from '~/components/features/http-dumps/ReencodedBody.vue'
+import RequestParts from '~/components/features/http-dumps/RequestParts.vue'
+import WhoAnswers from '~/components/features/http-dumps/WhoAnswers.vue'
+import { FEATURE_PAGES } from '~/data/features'
+import { featureVideosFor } from '~/data/feature-videos'
 
+// Design #12111. The page's own ideas: a webhook to send again with its
+// signature counted live, the bytes of one request beside its parts, the same
+// body after four languages.
 definePageMeta({ layout: 'landing' })
 // English only: no /ru or /es copies of this page (they would be duplicates).
 defineI18nRoute(false)
 
-useSeoMeta({
-  title: 'Inspect HTTP Requests and Webhooks Locally — Buggregator',
-  description: 'Capture any HTTP request: method, URL, headers, cookies, form data and uploaded files, and a cURL command to send it again. A local webhook.site for development. Free and open source.',
-  ogTitle: 'HTTP Dumps — See Every Request That Arrives — Buggregator',
-  ogDescription: 'Headers, body, cookies, files and a cURL command for every captured request. No account.',
-  ogImage: 'https://buggregator.dev/buggregator.png',
-  ogType: 'article',
-  twitterCard: 'summary_large_image',
-  twitterTitle: 'HTTP Dumps — See Every Request That Arrives — Buggregator',
-  twitterDescription: 'Headers, body, cookies, files and a cURL command for every captured request. No account.',
+useFeatureHead('httpDumps', {
+  title: 'Capture and Replay Webhooks and HTTP Requests — Buggregator',
+  description: 'Capture webhooks and HTTP requests locally, inspect headers, cookies and files, then replay them or export as cURL, .http or HAR.',
 })
 
-const accentColor = '#22c55e'
+const hasVideo = featureVideosFor(FEATURE_PAGES.httpDumps.to).length > 0
 
-const steps = [
+const steps: FeatureStep[] = [
   {
-    title: 'Start Buggregator',
-    description: `HTTP dumps arrive on port 8000, the same port as the UI. One file, about ${BINARY_SIZE_MB} MB, installed with one command. Prefer containers? Use the Docker tab.`,
-    tabs: [
-      {
-        id: 'binary',
-        label: 'Binary',
-        binary: true,
-      },
-      {
-        id: 'docker',
-        label: 'Docker',
-        code: '$ docker run -p 127.0.0.1:8000:8000 ghcr.io/buggregator/server:{imageTag}',
-      },
-      {
-        id: 'compose',
-        label: 'Docker Compose',
-        code: `services:
-  buggregator:
-    image: ghcr.io/buggregator/server:{imageTag}
-    ports:
-      - 127.0.0.1:8000:8000`,
-      },
-    ],
+    title: 'Send a request to it',
+    text: 'Put http-dump@ in front of the host, or add the header X-Buggregator-Event: http-dump.',
+    code: { id: 'send', label: 'curl', code: '$ curl http://http-dump@127.0.0.1:8000/any/path -d hello=world' },
   },
   {
-    title: 'Mark the request as a dump',
-    description: 'Send any HTTP request to Buggregator and mark it in one of two ways: the user name http-dump in the URL, or the X-Buggregator-Event header. A third-party service on the internet can only reach Buggregator at a public address.',
-    tabs: [
-      {
-        id: 'userinfo',
-        label: 'URL user name',
-        code: '$ curl \'http://http-dump@127.0.0.1:8000/any/path?foo=bar\'',
-      },
-      {
-        id: 'header',
-        label: 'Header',
-        code: `$ curl 'http://127.0.0.1:8000/any/path?foo=bar' \\
-  --header 'X-Buggregator-Event: http-dump'`,
-      },
-      {
-        id: 'webhook',
-        label: 'Webhook URL',
-        code: `# Your app sends webhooks or callbacks to this URL during development
-WEBHOOK_URL=http://http-dump@127.0.0.1:8000/webhooks/orders`,
-      },
-    ],
+    title: 'Open the request',
+    text: 'It is under HTTP dumps at once. A service on the internet cannot reach 127.0.0.1: put a tunnel in front of port 8000 for its webhooks.',
   },
-  {
-    title: 'See the request',
-    description: 'Open http://127.0.0.1:8000. The request appears with its headers, body, files and a cURL command. In Docker Compose, use the service name instead of 127.0.0.1.',
-  },
-]
-
-const highlights = [
-  {
-    icon: '\u{1F4E8}',
-    title: 'The whole request',
-    description: 'Method, path, host, query parameters, headers and cookies.',
-  },
-  {
-    icon: '\u{1F4DD}',
-    title: 'Form data and files',
-    description: 'Submitted fields and uploaded files — download any file from the UI.',
-  },
-  {
-    icon: '\u{1F501}',
-    title: 'Replay with cURL',
-    description: 'Every request as a ready cURL command: URL, headers and body. Paste it in a terminal and the same request arrives again. Uploaded files are named, not attached.',
-  },
-  {
-    icon: '\u{1FA9D}',
-    title: 'Webhook development',
-    description: 'Point the sender at Buggregator and see exactly what it sends, before you write the handler.',
-  },
-  {
-    icon: '\u{1F50E}',
-    title: 'Search',
-    description: 'Find requests by host, method or URL.',
-  },
-  {
-    icon: '\u{1F9ED}',
-    title: 'Need the response too?',
-    description: 'HTTP Proxy records request and response for outgoing calls; Mock Server answers with a response you define — and each call shows up here.',
-  },
-]
-
-const worksWithItems = [
-  { name: 'curl', detail: '— http://http-dump@127.0.0.1:8000/...' },
-  { name: 'PHP', detail: '— Guzzle, Laravel HTTP, Symfony HttpClient' },
-  { name: 'JavaScript', detail: '— fetch, axios (X-Buggregator-Event header)' },
-  { name: 'Webhook senders', detail: '— set the webhook URL to Buggregator' },
-  { name: 'Any language', detail: '— any HTTP client that can set a URL or a header' },
 ]
 </script>
 
 <template>
   <div>
-    <FeatureHero
-      title="See exactly what the request contained"
-      subtitle="HTTP Dumps"
-      description="You're building a webhook, a callback or an API client, and you need to see what actually goes over the wire. Send the request to Buggregator: you get the method, URL, headers, cookies, form data and uploaded files — and a cURL command to send it again. No separate service like webhook.site."
-      :accent-color="accentColor"
+    <DumpsHero />
+
+    <FeatureSection
+      title="One request, taken apart"
+      lead="A customer sends back a lamp: a form, a photo, two cookies. These are the bytes that arrived, and what Buggregator makes of them. Pick a row to find its bytes."
     >
-      <template #cta>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a
-            href="#setup"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-accent-strong hover:bg-accent-strong-hover text-white font-sans font-medium text-sm rounded-xl transition-colors duration-150 no-underline"
-          >
-            Get started
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </a>
-          <span class="font-mono text-xs text-on-dark-muted">Any HTTP client · port 8000</span>
+      <RequestParts />
+    </FeatureSection>
+
+    <FeatureSection
+      title="Decode the body, encode it again, and the signature is wrong"
+      lead="A webhook is signed as bytes. Many handlers check the signature of the parsed and re-encoded JSON, and refuse a perfectly good webhook. We ran the same body through four languages. None gave the same bytes back."
+    >
+      <ReencodedBody />
+      <p class="dumps-note">Buggregator replays the bytes it kept. If the original webhook fits and yours does not, the difference is in your code.</p>
+    </FeatureSection>
+
+    <FeatureSection
+      title="Take the request with you"
+      lead="The webhook from the top of this page, as Buggregator 2.23.0 exports it. Up to 100 requests go into one file."
+    >
+      <ExportFormats />
+      <p class="dumps-note">All three, cURL, <code>.http</code> and HAR, hold the captured credentials: passwords, tokens and cookies as they came. Look through a file before you share it.</p>
+    </FeatureSection>
+
+    <FeatureSection
+      title="In your code, and in your tests"
+      lead="Give your app Buggregator's address instead of the receiver's. A test can wait until the request is there."
+    >
+      <DumpsInCode />
+    </FeatureSection>
+
+    <FeatureSection title="Do you need an answer too?" lead="All three keep the request in the same list. They differ in who answers.">
+      <WhoAnswers />
+    </FeatureSection>
+
+    <FeatureSection id="screen" title="The same webhook in Buggregator" :width="1160">
+      <div class="dumps-shots">
+        <div>
+          <h3>Change the address, a header or the body, send it, and read the answer</h3>
+          <p>Buggregator sends the request, so use an address it can reach. It is a real request with the captured passwords and tokens: it can charge a card a second time.</p>
+          <AppShot
+            :wide="{ src: '/features/http-dumps-replay.webp', width: 1500, height: 1000 }"
+            :phone="{ src: '/features/http-dumps-replay-390.webp', width: 780, height: 1560 }"
+            alt="The replay dialog of Buggregator 2.23.0: address, headers, the body and the answer 200"
+            address="127.0.0.1:8000/http-dump"
+          />
         </div>
-      </template>
-    </FeatureHero>
-
-    <!-- Built screen (example data) -->
-    <section class="pb-16 lg:pb-20 bg-section-dark">
-      <div class="px-4 sm:px-6 lg:px-8">
-        <FeatureScreenshot
-          alt="Buggregator HTTP dump: method, path, headers, query, form data and files"
-          caption="A captured request with its headers, query, form data and files. Example data."
-        >
-          <HttpDumpVisual />
-        </FeatureScreenshot>
+        <div>
+          <h3>The return form: query, fields, headers, cookies and the photo</h3>
+          <AppShot
+            :wide="{ src: '/features/http-dumps-return.webp', width: 1500, height: 938 }"
+            :phone="{ src: '/features/http-dumps-return-390.webp', width: 780, height: 1560 }"
+            alt="A captured form in Buggregator 2.23.0 with query parameters, post data and headers"
+            address="127.0.0.1:8000/http-dump"
+          />
+        </div>
       </div>
-    </section>
+    </FeatureSection>
 
-    <!-- Highlights -->
-    <FeatureHighlights
-      title="Everything that came over the wire"
-      subtitle="Build and debug webhooks and API calls without logging code or a third-party inbox."
-      :items="highlights"
-      :accent-color="accentColor"
+    <FeatureSection v-if="hasVideo" title="HTTP dumps at work" :width="1100">
+      <FeatureVideoBlock feature="httpDumps" />
+    </FeatureSection>
+
+    <FeatureSetupSteps
+      start-text="Requests arrive on port 8000, next to the web UI."
+      :ports="[8000]"
+      :steps="steps"
+      :docs="{ href: 'https://docs.buggregator.dev/config/http-dumps.html', label: 'HTTP dumps in the documentation' }"
     />
 
-    <!-- Setup -->
-    <section id="setup">
-      <FeatureSetup :steps="steps" />
-    </section>
-
-    <!-- Works with -->
-    <FeatureWorksWithSection
-      title="Works with anything that speaks HTTP"
-      description="No SDK. Change the URL, add a user name or a header."
-      :items="worksWithItems"
+    <FeatureRelated
+      :links="[
+        { feature: 'proxy', text: 'The calls your app makes, with their answers' },
+        { feature: 'mock', text: 'An answer you write, for an API that is not ready' },
+        { feature: 'mcp', text: 'Your tests and your assistant read the same requests' },
+        { feature: 'email', text: 'Every email your app sends' },
+      ]"
     />
-
-    <FeatureTips label="HTTP dumps" />
-
-    <!-- CTA -->
-    <FeatureCTA docs-url="https://docs.buggregator.dev/config/http-dumps.html">
-      <template #related>
-        <FeatureRelatedLink to="/features/http-proxy" label="HTTP Proxy" color="#10b981" />
-        <FeatureRelatedLink to="/features/mock-server" label="Mock Server" color="#0ea5e9" />
-        <FeatureRelatedLink to="/features/logs" label="Logs" color="#6b7280" />
-      </template>
-    </FeatureCTA>
   </div>
 </template>
+
+<style scoped>
+.dumps-note {
+  max-width: 56em;
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: theme('colors.on-dark.secondary');
+}
+
+.dumps-note code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92em;
+}
+
+.dumps-shots {
+  display: grid;
+  gap: 36px;
+}
+
+.dumps-shots h3 {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dumps-shots p {
+  max-width: 46em;
+  margin: -6px 0 16px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: theme('colors.on-dark.secondary');
+}
+</style>

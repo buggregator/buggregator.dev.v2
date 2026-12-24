@@ -1,0 +1,57 @@
+{
+  "github domain=false email=false": [
+    "max",
+    "tom",
+    "nina",
+    "paul",
+    "eve"
+  ],
+  "github domain=false email=true": [
+    "tom"
+  ],
+  "github domain=true email=false": [
+    "max",
+    "nina"
+  ],
+  "github domain=true email=true": [
+    "max",
+    "tom",
+    "nina"
+  ],
+  "google domain=false email=false": [
+    "max",
+    "tom",
+    "nina",
+    "paul",
+    "eve"
+  ],
+  "google domain=false email=true": [
+    "tom"
+  ],
+  "google domain=true email=false": [
+    "max"
+  ],
+  "google domain=true email=true": [
+    "max",
+    "tom"
+  ],
+  "keycloak domain=false email=false": [
+    "max",
+    "tom",
+    "nina",
+    "paul",
+    "eve"
+  ],
+  "keycloak domain=false email=true": [
+    "tom"
+  ],
+  "keycloak domain=true email=false": [
+    "max",
+    "nina"
+  ],
+  "keycloak domain=true email=true": [
+    "max",
+    "tom",
+    "nina"
+  ]
+}

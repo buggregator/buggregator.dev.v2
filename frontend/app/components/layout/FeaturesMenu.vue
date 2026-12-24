@@ -3,7 +3,7 @@ import FeatureMenuLink from '~/components/layout/FeaturesMenu/FeatureMenuLink.vu
 import FeatureMenuFooter from '~/components/layout/FeaturesMenu/FeatureMenuFooter.vue'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES } from '~/data/features'
 
-// «Features» mega-menu (desktop): six task groups in three columns.
+// «Features» mega-menu (desktop): seven task groups in three columns.
 // Opens on click, Enter, Space or ↓, and on hover after a short pause.
 // Keys inside: ↑/↓ in a column, ←/→ to the next column, Home/End;
 // Esc closes and gives focus back to «Features»; tabbing out closes it.
@@ -233,9 +233,9 @@ onBeforeUnmount(() => {
 
 .features-menu__cols {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 8px 40px;
-  padding: 24px 28px 18px;
+  grid-template-columns: repeat(3, minmax(236px, auto));
+  gap: 8px 24px;
+  padding: 24px 22px 18px;
 }
 
 .features-menu__group + .features-menu__group {
@@ -246,12 +246,18 @@ onBeforeUnmount(() => {
   margin: 0 0 6px;
   padding: 0 10px;
   font-family: "DM Sans", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 20px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: theme('colors.on-dark.muted');
+}
+
+@media (max-width: 1023px) {
+  .features-menu__cols {
+    grid-template-columns: repeat(3, auto);
+    gap: 8px;
+    padding: 20px 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

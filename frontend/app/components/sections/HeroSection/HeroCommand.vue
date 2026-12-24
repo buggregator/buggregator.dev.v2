@@ -8,38 +8,59 @@ import SegmentedPicker from '~/components/ui/SegmentedPicker.vue'
 // Top row: the tabs, Copy on the right at the tabs' size; the command
 // takes the whole width below. The lines scroll sideways; they are copied, not read.
 // The same box closes the home page (the assembly line band): ctaLocation
-// tells the two apart in analytics.
-const props = withDefaults(defineProps<{ ctaLocation?: string }>(), { ctaLocation: 'hero' })
+// tells the two apart in analytics. «Get started» adds Docker Compose as one
+// more tab of this box (`hasCompose`); it is not remembered as the visitor's OS.
+const props = withDefaults(defineProps<{ ctaLocation?: string, hasCompose?: boolean }>(), { ctaLocation: 'hero' })
 
 const { t } = useI18n()
 const { trackEvent } = useGtag()
 const { copied, copy } = useClipboardCopy()
 const { target, select } = useInstallTarget()
 
-const binaryOs = computed(() => binaryOsOf(target.value))
-const lines = computed(() => binaryOs.value ? binaryOneLiners(binaryOs.value) : [t('hero.command')])
+type Tab = InstallTarget | 'compose'
+const tabs = computed<{ id: Tab, label: string }[]>(() => [
+  ...INSTALL_TARGETS,
+  ...(props.hasCompose ? [{ id: 'compose' as const, label: 'Compose' }] : []),
+])
+const isCompose = ref(false)
+const tab = computed<Tab>(() => isCompose.value ? 'compose' : target.value)
+function pick(next: Tab) {
+  isCompose.value = next === 'compose'
+  if (next !== 'compose') select(next)
+}
+
+const imageTag = useServerImageTag()
+// «Get started» lists the HTTP proxy too, so its Docker line publishes 8080.
+const dockerLine = computed(() => props.hasCompose
+  ? t('hero.command').replace(' ghcr.io/', ' -p 127.0.0.1:8080:8080 ghcr.io/')
+  : t('hero.command'))
+const binaryOs = computed(() => isCompose.value ? null : binaryOsOf(target.value))
+const lines = computed(() => {
+  if (isCompose.value) return composeFile(imageTag.value).split('\n')
+  return binaryOs.value ? binaryOneLiners(binaryOs.value) : [dockerLine.value]
+})
 const prompt = computed(() => binaryOs.value ? binaryPrompt(binaryOs.value) : '$')
 
 async function onCopy() {
   if (await copy(lines.value.join('\n'))) {
     trackEvent('copy_install_command', {
       cta_location: props.ctaLocation,
-      install_method: binaryOs.value ? 'binary' : 'docker',
-      platform: target.value,
+      install_method: isCompose.value ? 'compose' : binaryOs.value ? 'binary' : 'docker',
+      platform: tab.value,
     })
   }
 }
 </script>
 
 <template>
-  <div class="hero-cmd">
+  <div class="hero-cmd" :class="{ 'hero-cmd--five': hasCompose }">
     <div class="hero-cmd__bar">
       <SegmentedPicker
         class="hero-cmd__tabs"
-        :model-value="target"
-        :options="INSTALL_TARGETS"
+        :model-value="tab"
+        :options="tabs"
         :label="t('hero.install.os')"
-        @update:model-value="select"
+        @update:model-value="pick"
       />
       <button
         type="button"
@@ -57,11 +78,11 @@ async function onCopy() {
         <span class="hero-cmd__copy-label" aria-hidden="true">{{ copied ? t('hero.cta.copied') : t('hero.cta.copy') }}</span>
       </button>
     </div>
-    <pre class="hero-cmd__text" tabindex="0" :aria-label="t('hero.install.label')"><span
+    <pre class="hero-cmd__text" :class="{ 'hero-cmd__text--file': isCompose }" tabindex="0" :aria-label="t('hero.install.label')"><span
       v-for="(line, i) in lines"
-      :key="`${target}-${i}`"
+      :key="`${tab}-${i}`"
       class="hero-cmd__line"
-    ><span class="hero-cmd__prompt" aria-hidden="true">{{ prompt }} </span>{{ line }}</span></pre>
+    ><span v-if="!isCompose" class="hero-cmd__prompt" aria-hidden="true">{{ prompt }} </span>{{ line }}</span></pre>
     <span class="sr-only" aria-live="polite">{{ copied ? t('hero.cta.copied') : '' }}</span>
   </div>
 </template>
@@ -115,12 +136,18 @@ async function onCopy() {
   display: block;
 }
 
+/* docker-compose.yml: indents count. */
+.hero-cmd__text--file {
+  white-space: pre;
+  line-height: 22px;
+}
+
 .hero-cmd__prompt {
   color: theme('colors.code.prompt');
   user-select: none;
 }
 
-/* Same size and look as the tabs (SegmentedPicker): 32 px, mono 11 px. */
+/* Same size and look as the tabs (SegmentedPicker): 32 px, mono 13 px. */
 .hero-cmd__copy {
   position: relative;
   flex: none;
@@ -133,7 +160,7 @@ async function onCopy() {
   border-radius: 6px;
   color: #8b949e;
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+  font-size: 13px;
   white-space: nowrap;
   transition: color 150ms ease, background-color 150ms ease;
 }
@@ -178,6 +205,16 @@ async function onCopy() {
 
   .hero-cmd__text {
     font-size: 13px;
+  }
+
+  /* Five tabs take the whole row; Copy goes under them. */
+  .hero-cmd--five .hero-cmd__bar {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .hero-cmd--five .hero-cmd__tabs {
+    flex-basis: 100%;
   }
 }
 </style>

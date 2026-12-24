@@ -1,0 +1,147 @@
+// Run: npm run test:home (node --test). The home page (#12147): the story of
+// order NW-20418, the features, the stacks with their ports, the configs.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { parse } from 'yaml'
+import { composeFile } from '../app/composables/useServerBinary.ts'
+import { SITE_ICONS } from '../app/data/feature-icons.ts'
+import { FEATURE_PAGES } from '../app/data/features.ts'
+import { HELM_COMMAND, PROXY_RULES, proxyConfig, TEAM_CONFIG, TEAM_NEEDS, yamlPieces } from '../app/data/home-config.ts'
+import { HOME_FEATURE_GROUPS, homeFeature, nextOpenTab, REPLACED_TOOLS } from '../app/data/home-features.ts'
+import { PORTS, portPieces, portsOf, STACKS } from '../app/data/home-start.ts'
+import {
+  FAILED_PAYMENTS, FEED_FILTERS, feedAfter, filterFeed, GAVE_UP_MS, MOST_DECLINED, onAxis, ORDER, PAY_ENDS_AFTER, PAY_EVENTS,
+  PAY_FAILS_AFTER, spanLength, stepAnchor, stepOfAnchor, STORY_LOGS, STORY_SPANS, STORY_STEPS, TIMEOUTS, TRACE_SCALE_MS,
+} from '../app/data/home-story.ts'
+
+const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const home = (locale: string) => JSON.parse(read(`i18n/locales/${locale}.json`)).home
+const LOCALES = ['en', 'ru', 'es']
+
+test('the lines of the order make its total', () => {
+  assert.equal(ORDER.lines.reduce((sum, l) => sum + l.price, 0), ORDER.total)
+})
+
+test('events land in order; the shop gives up before the money is captured', () => {
+  const times = PAY_EVENTS.map(e => e.after)
+  assert.deepEqual(times, [...times].sort((a, b) => a - b))
+  const captured = PAY_EVENTS.find(e => e.isAnswer)!
+  assert.ok(PAY_EVENTS.find(e => e.id === 'timeout')!.after < PAY_FAILS_AFTER && PAY_FAILS_AFTER < captured.after)
+  assert.ok(PAY_ENDS_AFTER > times.at(-1)!)
+})
+
+test('the feed is newest first, never empty, and filters by kind', () => {
+  assert.equal(feedAfter(0).length, 3)
+  const all = feedAfter(PAY_EVENTS.length)
+  assert.equal(all.length, 10)
+  assert.equal(all[0]!.id, 'llm')
+  assert.equal(new Set(all.map(e => e.id)).size, 10)
+  const counts = FEED_FILTERS.map(f => filterFeed(all, f.id).length)
+  assert.deepEqual(counts, [10, 1, 2, 4, 2, 1])
+})
+
+test('every event leads to a step, and an address opens it', () => {
+  for (const e of feedAfter(PAY_EVENTS.length)) assert.ok(STORY_STEPS.some(s => s.id === e.step), e.id)
+  assert.equal(stepOfAnchor(`#${stepAnchor('trace')}`), 'trace')
+  assert.equal(stepOfAnchor('#stack'), null)
+  assert.equal(stepOfAnchor(''), null)
+})
+
+test('the trace: checkout stops waiting before the provider answers', () => {
+  const provider = STORY_SPANS.find(s => s.kind === 'provider')!
+  assert.equal(spanLength(provider), '6.17 s')
+  assert.equal(spanLength(STORY_SPANS.at(-1)!), '9 ms')
+  assert.ok(GAVE_UP_MS < provider.to && provider.to < TRACE_SCALE_MS)
+  assert.equal(onAxis(0), 0)
+  assert.equal(onAxis(TRACE_SCALE_MS), 100)
+  assert.equal(onAxis(GAVE_UP_MS), 80.19)
+})
+
+test('«Errors only» hides the answer and says how many lines', () => {
+  const hidden = STORY_LOGS.filter(l => l.level !== 'Error')
+  assert.equal(hidden.length, 5)
+  assert.ok(hidden.some(l => l.isAnswer))
+  for (const l of LOCALES) assert.match(home(l).story.hidden, /5/)
+})
+
+test('failed payments are the ones of the Metrics page', () => {
+  const set = JSON.parse(read('app/data/mocks/metrics-feature.json'))
+  const { split } = set.metrics.find((m: { name: string }) => m.name === 'payments.failed')
+  for (const reason of ['declined', 'timeout'] as const) {
+    assert.deepEqual(FAILED_PAYMENTS[reason], split.find((s: { label: string }) => s.label === reason).values)
+  }
+  assert.equal(FAILED_PAYMENTS.startMinute, set.startMinute)
+  assert.equal(FAILED_PAYMENTS.stepMinutes, set.stepMinutes)
+  assert.equal(TIMEOUTS, 64)
+  assert.equal(MOST_DECLINED, 7)
+})
+
+test('every feature, each once; one with a page is a link to it, one without is not', () => {
+  const ids = HOME_FEATURE_GROUPS.flatMap(g => g.features)
+  assert.equal(new Set(ids).size, ids.length)
+  for (const id of Object.keys(FEATURE_PAGES)) assert.ok(ids.includes(id as never), id)
+  for (const id of ids) {
+    const feature = homeFeature(id)
+    assert.equal(feature.to, (FEATURE_PAGES as Record<string, { to: string }>)[id]?.to, id)
+    assert.ok(SITE_ICONS[feature.icon], id)
+  }
+  assert.throws(() => homeFeature('nope' as never), /No feature nope/)
+})
+
+test('closing a tab moves the focus on, after the last one there is none', () => {
+  const ids = ['a', 'b', 'c']
+  assert.equal(nextOpenTab(ids, new Set(['a']), 'a'), 'b')
+  assert.equal(nextOpenTab(ids, new Set(['b', 'c']), 'c'), 'a')
+  assert.equal(nextOpenTab(ids, new Set(['a']), 'b'), 'c')
+  assert.equal(nextOpenTab(ids, new Set(ids), 'b'), null)
+})
+
+test('a snippet lights the ports it uses, and stays as it is', () => {
+  for (const { id, code } of STACKS) assert.equal(portPieces(code).map(p => p.text).join(''), code, id)
+  const lit = (id: string) => [...portsOf(STACKS.find(s => s.id === id)!.code)].sort((a, b) => a - b)
+  assert.deepEqual(lit('laravel'), [1025, 8000, 9912])
+  assert.deepEqual(lit('otel'), [4317, 8000])
+  assert.deepEqual(lit('browser'), [8000])
+  assert.deepEqual([...portsOf('PORT=18000')], [8000])
+})
+
+test('Docker Compose publishes every port of the list on this computer only', () => {
+  const { ports, image } = parse(composeFile('2.23.0')).services.buggregator
+  assert.equal(image, 'ghcr.io/buggregator/server:2.23.0')
+  assert.deepEqual([...ports].sort(), PORTS.map(p => `127.0.0.1:${p}:${p}`).sort())
+})
+
+test('the configs are valid YAML, and the pieces are the text', () => {
+  assert.equal(parse(proxyConfig('off')), null)
+  const rule = (id: Parameters<typeof proxyConfig>[0]) => parse(proxyConfig(id)).proxy_rules[0]
+  assert.equal(rule('wait').delay, '6s')
+  assert.equal(rule('answer500').status, 500)
+  assert.equal(JSON.parse(rule('answer500').body).error, 'down')
+  assert.equal(rule('hang').action, 'timeout')
+  const file = TEAM_CONFIG.map(c => c.yaml).join('\n')
+  assert.deepEqual(Object.keys(parse(file)), ['auth', 'database', 'retention', 'projects', 'webhooks', 'metrics'])
+  for (const yaml of [file, ...PROXY_RULES.map(r => proxyConfig(r.id))]) {
+    assert.equal(yamlPieces(yaml).map(p => p.text).join(''), yaml)
+  }
+  assert.deepEqual(yamlPieces('a:\n  - b_c: d'), [{ text: 'a', kind: 'key' }, { text: ':\n' }, { text: '  - b_c', kind: 'key' }, { text: ': d' }])
+  assert.match(HELM_COMMAND, /^helm install/)
+})
+
+test('every language has every text of the page', () => {
+  const keys = (o: object, at = ''): string[] => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, `${at}${k}.`) : [`${at}${k}`]))
+  const en = keys(home('en'))
+  for (const l of LOCALES) assert.deepEqual(keys(home(l)), en, l)
+  const has = (key: string) => assert.ok(en.includes(key), key)
+  STORY_STEPS.forEach(s => ['name', 'answer', 'title', 'text'].forEach(k => has(`story.steps.${s.id}.${k}`)))
+  ORDER.lines.forEach(l => has(`pay.${l.id}`))
+  HOME_FEATURE_GROUPS.forEach(g => [`features.groups.${g.id}`, ...g.features.map(f => `features.items.${f}`)].forEach(has))
+  REPLACED_TOOLS.forEach(r => [`replaces.before.${r.id}`, `replaces.now.${r.id}`].forEach(has))
+  PORTS.forEach(p => has(`start.port.p${p}`))
+  PROXY_RULES.forEach(r => [`news.rules.${r.id}.name`, `news.rules.${r.id}.result`].forEach(has))
+  TEAM_NEEDS.forEach(n => [`team.items.${n}.name`, `team.items.${n}.text`].forEach(has))
+})
+
+test('a webhook never goes straight to a chat: chats take only their own JSON', () => {
+  assert.doesNotMatch(TEAM_CONFIG.find(c => c.id === 'hook')!.yaml, /chat|slack|discord|telegram/i)
+})

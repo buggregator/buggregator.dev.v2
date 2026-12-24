@@ -9,22 +9,16 @@
   },
   "hero": {
     "badge": {
-      "version": "v{version} · recién lanzada",
-      "free": "Gratuito y de código abierto",
-      "release": "v{version}: trazas y todos los logs en un lugar",
+      "release": "v{version}: conversaciones con modelos, métricas y pruebas de API",
       "new": "NUEVO"
     },
-    "headline": "Errores, dumps, emails y logs de tu app PHP.",
+    "headline": "Errores, dumps, emails y logs de tu app.",
     "headlineSub": "En una sola ventana.",
     "subheadline": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, apunta tu app hacia él y mira llegar los eventos en directo.",
-    "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 ghcr.io/buggregator/server:latest",
+    "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
     "cta": {
       "copy": "Copiar comando",
       "copied": "¡Copiado!"
-    },
-    "starHelp": "Si Buggregator te ahorra tiempo, una estrella ayuda a otros a encontrarlo.",
-    "liveFeed": {
-      "live": "En vivo"
     },
     "install": {
       "label": "Cómo ejecutarlo",
@@ -34,126 +28,17 @@
       "otherWays": "Docker Compose, descarga manual",
       "os": "Sistema operativo"
     },
-    "languages": "Node.js, JavaScript en el navegador, Python, Go y Java envían errores con su Sentry SDK.",
+    "languages": "PHP, Node.js, JavaScript en el navegador, Python, Go y Java envían errores con su Sentry SDK.",
     "aiAgent": "Deja que un agente de IA lo configure",
     "tour": "Ver el recorrido",
     "tourClose": "Cerrar el vídeo",
-    "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux",
-    "preview": {
-      "label": "Vista previa de la interfaz de Buggregator",
-      "tabs": {
-        "exceptions": "Excepciones",
-        "email": "Email",
-        "dumps": "Dumps",
-        "profiler": "Profiler"
-      },
-      "alt": {
-        "exceptions": "Buggregator mostrando una excepción con su stack trace",
-        "email": "Buggregator mostrando un email capturado con su vista HTML",
-        "dumps": "Buggregator mostrando un dump con el archivo y la línea de origen",
-        "profiler": "Buggregator mostrando un perfil con las llamadas más lentas"
-      }
-    }
+    "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux"
   },
   "languages": {
-    "title": "¿No usas PHP? También funciona con tu stack.",
-    "subtitle": "El mismo servidor, la misma interfaz. Apunta tu SDK o tu configuración SMTP hacia él.",
-    "tabsLabel": "Lenguajes",
-    "copy": "Copiar código",
-    "setupLink": "Configuración para tu lenguaje",
-    "docker": "En Docker, usa el nombre del servicio de Buggregator en lugar de {host}, por ejemplo {example}.",
-    "tabs": {
-      "node": "Errores, trazas y logs de {'@'}sentry/node; emails de nodemailer o de cualquier cliente SMTP; los webhooks que envías, capturados como HTTP dumps.",
-      "browser": "Errores, trazas de carga de página y logs de {'@'}sentry/browser. Sin configurar CORS: por defecto Buggregator acepta peticiones de cualquier origen (CORS_ORIGINS lo limita).",
-      "python": "Errores, trazas y logs de sentry-python (Django incluido: el SDK activa su integración con Django por sí mismo); emails de cualquier cliente SMTP.",
-      "go": "Errores, trazas y logs de sentry-go; emails de cualquier cliente SMTP; llamadas HTTP salientes a través del proxy de depuración.",
-      "java": "Errores, trazas y logs del Sentry SDK de Java (verificado io.sentry 8.64); emails de Spring Mail o de cualquier cliente SMTP; peticiones HTTP y webhooks como dumps; APIs simuladas bajo /mock/.",
-      "otel": "Trazas y logs de cualquier SDK de OpenTelemetry, o del OTel Collector con el exportador otlphttp. Se envían por OTLP/HTTP al puerto 8000 y aparecen en Traces y Logs de la página de Sentry con la etiqueta OTel. No se aceptan: gRPC (puerto 4317) ni métricas."
-    }
-  },
-  "realUi": {
-    "title": "Esto es lo que obtienes",
-    "subtitle": "La interfaz real, no un dibujo: Buggregator v2.10.0 con datos de demostración.",
-    "videoLabel": "Un clip de 30 segundos: llegan eventos a Buggregator y se abren una excepción, un email, dumps y un perfil",
-    "videoCaption": "Arráncalo, envía eventos, haz clic. 30 segundos, sin sonido.",
-    "shots": {
-      "sentry": {
-        "caption": "Sentry: la excepción con su stack trace, la petición y los breadcrumbs",
-        "alt": "Buggregator mostrando una excepción de Sentry «Undefined array key discount_code» con su stack trace"
-      },
-      "smtp": {
-        "caption": "SMTP: el email tal como se verá, además del texto, el código fuente y las cabeceras",
-        "alt": "Buggregator mostrando un email de confirmación de pedido en la vista previa HTML"
-      },
-      "dumps": {
-        "caption": "VarDumper: la salida de dump() con tipos, objetos y SQL",
-        "alt": "Buggregator mostrando una lista de dumps de VarDumper: un booleano, un número, una cadena y una consulta SQL"
-      },
-      "profiler": {
-        "caption": "Profiler: el grafo de llamadas con la ruta más costosa",
-        "alt": "Buggregator mostrando el grafo de llamadas de una petición en el profiler, las funciones lentas en rojo"
-      }
-    }
-  },
-  "cleanApp": {
-    "headline": "Tu app no sabe que existimos.",
-    "subheadline": "No es un paquete. Es un servidor."
-  },
-  "replaces": {
-    "title": "Reemplaza tu stack local de desarrollo — gratis",
-    "footer": "Todo esto. Un comando. Sin costo.",
-    "table": {
-      "label": "En lugar de",
-      "title": "Lo que puedes dejar de ejecutar",
-      "subtitle": "Cada fila es una herramienta que se deja abierta durante el desarrollo, y la página de Buggregator que hace lo mismo.",
-      "footer": "Funciona junto a Laravel Telescope y Debugbar.",
-      "rows": {
-        "email": { "instead": "Mailpit · MailHog · el sandbox de email de Mailtrap", "with": "Pruebas de email", "desc": "Cada email que envía tu app: HTML, cabeceras, adjuntos." },
-        "http": { "instead": "webhook.site · RequestBin", "with": "HTTP dumps", "desc": "Apunta un webhook aquí y lee la petición completa: cabeceras, cuerpo, archivos." },
-        "errors": { "instead": "Sentry self-hosted · GlitchTip, para desarrollo local", "with": "Errores compatibles con Sentry", "desc": "Excepciones, trazas y logs de tu SDK de Sentry." },
-        "mock": { "instead": "Mockoon · WireMock, para mocks de API en desarrollo", "with": "Servidor mock", "desc": "Respuestas listas para las API que llama tu app, por método y ruta." },
-        "dumps": { "instead": "La app Ray, para ver las llamadas a ray()", "with": "Dumps", "desc": "La salida de ray(), dump() y dd() en una pestaña del navegador, con archivo y línea." },
-        "prof": { "instead": "XHProf UI", "with": "Profiler", "desc": "Flame chart, grafo de llamadas y las funciones más lentas de una petición." },
-        "logs": { "instead": "tail -f laravel.log", "with": "Logs", "desc": "Registros de Monolog en vivo, con nivel, canal y contexto." },
-        "proxy": { "instead": "Charles · Fiddler · mitmproxy, en desarrollo", "with": "Proxy HTTP", "desc": "Las llamadas de tu app a otros servicios, con sus respuestas." },
-        "sms": { "instead": "Sandboxes de pasarelas SMS", "with": "Pruebas de SMS", "desc": "Los SMS que envía tu app, atrapados antes de llegar a un teléfono." }
-      }
-    },
-    "trapNote": "¿Quieres funciones de depuración en tu código? Añade Buggregator Trap — trap(), tr(), td() listas para usar.",
-    "tools": {
-      "sentry": "Excepciones y stack traces",
-      "mailhog": "Captura de emails",
-      "ray": "Dumps de variables",
-      "blackfire": "Profiling de rendimiento",
-      "logviewers": "Logs de aplicación",
-      "requestbin": "Inspección de peticiones HTTP",
-      "inspector": "Monitoreo de rendimiento",
-      "smsgateway": "Pruebas de pasarelas SMS",
-      "proxy": "Inspección de peticiones HTTP salientes",
-      "mockapi": "Respuestas de API simuladas"
-    }
+    "docker": "En Docker, usa el nombre del servicio de Buggregator en lugar de {host}, por ejemplo {example}."
   },
   "howItWorks": {
-    "title": "Cómo funciona",
-    "subtitle": "Tres pasos. Eso es todo.",
-    "steps": {
-      "run": {
-        "title": "Ejecuta un comando",
-        "description": "Instala un único archivo con un comando, o arráncalo con docker run. Sin registro ni cuenta."
-      },
-      "connect": {
-        "title": "Añade una variable de entorno",
-        "description": "Cambia una línea en tu .env. Tu Sentry SDK, VarDumper, Monolog o Ray — todos simplemente funcionan."
-      },
-      "open": {
-        "title": "Abre tu navegador",
-        "description": "Ve a http://127.0.0.1:8000 y Buggregator está listo. Sin login."
-      },
-      "everything": {
-        "title": "Todo en un solo lugar",
-        "description": "Excepciones, logs, dumps, emails, profiling, peticiones HTTP — todo en tiempo real, en una pestaña."
-      }
-    }
+    "title": "Cómo funciona"
   },
   "install": {
     "title": "Empieza en 60 segundos",
@@ -194,67 +79,6 @@
     "more": "Más herramientas",
     "docs": "documentación"
   },
-  "frameworks": {
-    "title": "Funciona con tu framework",
-    "subtitle": "Sin vendor lock-in. Tu SDK existente simplemente funciona.",
-    "also": "También: Node.js, JavaScript en el navegador, Python, Go y Java — vía su Sentry SDK. Cualquier lenguaje con OpenTelemetry — vía OTLP.",
-    "alsoRuntime": "Funciona con: RoadRunner · FrankenPHP · Swoole · Laravel Octane",
-    "guides": "Ver guías de integración"
-  },
-  "advanced": {
-    "title": "Una instancia para todo tu equipo",
-    "subtitle": "Ejecuta un solo Buggregator para todo el equipo cuando lo necesites.",
-    "viewAll": "Ver todas las opciones de configuración",
-    "features": {
-      "sso": { "title": "Autenticación SSO", "desc": "Inicio de sesión con Auth0, Google, GitHub, Keycloak, GitLab o cualquier proveedor OIDC" },
-      "db": { "title": "Almacenamiento persistente", "desc": "Conserva los eventos entre reinicios en un archivo SQLite, sin servidor de base de datos" },
-      "k8s": { "title": "Listo para Kubernetes", "desc": "Un solo helm install. Los eventos se guardan en un volumen persistente y el pod no se ejecuta como root." },
-      "webhooks": { "title": "Webhooks", "desc": "Ejecuta acciones externas en eventos entrantes" },
-      "prometheus": { "title": "Métricas Prometheus", "desc": "Monitorea conteos de eventos con Grafana" },
-      "multiproject": { "title": "Multi-proyecto", "desc": "Separa eventos por proyecto o equipo" }
-    }
-  },
-  "ecosystem": {
-    "title": "Hecho por nosotros y nuestros socios",
-    "trap": {
-      "title": "Funciones de depuración para tu código PHP",
-      "description": "Un paquete Composer con trap(), tr() y td(), que sustituyen a dump() y dd(). Encadena .depth(), .once(), .if() para volcar solo lo que necesitas. Llama a tr() entre dos líneas para ver el tiempo y la memoria consumidos. Funciona solo o con el servidor completo.",
-      "github": "Ver en GitHub",
-      "docs": "Leer docs"
-    },
-    "jetbrains": {
-      "title": "No salgas de tu IDE",
-      "description": "El plugin de Buggregator para PhpStorm trae dumps, logs y datos de depuración directamente a tu editor.",
-      "install": "Instalar desde Marketplace",
-      "docs": "Leer docs"
-    },
-    "testo": {
-      "badge": "Proyecto asociado",
-      "title": "Tests sin código de relleno",
-      "description": "Testo es un framework de testing para PHP. Escribe tests como clases, funciones simples o atributos sobre tu propio código, sin heredar de TestCase. Aserciones agrupadas por tipo, benchmarks con un solo atributo {attr} y un plugin para PhpStorm. PHP 8.2+, en beta abierta.",
-      "code": "composer require --dev testo/testo",
-      "cta": "Ver Testo",
-      "github": "Ver en GitHub"
-    }
-  },
-  "community": {
-    "title": "Código abierto. Construido con la comunidad.",
-    "description": "Buggregator es gratis para siempre. Sin planes de pago, sin restricciones. Si te ayuda, considera dar una estrella al repo.",
-    "contributorsNote": "Gracias a todos los contribuidores que ayudan a mejorar Buggregator.",
-    "star": "Star en GitHub",
-    "issues": "Ver issues",
-    "contribute": "Guía de contribución",
-    "discord": "Únete a Discord",
-    "stats": {
-      "stars": "Estrellas en GitHub",
-      "forks": "Forks",
-      "contributors": "Contribuidores",
-      "license": "Licencia MIT"
-    }
-  },
-  "stats": {
-    "downloads": "Total de descargas"
-  },
   "sponsors": {
     "headline": "Respaldado por la comunidad",
     "subheadline": "Buggregator es gratis para siempre. Los sponsors lo hacen posible.",
@@ -269,15 +93,34 @@
       "ctaEmail": "Contactar para sponsorship empresarial",
       "why": {
         "title": "¿Por qué ser sponsor?",
-        "free": { "title": "Mantenerlo gratis", "body": "El sponsorship cubre hosting, CI y tiempo de desarrollo para nuevas funcionalidades." },
-        "recognition": { "title": "Obtener reconocimiento", "body": "Tu logo en la página principal, README y docs. Visible para desarrolladores PHP a diario." },
-        "oss": { "title": "Apoyar el open source", "body": "Buggregator ahorra horas de configuración a equipos de desarrollo cada semana. Devuelve algo." }
+        "free": {
+          "title": "Mantenerlo gratis",
+          "body": "El sponsorship cubre hosting, CI y tiempo de desarrollo para nuevas funcionalidades."
+        },
+        "recognition": {
+          "title": "Obtener reconocimiento",
+          "body": "Tu logo en la página principal, README y docs. Visible para desarrolladores PHP a diario."
+        },
+        "oss": {
+          "title": "Apoyar el open source",
+          "body": "Buggregator ahorra horas de configuración a equipos de desarrollo cada semana. Devuelve algo."
+        }
       },
       "currentSponsors": "Nuestros sponsors",
       "noSponsors": "Aún no hay sponsors. ¡Sé el primero!",
       "tiers": {
-        "individual": { "label": "Sponsor individual", "via": "vía Patreon", "from": "Desde $5/mes", "cta": "Apoyar en Patreon" },
-        "company": { "label": "Sponsor empresarial", "via": "vía contacto directo", "from": "Paquetes personalizados", "cta": "Contactar" }
+        "individual": {
+          "label": "Sponsor individual",
+          "via": "vía Patreon",
+          "from": "Desde $5/mes",
+          "cta": "Apoyar en Patreon"
+        },
+        "company": {
+          "label": "Sponsor empresarial",
+          "via": "vía contacto directo",
+          "from": "Paquetes personalizados",
+          "cta": "Contactar"
+        }
       },
       "contact": {
         "title": "¿Quieres ser sponsor empresarial?",
@@ -287,7 +130,7 @@
     }
   },
   "footer": {
-    "tagline": "Errores, dumps, emails y logs de tu app PHP en una sola ventana. Gratis y de código abierto.",
+    "tagline": "Errores, dumps, emails y logs de tu app en una sola ventana. Gratis y de código abierto.",
     "community": "Comunidad",
     "resources": "Recursos",
     "links": {
@@ -340,42 +183,6 @@
       "ogDescription": "Mantén Buggregator gratis para siempre. Apóyalo con Patreon o hazte patrocinador como empresa."
     }
   },
-  "whatsNew": {
-    "eyebrow": "Novedades en v2.21",
-    "title": "De una petición lenta a sus logs, desde cualquier SDK",
-    "cards": {
-      "traces": {
-        "title": "Encuentra la petición lenta",
-        "desc": "La nueva sección Traces muestra las trazas del SDK de Sentry y de OpenTelemetry en una sola tabla. Filtra por Slower than 500 ms, With errors, servicio y origen, y ordena por Slowest first. La dirección guarda los filtros, así un compañero ve la misma lista. Los spans y los errores se cuentan igual en la lista, en la página de la traza, en la excepción y por MCP. Los scripts y agentes que leían de la lista el estado de la transacción raíz ahora leen root_status. ¿Aún no llega nada? La página vacía te guía hasta tu primera traza. Gracias a roxblnfk por los comentarios que le dieron forma.",
-        "cta": "Cómo funcionan las trazas"
-      },
-      "logs": {
-        "title": "Todos los logs en un solo flujo",
-        "desc": "La página Logs reúne ahora los logs de Monolog, Sentry y OpenTelemetry, con una sola escala de niveles de Trace a Fatal. Recuentos por origen, nivel y canal, y un gráfico de líneas por minuto con los errores aparte. La búsqueda encuentra una línea cuando cada palabra está en su mensaje o en los valores de su context y sus atributos. «All lines of this request» muestra las líneas de una traza desde todos los orígenes. Los asistentes de IA leen el mismo flujo con la herramienta MCP logs_list.",
-        "cta": "Ver la página Logs"
-      },
-      "spanPanel": {
-        "title": "Haz clic en un span y ve sus errores y logs",
-        "desc": "En el grafo de llamadas de la traza, haz clic en un span: se abre un panel al lado con su duración, tiempo propio, estado, atributos y excepción, y debajo los errores y logs de ese span. El span raíz enlaza a su perfil. El waterfall ahora también muestra el trabajo que siguió a la respuesta, como un job en cola, con una línea discontinua donde terminó la petición.",
-        "cta": "Detalles del span"
-      },
-      "navigation": {
-        "title": "Agrupa el menú a tu manera",
-        "desc": "Abre Settings › Menu › Navigation y elige un diseño. A pone arriba Errors, Traces y Logs con sus recuentos. B agrupa todo el menú por tipo de dato, y Dumps tiene un selector Ray / VarDumper. C ofrece una sola pantalla Observability con pestañas Errors, Traces y Logs y un panel de la traza en pantallas anchas. La elección se guarda en tu navegador y, con el inicio de sesión activado, sigue a tu cuenta.",
-        "cta": "Comparar los diseños"
-      }
-    },
-    "notes": "Más en las notas de la versión:"
-  },
-  "harnsy": {
-    "title": "Un equipo de IA desarrolla Buggregator. Las decisiones las tomamos nosotros.",
-    "description": "El servidor, la interfaz, la documentación y este sitio web se hacen en harnsy, la herramienta con la que ejecutamos nuestros agentes de IA. Un líder de IA reparte el trabajo entre roles (desarrolladores, un revisor, un responsable de releases) que trabajan con Claude Code y Codex en nuestra propia máquina.",
-    "cta": "Visitar harnsy.dev",
-    "operator": {
-      "text": "Un empleado de IA para tu equipo en harnsy: instala Buggregator, conecta tu aplicación y depura con Xdebug.",
-      "cta": "Contrata al operador de Buggregator para tu proyecto"
-    }
-  },
   "featureMenu": {
     "groups": {
       "errors": "Errores y trazas",
@@ -383,7 +190,8 @@
       "http": "HTTP",
       "mail": "Correo y mensajería",
       "logs": "Logs y tareas",
-      "agents": "Equipo y agentes de IA"
+      "agents": "Agentes de IA y tests",
+      "team": "Tu equipo"
     },
     "new": "NUEVO",
     "current": "estás aquí",
@@ -394,35 +202,6 @@
     "enMarkerLabel": "(página en inglés)",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
-  },
-  "realUiTabs": {
-    "title": "Míralo en acción",
-    "subtitle": "La interfaz real, no un dibujo. Elige una función para ver su pantalla.",
-    "tabsLabel": "Funciones",
-    "open": "Abrir la página de {feature}",
-    "desc": {
-      "cron": "Qué tareas programadas se ejecutaron, fallaron o nunca llegaron a arrancar.",
-      "broadcast": "Eventos de Laravel Reverb, Pusher y soketi, por canal.",
-      "csp": "Lo que bloqueó el navegador, por directiva, con el archivo y la línea.",
-      "requestTimeline": "Todas las consultas, cachés, logs y trabajos de una petición en una misma línea de tiempo.",
-      "queues": "Qué trabajos de la cola fallaron, cuántos intentos hicieron y por qué.",
-      "logs": "Todas las líneas de Monolog en un flujo en vivo, filtradas por nivel, canal y tiempo.",
-      "feedFilters": "Solo tu máquina, entorno, canal o nivel: un servidor para el equipo, tus eventos."
-    },
-    "alt": {
-      "sentry": "Página de Sentry en Buggregator: una excepción con su stack trace",
-      "email": "Vista previa de un email en Buggregator con el HTML renderizado, los adjuntos y el código fuente",
-      "profiler": "Grafo de llamadas de Buggregator con los tiempos de ejecución de las funciones PHP",
-      "proxy": "Proxy HTTP de Buggregator: una petición y su respuesta con cabeceras y cuerpo",
-      "sms": "Vista de SMS de Buggregator: mensajes capturados con remitente, destinatario y texto",
-      "cron": "Pestaña Crons de Buggregator: tareas programadas con estado, programación, última y próxima ejecución",
-      "broadcast": "Página Broadcast de Buggregator: los canales a la izquierda y, a la derecha, los eventos en vivo de un canal",
-      "csp": "Informe CSP de Buggregator: la página, la directiva, el recurso bloqueado y el archivo con línea y columna",
-      "requestTimeline": "Línea de tiempo de Buggregator: consultas SQL, caché, logs y trabajos de una traza de Sentry en una misma escala",
-      "queues": "Página de colas de Buggregator: trabajos con estado, intentos y la excepción de cada intento",
-      "logs": "Pantalla de logs de Buggregator: flujo en vivo de líneas de Monolog con filtros por nivel, canal y tiempo",
-      "feedFilters": "Feed de eventos de Buggregator filtrado por máquina, entorno y nivel"
-    }
   },
   "notFound": {
     "title": "Bug no encontrado",
@@ -437,5 +216,296 @@
     "title": "Cada bug de tu app, atrapado en una sola línea",
     "sub": "Ejecuta un comando y mira llegar excepciones, dumps, emails y logs en el momento en que ocurren.",
     "alt": "Brazos robóticos ensamblan escarabajos mecánicos en una línea de montaje luminosa"
+  },
+  "home": {
+    "pay": {
+      "title": "Pulsa «Pagar» y mira lo que atrapa Buggregator",
+      "app": "Tu app",
+      "show": "Mostrar",
+      "all": "Todo",
+      "events": "Eventos",
+      "end": "La tienda dice «no se ha cobrado». El log dice «captured»: cobrado.",
+      "cta": "Mira qué pasó",
+      "order": "Pedido NW-20418",
+      "mugs": "2 tazas de gres",
+      "lamp": "Lámpara de latón",
+      "candle": "Vela de cera de abeja",
+      "delivery": "Envío",
+      "total": "Total",
+      "button": "Pagar 84,50 EUR",
+      "waiting": "Esperando el pago…",
+      "again": "Verlo otra vez",
+      "idle": "La tienda corre en tu máquina y envía sus eventos a Buggregator.",
+      "failed": "Tu pago no se ha realizado. No se te ha cobrado nada."
+    },
+    "story": {
+      "title": "¿De verdad falló el pago?",
+      "lead": "La tienda le dijo a Anna que sí. La respuesta está repartida en seis sitios de Buggregator.",
+      "question": "¿Le cobraron a Anna?",
+      "where": "Dónde mirar",
+      "next": "Siguiente: {name}",
+      "restart": "Volver al principio",
+      "open": "Abrir la página",
+      "steps": {
+        "error": {
+          "name": "Error",
+          "answer": "Parece que no.",
+          "title": "El checkout esperó 5 segundos y se rindió",
+          "text": "La traza de pila termina donde el código marca el pedido como fallido. Si paras aquí, el caso parece cerrado."
+        },
+        "trace": {
+          "name": "Traza",
+          "answer": "Espera: una llamada seguía en curso.",
+          "title": "La llamada al proveedor siguió sin él",
+          "text": "El checkout dejó de escuchar a los 5,05 s. El proveedor respondió a los 6,25 s, con un 200."
+        },
+        "logs": {
+          "name": "Logs",
+          "answer": "Sí. 84,50 EUR.",
+          "title": "1,2 segundos después: «Payment captured»",
+          "text": "Otro servicio, la misma traza, nivel Info. Si miras solo los errores, no la ves nunca."
+        },
+        "metrics": {
+          "name": "Métricas",
+          "answer": "Y no es la única.",
+          "title": "No fue un solo pago",
+          "text": "Mientras el proveedor iba lento, {n} pagos chocaron con el timeout. Hay que revisarlos todos."
+        },
+        "mail": {
+          "name": "Email",
+          "answer": "Y le escribimos lo contrario.",
+          "title": "El email le pide a Anna que pague otra vez",
+          "text": "Buggregator atrapó el email y ningún cliente lo recibió. Un clic en este botón le habría cobrado dos veces."
+        },
+        "llm": {
+          "name": "Llamada LLM",
+          "answer": "Y nuestro asistente también.",
+          "title": "El modelo creyó al pedido",
+          "text": "Consultó el pedido, recibió «payment_failed» y lo repitió. Ves la llamada a la herramienta, su respuesta, los tokens y el coste."
+        }
+      },
+      "gaveUp": "el checkout se rindió",
+      "level": "Nivel",
+      "allLevels": "Todos los niveles",
+      "errorsOnly": "Solo errores",
+      "hidden": "5 líneas ocultas. La respuesta estaba en una de ellas.",
+      "chart": "Pagos fallidos cada 2 minutos: hasta {declined} rechazados y {n} timeouts en diez minutos",
+      "fix": {
+        "title": "Un timeout no es un pago fallido. Significa que dejaste de escuchar.",
+        "text": "Envía la misma clave en cada intento y pregunta al proveedor antes de avisar al cliente.",
+        "mcp": "Tu asistente de IA lee los mismos seis sitios por MCP."
+      }
+    },
+    "features": {
+      "title": "¿Qué necesitas averiguar?",
+      "lead": "{count} herramientas en un servidor. Empieza por la pregunta.",
+      "groups": {
+        "broke": "¿Qué se rompió?",
+        "slow": "¿Por qué va lento?",
+        "talk": "¿Qué reciben y responden otros servicios?",
+        "send": "¿Qué recibe la gente?",
+        "back": "¿Qué pasa donde nadie mira?",
+        "team": "¿Quién más puede mirar?"
+      },
+      "items": {
+        "sentry": "La línea, la petición y los pasos previos",
+        "opentelemetry": "Tu SDK o Collector, con otra dirección",
+        "traces": "En qué se fue el tiempo, entre servicios",
+        "requestTimeline": "Todo lo que hizo una petición, en orden",
+        "csp": "Qué bloqueó el navegador y por qué",
+        "profiler": "Las funciones más lentas de una petición",
+        "inspector": "Tiempo y memoria de cada ejecución",
+        "metrics": "Un gráfico para cada métrica que envías",
+        "xdebug": "PHP paso a paso en el navegador",
+        "httpDumps": "El webhook tal como llegó",
+        "proxy": "Tus llamadas a una API y reglas para romperlas",
+        "mock": "Una respuesta para la API que aún no existe",
+        "email": "Cada email, en escritorio y móvil",
+        "sms": "El SMS en un teléfono, con su código",
+        "broadcast": "Eventos en vivo, canal por canal",
+        "dumps": "dump() y ray() sin romper la página",
+        "htmlPages": "Tu propio informe, como página",
+        "logs": "Monolog, Sentry y OpenTelemetry en una lista",
+        "queues": "Cada intento y por qué falló",
+        "cron": "La tarea que nunca arrancó",
+        "llm": "Chats completos con un modelo, con su coste",
+        "mcp": "55 herramientas para tu asistente de IA",
+        "testing": "Un test que espera el SMS",
+        "feedFilters": "Solo tus eventos en un servidor compartido",
+        "teams": "Un servidor y una lista de quién puede entrar",
+        "webhooks": "Cada error llega a tu n8n o a tu script",
+        "jetbrains": "Los eventos en un panel de tu IDE"
+      }
+    },
+    "screens": {
+      "title": "Míralo en acción",
+      "lead": "El mismo pago en la interfaz real, versión 2.23.0.",
+      "tabs": "Pantallas",
+      "tour": "Recorrido",
+      "play": "Buggregator en un minuto y medio",
+      "alt": "{name} en Buggregator 2.23.0: el pago del pedido NW-20418"
+    },
+    "replaces": {
+      "title": "Nueve cosas que puedes dejar de ejecutar",
+      "lead": "Cierra una pestaña: Buggregator hace su trabajo.",
+      "closeAll": "Cerrarlas todas",
+      "reopen": "Abrirlas de nuevo",
+      "close": "Cerrar {name}",
+      "done": "Todo esto. Un comando. Sin costo.",
+      "next": "Funciona junto a Laravel Telescope y Debugbar.",
+      "before": {
+        "email": "Mailpit · MailHog · el sandbox de Mailtrap",
+        "http": "webhook.site · RequestBin",
+        "errors": "Sentry self-hosted · GlitchTip, en local",
+        "mock": "Mockoon · WireMock, para mocks de API",
+        "dumps": "La app Ray, para las llamadas a ray()",
+        "prof": "XHProf UI",
+        "logs": "tail -f laravel.log",
+        "proxy": "Charles · Fiddler · mitmproxy, en desarrollo",
+        "sms": "Sandboxes de pasarelas SMS"
+      },
+      "now": {
+        "email": "Cada email: HTML, cabeceras, adjuntos.",
+        "http": "La petición completa: cabeceras, cuerpo, archivos.",
+        "errors": "Excepciones, trazas y logs de tu SDK de Sentry.",
+        "mock": "Respuestas listas por método y ruta.",
+        "dumps": "El valor, el archivo y la línea.",
+        "prof": "Flame chart, grafo de llamadas, funciones lentas.",
+        "logs": "Monolog, Sentry y OpenTelemetry, en vivo.",
+        "proxy": "Tus llamadas a otros servicios, con sus respuestas.",
+        "sms": "El SMS en un teléfono, sus partes y su código."
+      }
+    },
+    "start": {
+      "title": "Ejecútalo y apunta tu app hacia él",
+      "lead": "Sin registro ni paquetes en tu proyecto. Tu app no sabe que existimos.",
+      "run": "Ejecuta un comando",
+      "pick": "Elige tu stack",
+      "open": "Abre el navegador",
+      "ports": "Buggregator escucha solo en este equipo. Los puertos de tu stack están iluminados.",
+      "file": "Un solo archivo, unos 40 MB, para Intel/AMD y ARM. En Windows, VarDumper (puerto 9912) no está disponible.",
+      "guide": "Guía completa de instalación",
+      "downloads": "Todas las descargas",
+      "agent": "Tu agente de IA puede configurarlo",
+      "also": "También WordPress, Yii3 y Drupal. Sobre RoadRunner, FrankenPHP, Swoole y Laravel Octane.",
+      "stack": "Stack",
+      "port": {
+        "p8000": "la interfaz, Sentry, Ray, perfiles, HTTP",
+        "p1025": "correo",
+        "p9912": "dump()",
+        "p9913": "Monolog",
+        "p4317": "OpenTelemetry, gRPC",
+        "p4318": "OpenTelemetry, HTTP",
+        "p8080": "proxy HTTP"
+      }
+    },
+    "news": {
+      "eyebrow": "Novedades en v2.23.0",
+      "title": "Rompe el pago tú mismo, antes que el proveedor",
+      "lead": "Una regla en el proxy HTTP cambia cómo responde una API real. Tu código no cambia.",
+      "more": "Todo en las notas de la versión",
+      "question": "¿Qué debe hacer la API?",
+      "label": "Qué hace la API",
+      "app": "Tu app",
+      "api": "La API real",
+      "rules": {
+        "off": {
+          "name": "Sin regla",
+          "result": "201 Created. Pedido pagado."
+        },
+        "wait": {
+          "name": "Esperar 6 s",
+          "result": "El mismo PaymentTimeout a los 5 s. Esta vez el proveedor nunca recibió la petición. ¿Tu código nota la diferencia?"
+        },
+        "answer500": {
+          "name": "Responder 500",
+          "result": "500 al instante. El proveedor nunca recibió la petición."
+        },
+        "drop": {
+          "name": "Cortar",
+          "result": "Conexión cortada. ¿Reintentas?"
+        },
+        "hang": {
+          "name": "No responder",
+          "result": "Silencio, hasta que salte tu propio timeout."
+        }
+      },
+      "items": {
+        "metrics": "Métricas de OpenTelemetry y Sentry, un gráfico para cada una",
+        "llm": "Chats completos con un modelo: prompts, herramientas, tokens, coste",
+        "sms": "El SMS en iPhone y Android, antes de enviarlo",
+        "testing": "Tests que esperan un evento y comprueban si hubo errores",
+        "mcp": "55 herramientas MCP: email, HTTP, dumps, SMS y lo que pasó alrededor de una petición"
+      }
+    },
+    "team": {
+      "title": "Una instancia para todo tu equipo",
+      "lead": "Un archivo junto al binario. Todas sus líneas son opcionales.",
+      "page": "Un servidor para todo el equipo",
+      "all": "Todas las opciones de configuración",
+      "label": "Qué necesita el equipo",
+      "items": {
+        "sso": {
+          "name": "Inicio de sesión con SSO",
+          "text": "Auth0, Google, GitHub, Keycloak, GitLab o cualquier proveedor OIDC"
+        },
+        "db": {
+          "name": "Los eventos sobreviven a un reinicio",
+          "text": "Un archivo SQLite, sin servidor de base de datos"
+        },
+        "size": {
+          "name": "El disco no se llena",
+          "text": "Límites por antigüedad y tamaño. Los eventos fijados se quedan"
+        },
+        "proj": {
+          "name": "Un proyecto para cada equipo",
+          "text": "Los eventos de uno no se mezclan con los del otro"
+        },
+        "hook": {
+          "name": "Los errores van a n8n o a tu script",
+          "text": "Un webhook para un tipo de evento o para todos"
+        },
+        "prom": {
+          "name": "Contadores para Grafana",
+          "text": "Prometheus los lee en /metrics"
+        },
+        "k8s": {
+          "name": "O en Kubernetes",
+          "text": "Un helm install, un volumen persistente, sin root"
+        }
+      }
+    },
+    "ecosystem": {
+      "title": "Hecho por nosotros y nuestros socios",
+      "trap": "dump() y dd() encadenables. Llama a tr() dos veces para ver el tiempo y la memoria entre medias.",
+      "plugin": "Dumps, logs y datos de depuración dentro de PhpStorm.",
+      "testo": "Un framework de testing para PHP: clases, funciones o atributos, sin TestCase. PHP 8.2+, beta abierta.",
+      "partner": "Proyecto asociado",
+      "docs": "Docs",
+      "marketplace": "Instalar desde Marketplace",
+      "site": "Ver Testo"
+    },
+    "community": {
+      "title": "Código abierto. Construido con la comunidad.",
+      "lead": "Gratis para siempre: sin planes de pago ni restricciones. Si Buggregator te ahorra tiempo, una estrella ayuda a otros a encontrarlo.",
+      "star": "Star en GitHub",
+      "issues": "Issues",
+      "contribute": "Guía de contribución",
+      "discord": "Discord",
+      "stars": "estrellas en GitHub",
+      "downloads": "descargas",
+      "people": "contribuidores",
+      "license": "licencia",
+      "faces": "Contribuidores",
+      "sponsors": "Los sponsors hacen posible lo «gratis».",
+      "patreon": "Apoyar en Patreon",
+      "ways": "Todas las formas de ayudar"
+    },
+    "harnsy": {
+      "title": "Un equipo de IA desarrolla Buggregator. Las decisiones las tomamos nosotros.",
+      "text": "El servidor, la interfaz, la documentación y este sitio se hacen en harnsy, con Claude Code y Codex, en nuestra propia máquina.",
+      "cta": "Visitar harnsy.dev",
+      "operator": "Contrata al operador de Buggregator para tu proyecto"
+    }
   }
 }

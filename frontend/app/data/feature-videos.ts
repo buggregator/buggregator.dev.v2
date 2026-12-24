@@ -120,18 +120,21 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 }
 
 // Page path → its videos; the first one shows first, the others are a click
-// away. One line per page.
+// away. One line per page; a page without a line shows no video block.
+// SMS, Metrics and Email wait for their 2.23.0 videos (#12090): the `sms` and `mail`
+// videos above show the old screen. Then: '/features/sms': ['sms'],
+// '/features/metrics': ['metrics'], '/features/email-testing': ['mail'].
+// HTTP proxy too: its page had the `http-dumps` video, which says nothing of rules.
+// Profiler too, the `profiler` video is of the old screen: '/features/profiler': ['profiler'].
+// LLM calls too: '/features/llm-calls': ['llm-calls'].
+// Sentry too, the `errors` video is of the old screen: '/features/sentry': ['errors'].
+// HTTP dumps too, the `http-dumps` video has no Replay: '/features/http-dumps': ['http-dumps'].
+// Dumps too, `var-dumps` and `ray` are of the old screen and another shop: '/features/dumps': ['var-dumps', 'ray'].
+// Mock server too, its video shows the old screen: '/features/mock-server': ['mock-server'].
+// Request timeline too: its `traces` and `inspector` videos show the old screens.
+// Inspector too, the `inspector` video is of the old screen: '/features/inspector': ['inspector'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
-  '/features/sentry': ['errors'],
-  '/features/request-timeline': ['traces', 'inspector'],
   '/features/logs': ['logs'],
-  '/features/email-testing': ['mail'],
-  '/features/http-dumps': ['http-dumps'],
-  '/features/http-proxy': ['http-dumps'],
-  '/features/mock-server': ['mock-server'],
-  '/features/profiler': ['profiler'],
-  '/features/dumps': ['var-dumps', 'ray'],
-  '/features/sms': ['sms'],
   '/features/xdebug': ['xdebug'],
   '/features/mcp-api': ['ai-agents'],
 }

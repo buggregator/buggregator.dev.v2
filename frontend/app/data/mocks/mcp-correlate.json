@@ -1,0 +1,40 @@
+{
+  "uuid": [
+    {"offsetMs": -5055, "kind": "transaction", "title": "http.server POST /api/checkout", "matchedBy": "trace", "failed": true, "durationMs": 5148},
+    {"offsetMs": -5043, "kind": "transaction", "title": "server checkout.place_order", "matchedBy": "trace", "failed": true, "durationMs": 5126},
+    {"offsetMs": -5041, "kind": "log", "title": "Checkout started for order NW-20418, 84.50 EUR", "matchedBy": "trace", "failed": false, "durationMs": 0},
+    {"offsetMs": -5003, "kind": "span", "title": "http.client POST payments /charges", "matchedBy": "trace", "failed": true, "durationMs": 5000, "isCause": true},
+    {"offsetMs": -4997, "kind": "transaction", "title": "server POST /charges", "matchedBy": "trace", "failed": false, "durationMs": 6212},
+    {"offsetMs": -4976, "kind": "log", "title": "Capture sent to the provider for NW-20418", "matchedBy": "trace", "failed": false, "durationMs": 0},
+    {"offsetMs": -2054, "kind": "log", "title": "payments is slow: no answer after 3 s", "matchedBy": "trace", "failed": false, "durationMs": 0},
+    {"offsetMs": 0, "kind": "log", "title": "Payment failed for NW-20418: no answer from payments after 5.00 s", "matchedBy": "trace", "failed": true, "durationMs": 0},
+    {"offsetMs": 0, "kind": "exception", "title": "PaymentTimeout: No answer from payments after 5.00 s", "matchedBy": "anchor", "failed": true, "durationMs": 0},
+    {"offsetMs": 27, "kind": "log", "title": "Mail queued: payment-failed to anna@example.com", "matchedBy": "trace", "failed": false, "durationMs": 0},
+    {"offsetMs": 1081, "kind": "mail", "title": "Your payment did not go through \u2192 anna@example.com", "matchedBy": "time", "failed": false, "durationMs": 0},
+    {"offsetMs": 1208, "kind": "log", "title": "Payment captured for NW-20418: 84.50 EUR, provider answered in 6.17 s", "matchedBy": "trace", "failed": false, "durationMs": 0}
+  ],
+  "trace": [
+    {"offsetMs": 0, "kind": "transaction", "title": "http.server POST /api/checkout", "matchedBy": "trace", "failed": true, "durationMs": 5148},
+    {"offsetMs": 12, "kind": "transaction", "title": "server checkout.place_order", "matchedBy": "trace", "failed": true, "durationMs": 5126},
+    {"offsetMs": 14, "kind": "log", "title": "Checkout started for order NW-20418, 84.50 EUR", "matchedBy": "trace", "failed": false, "durationMs": 0},
+    {"offsetMs": 52, "kind": "span", "title": "http.client POST payments /charges", "matchedBy": "trace", "failed": true, "durationMs": 5000, "isCause": true},
+    {"offsetMs": 58, "kind": "transaction", "title": "server POST /charges", "matchedBy": "trace", "failed": false, "durationMs": 6212},
+    {"offsetMs": 79, "kind": "log", "title": "Capture sent to the provider for NW-20418", "matchedBy": "trace", "failed": false, "durationMs": 0},
+    {"offsetMs": 3001, "kind": "log", "title": "payments is slow: no answer after 3 s", "matchedBy": "trace", "failed": false, "durationMs": 0},
+    {"offsetMs": 5055, "kind": "log", "title": "Payment failed for NW-20418: no answer from payments after 5.00 s", "matchedBy": "trace", "failed": true, "durationMs": 0},
+    {"offsetMs": 5055, "kind": "exception", "title": "PaymentTimeout: No answer from payments after 5.00 s", "matchedBy": "trace", "failed": true, "durationMs": 0},
+    {"offsetMs": 5082, "kind": "log", "title": "Mail queued: payment-failed to anna@example.com", "matchedBy": "trace", "failed": false, "durationMs": 0},
+    {"offsetMs": 6263, "kind": "log", "title": "Payment captured for NW-20418: 84.50 EUR, provider answered in 6.17 s", "matchedBy": "trace", "failed": false, "durationMs": 0}
+  ],
+  "at": [
+    {"offsetMs": -5626, "kind": "transaction", "title": "http.server POST /api/checkout", "matchedBy": "time", "failed": true, "durationMs": 5148},
+    {"offsetMs": -5614, "kind": "transaction", "title": "server checkout.place_order", "matchedBy": "time", "failed": true, "durationMs": 5126},
+    {"offsetMs": -5568, "kind": "transaction", "title": "server POST /charges", "matchedBy": "time", "failed": false, "durationMs": 6212},
+    {"offsetMs": -2625, "kind": "log", "title": "payments is slow: no answer after 3 s", "matchedBy": "time", "failed": false, "durationMs": 0},
+    {"offsetMs": -571, "kind": "log", "title": "Payment failed for NW-20418: no answer from payments after 5.00 s", "matchedBy": "time", "failed": true, "durationMs": 0},
+    {"offsetMs": -571, "kind": "exception", "title": "PaymentTimeout: No answer from payments after 5.00 s", "matchedBy": "time", "failed": true, "durationMs": 0, "isCause": true},
+    {"offsetMs": -544, "kind": "log", "title": "Mail queued: payment-failed to anna@example.com", "matchedBy": "time", "failed": false, "durationMs": 0},
+    {"offsetMs": 509, "kind": "mail", "title": "Your payment did not go through \u2192 anna@example.com", "matchedBy": "time", "failed": false, "durationMs": 0},
+    {"offsetMs": 637, "kind": "log", "title": "Payment captured for NW-20418: 84.50 EUR, provider answered in 6.17 s", "matchedBy": "time", "failed": false, "durationMs": 0}
+  ]
+}

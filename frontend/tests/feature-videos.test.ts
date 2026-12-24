@@ -10,18 +10,18 @@ const pagesDir = fileURLToPath(new URL('../app/pages', import.meta.url))
 
 test('a page finds its video by path, with or without a locale prefix or trailing slash', () => {
   const names = (path: string) => featureVideosFor(path).map(v => v.name)
-  assert.deepEqual(names('/features/sentry'), ['errors'])
-  assert.deepEqual(names('/features/sentry/'), ['errors'])
-  assert.deepEqual(names('/ru/features/sentry'), ['errors'])
-  assert.deepEqual(names('/features/sentry?x=1#setup'), ['errors'])
+  // Any page of the map will do: its line may change with its video.
+  const [page, videos] = Object.entries(FEATURE_VIDEOS)[0]!
+  for (const path of [page, `${page}/`, `/ru${page}`, `${page}?x=1#setup`]) assert.deepEqual(names(path), videos)
   assert.deepEqual(names('/features/xdebug'), ['xdebug'])
   assert.deepEqual(names('/features/mcp-api'), ['ai-agents'])
   assert.deepEqual(names('/features/ide-integration'), [])
-  assert.deepEqual(names('/features/sentry-old'), [])
+  assert.deepEqual(names(`${page}-old`), [])
+  assert.deepEqual(names('/features/metrics'), [])
 })
 
-test('a page may have several videos, the first shows first', () => {
-  assert.deepEqual(featureVideosFor('/features/dumps').map(v => v.name), ['var-dumps', 'ray'])
+test('a page gets its videos in the order of the map', () => {
+  for (const [path, names] of Object.entries(FEATURE_VIDEOS)) assert.deepEqual(featureVideosFor(path).map(v => v.name), names)
 })
 
 test('every page in the map exists and names known videos', () => {

@@ -1,0 +1,202 @@
+{
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Deployment buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Deployment buggregator",
+   "Ingress buggregator bugs.northwind.example"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Deployment buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Deployment buggregator",
+   "Ingress buggregator bugs.northwind.example"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}'": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator-tcp 1025,9912,9913,4317",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Deployment buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}'": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator-tcp 1025,9912,9913,4317",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Deployment buggregator",
+   "Ingress buggregator bugs.northwind.example"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}'": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator-tcp 1025,9912,9913,4317",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Deployment buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}'": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator-tcp 1025,9912,9913,4317",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Deployment buggregator",
+   "Ingress buggregator bugs.northwind.example"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Deployment buggregator",
+   "ServiceMonitor buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Deployment buggregator",
+   "Ingress buggregator bugs.northwind.example",
+   "ServiceMonitor buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Deployment buggregator",
+   "ServiceMonitor buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Deployment buggregator",
+   "Ingress buggregator bugs.northwind.example",
+   "ServiceMonitor buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator-tcp 1025,9912,9913,4317",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Deployment buggregator",
+   "ServiceMonitor buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator-tcp 1025,9912,9913,4317",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Deployment buggregator",
+   "Ingress buggregator bugs.northwind.example",
+   "ServiceMonitor buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator-tcp 1025,9912,9913,4317",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Deployment buggregator",
+   "ServiceMonitor buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true": {
+  "objects": [
+   "ServiceAccount buggregator",
+   "PersistentVolumeClaim buggregator-data",
+   "Service buggregator-tcp 1025,9912,9913,4317",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Deployment buggregator",
+   "Ingress buggregator bugs.northwind.example",
+   "ServiceMonitor buggregator"
+  ]
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ },
+ "helm install buggregator \\\n  oci://ghcr.io/buggregator/helm-chart/buggregator \\\n  -f ingress.yaml \\\n  --set auth.enabled=true \\\n  --set auth.existingSecret=buggregator-auth \\\n  -f sso.yaml \\\n  --set tcpService.enabled=true \\\n  --set 'tcpService.extraSpec.loadBalancerSourceRanges={203.0.113.0/24}' \\\n  --set metrics.enabled=true \\\n  --set metrics.addr=:9090 \\\n  --set metrics.serviceMonitor.enabled=true \\\n  --set replicaCount=2": {
+  "error": "Error: execution error at (buggregator/templates/deployment.yaml:2:4): replicaCount must be 1: Buggregator keeps its data in SQLite (one writer) on a ReadWriteOnce volume"
+ }
+}

@@ -1,221 +1,138 @@
 <script setup lang="ts">
-import FeatureTips from '~/components/tips/FeatureTips.vue'
-import FeatureHero from '~/components/features/FeatureHero.vue'
-import FeatureSetup from '~/components/features/FeatureSetup.vue'
-import FeatureScreenshot from '~/components/features/FeatureScreenshot.vue'
-import FeatureHighlights from '~/components/features/FeatureHighlights.vue'
-import FeatureWorksWithSection from '~/components/features/FeatureWorksWithSection.vue'
-import FeatureCTA from '~/components/features/FeatureCTA.vue'
-import FeatureRelatedLink from '~/components/features/FeatureRelatedLink.vue'
+import AppShot from '~/components/features/page/AppShot.vue'
+import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeatureSection from '~/components/features/page/FeatureSection.vue'
+import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
+import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
+import { useFeatureHead } from '~/components/features/page/useFeatureHead'
+import SmsCodeFirst from '~/components/features/sms/SmsCodeFirst.vue'
+import SmsHero from '~/components/features/sms/SmsHero.vue'
+import SmsInCode from '~/components/features/sms/SmsInCode.vue'
+import SmsPartsDemo from '~/components/features/sms/SmsPartsDemo.vue'
+import { SMS_PROVIDERS } from '~/data/sms-demo'
 
+// Design #12089. The page's own ideas are the phone, the parts and the code.
 definePageMeta({ layout: 'landing' })
 // English only: no /ru or /es copies of this page (they would be duplicates).
 defineI18nRoute(false)
 
-useSeoMeta({
-  title: 'Local SMS Gateway for Testing \u2014 Buggregator',
-  description: 'Intercept SMS messages during development. No real messages sent, no API costs. Auto-detects 40+ providers including Twilio, Vonage, Plivo, Sinch. Validates provider-specific payloads. Free and open-source.',
-  ogTitle: 'Local SMS Gateway for Testing \u2014 Buggregator',
-  ogDescription: 'Intercept SMS messages during development. Auto-detects 40+ providers. No API costs.',
-  ogImage: 'https://buggregator.dev/buggregator.png',
-  ogType: 'article',
-  twitterCard: 'summary_large_image',
-  twitterTitle: 'Local SMS Gateway for Testing \u2014 Buggregator',
-  twitterDescription: 'Intercept SMS messages during development. No real messages sent, no API costs.',
+useFeatureHead('sms', {
+  title: 'Test SMS on an iPhone and Android screen — Buggregator',
+  description: 'Preview test SMS on phone screens, inspect message parts and retrieve one-time codes. Run a local gateway without sending messages.',
 })
 
-const accentColor = '#a855f7'
-
-const steps = [
+const steps: FeatureStep[] = [
   {
-    title: 'Start Buggregator',
-    description: `The SMS endpoint runs on port 8000 alongside the web UI. One file, about ${BINARY_SIZE_MB} MB, installed with one command. Prefer containers? Use the Docker tab.`,
-    tabs: [
-      {
-        id: 'binary',
-        label: 'Binary',
-        binary: true,
-      },
-      {
-        id: 'docker',
-        label: 'Docker',
-        code: '$ docker run -p 127.0.0.1:8000:8000 ghcr.io/buggregator/server:{imageTag}',
-      },
-      {
-        id: 'compose',
-        label: 'Docker Compose',
-        code: `services:
-  buggregator:
-    image: ghcr.io/buggregator/server:{imageTag}
-    ports:
-      - 127.0.0.1:8000:8000`,
-      },
-    ],
+    title: 'Send your SMS to it',
+    text: 'Replace the provider’s address in your dev settings. The payload stays the same.',
+    code: {
+      id: 'address',
+      label: 'Address',
+      lang: 'sh',
+      code: `http://127.0.0.1:8000/sms            # the provider is recognised
+http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
+    },
   },
-  {
-    title: 'Point your SMS provider to Buggregator',
-    description: 'Replace your provider\'s API endpoint with Buggregator\'s /sms endpoint. The provider format is auto-detected from the request payload.',
-    tabs: [
-      {
-        id: 'symfony',
-        label: 'Symfony Notifier',
-        code: `# .env \u2014 Replace provider host with Buggregator
-# Twilio:
-TWILIO_DSN=twilio://SID:TOKEN@127.0.0.1:8000/sms?from=+1234567890
-
-# Vonage:
-VONAGE_DSN=vonage://KEY:SECRET@127.0.0.1:8000/sms?from=+1234567890`,
-      },
-      {
-        id: 'laravel',
-        label: 'Laravel',
-        code: `# Send SMS to Buggregator via HTTP POST:
-Http::post('http://127.0.0.1:8000/sms', [
-    'From' => '+1234567890',
-    'To' => '+0987654321',
-    'Body' => 'Your verification code is 123456',
-]);`,
-      },
-      {
-        id: 'curl',
-        label: 'curl',
-        code: `# Send a test SMS \u2014 provider is auto-detected:
-$ curl -X POST http://127.0.0.1:8000/sms \\
-  -d '{"From":"+1234567890","To":"+0987654321","Body":"Hello!"}'
-
-# Or specify the provider explicitly:
-$ curl -X POST http://127.0.0.1:8000/sms/twilio \\
-  -d '{"From":"+1234567890","To":"+0987654321","Body":"Hello!"}'`,
-      },
-      {
-        id: 'any',
-        label: 'Any HTTP client',
-        code: `# POST to the /sms endpoint with your provider's payload format.
-# Buggregator auto-detects the provider from the request body.
-#
-# Supported providers include:
-# Twilio, Vonage, Plivo, Sinch, Infobip,
-# MessageBird, Telnyx, Bandwidth, and 30+ more.
-#
-# POST http://127.0.0.1:8000/sms
-# POST http://127.0.0.1:8000/sms/{provider}`,
-      },
-    ],
-  },
-  {
-    title: 'Send an SMS \u2014 see it in the UI',
-    description: 'Every SMS your app sends is captured and displayed with sender, recipient, message body, and detected provider.',
-  },
-]
-
-const highlights = [
-  {
-    icon: '\u{1F4F1}',
-    title: '40+ providers',
-    description: 'Auto-detects Twilio, Vonage, Plivo, Sinch, Infobip, MessageBird, Telnyx, Bandwidth, and many more.',
-  },
-  {
-    icon: '\u{1F50D}',
-    title: 'Payload validation',
-    description: 'Specify the provider explicitly to validate your request matches the expected format.',
-  },
-  {
-    icon: '\u{1F4B0}',
-    title: 'No API costs',
-    description: 'No real SMS sent, no credits used. Test freely without worrying about per-message charges.',
-  },
-  {
-    icon: '\u{1F4E8}',
-    title: 'Full message details',
-    description: 'See sender, recipient, message body, and which provider format was detected.',
-  },
-  {
-    icon: '\u{1F504}',
-    title: 'Provider migration',
-    description: 'Switching from Twilio to Vonage? Test both without changing API credentials.',
-  },
-  {
-    icon: '\u{26A1}',
-    title: 'Real-time',
-    description: 'Messages appear in the UI as they arrive. No page refresh needed.',
-  },
-]
-
-const worksWithItems = [
-  { name: 'Symfony Notifier', detail: '\u2014 Twilio, Vonage, Plivo, Sinch DSN' },
-  { name: 'Laravel', detail: '\u2014 via HTTP POST to /sms endpoint' },
-  { name: 'Any HTTP client', detail: '\u2014 POST provider payload to /sms' },
-  { name: 'curl', detail: '\u2014 quick testing from the terminal' },
-  { name: 'Twilio SDK', detail: '\u2014 redirect API calls to Buggregator' },
-  { name: 'Vonage SDK', detail: '\u2014 redirect API calls to Buggregator' },
+  { title: 'Open the SMS', text: 'It is on the screen as soon as your app sends it.' },
 ]
 </script>
 
 <template>
   <div>
-    <FeatureHero
-      title="Test SMS without sending real messages"
-      subtitle="SMS Gateway"
-      description="When your app sends SMS — verification codes, notifications, alerts — you need to verify they work without actually sending them. Buggregator intercepts SMS API calls and shows you what would have been sent. Supports 40+ providers out of the box."
-      :accent-color="accentColor"
+    <SmsHero />
+
+    <FeatureSection
+      title="One curly quote turns 1 SMS into 3"
+      lead="Providers bill every part. A part holds 160 characters of the basic alphabet, and only 70 as soon as one character is outside it. Buggregator counts the parts and names the character."
     >
-      <template #cta>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a
-            href="#setup"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-accent-strong hover:bg-accent-strong-hover text-white font-sans font-medium text-sm rounded-xl transition-colors duration-150 no-underline"
-          >
-            Get started
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </a>
-          <span class="font-mono text-xs text-on-dark-muted">Replaces Twilio sandbox, real SMS in dev</span>
-        </div>
-      </template>
-    </FeatureHero>
+      <SmsPartsDemo />
+    </FeatureSection>
 
-    <!-- Screenshot -->
-    <section class="pb-16 lg:pb-20 bg-section-dark">
-      <div class="px-4 sm:px-6 lg:px-8">
-        <FeatureScreenshot
-          src="/features/sms.png"
-          alt="Screenshot: Buggregator SMS view showing captured messages with sender, recipient, and body"
-          caption="Captured SMS messages with sender, recipient, body, and detected provider"
+    <FeatureSection
+      title="Put the code first, and it stays in the notification"
+      lead="A short notification shows two lines on an iPhone and one on Android. What comes later is cut off. Buggregator tells you whether the code is still visible."
+    >
+      <SmsCodeFirst />
+    </FeatureSection>
+
+    <FeatureSection
+      title="In your code, and in your tests"
+      lead="Change the address, keep the payload. A test can wait for the SMS and take the code from it."
+    >
+      <SmsInCode />
+    </FeatureSection>
+
+    <FeatureSection id="screen" title="The same SMS in Buggregator" :width="1100">
+      <FeatureVideoBlock feature="sms">
+        <AppShot
+          :wide="{ src: '/features/sms-phones.webp', width: 1500, height: 880 }"
+          :phone="{ src: '/features/sms-phones-390.webp', width: 780, height: 1560 }"
+          alt="An SMS opened in Buggregator: the notification, the list of messages and the open message on an iPhone"
+          address="127.0.0.1:8000/sms"
         />
-      </div>
-    </section>
+      </FeatureVideoBlock>
+      <h3 class="sms-feed-title">In the feed, the code, the parts and a missing field are visible without opening the SMS</h3>
+      <AppShot
+        :wide="{ src: '/features/sms-feed.webp', width: 1500, height: 823 }"
+        :phone="{ src: '/features/sms-feed-390.webp', width: 780, height: 1560 }"
+        alt="The SMS feed of Buggregator: seven messages with their code, number of parts, links and warnings"
+        address="127.0.0.1:8000/sms"
+      />
+    </FeatureSection>
 
-    <!-- Highlights -->
-    <FeatureHighlights
-      title="SMS testing made simple"
-      subtitle="No API keys, no credits, no risk of sending to real phone numbers."
-      :items="highlights"
-      :accent-color="accentColor"
+    <FeatureSetupSteps
+      start-text="SMS arrive on port 8000, next to the web UI."
+      :ports="[8000]"
+      :steps="steps"
+      :docs="{ href: 'https://docs.buggregator.dev/config/sms.html', label: 'SMS in the documentation' }"
     />
 
-    <!-- Setup -->
-    <section id="setup">
-      <FeatureSetup :steps="steps" />
-    </section>
+    <FeatureSection :title="`${SMS_PROVIDERS.length} providers, recognised by their payload`" class="sms-providers-section">
+      <ul class="sms-providers">
+        <li v-for="provider in SMS_PROVIDERS" :key="provider">{{ provider }}</li>
+      </ul>
+    </FeatureSection>
 
-    <!-- Works with -->
-    <FeatureWorksWithSection
-      title="Works with any SMS provider"
-      description="Send your provider's native payload format. Buggregator auto-detects the provider and displays the message."
-      :items="worksWithItems"
+    <FeatureRelated
+      :links="[
+        { feature: 'email', text: 'Every email your app sends, with its HTML' },
+        { feature: 'mcp', text: 'Your assistant and your scripts read the same SMS' },
+        { feature: 'mock', text: 'Answers of an API that is not ready' },
+        { feature: 'httpDumps', text: 'The whole request your app sent' },
+      ]"
     />
-
-    <FeatureTips label="SMS testing" />
-
-    <!-- CTA -->
-    <FeatureCTA docs-url="https://docs.buggregator.dev/config/sms.html">
-      <template #related>
-        <FeatureRelatedLink to="/features/sentry" label="Sentry" color="#f43f5e" />
-        <FeatureRelatedLink to="/features/email-testing" label="Email Testing" color="#f59e0b" />
-        <FeatureRelatedLink to="/features/profiler" label="Performance Profiler" color="#8b5cf6" />
-        <FeatureRelatedLink to="/features/http-proxy" label="HTTP Proxy" color="#10b981" />
-      </template>
-    </FeatureCTA>
   </div>
 </template>
+
+<!-- Not an import in the script: that one is missing from the server's HTML. -->
+<style src="~/components/features/sms/phone.css"></style>
+
+<style scoped>
+.sms-feed-title {
+  margin: 42px 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* The same ground as Setup above: one gap between them, not two. */
+.sms-providers-section {
+  padding-top: 0;
+}
+
+.sms-providers {
+  margin: 0;
+  padding: 0;
+  columns: 4;
+  font-size: 15px;
+  line-height: 2.1;
+  list-style: none;
+  color: theme('colors.code.text');
+}
+
+@media (max-width: 899px) {
+  .sms-providers {
+    columns: 2;
+  }
+}
+</style>

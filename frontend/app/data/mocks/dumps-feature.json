@@ -1,0 +1,249 @@
+{
+  "answers": {
+    "dumped": {
+      "bytes": 24990,
+      "type": "text/html",
+      "start": "<script> Sfdump = window.Sfdump || (function (doc) { doc.documentElement.classList.add('sf-js-enabled'); var rxEsc = /([.*+?^${}()|\\[\\]\\/\\\\])/g, idRx = /\\bsf-dump-\\d+-ref[012]\\w+\\b/, toggleTagRx = /^(A|BUTTON)$/, keyHint = 0 <= navigator.platform.toUpperCase().indexOf('MAC') ? 'Cmd' : 'Ctrl', ariaKeyHint = 'Cmd' === keyHint ? 'Meta' : 'Control', addEventListener = function (e, n, cb) { e.addEventListener(n, cb, false); }; if (!doc.addEventListener) { addEventListener = function (element, eventName, callback) { element.attachEvent('on' + eventName, function (e) { e.preventDefault = function () {e.returnValue = false;}; e.target = e.srcElement; callback(e); }); }; } function toggle(a, recursive) { var s = a.nextSibling || {}, oldClass = s.className, arrow, newClass; if (/\\bsf-dump-compact\\b/.test(oldClass)) { arrow = '&#9660;'; newClass = 'sf-dump-expanded'; } else if (/\\bsf-dump-expanded\\b/.test(oldClass)) { arrow = '&#9654;'; newClass = 'sf-dump-compact'; } else { return false; } if (doc.createEvent && s.dispatchEvent) { var event = doc.createEvent('Event'); event.initEvent('sf-dump-expanded' === newClass ? 'sfbeforedumpexpand' : 'sfbeforedumpcollapse', true, false); s.dispatchEvent(event); } a.lastChild.innerHTML = arrow; a.setAttribute('aria-expanded', 'sf-dump-expanded' === newClass ? 'true' : 'false'); setToggleKeyshortcuts(a, s, 'sf-dump-expanded' === newClass); s.classNam"
+    },
+    "clean": {
+      "bytes": 80,
+      "type": "application/json",
+      "body": "{\"number\":\"NW-20418\",\"status\":\"payment_failed\",\"total\":\"84.50\",\"currency\":\"EUR\"}"
+    }
+  },
+  "order": {
+    "type": "object",
+    "text": "App\\Order",
+    "ref": "#6",
+    "children": [
+      {
+        "access": "private",
+        "name": "dirty",
+        "value": {
+          "type": "const",
+          "text": "false"
+        }
+      },
+      {
+        "access": "public",
+        "name": "number",
+        "value": {
+          "type": "string",
+          "text": "NW-20418"
+        }
+      },
+      {
+        "access": "public",
+        "name": "status",
+        "value": {
+          "type": "object",
+          "text": "App\\OrderStatus",
+          "ref": "#8",
+          "children": [
+            {
+              "access": "public",
+              "name": "name",
+              "value": {
+                "type": "string",
+                "text": "Failed"
+              }
+            },
+            {
+              "access": "public",
+              "name": "value",
+              "value": {
+                "type": "string",
+                "text": "payment_failed"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "access": "public",
+        "name": "customer",
+        "value": {
+          "type": "object",
+          "text": "App\\Customer",
+          "ref": "#9",
+          "children": [
+            {
+              "access": "public",
+              "name": "name",
+              "value": {
+                "type": "string",
+                "text": "Anna"
+              }
+            },
+            {
+              "access": "public",
+              "name": "email",
+              "value": {
+                "type": "string",
+                "text": "anna@example.com"
+              }
+            },
+            {
+              "access": "protected",
+              "name": "phone",
+              "value": {
+                "type": "string",
+                "text": "+15550142207"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "access": "public",
+        "name": "lines",
+        "value": {
+          "type": "array",
+          "text": "array:3",
+          "children": [
+            {
+              "access": "index",
+              "name": "0",
+              "value": {
+                "type": "object",
+                "text": "App\\OrderLine",
+                "ref": "#10",
+                "children": [
+                  {
+                    "access": "public",
+                    "name": "name",
+                    "value": {
+                      "type": "string",
+                      "text": "Stoneware mug"
+                    }
+                  },
+                  {
+                    "access": "public",
+                    "name": "quantity",
+                    "value": {
+                      "type": "number",
+                      "text": "2"
+                    }
+                  },
+                  {
+                    "access": "public",
+                    "name": "price",
+                    "value": {
+                      "type": "string",
+                      "text": "28.00"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "access": "index",
+              "name": "1",
+              "value": {
+                "type": "object",
+                "text": "App\\OrderLine",
+                "ref": "#11",
+                "children": [
+                  {
+                    "access": "public",
+                    "name": "name",
+                    "value": {
+                      "type": "string",
+                      "text": "Brass table lamp"
+                    }
+                  },
+                  {
+                    "access": "public",
+                    "name": "quantity",
+                    "value": {
+                      "type": "number",
+                      "text": "1"
+                    }
+                  },
+                  {
+                    "access": "public",
+                    "name": "price",
+                    "value": {
+                      "type": "string",
+                      "text": "42.00"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "access": "index",
+              "name": "2",
+              "value": {
+                "type": "object",
+                "text": "App\\OrderLine",
+                "ref": "#12",
+                "children": [
+                  {
+                    "access": "public",
+                    "name": "name",
+                    "value": {
+                      "type": "string",
+                      "text": "Beeswax candle"
+                    }
+                  },
+                  {
+                    "access": "public",
+                    "name": "quantity",
+                    "value": {
+                      "type": "number",
+                      "text": "1"
+                    }
+                  },
+                  {
+                    "access": "public",
+                    "name": "price",
+                    "value": {
+                      "type": "string",
+                      "text": "10.00"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "access": "protected",
+        "name": "delivery",
+        "value": {
+          "type": "string",
+          "text": "4.50"
+        }
+      },
+      {
+        "access": "public",
+        "name": "total",
+        "value": {
+          "type": "string",
+          "text": "84.50"
+        }
+      },
+      {
+        "access": "public",
+        "name": "placedAt",
+        "value": {
+          "type": "object",
+          "text": "DateTimeImmutable @1798116422",
+          "ref": "#13",
+          "children": [
+            {
+              "access": "meta",
+              "name": "date",
+              "value": {
+                "type": "const",
+                "text": "2026-12-24 12:47:02.0 UTC (+00:00)"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -48,6 +48,8 @@ const LOCAL_BINDS: ReadonlyArray<{ env: string; port: number; windows: boolean }
   { env: 'VAR_DUMPER_ADDR', port: 9912, windows: false },
   { env: 'MONOLOG_ADDR', port: 9913, windows: true },
   { env: 'PROXY_ADDR', port: 8080, windows: true },
+  { env: 'OTLP_GRPC_ADDR', port: 4317, windows: true },
+  { env: 'OTLP_HTTP_ADDR', port: 4318, windows: true },
 ]
 
 /** The one command that installs the binary (the hero shows only this). */
@@ -57,21 +59,27 @@ export function binaryInstallCommand(os: BinaryOs): string {
     : `curl -fsSL ${SCRIPTS_BASE}install.sh | sh`
 }
 
+// What a feature adds to the run line: variables (one of the listeners' own
+// replaces its address) and flags, for example a database file.
+export type BinaryRunOptions = { env?: Record<string, string>, args?: string }
+
 /**
  * Install, then start it on 127.0.0.1: one entry per command as it is shown
  * (no prompt). A shell line continued with «\» stays one entry with newlines
  * inside. Copy joins the entries with newlines.
  */
-export function binaryCommands(os: BinaryOs): string[] {
+export function binaryCommands(os: BinaryOs, { env = {}, args = '' }: BinaryRunOptions = {}): string[] {
+  const binds = LOCAL_BINDS.filter(b => b.windows || os !== 'windows').map(b => [b.env, `127.0.0.1:${b.port}`])
+  const variables = Object.entries<string>({ ...Object.fromEntries(binds), ...env })
+  const flags = args && ` ${args}`
   if (os === 'windows') {
     return [
       binaryInstallCommand(os),
-      ...LOCAL_BINDS.filter(b => b.windows).map(b => `$env:${b.env} = "127.0.0.1:${b.port}"`),
-      `& ${WINDOWS_EXE}`,
+      ...variables.map(([name, value]) => `$env:${name} = "${value}"`),
+      `& ${WINDOWS_EXE}${flags}`,
     ]
   }
-  const binds = LOCAL_BINDS.map(b => `${b.env}=127.0.0.1:${b.port}`)
-  return [binaryInstallCommand(os), [...binds, UNIX_BIN].join(' \\\n  ')]
+  return [binaryInstallCommand(os), [...variables.map(([name, value]) => `${name}=${value}`), `${UNIX_BIN}${flags}`].join(' \\\n  ')]
 }
 
 /** Prompt shown before each command: PowerShell on Windows, sh elsewhere. */
@@ -104,7 +112,7 @@ export function detectBinaryOs(userAgent: string, platformHint = ''): BinaryOs {
  * renders the default; the visitor's OS is applied after mount, so server
  * and client HTML match on hydration.
  */
-export function useBinaryPlatform() {
+export function useBinaryPlatform(run: BinaryRunOptions = {}) {
   const os = useState<BinaryOs>('binary-os', () => DEFAULT_BINARY_OS)
   const detected = useState<boolean>('binary-os-detected', () => false)
 
@@ -115,7 +123,7 @@ export function useBinaryPlatform() {
     os.value = detectBinaryOs(nav.userAgent, nav.userAgentData?.platform ?? '')
   })
 
-  const commands = computed(() => binaryCommands(os.value))
+  const commands = computed(() => binaryCommands(os.value, run))
   const installCommand = computed(() => binaryInstallCommand(os.value))
   const prompt = computed(() => binaryPrompt(os.value))
   const copyText = computed(() => commands.value.join('\n'))
@@ -185,4 +193,10 @@ export function useInstallTarget() {
   })
 
   return { target, select }
+}
+
+/** The third way to run it: a service for docker-compose.yml, on 127.0.0.1 only. */
+export function composeFile(imageTag: string): string {
+  const ports = LOCAL_BINDS.map(b => `      - 127.0.0.1:${b.port}:${b.port}`).join('\n')
+  return `services:\n  buggregator:\n    image: ghcr.io/buggregator/server:${imageTag}\n    ports:\n${ports}`
 }

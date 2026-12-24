@@ -9,10 +9,14 @@ const props = defineProps<{
   ctaLocation: string
   // Inside a tab panel that already draws the code background.
   bare?: boolean
+  // Added to the run line: variables, besides the 127.0.0.1 addresses or
+  // instead of one, and flags.
+  env?: Record<string, string>
+  args?: string
 }>()
 
 const { t } = useI18n()
-const { os, commands, prompt, copyText } = useBinaryPlatform()
+const { os, commands, prompt, copyText } = useBinaryPlatform({ env: props.env, args: props.args })
 const { copied, copy } = useClipboardCopy()
 const { trackEvent } = useGtag()
 
@@ -36,7 +40,7 @@ async function copyCommands() {
       <BinaryPlatformPicker />
       <button
         type="button"
-        class="hit-area relative shrink-0 w-8 h-8 flex items-center justify-center rounded-md transition-colors duration-150"
+        class="hit-area relative shrink-0 w-11 h-11 sm:w-8 sm:h-8 flex items-center justify-center rounded-md transition-colors duration-150"
         :class="copied
           ? 'bg-[rgba(34,197,94,0.15)] text-[#22c55e]'
           : 'bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] text-on-dark-muted hover:bg-[rgba(255,255,255,0.12)] hover:text-white'"

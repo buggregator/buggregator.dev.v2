@@ -32,7 +32,7 @@ opentelemetry-bootstrap -a install
 ```
 
 ### 3. Set the standard variables
-`OTEL_EXPORTER_OTLP_PROTOCOL` must be `http/protobuf` or `http/json`: Buggregator does not accept gRPC. It does not take metrics either, so turn the metrics exporter off.
+`OTEL_EXPORTER_OTLP_PROTOCOL` must be `http/protobuf` or `http/json`: port 8000 does not take gRPC. This tip is about traces, so the metrics exporter is off; Buggregator 2.23.0 and newer takes metrics too.
 
 ```dotenv
 OTEL_SERVICE_NAME=checkout

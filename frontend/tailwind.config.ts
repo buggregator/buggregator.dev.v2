@@ -68,7 +68,7 @@ export default {
           text: '#c9d1d9',
           keyword: '#ff7b72',
           string: '#a5d6ff',
-          comment: '#6e7681',
+          comment: '#8b949e',
           prompt: '#22c55e',
         },
 

@@ -1,229 +1,239 @@
 <script setup lang="ts">
-import FeatureTips from '~/components/tips/FeatureTips.vue'
-import FeatureHero from '~/components/features/FeatureHero.vue'
-import FeatureSetup from '~/components/features/FeatureSetup.vue'
-import FeatureScreenshot from '~/components/features/FeatureScreenshot.vue'
-import FeatureHighlights from '~/components/features/FeatureHighlights.vue'
-import FeatureWorksWithSection from '~/components/features/FeatureWorksWithSection.vue'
-import FeatureCTA from '~/components/features/FeatureCTA.vue'
-import FeatureRelatedLink from '~/components/features/FeatureRelatedLink.vue'
+import AppShot from '~/components/features/page/AppShot.vue'
+import CodeTabs from '~/components/features/page/CodeTabs.vue'
+import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeatureSection from '~/components/features/page/FeatureSection.vue'
+import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
+import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
+import RichLine from '~/components/features/page/RichLine.vue'
+import { useFeatureHead } from '~/components/features/page/useFeatureHead'
+import JobEnvelope from '~/components/features/queue-jobs/JobEnvelope.vue'
+import QueueHero from '~/components/features/queue-jobs/QueueHero.vue'
+import RefundAttempts from '~/components/features/queue-jobs/RefundAttempts.vue'
+import RequestPairs from '~/components/features/queue-jobs/RequestPairs.vue'
+import { refundTimes, type QueueData } from '~/components/features/queue-jobs/queue-run'
+import queueRuns from '~/components/features/queue-jobs/queue-runs.json'
+import { REFUND_LOG, sendersOf } from '~/components/features/queue-jobs/queue-story'
+import { ASK, SETUP } from '~/components/features/queue-jobs/samples'
 
+// Design #12112. The page's own idea: a sign-in code that waits behind an
+// export, and two switches that show what helps, on four measured runs.
 definePageMeta({ layout: 'landing' })
 // English only: no /ru or /es copies of this page (they would be duplicates).
 defineI18nRoute(false)
 
-const seoTitle = 'Laravel Queue Jobs, Failed Attempts and Retries, Locally — Buggregator'
-
-useSeoMeta({
-  title: seoTitle,
-  description: 'See the jobs your Laravel queue worker ran: which failed, how many attempts they took, the exception of each attempt, how long they waited and which request queued them. From Sentry traces, on your machine. Free and open source.',
-  ogTitle: seoTitle,
-  ogDescription: 'Which jobs failed, every attempt with its exception and the pause before it, and the request that queued the job.',
-  ogImage: 'https://buggregator.dev/buggregator.png',
-  ogType: 'article',
-  twitterCard: 'summary_large_image',
-  twitterTitle: seoTitle,
-  twitterDescription: 'Every attempt of a queue job with its exception, and the request that queued it. Locally.',
+useFeatureHead('queues', {
+  title: 'Queue Jobs: Wait Time, Attempts and Failures — Buggregator',
+  description: 'See every job of your Laravel queue: how long it waited, how long it ran, each attempt with its error, and the request that sent it.',
+  fonts: ['JetBrainsMono-Medium'],
 })
 
-const accentColor = '#a855f7'
+const data = queueRuns as QueueData
+const times = refundTimes(data.refund.attempts)
 
-const steps = [
-  {
-    title: 'Start Buggregator',
-    description: `Requires Buggregator v2.14.0 or later. The UI and the Sentry endpoint are both on port 8000. One file, about ${BINARY_SIZE_MB} MB, installed with one command. Prefer containers? Use the Docker tab.`,
-    tabs: [
-      {
-        id: 'binary',
-        label: 'Binary',
-        binary: true,
-      },
-      {
-        id: 'docker',
-        label: 'Docker',
-        code: '$ docker run -p 127.0.0.1:8000:8000 ghcr.io/buggregator/server:{imageTag}',
-      },
-      {
-        id: 'compose',
-        label: 'Docker Compose',
-        code: `services:
-  buggregator:
-    image: ghcr.io/buggregator/server:{imageTag}
-    ports:
-      - 127.0.0.1:8000:8000`,
-      },
-    ],
-  },
-  {
-    title: 'Turn on queue job tracing',
-    description: 'The Queues tab is built from Sentry traces: sentry-laravel sends one transaction per job attempt. Tested with sentry-laravel 4.31.',
-    tabs: [
-      {
-        id: 'env',
-        label: '.env',
-        code: `SENTRY_LARAVEL_DSN=http://sentry@127.0.0.1:8000/1
-SENTRY_TRACES_SAMPLE_RATE=1
-SENTRY_TRACE_QUEUE_ENABLED=true`,
-      },
-      {
-        id: 'config',
-        label: 'config/sentry.php',
-        code: `'tracing' => [
-    'queue_job_transactions' => env('SENTRY_TRACE_QUEUE_ENABLED', true),
-    // ...
-],`,
-        note: 'Only if your app has a published config/sentry.php: check that it reads the variable. A published config may have false as the default there.',
-      },
-    ],
-  },
-  {
-    title: 'Restart the worker and open Sentry → Queues',
-    description: 'Run php artisan queue:restart, so the worker reads the new settings. A job shows up when its attempt ends. Before the first job, the page at /sentry/queues shows the same setup steps.',
-  },
+const NOT_SENT = [
+  { title: 'What was inside the job', text: 'Need the values? Put `ray($this->order)` into `handle()`, and they are in the feed.' },
+  { title: 'A job that still runs', text: 'An attempt arrives when it ends.' },
+  { title: 'Whether it will be tried again', text: '“Failed” is the last attempt so far. Your worker decides what comes next, and it does the retries.' },
 ]
 
-const highlights = [
+const steps: FeatureStep[] = [
   {
-    icon: '\u{274C}',
-    title: 'Failed, retried or done',
-    description: 'Each job’s status is the status of its last attempt: Done, Retried (worked after more than one attempt) or Failed.',
+    title: 'Turn on traces and queue tracing',
+    text: 'A published config/sentry.php may have queue tracing off. The second tab shows the line to look for.',
+    code: SETUP,
   },
   {
-    icon: '\u{1F55C}',
-    title: 'Every attempt on one time line',
-    description: 'Attempts as bars with the pauses between them, for example 11 s before a retry. Each with its duration, wait time and exception.',
+    title: 'Restart the worker',
+    text: 'php artisan queue:restart. A worker keeps its old settings until then. Jobs of the sync driver run inside the request and are not listed here.',
   },
-  {
-    icon: '\u{1F517}',
-    title: 'Dispatched from',
-    description: 'A link to the trace of the request that queued the job, for example /reports/send.',
-  },
-  {
-    icon: '\u{1F4CA}',
-    title: 'Tiles and filters',
-    description: 'Jobs, failed, retried and average duration for the period. Filter by queue, or show failed jobs only.',
-  },
-  {
-    icon: '\u{23F1}',
-    title: 'Waited and ran',
-    description: 'How long the job waited in the queue before it started, and how long its last attempt ran.',
-  },
-  {
-    icon: '\u{1F916}',
-    title: 'API and MCP',
-    description: 'The same data at /api/sentry/queues/jobs and /summary, and through the MCP tool queue_jobs for AI agents.',
-  },
-]
-
-const worksWithItems = [
-  { name: 'Laravel', detail: '— sentry-laravel with SENTRY_TRACE_QUEUE_ENABLED=true' },
-  { name: 'Any queue driver with a worker', detail: '— database, redis and others; not sync' },
-  { name: 'Request timeline', detail: '— jobs a request queued are in its Jobs lane' },
 ]
 </script>
 
 <template>
-  <div>
-    <FeatureHero
-      title="See why a queue job failed, attempt by attempt"
-      subtitle="Queue Jobs"
-      description="A SendReport job sends no mail at first. Open it and see three attempts on one time line, about 11 seconds apart: two failed with SMTP connection refused, the third worked. A link leads to /reports/send, the request that queued it. All on your machine, from your Sentry traces."
-      :accent-color="accentColor"
+  <div class="queue-page">
+    <QueueHero :runs="data.runs" />
+
+    <FeatureSection title="Refused twice, paid back on the third try">
+      <template #lead>
+        The refund of order NW-20418. The last line of the worker says <code>{{ REFUND_LOG }}</code>. From the click to the money it took {{ times.total.toFixed(1) }} seconds, and {{ times.work.toFixed(1) }} of them were work.
+      </template>
+      <RefundAttempts :attempts="data.refund.attempts" />
+    </FeatureSection>
+
+    <FeatureSection
+      title="From the job back to the click"
+      lead="The request and its job carry the same message ID, so Buggregator can join them. Choose one to see its pair."
     >
-      <template #cta>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a
-            href="#setup"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-accent-strong hover:bg-accent-strong-hover text-white font-sans font-medium text-sm rounded-xl transition-colors duration-150 no-underline"
-          >
-            Set it up
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </a>
-          <span class="font-mono text-xs text-on-dark-muted">Sentry → Queues · sentry-laravel</span>
-        </div>
-      </template>
-    </FeatureHero>
+      <RequestPairs :senders="sendersOf(data)" />
+    </FeatureSection>
 
-    <!-- Screenshot -->
-    <section class="pb-16 lg:pb-20 bg-section-dark">
-      <div class="px-4 sm:px-6 lg:px-8">
-        <FeatureScreenshot
-          src="/features/queue-jobs.png"
-          alt="Buggregator job page: ChargeCustomer failed after 3 attempts, dispatched from POST /checkout, three attempts on a time scale with the pauses between them and the exception of each"
-          caption="A job page: three failed attempts with the pauses between them, the exception of each, and the request that queued the job."
+    <FeatureSection
+      class="queue-label"
+      title="Sentry sends the label, not the contents"
+      lead="So three things are not in Buggregator, and it helps to know them."
+      split
+    >
+      <template #aside>
+        <ul class="queue-label__list">
+          <li v-for="item in NOT_SENT" :key="item.title"><b>{{ item.title }}</b><RichLine :text="item.text" /></li>
+        </ul>
+      </template>
+      <JobEnvelope :refund="data.refund" />
+    </FeatureSection>
+
+    <FeatureSection
+      class="queue-ask"
+      title="Ask for it from a script"
+      lead="The same data over HTTP and as an MCP tool. The answers here are from the jobs on this page."
+      split
+    >
+      <CodeTabs :tabs="ASK" label="Ways to ask" />
+    </FeatureSection>
+
+    <FeatureSection id="screen" title="The same jobs in Buggregator" :width="1164">
+      <div class="queue-shots">
+        <FeatureVideoBlock feature="queues">
+          <AppShot
+            :wide="{ src: '/features/queue-list.webp', width: 1500, height: 646 }"
+            :phone="{ src: '/features/queue-list-390.webp', width: 780, height: 1520 }"
+            alt="The list of queue jobs in Buggregator 2.23.0: RefundPayment retried, SendSignInCode done, one ResizePhoto failed"
+            address="127.0.0.1:8000/sentry/queues"
+          />
+        </FeatureVideoBlock>
+        <p>Show only the failed or the retried jobs; with more than one queue, filter by queue too. The average run of the period stands over the column.</p>
+        <h3>The refund, opened</h3>
+        <AppShot
+          :wide="{ src: '/features/queue-refund.webp', width: 1500, height: 792 }"
+          :phone="{ src: '/features/queue-refund-390.webp', width: 780, height: 1688 }"
+          alt="The job RefundPayment: done after 3 attempts, with the pauses on a line and the error of each attempt"
+          address="127.0.0.1:8000/sentry/queues"
         />
       </div>
-    </section>
+    </FeatureSection>
 
-    <!-- Highlights -->
-    <FeatureHighlights
-      title="Every job your worker ran"
-      subtitle="Attempts of the same job are put together by the job’s UUID, so a retried job is one row, not three."
-      :items="highlights"
-      :accent-color="accentColor"
+    <FeatureSetupSteps
+      start-text="Jobs come in with the traces of the Sentry SDK, on port 8000."
+      :ports="[8000]"
+      :steps="steps"
+      :docs="{ href: 'https://docs.buggregator.dev/config/queues.html', label: 'Queue jobs in the documentation' }"
     />
 
-    <!-- Second screenshot -->
-    <section class="pb-16 lg:pb-20 bg-section-dark">
-      <div class="px-4 sm:px-6 lg:px-8">
-        <FeatureScreenshot
-          src="/features/queue-jobs-list.png"
-          alt="Buggregator Queues tab: tiles for jobs, failed, retried and average duration, queue and status filters, and a table of jobs"
-          caption="Sentry → Queues: every job with its status, queue, attempts, duration and when it finished."
-        />
-      </div>
-    </section>
-
-    <!-- Use case -->
-    <section id="use-case" class="py-16 lg:py-20 bg-section-dark border-t border-landing-border-subtle">
-      <div class="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 font-sans text-center">
-        <h2 class="text-section font-bold text-white mb-3">The customer says the report never came</h2>
-        <p class="text-lg text-on-dark-secondary leading-relaxed">
-          Open Sentry → Queues and pick Failed only. SendReport failed after 3 attempts, each with
-          RuntimeException: SMTP connection refused, about 11 seconds apart. Dispatched from leads to the request
-          that queued it. Now you know the job ran, why it failed, and that the retries did not help.
-        </p>
-      </div>
-    </section>
-
-    <!-- Setup -->
-    <section id="setup">
-      <FeatureSetup :steps="steps" />
-    </section>
-
-    <!-- Works with -->
-    <FeatureWorksWithSection
-      title="Works with Laravel queues through sentry-laravel"
-      description="No new package: the Sentry SDK you already use sends the attempts."
-      :items="worksWithItems"
+    <FeatureRelated
+      :links="[
+        { feature: 'traces', text: 'The whole way through your services' },
+        { feature: 'requestTimeline', text: 'Queries, logs and mail of one request' },
+        { feature: 'cron', text: 'Tasks that did not run on time' },
+        { feature: 'sentry', text: 'The error behind a failed attempt' },
+      ]"
     />
-    <section class="-mt-10 lg:-mt-12 pb-16 lg:pb-20 bg-section-dark">
-      <div class="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 font-sans">
-        <div class="rounded-xl border border-landing-border-subtle p-5">
-          <h2 class="text-lg font-semibold text-white mb-2">What it does not do</h2>
-          <ul class="text-sm leading-relaxed text-on-dark-secondary list-disc pl-5 space-y-1">
-            <li>No running jobs: Sentry sends an attempt when it ends.</li>
-            <li>Failed means the last attempt failed. Sentry does not say whether the worker will try again.</li>
-            <li>No job payload: Sentry sends only the job’s class, queue and UUID.</li>
-            <li>Buggregator does not retry jobs. Your worker does; Buggregator shows the attempts.</li>
-            <li>Jobs on the sync driver run inside the request: they are in the request’s timeline, not on this page.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <FeatureTips label="queue jobs" />
-
-    <!-- CTA -->
-    <FeatureCTA docs-url="https://docs.buggregator.dev/config/queues.html">
-      <template #related>
-        <FeatureRelatedLink to="/features/request-timeline" label="Request Timeline" color="#f43f5e" />
-        <FeatureRelatedLink to="/features/sentry" label="Sentry" color="#f43f5e" />
-        <FeatureRelatedLink to="/features/cron-monitoring" label="Cron Monitoring" color="#84cc16" />
-        <FeatureRelatedLink to="/features/email-testing" label="Email Testing" color="#f59e0b" />
-      </template>
-    </FeatureCTA>
   </div>
 </template>
+
+<style scoped>
+.queue-page :deep(.feature-section__title) {
+  text-wrap: balance;
+}
+
+.queue-label {
+  --split-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.queue-label__list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queue-label__list li {
+  padding: 14px 0;
+  border-top: 1px solid theme('colors.landing-border');
+}
+
+.queue-label__list b {
+  display: block;
+  font-weight: 600;
+}
+
+.queue-label__list .rich-line {
+  font-size: 15px;
+  line-height: 1.6;
+  color: theme('colors.on-dark.secondary');
+}
+
+.queue-label__list :deep(code) {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92em;
+  font-variant-ligatures: none;
+  color: #dbe4ee;
+}
+
+/* The envelope stands first, on the left; the heading is read first. */
+.queue-label :deep(.feature-section__body) {
+  order: -1;
+}
+
+.queue-ask {
+  --split-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+}
+
+.queue-shots h3 {
+  margin: 40px 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.queue-shots p {
+  max-width: 52em;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: theme('colors.on-dark.secondary');
+}
+
+@media (min-width: 900px) {
+  .queue-label :deep(.feature-section__split) {
+    gap: 56px;
+    align-items: center;
+  }
+
+  .queue-ask :deep(.feature-section__split) {
+    gap: 48px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .queue-ask {
+    --split-columns: minmax(0, 1fr);
+  }
+
+  .queue-ask :deep(.feature-section__split) {
+    gap: 24px;
+  }
+
+  .queue-label :deep(.feature-section__split) {
+    gap: 36px;
+  }
+}
+
+/* The three answers differ in length: the page does not jump between them. */
+@media (min-width: 1200px) {
+  .queue-ask :deep(.code-sample) {
+    min-height: 276px;
+  }
+}
+
+@media (max-width: 899px) {
+  .queue-label :deep(.feature-section__split) {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .queue-label :deep(.feature-section__body) {
+    align-self: stretch;
+    margin-top: 0;
+  }
+}
+</style>
