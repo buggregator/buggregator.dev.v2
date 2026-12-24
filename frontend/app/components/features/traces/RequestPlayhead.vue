@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import { outlineIcon } from '~/data/feature-icons'
 import { ANSWER_SENT, lanes, MONEY_TAKEN, momentAt } from './trace-story'
 import { traceEnd, type Trace } from './trace'
 import { usePlayhead } from './usePlayhead'
@@ -7,6 +8,8 @@ import { usePlayhead } from './usePlayhead'
 // One request in time: who works and who waits, and at the chosen moment what
 // the customer reads and what the bank did.
 const props = defineProps<{ trace: Trace }>()
+
+const PAUSE = outlineIcon('M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z', 'M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z')
 
 // The first view: checkout has failed, the money is not taken yet.
 const START = 5400
@@ -24,14 +27,15 @@ const isPaid = computed(() => at.value >= MONEY_TAKEN)
 // An arrow key moves 100 ms: by the range's own step of 1 ms nothing seems to move.
 function onKeydown(event: KeyboardEvent) {
   const step = { ArrowLeft: -100, ArrowDown: -100, ArrowRight: 100, ArrowUp: 100 }[event.key]
-  if (!step) return
+  // With Alt, Ctrl or Cmd an arrow is the browser's own, for example Back.
+  if (!step || event.altKey || event.ctrlKey || event.metaKey) return
   event.preventDefault()
   moveTo(Math.min(end, Math.max(0, Math.round(at.value) + step)))
 }
 
 const button = computed(() => {
-  if (isCalm.value) return { label: 'Next moment', icon: null }
-  return isPlaying.value ? { label: 'Pause', icon: 'pause' as const } : { label: 'Play', icon: 'play' as const }
+  if (isCalm.value) return 'Next moment'
+  return isPlaying.value ? 'Pause' : 'Play'
 })
 </script>
 
@@ -62,7 +66,7 @@ const button = computed(() => {
           <span class="lane__own">own work</span>
         </div>
         <div class="playhead__controls">
-          <button type="button" class="playhead__button" @click="press"><FeatureIcon v-if="button.icon" :name="button.icon" />{{ button.label }}</button>
+          <button type="button" class="playhead__button" @click="press"><FeatureIcon v-if="isPlaying" :svg="PAUSE" /><FeatureIcon v-else-if="!isCalm" name="play" />{{ button }}</button>
           <input
             :value="Math.round(at)"
             type="range"
