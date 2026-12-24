@@ -26,7 +26,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 </script>
 
 <template>
-  <pre ref="box" class="code-sample" :class="{ 'code-sample--wrapped': isWrapped }" :tabindex="isScrollable ? 0 : undefined"><CodeRows :rows="rows" :hit="hitRow" class="code-sample__row" /></pre>
+  <pre ref="box" class="code-sample" :class="{ 'code-sample--wrapped': isWrapped, 'has-more': canScrollRight }" :tabindex="isScrollable ? 0 : undefined"><CodeRows :rows="rows" :hit="hitRow" class="code-sample__row" /></pre>
 </template>
 
 <style scoped>
@@ -62,6 +62,11 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 
 .code-sample--wrapped :deep(.code-sample__row) {
   width: auto;
+}
+
+/* A line goes on past the edge: it fades out instead of being cut. */
+.code-sample.has-more:not(:focus-visible) {
+  mask-image: linear-gradient(to left, transparent, #000 48px);
 }
 
 .code-sample :deep(mark) {

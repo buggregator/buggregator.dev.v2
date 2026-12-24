@@ -177,17 +177,23 @@ async function copyCode() {
   background: var(--surface-2);
 }
 
-/* One sample has no bar: its button lies over the corner of the box. */
+/* One sample has no bar: its button has a column of its own beside the code. */
+.code-tabs--single {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.code-tabs--single > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
 .code-tabs--single .code-tabs__bar {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
+  grid-column: 2;
+  align-self: start;
   min-height: 0;
-  padding: 0;
+  padding: 8px;
   border: 0;
-  border-radius: 7px;
-  background: var(--code-bg);
 }
 
 @media (max-width: 767px) {

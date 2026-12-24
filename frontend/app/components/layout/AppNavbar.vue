@@ -162,6 +162,11 @@ onUnmounted(() => {
   background: color-mix(in srgb, var(--bg) 95%, transparent);
 }
 
+/* Over a light first screen a see-through bar turns grey. */
+body:has(.feature-page--light) .site-nav {
+  background: var(--bg);
+}
+
 .nav-link {
   --mark-bottom: -6px;
 
