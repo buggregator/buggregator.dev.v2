@@ -45,3 +45,17 @@ test('the SMS page has no example that does not work', () => {
 test('styles of a page are in its <style>: a script import is missing from the server HTML', () => {
   for (const { to } of pages) assert.doesNotMatch(read(`app/pages${to}.vue`), /^import .*\.css'/m, to)
 })
+
+test('no text denies OTLP metrics or gRPC, accepted since 2.23.0', () => {
+  const tips = readdirSync(new URL('../content/tips', import.meta.url)).map(f => `content/tips/${f}`)
+  const texts = [...tips, ...pages.map(p => `app/pages${p.to}.vue`), ...['en', 'ru', 'es'].map(l => `i18n/locales/${l}.json`)]
+  for (const path of texts) {
+    assert.doesNotMatch(read(path), /not accept[^.]*(?:gRPC|metrics)|metrics[^.]*not accepted|Not accepted: gRPC|no gRPC port|not metrics|not take metrics|Не принимаются: gRPC|No se aceptan: gRPC/i, path)
+  }
+})
+
+test('the Docker commands of the site publish the OTLP ports, as the docs do', () => {
+  for (const path of ['i18n/locales/en.json', 'i18n/locales/ru.json', 'i18n/locales/es.json', 'app/pages/tips/[slug].vue']) {
+    assert.match(read(path), /-p 127\.0\.0\.1:4317:4317 -p 127\.0\.0\.1:4318:4318 ghcr\.io/, path)
+  }
+})

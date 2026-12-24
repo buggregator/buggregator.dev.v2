@@ -33,7 +33,7 @@ const steps: FeatureStep[] = [
     code: {
       id: 'python',
       label: 'Python',
-      lang: 'py',
+      lang: 'python',
       code: 'http_client=DefaultHttpxClient(proxy=\'http://127.0.0.1:8080\', verify=False)',
     },
   },

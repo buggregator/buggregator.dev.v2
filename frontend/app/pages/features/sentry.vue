@@ -97,7 +97,7 @@ SENTRY_DSN=http://sentry@127.0.0.1:8000/my-app`,
         code: `OTEL_SERVICE_NAME=checkout
 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:8000
 OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
-        note: 'Any language. The protocol must be http/protobuf or http/json: some SDKs default to gRPC, which Buggregator does not accept. OTEL_SERVICE_NAME is what the Service column shows.',
+        note: 'Any language. The protocol must be http/protobuf or http/json: some SDKs default to gRPC, which goes to port 4317 (since v2.23.0). OTEL_SERVICE_NAME is what the Service column shows.',
       },
       {
         id: 'otel-collector',
@@ -228,7 +228,7 @@ const worksWith = {
   items: [
     { name: 'PHP', detail: '\u2014 sentry/sentry, Laravel, Symfony' },
     { name: 'Any Sentry SDK', detail: '\u2014 set the DSN and try it' },
-    { name: 'OpenTelemetry', detail: '\u2014 any OTel SDK or the Collector, traces and logs over OTLP/HTTP' },
+    { name: 'OpenTelemetry', detail: '\u2014 any OTel SDK or the Collector: traces, logs and metrics over HTTP or gRPC' },
   ],
 }
 </script>
@@ -360,7 +360,6 @@ const worksWith = {
           <h2 class="text-lg font-semibold text-white mb-2">What it leaves out</h2>
           <p class="text-sm leading-relaxed text-on-dark-secondary">
             Session replays, profiles, release health sessions, attachments and screenshots sent with user feedback are not kept.
-            From OpenTelemetry: metrics and OTLP over gRPC (port 4317) are not accepted.
             For PHP profiling, use the
             <NuxtLink to="/features/profiler" class="text-accent hover:text-accent-hover no-underline">Profiler (XHProf) page</NuxtLink>.
           </p>

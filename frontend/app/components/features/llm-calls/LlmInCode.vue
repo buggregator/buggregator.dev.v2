@@ -7,7 +7,7 @@ const APP: CodeTab[] = [
   {
     id: 'openai',
     label: 'OpenAI',
-    lang: 'py',
+    lang: 'python',
     code: `from openai import DefaultHttpxClient, OpenAI
 
 client = OpenAI(
@@ -20,7 +20,7 @@ client = OpenAI(
   {
     id: 'anthropic',
     label: 'Anthropic',
-    lang: 'py',
+    lang: 'python',
     code: `from anthropic import Anthropic, DefaultHttpxClient
 
 client = Anthropic(
@@ -44,7 +44,7 @@ node app.js`,
   {
     id: 'sentry',
     label: 'Sentry SDK',
-    lang: 'py',
+    lang: 'python',
     code: `import sentry_sdk
 
 sentry_sdk.init(

@@ -49,7 +49,7 @@ composer require \
 ```
 
 ### 3. Set the standard OTel variables
-Set them in the environment PHP runs in. Buggregator accepts OTLP over HTTP, as protobuf or JSON. It takes traces and logs, not metrics, so turn the metrics exporter off.
+Set them in the environment PHP runs in. Buggregator accepts OTLP over HTTP, as protobuf or JSON. This tip is about traces, so the metrics exporter is off; Buggregator 2.23.0 and newer takes metrics too.
 
 ```dotenv
 OTEL_PHP_AUTOLOAD_ENABLED=true
