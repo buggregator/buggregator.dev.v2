@@ -14,6 +14,7 @@
     "test:signal": "node --test tests/signal.test.ts",
     "test:videos": "node --test tests/feature-videos.test.ts tests/byte-range.test.ts",
     "test:features": "node --test tests/features.test.ts tests/code-pieces.test.ts",
+    "test:home": "node --test tests/home.test.ts",
     "test:sms": "node --test tests/sms.test.ts",
     "test:metrics": "node --test tests/metrics.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"

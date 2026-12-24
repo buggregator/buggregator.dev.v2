@@ -4,6 +4,8 @@
 defineProps<{
   title: string
   lead?: string
+  // A short line above the heading.
+  eyebrow?: string
   tone?: 'deep' | 'mid'
   // Max width of the content, 1280 by default.
   width?: number
@@ -15,6 +17,7 @@ const headingId = useId()
 <template>
   <section class="feature-section" :class="{ 'feature-section--mid': tone === 'mid' }" :aria-labelledby="headingId">
     <div class="feature-section__wrap" :style="width ? { maxWidth: `${width}px` } : undefined">
+      <p v-if="eyebrow" class="feature-section__eyebrow">{{ eyebrow }}</p>
       <h2 :id="headingId" class="feature-section__title">{{ title }}</h2>
       <p v-if="lead" class="feature-section__lead">{{ lead }}</p>
       <div class="feature-section__body">
@@ -41,6 +44,15 @@ const headingId = useId()
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 32px;
+}
+
+.feature-section__eyebrow {
+  margin-bottom: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: theme('colors.accent.DEFAULT');
 }
 
 .feature-section__title {
