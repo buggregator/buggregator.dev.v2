@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES, type FeatureId } from '../app/data/features.ts'
-import { FEATURE_ICONS } from '../app/data/feature-icons.ts'
+import { FEATURE_ICONS, SITE_ICONS } from '../app/data/feature-icons.ts'
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const pages = Object.values(FEATURE_PAGES)
@@ -57,5 +57,11 @@ test('no text denies OTLP metrics or gRPC, accepted since 2.23.0', () => {
 test('the Docker commands of the site publish the OTLP ports, as the docs do', () => {
   for (const path of ['i18n/locales/en.json', 'i18n/locales/ru.json', 'i18n/locales/es.json', 'app/pages/tips/[slug].vue']) {
     assert.match(read(path), /-p 127\.0\.0\.1:4317:4317 -p 127\.0\.0\.1:4318:4318 ghcr\.io/, path)
+  }
+})
+
+test('every path of an icon is a path', () => {
+  for (const [name, svg] of Object.entries(SITE_ICONS)) {
+    for (const [, d] of svg.matchAll(/ d="([^"]*)"/g)) assert.match(d!, /^[Mm]/, name)
   }
 })
