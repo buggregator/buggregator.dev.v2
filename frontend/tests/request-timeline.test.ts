@@ -2,10 +2,10 @@
 // queries and the lanes of /features/request-timeline (#12163).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { codeLines, formatMs, hintFor, ordersRequest, type OrdersLoad } from '../app/components/features/request-timeline/orders-page.ts'
+import { codeLines, formatMs, hintFor, ordersRequest, requestLanes, type OrdersLoad } from '../app/components/features/request-timeline/orders-page.ts'
 import { compareQueries, EXAMPLES, normalizeSql } from '../app/components/features/request-timeline/normalize-sql.ts'
 import { axisMarks, percent } from '../app/components/features/request-timeline/lanes.ts'
-import { paymentLanes, paymentNote } from '../app/components/features/request-timeline/payment.ts'
+import { PAYMENT_END_MS, paymentLanes, paymentNote } from '../app/components/features/request-timeline/payment.ts'
 
 const load = (orders: number, queryMs = 2.1, isEager = false): OrdersLoad => ({ orders, queryMs, isEager })
 const total = (...args: Parameters<typeof load>) => Math.round(ordersRequest(load(...args)).totalMs)
@@ -48,6 +48,33 @@ test('queries: two of the page, then one per order or one for all', () => {
   assert.equal(formatMs(ordersRequest(load(20)).queriesMs), '47.5 ms')
 })
 
+test('every item of the two requests: start, time and line', () => {
+  const rows = (isEager: boolean) => ordersRequest(load(20, 2.1, isEager)).items.map(i => [i.id, Math.round(i.startMs * 10) / 10, Math.round(i.durationMs * 100) / 100, i.line])
+  const start = [['log-start', 4, 0, undefined], ['count', 8, 2.4, undefined], ['list', 12, 3.1, undefined]]
+  const calls = [['cache-get', 20, 0.6, undefined], ['rates', 22, 38, undefined], ['cache-put', 61, 0.5, undefined]]
+  assert.deepEqual(rows(false), [['request', 0, 142.4, undefined], ...start, ...calls, ['block', 66, 66.7, 31], ['view', 134.5, 3.5, undefined], ['log-end', 138, 0, undefined], ['job', 139, 1, undefined]])
+  assert.deepEqual(rows(true), [['request', 0, 74.4, undefined], ...start, ['eager', 16, 2.58, 29], ...calls, ['view', 66.5, 3.5, undefined], ['log-end', 70, 0, undefined], ['job', 71, 1, undefined]])
+  // Below five: one after another, 3.4 ms apart.
+  const singles = ordersRequest(load(3)).items.filter(i => i.id.startsWith('single'))
+  assert.deepEqual(singles.map(i => [Math.round(i.startMs * 10) / 10, i.line]), [[66, 31], [69.4, 31], [72.8, 31]])
+})
+
+test('lanes: each item in its own, the queries counted one by one', () => {
+  const lanes = requestLanes(ordersRequest(load(20)))
+  assert.deepEqual(lanes.map(l => [l.name, l.count ?? l.bars.length, l.bars.length]), [
+    ['Request', 1, 1], ['Queries', 22, 3], ['Cache', 2, 2], ['Logs', 2, 2], ['HTTP out', 1, 1], ['Jobs', 1, 1], ['Views', 1, 1],
+  ])
+  assert.deepEqual(lanes[1]!.bars.find(b => b.tone)?.text, '×20')
+})
+
+test('the hint in words, for one order too', () => {
+  assert.equal(hintFor(load(20)).text, 'took 42 ms, from')
+  assert.match(hintFor(load(1)).text, /^One query, no hint/)
+  assert.match(hintFor(load(4)).text, /^4 equal queries, no hint/)
+  assert.equal(hintFor(load(1, 2.1, true)).text, 'The customer comes in one query. No hint.')
+  assert.equal(hintFor(load(20, 2.1, true)).text, 'All 20 customers come in one query. No hint.')
+})
+
 test('a block and a hint from five equal queries, single queries below', () => {
   const customers = (orders: number) => ordersRequest(load(orders)).items.filter(i => i.title.includes('from `customers`'))
   assert.deepEqual(customers(5).map(i => [i.id, i.times, i.sumMs]), [['block', 5, 10.5]])
@@ -82,11 +109,12 @@ test('the code: the query in the loop is marked, eager loading replaces it', () 
 })
 
 test('milliseconds: one digit below 100, none above', () => {
-  assert.deepEqual([0.6, 2.4000000000000004, 42, 99.94, 420.4].map(formatMs), ['0.6 ms', '2.4 ms', '42 ms', '99.9 ms', '420 ms'])
+  assert.deepEqual([0.6, 2.4000000000000004, 42, 99.94, 100.4, 420.4].map(formatMs), ['0.6 ms', '2.4 ms', '42 ms', '99.9 ms', '100 ms', '420 ms'])
 })
 
 test('the scale of the lanes', () => {
   assert.deepEqual(axisMarks(6269).map(m => m.label), ['0 ms', '1567 ms', '3135 ms', '4702 ms', '6269 ms'])
+  assert.deepEqual(axisMarks(100).map(m => m.left), ['0%', '25%', '50%', '75%', '100%'])
   assert.equal(percent(1, 3), '33.333%')
 })
 
@@ -99,6 +127,11 @@ test('the failed payment: Monolog brings two logs, mail brings the mail', () => 
   const both = { monolog: true, mail: true }
   assert.deepEqual([count('Logs', none), count('Mail', none), count('Request', none)], [8, 0, 3])
   assert.deepEqual([count('Logs', both), count('Mail', both)], [10, 1])
+  // Everything fits the scale, and what is marked red is what failed.
+  const bars = paymentLanes(both).flatMap(l => l.bars.map(b => ({ ...b, lane: l.name })))
+  assert.ok(bars.every(b => b.startMs + b.durationMs <= PAYMENT_END_MS))
+  assert.deepEqual(bars.filter(b => b.tone === 'failed').map(b => b.lane), ['Request', 'Logs', 'Logs', 'Errors', 'HTTP out'])
+  assert.deepEqual(bars.filter(b => b.tone === 'added').map(b => [b.lane, b.startMs]), [['Logs', 5406], ['Logs', 5410], ['Mail', 5400]])
   // The switched-off data is as it was: nothing is added to it twice.
   assert.equal(count('Logs', none), 8)
   assert.equal(new Set([none, both, { monolog: true, mail: false }, { monolog: false, mail: true }].map(paymentNote)).size, 4)
