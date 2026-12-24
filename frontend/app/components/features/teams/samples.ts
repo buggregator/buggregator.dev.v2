@@ -34,7 +34,7 @@ services:
       STORAGE_MODE: "filesystem"
       STORAGE_PATH: "/data/storage"
       ALLOWED_HOSTS: "bugs.northwind.example"
-    env_file: sso.env
+    env_file: [{ path: sso.env, required: false }]
     volumes: ["buggregator-data:/data"]
 volumes: { buggregator-data: {} }`
 

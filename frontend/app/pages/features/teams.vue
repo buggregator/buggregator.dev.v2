@@ -24,7 +24,7 @@ useFeatureHead('teams', {
 })
 
 const steps: FeatureStep[] = [
-  { title: 'Turn sign-in on, with a list', text: 'Give the provider the callback address, copy the client id and secret.', code: SIGN_IN_TABS },
+  { title: 'Turn sign-in on, with a list', text: 'Give the provider the callback address, copy the client id and secret. Save this as sso.env next to compose.yaml and run docker compose up -d again.', code: SIGN_IN_TABS },
   { title: 'Give each app its word', text: 'Then send one error. The project is in everyone’s menu.', code: { id: 'sentry', label: 'Sentry', lang: 'env', code: SENTRY_ENV } },
 ]
 </script>

@@ -44,7 +44,7 @@ export const helmError = (choices: HelmChoices): string | null => choices.twoRep
 export function clusterObjects(choices: HelmChoices): ClusterObject[] {
   if (helmError(choices)) return []
   const added: Partial<Record<HelmChoice, ClusterObject>> = {
-    ingress: { icon: 'world', title: 'Ingress', kind: 'bugs.northwind.example', text: 'The web UI and all that speaks HTTP. Set the timeouts to an hour, or the live feed is cut after 60 s.' },
+    ingress: { icon: 'world', title: 'Ingress', kind: 'bugs.northwind.example', text: 'The web UI and all that speaks HTTP. Set the timeouts to an hour, or a quiet live feed is cut after 60 s.' },
     signIn: { icon: 'key', title: 'Sign-in', kind: 'Secret', text: 'You make it once: client id, client secret and the key that signs the sessions.' },
     ports: { icon: 'plug', title: 'Second Service', kind: 'LoadBalancer', text: 'Mail 1025, dumps 9912, logs 9913, OpenTelemetry 4317. No password here, so only the addresses you name.' },
     metrics: { icon: 'metrics', title: 'ServiceMonitor', kind: 'Prometheus', text: 'Counters on port 9090, away from the public one.' },

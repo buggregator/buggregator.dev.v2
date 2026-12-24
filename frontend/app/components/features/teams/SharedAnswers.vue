@@ -31,7 +31,7 @@ const most = Math.max(...COUNTERS.map(c => c.count))
     </div>
     <div>
       <h3>Which app is so loud?</h3>
-      <p><CodeWords text="Prometheus reads `/metrics`: events by project and type, HTTP requests, webhook calls. Counters only, no content." /></p>
+      <p><CodeWords text="With `METRICS_ENABLED=true` Prometheus reads `/metrics`: events by project and type, HTTP requests, webhook calls. Counters only, no content." /></p>
       <p class="answers__name"><CodeWords text="`buggregator_events_received_total`" /></p>
       <ul>
         <li v-for="c in COUNTERS" :key="`${c.project} ${c.type}`">
