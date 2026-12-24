@@ -48,6 +48,7 @@ export const UI_ICONS = {
   'play': outline('M7 4v16l13 -8z'),
   'chevron-right': outline('M9 6l6 6l-6 6'),
   'check': outline('M5 12l5 5l10 -10'),
+  'times': outline('M18 6l-12 12', 'M6 6l12 12'),
   'cut': outline('M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M8.6 8.6l10.4 10.4', 'M8.6 15.4l10.4 -10.4'),
   'alert': outline('M12 9v4', 'M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0', 'M12 16h.01'),
 } as const
