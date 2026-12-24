@@ -31,7 +31,7 @@ const steps: FeatureStep[] = [
   },
   {
     title: 'Take the client',
-    text: 'It comes from the server’s repository, at the tag of your version. There is no npm or Packagist package.',
+    text: 'TypeScript is on npm, Go is a module. PHP comes from the server’s repository, at the tag of your version.',
     code: CLIENT_DOWNLOADS,
   },
 ]
