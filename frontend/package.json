@@ -18,6 +18,7 @@
     "test:metrics": "node --test tests/metrics.test.ts",
     "test:traces": "node --test tests/traces.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
+    "test:http-dumps": "node --test tests/http-dumps.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },
   "dependencies": {

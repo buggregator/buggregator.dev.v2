@@ -28,6 +28,7 @@ The words of the hero: icon and name, `h1`, text, «Get started» (to `#setup`),
 | `feature` | `FeatureId` | required |
 | `title`, `text` | `string` | required; `title` is the only `h1` of the page |
 | `layout` | `'stack' \| 'row'` | `row`: buttons on the right of the text |
+| `appHref` | `string` | «See it in the app» to this anchor while the page has no video |
 
 ```vue
 <FeatureIntro feature="sms" title="See the SMS as your customer will" text="…" layout="row" />
