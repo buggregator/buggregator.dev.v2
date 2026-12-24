@@ -12,6 +12,12 @@ function decoded(segment: string): string {
   }
 }
 
+/** The `{id}` in a typed end of an address; `fits` is false when it is empty or more than one segment. */
+export function typedId(text: string): { id: string, fits: boolean } {
+  const id = decoded(text.split(/[?#]/)[0]!)
+  return { id, fits: id !== '' && !id.includes('/') }
+}
+
 /** The body with `{{ path "id" | json }}` filled from the call. */
 export function filledBody(rule: MockRule, call: MockCall): string {
   const names = pathSegments(rule.path)
@@ -50,4 +56,3 @@ export function moved<T>(list: readonly T[], from: number, by: -1 | 1): T[] {
   next.splice(to, 0, ...next.splice(from, 1))
   return next
 }
-

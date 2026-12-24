@@ -69,16 +69,18 @@ export const callOf = ({ method, path, hasLogin, body }: CallDraft): MockCall =>
   body,
 })
 
+const CARD_DECIDES = 'One address, another answer: the card decides. Now move this rule to the top and pay with the good card.'
+
 const HIT_STORIES: Record<string, string> = {
   'payment ok': 'Paid. Change the token in the body, or take the Authorization away, and watch the call fall further.',
-  'no access': 'The first rule wants a login, so the call falls to the second. Your app gets a real 401 to handle.',
-  'card declined': 'One address, another answer: the card decides. Now move this rule to the top and pay with the good card.',
+  'no access': 'Authorization is missing, and this rule waits for exactly that. Your app gets a real 401 to handle.',
+  'card declined': 'This rule has no conditions: it takes every payment that no rule above it took. Now move it to the top and pay with the good card.',
   'one order': 'The rule has a template: the id in the answer is the one your app asked for. Type another number.',
   'delivery is down': 'The star takes everything under /delivery. Does your page still work when the answer is a 503?',
 }
 
 function missStory({ close }: MockMatch): string {
-  if (!close.length) return 'No rule has this path. The app gets a 404 that names the call, and you can make a rule from it.'
+  if (!close.length) return 'No rule fits, and none missed by just one thing. The app gets a 404 that names the call, and you can make a rule from it.'
   const rules = close.length > 1 ? 'rules' : 'rule'
   const numbers = close.map(c => c.index + 1).join(', ')
   const reasons = [...new Set(close.map(c => c.detail ?? c.reason))].join(', ')
@@ -93,6 +95,9 @@ export function storyOf(rules: MockRule[], match: MockMatch): string {
   if (rule.name === 'card declined' && paidRule > match.hit && rules[paidRule]!.enabled) {
     return 'The order of the rules is part of the mock: this rule takes every payment, so the one below it never gets a call. Move it down again.'
   }
+  // Only when the good card's rule looked at the card and said no.
+  const paidSaid = match.outcomes[paidRule]
+  if (rule.name === 'card declined' && typeof paidSaid === 'object' && paidSaid.in === 'body') return CARD_DECIDES
   return HIT_STORIES[rule.name]!
 }
 

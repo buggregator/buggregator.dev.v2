@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import recorded from './fixtures/mock-server-2.23.0.json' with { type: 'json' }
-import { answerOf, filledBody, moved, outcomeText } from '../app/shared/lib/mock/answer.ts'
+import { answerOf, filledBody, moved, outcomeText, typedId } from '../app/shared/lib/mock/answer.ts'
 import { matchCall, type MockCall, type MockCondition, type MockRule } from '../app/shared/lib/mock/match.ts'
 import { markedPieces, orderPieces, templatePieces, yamlPieces } from '../app/shared/lib/mock/pieces.ts'
 import {
@@ -125,11 +125,28 @@ test('the story speaks of what happened', () => {
   const declinedFirst = moved(moved(MOCK_RULES, 2, -1), 1, -1)
   assert.match(story(MOCK_RULES, 'good'), /^Paid/)
   assert.match(story(declinedFirst, 'good'), /order of the rules/)
-  assert.match(story(declinedFirst.map(r => ({ ...r, enabled: r.name !== 'payment ok' })), 'good'), /One address/)
+  assert.match(story(declinedFirst.map(r => ({ ...r, enabled: r.name !== 'payment ok' })), 'good'), /This rule has no conditions/)
+  assert.match(story(MOCK_RULES, 'declined'), /the card decides/)
   assert.match(story(MOCK_RULES, 'miss'), /^Close: rule 3 has this path .*: method\./)
   assert.match(story(without('no access', 'card declined'), 'declined'), /^Close: rules 1, 3 have this path .*: body card\.token equals, disabled\./)
-  assert.match(storyOf(MOCK_RULES, matchCall(MOCK_RULES, callOf({ method: 'GET', path: 'x', hasLogin: true, body: '' }))), /^No rule has this path/)
+  assert.match(storyOf(MOCK_RULES, matchCall(MOCK_RULES, callOf({ method: 'GET', path: 'x', hasLogin: true, body: '' }))), /^No rule fits/)
   for (const rule of MOCK_RULES) assert.ok(RULE_NOTES[rule.name] && storyOf([rule], { hit: 0, outcomes: [], close: [] }), rule.name)
+})
+
+// The three findings of the review #12228.
+test('the story holds when rules are off or moved', () => {
+  const story = (rules: MockRule[], id: string) => storyOf(rules, matchCall(rules, exampleCall(id)))
+  assert.match(story(without('card declined'), 'miss'), /^No rule fits, and none missed by just one thing/)
+  assert.match(story(moved(MOCK_RULES, 1, -1), 'anonymous'), /^Authorization is missing, and this rule waits/)
+  assert.doesNotMatch(story(without('no access'), 'anonymous'), /the card decides/)
+  assert.doesNotMatch(story(without('payment ok'), 'good'), /the card decides/)
+})
+
+test('the id is what an address would carry', () => {
+  assert.deepEqual(['a?b', '%41#x', '', '?a', 'a/b', 'a%2Fb', '100%'].map(typedId), [
+    { id: 'a', fits: true }, { id: 'A', fits: true }, { id: '', fits: false }, { id: '', fits: false },
+    { id: 'a/b', fits: false }, { id: 'a/b', fits: false }, { id: '100%', fits: true },
+  ])
 })
 
 test('the answers of the template: same shape, one customer with a seed', () => {

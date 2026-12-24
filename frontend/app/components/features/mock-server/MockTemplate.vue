@@ -2,6 +2,7 @@
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import { ITEM_COUNTS, madeUpOrder, ORDER_TEMPLATE, type ItemCount, type Seed } from '~/data/mock-demo'
+import { typedId } from '~/shared/lib/mock/answer'
 import { orderPieces, templatePieces } from '~/shared/lib/mock/pieces'
 
 // A template on the left, its answer on the right, in the same colours. The
@@ -13,9 +14,11 @@ const turn = ref(0)
 
 const TEMPLATE = templatePieces(ORDER_TEMPLATE)
 // {id} is one segment of a path: without one the rule does not match.
-const answer = computed(() => orderId.value && !orderId.value.includes('/')
-  ? orderPieces(orderId.value, madeUpOrder(seed.value, itemCount.value, turn.value))
-  : [{ text: JSON.stringify({ error: `no mock rule matched GET /orders/${orderId.value}` }), kind: undefined }])
+const answer = computed(() => {
+  const { id, fits } = typedId(orderId.value)
+  if (fits) return orderPieces(id, madeUpOrder(seed.value, itemCount.value, turn.value))
+  return [{ text: JSON.stringify({ error: `no mock rule matched GET /orders/${id}` }), kind: undefined }]
+})
 
 const LEGEND = [
   { kind: 'call', words: 'path, query, body, header', text: 'from the call' },
