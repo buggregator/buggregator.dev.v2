@@ -48,7 +48,8 @@ def nightly_report():
     id: 'sentry-url',
     label: 'Sentry cron URL',
     lang: 'sh',
-    code: `# Sentry's cron address, for a script without an SDK
+    code: `# Sentry's cron address, for a script without an SDK.
+# It sends no schedule here, so a missed run is not noticed.
 U=http://127.0.0.1:8000/api/1/cron/nightly-report/sentry
 
 ID=$(curl -s "$U/?status=in_progress" | jq -r .id)

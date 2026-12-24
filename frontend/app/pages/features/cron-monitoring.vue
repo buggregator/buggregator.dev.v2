@@ -23,14 +23,18 @@ useFeatureHead('cron', {
 const steps: FeatureStep[] = [
   {
     title: 'Add the pings to your script',
-    text: 'One at the start, one at the end.',
+    text: 'One at the start, one at the end. Set tz to the time zone of the server the job runs on; without it the schedule is read as UTC.',
     code: {
       id: 'ping',
       label: 'Ping URL',
       lang: 'sh',
-      code: `curl -fsS "http://127.0.0.1:8000/ping/backup/start?schedule=0+2+*+*+*"
-./backup.sh
-curl -fsS http://127.0.0.1:8000/ping/backup`,
+      code: `curl -fsS "http://127.0.0.1:8000/ping/backup/start?schedule=0+2+*+*+*&tz=Europe/Berlin"
+
+if ./backup.sh; then
+  curl -fsS http://127.0.0.1:8000/ping/backup
+else
+  curl -fsS http://127.0.0.1:8000/ping/backup/fail
+fi`,
     },
   },
   { title: 'Open Sentry › Crons', text: 'The job is there after its first ping.' },

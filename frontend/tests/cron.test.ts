@@ -153,6 +153,15 @@ test('the hours: one is gone in spring, one comes again in autumn, the first is 
   assert.equal(texts.filter(t => t.startsWith('It never moves')).length, 6)
 })
 
+test('the ping samples report a failure and name the time zone', () => {
+  // Without /fail a broken backup is «OK», without tz the schedule is UTC.
+  for (const path of ['app/pages/features/cron-monitoring.vue', 'app/components/features/cron-monitoring/CronInCode.vue']) {
+    const sample = readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').match(/id: 'ping',[\s\S]*?code: `([^`]*)`/)![1]!
+    assert.match(sample, /\/start\?schedule=[^"]*&tz=Europe\/Berlin/, path)
+    assert.match(sample, /if \.\/backup\.sh[\s\S]*else\n[^\n]*\/fail"?\nfi/, path)
+  }
+})
+
 test('nothing promises an alert: the page, its texts and the menu', () => {
   const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
   const page = read('app/pages/features/cron-monitoring.vue')
