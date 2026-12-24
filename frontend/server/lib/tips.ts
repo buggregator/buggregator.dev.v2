@@ -11,6 +11,7 @@
 //   then `## Why it works`.
 import MarkdownIt from 'markdown-it'
 import { parse as parseYaml } from 'yaml'
+import { type CodeKind, codePieces, type CodeLang } from '../../app/shared/lib/code/code-pieces.ts'
 
 export const TIP_FEATURES = [
   'Mail', 'Sentry', 'Dumps', 'Logs', 'Xdebug', 'Mock server', 'HTTP', 'Profiler', 'MCP', 'SMS',
@@ -73,7 +74,25 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
-// Same light colouring as FeatureSetup: comments, `$ ` prompts, KEY=value.
+// The word after ``` and the rules that colour it (the highlighter of the site).
+const LANGS: Record<string, CodeLang> = {
+  bash: 'sh', sh: 'sh', powershell: 'sh', dotenv: 'env', env: 'env', ini: 'ini', properties: 'env', yaml: 'config', json: 'json',
+  php: 'php', js: 'js', jsx: 'js', javascript: 'js', ts: 'js', typescript: 'js', csharp: 'js', java: 'js', python: 'python', go: 'go', ruby: 'ruby',
+}
+const COLOURS: Partial<Record<CodeKind, string>> = { comment: 'comment', string: 'value', keyword: 'key', name: 'number', number: 'number' }
+
+/** A code block as HTML: every part is escaped, only the spans are ours. */
+export function colourCode(code: string, lang: string): string {
+  const rules = LANGS[lang]
+  if (!rules) return code.split('\n').map(colourLine).join('\n')
+  return codePieces(code, rules).map(({ text, kind }) => {
+    if (kind === 'prompt') return '<span class="tip-c-prompt" aria-hidden="true">$ </span>'
+    const colour = kind && COLOURS[kind]
+    return colour ? `<span class="tip-c-${colour}">${escapeHtml(text)}</span>` : escapeHtml(text)
+  }).join('')
+}
+
+// Without a language: comments, `$ ` prompts, KEY=value.
 export function colourLine(line: string): string {
   if (/^\s*(#|\/\/)/.test(line)) return `<span class="tip-c-comment">${escapeHtml(line)}</span>`
   if (line.startsWith('$ ')) return `<span class="tip-c-prompt" aria-hidden="true">$ </span>${escapeHtml(line.slice(2))}`
@@ -89,13 +108,12 @@ function createRenderer(): MarkdownIt {
     const token = tokens[idx]!
     const { lang, attrs } = fenceAttrs(token.info)
     const code = token.content.replace(/\n$/, '')
-    const lines = code.split('\n').map(colourLine).join('\n')
     // A file name, when given, says more than the language.
     const name = attrs.title || lang
     const label = name ? `<span class="tip-code-lang">${escapeHtml(name)}</span>` : '<span></span>'
     return `<div class="tip-code">`
       + `<div class="tip-code-head">${label}<button type="button" class="tip-copy" data-copy>Copy</button></div>`
-      + `<pre><code>${lines}</code></pre></div>\n`
+      + `<pre><code>${colourCode(code, lang)}</code></pre></div>\n`
   }
 
   // Screenshots (all TIP_SHOT_SIZE): fixed box so the page does not jump,

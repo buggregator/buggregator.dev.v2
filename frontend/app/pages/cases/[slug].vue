@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import FeatureSetup from '~/components/features/FeatureSetup.vue'
+import FeatureSetupSteps from '~/components/features/page/FeatureSetupSteps.vue'
 import TipCard from '~/components/tips/TipCard.vue'
 import TipProse from '~/components/tips/TipProse.vue'
 import CaseCodeTabs from '~/components/cases/CaseCodeTabs.vue'
@@ -61,36 +61,20 @@ useHead({
     }),
   }],
 })
-
-const installSteps = [
-  {
-    title: 'Start Buggregator',
-    description: 'One file, installed with one command. The web UI and the API open on port 8000, SMTP listens on 1025. Prefer containers? Use the Docker tab.',
-    tabs: [
-      { id: 'binary', label: 'Binary', binary: true },
-      {
-        id: 'docker',
-        label: 'Docker',
-        code: '$ docker run -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 ghcr.io/buggregator/server:{imageTag}',
-      },
-    ],
-  },
-]
 </script>
 
 <template>
-  <div v-if="page" class="bg-section-dark">
-    <article class="pt-24 lg:pt-32 pb-16 lg:pb-20">
-      <div class="max-w-[760px] mx-auto px-4 sm:px-6 lg:px-8 font-sans">
-        <nav aria-label="Breadcrumb" class="mb-6">
-          <ol class="flex flex-wrap items-center gap-2 list-none p-0 m-0 font-mono text-xs text-on-dark-muted">
-            <li><NuxtLink to="/features/email-testing" class="text-on-dark-muted hover:text-on-dark-secondary no-underline">Email testing</NuxtLink></li>
-            <li aria-hidden="true">/</li>
+  <div v-if="page" class="article">
+    <article class="article__page">
+      <div class="article__wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="article__crumbs">
+            <li><NuxtLink to="/features/email-testing">Email testing</NuxtLink></li>
             <li>Case</li>
           </ol>
         </nav>
 
-        <h1 class="text-[2rem] lg:text-[2.5rem] leading-tight font-bold text-white tracking-tight mb-6 text-balance">{{ page.title }}</h1>
+        <h1>{{ page.title }}</h1>
 
         <TipProse :html="page.leadHtml" lead />
 
@@ -101,78 +85,75 @@ const installSteps = [
           </ol>
         </nav>
 
-        <section v-for="s in page.sections" :id="s.id" :key="s.id" class="case-section mt-12">
-          <h2 class="text-2xl font-bold text-white tracking-tight mb-5">{{ s.title }}</h2>
+        <section v-for="s in page.sections" :id="s.id" :key="s.id" class="case-section">
+          <h2>{{ s.title }}</h2>
           <template v-for="(b, i) in s.blocks" :key="i">
             <TipProse v-if="b.kind === 'html'" :html="b.html" />
             <CaseCodeTabs v-else :group="b.group" :tabs="b.tabs" class="mt-4" />
           </template>
         </section>
 
-        <div v-if="page.docs" class="mt-10 pt-6 border-t border-landing-border-subtle text-sm text-on-dark-secondary">
+        <div v-if="page.docs" class="article__more">
           Docs:
-          <a :href="page.docs" target="_blank" rel="noopener" class="text-accent no-underline hover:underline break-all">{{ page.docs.replace(/^https?:\/\//, '') }}</a>
+          <a :href="page.docs" target="_blank" rel="noopener">{{ page.docs.replace(/^https?:\/\//, '') }}</a>
         </div>
 
-        <section v-if="page.related.length" class="mt-12" aria-labelledby="related-tips">
-          <h2 id="related-tips" class="text-xl font-bold text-white mb-4">Related tips</h2>
-          <ul class="grid gap-4 sm:grid-cols-2 list-none p-0 m-0">
+        <section v-if="page.related.length" aria-labelledby="related-tips">
+          <h2 id="related-tips">Related tips</h2>
+          <ul class="article__related">
             <li v-for="r in page.related" :key="r.slug">
               <TipCard :tip="r" heading-level="h3" />
             </li>
           </ul>
         </section>
 
-        <p class="mt-10 font-mono text-xs text-on-dark-muted">
+        <p class="article__checked">
           Checked on <time :datetime="page.checked.date">{{ formatTipDate(page.checked.date) }}</time> with Buggregator {{ page.checked.version }}
         </p>
       </div>
     </article>
 
-    <FeatureSetup :steps="installSteps" />
+    <FeatureSetupSteps
+      start-text="One file, installed with one command. The web UI opens on port 8000. Prefer containers? Use the Docker tab."
+      :ports="[8000, 1025, 9912, 9913, 4317, 4318]"
+      :steps="[]"
+      :docs="{ href: 'https://docs.buggregator.dev/getting-started.html', label: 'Full installation guide' }"
+    />
   </div>
 </template>
+
+<style src="~/components/tips/article.css"></style>
 
 <style scoped>
 .case-toc {
   margin-top: 32px;
-  padding: 16px 20px;
-  border: 1px solid theme('colors.landing-border-subtle');
-  border-radius: 8px;
-  background: theme('colors.landing-surface');
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .case-toc__title {
   margin: 0 0 8px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: theme('colors.on-dark.muted');
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .case-toc__list {
   margin: 0;
-  padding-left: 20px;
-  color: theme('colors.on-dark.muted');
-  font-size: 15px;
+  padding-left: 22px;
+  list-style: decimal;
   line-height: 1.9;
+  color: var(--text-3);
 }
 
 .case-toc__list a {
-  color: theme('colors.on-dark.secondary');
+  color: var(--text-2);
   text-decoration: none;
 }
 
 .case-toc__list a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-
-.case-toc__list a:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  color: var(--link);
 }
 
 /* In-page jumps land below the fixed navbar. */

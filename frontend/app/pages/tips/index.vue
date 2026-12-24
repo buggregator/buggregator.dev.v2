@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import TipCard from '~/components/tips/TipCard.vue'
 import TipFeatureFilter from '~/components/tips/TipFeatureFilter.vue'
 import { useTipFilter, useTipList } from '~/composables/useTips'
@@ -28,43 +29,116 @@ const { active, features, visible } = useTipFilter(tips)
 </script>
 
 <template>
-  <div class="bg-section-dark">
-    <section class="pt-24 lg:pt-32 pb-8 lg:pb-10">
-      <div class="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 font-sans">
-        <p class="text-base font-medium text-accent mb-4">Tips</p>
-        <h1 class="text-hero-sm lg:text-hero font-bold text-white mb-4 max-w-[800px]">Local debugging tips</h1>
-        <p class="text-xl text-on-dark-secondary leading-normal max-w-[700px]">
-          Short how-tos, one task each: the answer first, then the steps with code you can copy, then a link to the docs.
-        </p>
+  <FeaturePage page="tips">
+    <section class="tips-hero">
+      <div class="tips-wrap">
+        <h1>Local debugging tips</h1>
+        <p>Short how-tos, one task each: the answer first, then the steps with code you can copy, then a link to the docs.</p>
       </div>
     </section>
 
-    <section class="pb-20 lg:pb-28" aria-labelledby="tips-list-heading">
-      <div class="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 font-sans">
+    <section class="tips-list" aria-labelledby="tips-list-heading">
+      <div class="tips-wrap">
         <h2 id="tips-list-heading" class="sr-only">
           {{ active ? `${active} tips` : 'All tips' }}, newest first
         </h2>
 
-        <p v-if="error" class="text-on-dark-secondary" role="alert">
+        <p v-if="error" class="tips-note" role="alert">
           The tips could not be loaded. Reload the page to try again.
         </p>
 
         <template v-else>
-          <TipFeatureFilter v-if="features.length > 1" :features="features" :active="active" class="mb-8" />
+          <TipFeatureFilter v-if="features.length > 1" :features="features" :active="active" />
 
           <p class="sr-only" aria-live="polite">{{ visible.length }} tips</p>
 
-          <ul v-if="visible.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0">
+          <ul v-if="visible.length" class="tips-grid">
             <li v-for="tip in visible" :key="tip.slug">
               <TipCard :tip="tip" heading-level="h3" />
             </li>
           </ul>
-          <p v-else class="text-on-dark-secondary">
+          <p v-else class="tips-note">
             No tips here yet.
-            <NuxtLink to="/tips" class="text-accent no-underline hover:underline">See all tips</NuxtLink>
+            <NuxtLink to="/tips" class="site-link">See all tips</NuxtLink>
           </p>
         </template>
       </div>
     </section>
-  </div>
+  </FeaturePage>
 </template>
+
+<style scoped>
+.tips-wrap {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.tips-hero {
+  padding: var(--feature-hero-top) 0 64px;
+}
+
+.tips-hero h1 {
+  max-width: 12em;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.tips-hero p {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--text-2);
+}
+
+.tips-list {
+  padding: 0 0 112px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tips-note {
+  margin-top: 32px;
+  color: var(--text-2);
+}
+
+@media (max-width: 1023px) {
+  .tips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .tips-wrap {
+    padding: 0 16px;
+  }
+
+  .tips-hero {
+    padding-bottom: 40px;
+  }
+
+  .tips-hero h1 {
+    font-size: 40px;
+  }
+
+  .tips-list {
+    padding-bottom: 72px;
+  }
+
+  .tips-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+</style>
