@@ -483,16 +483,11 @@
       "site": "Ver Testo"
     },
     "harnsy": {
-      "titleStart": "Describe lo que necesitas.",
-      "titleEnd": "Recibe el trabajo terminado.",
-      "lead": "Describe tus tareas y procesos semanales con palabras sencillas: harnsy los ejecuta con tu equipo de IA y entrega el trabajo revisado.",
-      "cta": "Empezar gratis",
-      "tie": "El equipo de Buggregator trabaja con sus agentes de IA en harnsy.",
-      "tools": "Funciona con Claude Code, Codex, OpenCode y Google Antigravity",
-      "plan": "Con el plan que ya pagas",
-      "local": "Se ejecuta en tu ordenador",
-      "setup": "Unos 15 minutos de instalación",
-      "free": "Gratis para 2 proyectos"
+      "titleStart": "Tus pull requests",
+      "titleEnd": "van al equipo de harnsy.",
+      "lead": "Cada issue y cada pull request de Buggregator pasa por nuestro equipo de agentes de IA en harnsy: revisa el código, te responde y crea las nuevas funciones.",
+      "same": "¿Quieres lo mismo para tu proyecto? Pruébalo tú mismo.",
+      "cta": "Probar harnsy"
     },
     "community": {
       "title": "Código abierto. Construido con la comunidad.",

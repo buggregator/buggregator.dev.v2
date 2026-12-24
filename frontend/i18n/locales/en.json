@@ -483,16 +483,11 @@
       "site": "Visit Testo"
     },
     "harnsy": {
-      "titleStart": "Describe what you need.",
-      "titleEnd": "Get finished work back.",
-      "lead": "Explain your tasks and weekly processes in plain words. harnsy runs them with your AI team, checks the work and delivers results.",
-      "cta": "Start free",
-      "tie": "The Buggregator team runs its AI agents in harnsy.",
-      "tools": "Works with Claude Code, Codex, OpenCode and Google Antigravity",
-      "plan": "On the plan you already pay for",
-      "local": "Runs on your computer",
-      "setup": "About 15 minutes to set up",
-      "free": "Free for 2 projects"
+      "titleStart": "Your pull requests",
+      "titleEnd": "go to the harnsy team.",
+      "lead": "Every issue and pull request in Buggregator goes through our team of AI agents in harnsy. It reviews the code, answers you and builds the new features.",
+      "same": "Want the same for your project? Try it yourself.",
+      "cta": "Try harnsy"
     },
     "community": {
       "title": "Open source. Built with the community.",
