@@ -482,6 +482,18 @@
       "marketplace": "Instalar desde Marketplace",
       "site": "Ver Testo"
     },
+    "harnsy": {
+      "titleStart": "Describe lo que necesitas.",
+      "titleEnd": "Recibe el trabajo terminado.",
+      "lead": "Describe tus tareas y procesos semanales con palabras sencillas: harnsy los ejecuta con tu equipo de IA y entrega el trabajo revisado.",
+      "cta": "Empezar gratis",
+      "tie": "El equipo de Buggregator trabaja con sus agentes de IA en harnsy.",
+      "tools": "Funciona con Claude Code, Codex, OpenCode y Google Antigravity",
+      "plan": "Con el plan que ya pagas",
+      "local": "Se ejecuta en tu ordenador",
+      "setup": "Unos 15 minutos de instalación",
+      "free": "Gratis para 2 proyectos"
+    },
     "community": {
       "title": "Código abierto. Construido con la comunidad.",
       "lead": "Gratis para siempre: sin planes de pago ni restricciones. Si Buggregator te ahorra tiempo, una estrella ayuda a otros a encontrarlo.",

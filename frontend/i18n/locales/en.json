@@ -482,6 +482,18 @@
       "marketplace": "Install from Marketplace",
       "site": "Visit Testo"
     },
+    "harnsy": {
+      "titleStart": "Describe what you need.",
+      "titleEnd": "Get finished work back.",
+      "lead": "Explain your tasks and weekly processes in plain words. harnsy runs them with your AI team, checks the work and delivers results.",
+      "cta": "Start free",
+      "tie": "The Buggregator team runs its AI agents in harnsy.",
+      "tools": "Works with Claude Code, Codex, OpenCode and Google Antigravity",
+      "plan": "On the plan you already pay for",
+      "local": "Runs on your computer",
+      "setup": "About 15 minutes to set up",
+      "free": "Free for 2 projects"
+    },
     "community": {
       "title": "Open source. Built with the community.",
       "lead": "Free forever: no paid plans, no feature gates. If Buggregator saves you time, a star helps others find it.",

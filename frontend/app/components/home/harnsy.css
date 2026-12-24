@@ -2,8 +2,11 @@
    brand book. None of our roles in it, none of these outside. Fonts: OFL. */
 @font-face { font-family: "Sofia Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url("/brand/harnsy/sofia-xcond-800.woff2") format("woff2") }
 @font-face { font-family: "Geist"; font-weight: 400; font-display: swap; src: url("/brand/harnsy/geist-latin-400-normal.woff2") format("woff2") }
+@font-face { font-family: "Geist"; font-weight: 400; font-display: swap; src: url("/brand/harnsy/geist-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }
 @font-face { font-family: "Geist"; font-weight: 500; font-display: swap; src: url("/brand/harnsy/geist-latin-500-normal.woff2") format("woff2") }
+@font-face { font-family: "Geist"; font-weight: 500; font-display: swap; src: url("/brand/harnsy/geist-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }
 @font-face { font-family: "Geist"; font-weight: 600; font-display: swap; src: url("/brand/harnsy/geist-latin-600-normal.woff2") format("woff2") }
+@font-face { font-family: "Geist"; font-weight: 600; font-display: swap; src: url("/brand/harnsy/geist-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }
 .hy { --h-bg: #0e0f12; --h-line: #343840; --h-text: #f3f1ec; --h-text-2: #b5b3ad; --h-accent: #efe4cc; --h-accent-hover: #fdfaf3; --h-on-accent: #17140d; --h-way: #74cdff; position: relative; overflow: hidden; isolation: isolate; background: var(--h-bg); color: var(--h-text); font: 400 16px/1.6 "Geist", system-ui, sans-serif; border-block: 1px solid var(--h-line) }
 .hy .hy-map { position: absolute; z-index: -1; overflow: hidden; right: 0; top: 0; width: 100%; height: 620px } .hy .small-map { display: none }
 .hy .hy-in { min-height: 620px; padding: 84px var(--side) 60px; max-width: calc(560px + 2 * var(--side)); display: grid; align-content: center; justify-items: start }
