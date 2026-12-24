@@ -62,18 +62,20 @@ export function binaryInstallCommand(os: BinaryOs): string {
 /**
  * Install, then start it on 127.0.0.1: one entry per command as it is shown
  * (no prompt). A shell line continued with «\» stays one entry with newlines
- * inside. Copy joins the entries with newlines.
+ * inside. Copy joins the entries with newlines. `env`: what a feature needs
+ * besides, or another address for one of the listeners.
  */
-export function binaryCommands(os: BinaryOs): string[] {
+export function binaryCommands(os: BinaryOs, env: Record<string, string> = {}): string[] {
+  const binds = LOCAL_BINDS.filter(b => b.windows || os !== 'windows').map(b => [b.env, `127.0.0.1:${b.port}`])
+  const variables = Object.entries({ ...Object.fromEntries(binds), ...env })
   if (os === 'windows') {
     return [
       binaryInstallCommand(os),
-      ...LOCAL_BINDS.filter(b => b.windows).map(b => `$env:${b.env} = "127.0.0.1:${b.port}"`),
+      ...variables.map(([name, value]) => `$env:${name} = "${value}"`),
       `& ${WINDOWS_EXE}`,
     ]
   }
-  const binds = LOCAL_BINDS.map(b => `${b.env}=127.0.0.1:${b.port}`)
-  return [binaryInstallCommand(os), [...binds, UNIX_BIN].join(' \\\n  ')]
+  return [binaryInstallCommand(os), [...variables.map(([name, value]) => `${name}=${value}`), UNIX_BIN].join(' \\\n  ')]
 }
 
 /** Prompt shown before each command: PowerShell on Windows, sh elsewhere. */
@@ -106,7 +108,7 @@ export function detectBinaryOs(userAgent: string, platformHint = ''): BinaryOs {
  * renders the default; the visitor's OS is applied after mount, so server
  * and client HTML match on hydration.
  */
-export function useBinaryPlatform() {
+export function useBinaryPlatform(env: Record<string, string> = {}) {
   const os = useState<BinaryOs>('binary-os', () => DEFAULT_BINARY_OS)
   const detected = useState<boolean>('binary-os-detected', () => false)
 
@@ -117,7 +119,7 @@ export function useBinaryPlatform() {
     os.value = detectBinaryOs(nav.userAgent, nav.userAgentData?.platform ?? '')
   })
 
-  const commands = computed(() => binaryCommands(os.value))
+  const commands = computed(() => binaryCommands(os.value, env))
   const installCommand = computed(() => binaryInstallCommand(os.value))
   const prompt = computed(() => binaryPrompt(os.value))
   const copyText = computed(() => commands.value.join('\n'))

@@ -9,10 +9,12 @@ const props = defineProps<{
   ctaLocation: string
   // Inside a tab panel that already draws the code background.
   bare?: boolean
+  // Variables of the run command, besides the 127.0.0.1 addresses or instead of one.
+  env?: Record<string, string>
 }>()
 
 const { t } = useI18n()
-const { os, commands, prompt, copyText } = useBinaryPlatform()
+const { os, commands, prompt, copyText } = useBinaryPlatform(props.env)
 const { copied, copy } = useClipboardCopy()
 const { trackEvent } = useGtag()
 

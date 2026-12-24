@@ -15,7 +15,7 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   yaml: [['comment', HASH], ['string', String.raw`${QUOTED}|https?://\S+`]],
   // A proxy rule: the keys stand out, the JSON inside is plain.
   rule: [['keyword', String.raw`(?<=^\s*(?:- )?)\w+(?=:)`]],
-  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|public)\b`]],
+  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|public|private|final|class|implements)\b`]],
   js: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:const|let|import|from|await|new|return)\b`]],
   json: [['string', QUOTED]],
   ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`]],

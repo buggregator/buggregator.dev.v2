@@ -18,6 +18,8 @@ const props = defineProps<{
   ports: number[]
   // Variables the feature needs in the container, for example MCP_ENABLED.
   env?: Record<string, string>
+  // The same for the binary, where the addresses may differ.
+  binaryEnv?: Record<string, string>
   steps: FeatureStep[]
   docs: { href: string, label: string }
 }>()
@@ -25,6 +27,8 @@ const props = defineProps<{
 const imageTag = useServerImageTag()
 const options = [
   ...props.ports.map(port => `-p 127.0.0.1:${port}:${port}`),
+  // On Linux the name of the host is not known to a container by itself.
+  ...(Object.values(props.env ?? {}).some(v => v.includes('host.docker.internal')) ? ['--add-host=host.docker.internal:host-gateway'] : []),
   ...Object.entries(props.env ?? {}).map(([name, value]) => `-e ${name}=${value}`),
 ].join(' ')
 const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
@@ -43,7 +47,7 @@ const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
           <p>{{ startText }}</p>
           <CodeTabs :tabs="firstTabs" label="How to run" cta-location="feature_setup">
             <template v-if="!startTabs" #binary>
-              <div class="feature-steps__binary"><BinaryInstall bare cta-location="feature_setup" /></div>
+              <div class="feature-steps__binary"><BinaryInstall bare :env="binaryEnv" cta-location="feature_setup" /></div>
             </template>
           </CodeTabs>
         </div>
