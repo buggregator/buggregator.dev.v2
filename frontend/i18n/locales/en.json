@@ -330,7 +330,8 @@
         "llm": "Whole chats with a model, with their cost",
         "mcp": "55 tools for your AI assistant",
         "testing": "A test that waits for the SMS",
-        "feedFilters": "Only your events on a shared server"
+        "feedFilters": "Only your events on a shared server",
+        "webhooks": "Your n8n or script gets each error"
       }
     },
     "screens": {

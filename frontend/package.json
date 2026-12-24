@@ -35,6 +35,7 @@
     "test:feed-filters": "node --test tests/feed-filters.test.ts",
     "test:opentelemetry": "node --test tests/opentelemetry.test.ts",
     "test:http-dumps": "node --test tests/http-dumps.test.ts",
+    "test:webhooks": "node --test tests/webhooks.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },
   "dependencies": {

@@ -24,6 +24,7 @@ export const SITEMAP_PAGES = [
   '/features/request-timeline',
   '/features/queue-jobs',
   '/features/feed-filters',
+  '/features/webhooks',
   '/features/html-pages',
   '/features/csp-reports',
   '/tips',
