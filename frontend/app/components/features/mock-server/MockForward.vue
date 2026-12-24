@@ -77,7 +77,7 @@ import { FORWARD_YAML, FORWARDED_CALLS } from '~/data/mock-demo'
 }
 
 .forward__calls .forward__own {
-  color: #fcd34d;
+  color: var(--accent-text);
 }
 
 .forward__note {

@@ -117,12 +117,12 @@ li.drivers__node:not(.drivers__node--on) b {
 }
 
 .drivers__node--on {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--link);
+  background: var(--info-bg);
 }
 
 .drivers__node--on span {
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .drivers__text {
@@ -163,11 +163,11 @@ li.drivers__node:not(.drivers__node--on) b {
   gap: 7px;
   align-items: center;
   padding: 4px 12px;
-  border: 1px dashed #6b7280;
+  border: 1px dashed var(--line-strong);
   border-radius: 99px;
   font-size: 13px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 1199px) {

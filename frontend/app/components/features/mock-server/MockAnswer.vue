@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import StatusCode from '~/components/features/page/StatusCode.vue'
 import type { MockAnswer } from '~/shared/lib/mock/answer'
 
@@ -14,7 +15,7 @@ const origin = computed(() => {
 <template>
   <div class="mock-answer" aria-live="polite">
     <p><span>and gets</span><StatusCode class="mock-answer__status" :status="answer.status" /><span>{{ origin }}</span></p>
-    <pre>{{ answer.body }}</pre>
+    <pre><CodeText :code="answer.body" lang="json" /></pre>
   </div>
 </template>
 
@@ -22,7 +23,7 @@ const origin = computed(() => {
 .mock-answer {
   margin-top: 14px;
   padding-top: 13px;
-  border-top: 1px solid #374151;
+  border-top: 1px solid var(--line);
 }
 
 .mock-answer p {
@@ -30,7 +31,7 @@ const origin = computed(() => {
   gap: 10px;
   align-items: center;
   font-size: 14px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .mock-answer__status {
@@ -48,6 +49,6 @@ const origin = computed(() => {
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: #e5e7eb;
+  color: var(--text);
 }
 </style>

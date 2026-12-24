@@ -5,7 +5,15 @@ export type MetricType = 'counter' | 'gauge' | 'distribution'
 export type Values = Array<number | null>
 export type SplitSeries = { label: string, values: Values }
 
-type MetricBase = { name: string, service: string, unit: string, by: string | null, split?: SplitSeries[] }
+type MetricBase = {
+  // The series the story is about, orange on its chart.
+  hot?: string
+  name: string
+  service: string
+  unit: string
+  by: string | null
+  split?: SplitSeries[]
+}
 export type Metric = MetricBase & (
   | { type: 'counter', all: { increase: Values } }
   | { type: 'gauge', all: { avg: Values } }

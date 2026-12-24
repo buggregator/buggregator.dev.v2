@@ -29,11 +29,11 @@ defineProps<{ chart: Chart, width: number, height: number, label?: string }>()
 
 .metric-chart text {
   font-size: 10px;
-  fill: #aab2bf;
+  fill: var(--text-3);
 }
 
-.metric-chart__grid { stroke: #2f343e; }
-.metric-chart__band { fill: rgba(251, 191, 36, 0.13); }
+.metric-chart__grid { stroke: var(--line); }
+.metric-chart__band { fill: var(--accent); fill-opacity: 0.16; }
 
 .metric-chart__line {
   fill: none;

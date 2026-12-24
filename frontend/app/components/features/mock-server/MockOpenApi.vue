@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import CodeTabs from '~/components/features/page/CodeTabs.vue'
 import StatusCode from '~/components/features/page/StatusCode.vue'
 import { SPEC_HEAD, SPEC_OPERATIONS } from '~/data/mock-demo'
@@ -28,7 +29,7 @@ $ curl -s 127.0.0.1:8000/api/mocks/import/openapi \\
         <button v-for="rule in SPEC_OPERATIONS" :key="rule.id" type="button" :aria-pressed="chosen === rule.id" @click="chosen = rule.id">
           <span class="openapi__rule"><em>{{ rule.method }}</em>{{ rule.path }}<StatusCode class="openapi__status" :status="rule.status" /></span>
           <span class="openapi__note">{{ rule.note }}</span>
-          <span v-if="chosen === rule.id" class="openapi__answer"><i>{{ rule.curl }}</i>{{ rule.answer }}</span>
+          <span v-if="chosen === rule.id" class="openapi__answer"><i>{{ rule.curl }}</i><CodeText :code="rule.answer" lang="json" /></span>
         </button>
       </div>
       <CodeTabs :tabs="[{ id: 'import', label: 'Import', code: IMPORT }]" label="Import the file" />
@@ -69,8 +70,7 @@ $ curl -s 127.0.0.1:8000/api/mocks/import/openapi \\
 }
 
 .openapi__part--on {
-  border-color: theme('colors.accent.DEFAULT');
-  background: rgba(96, 165, 250, 0.14);
+  background: var(--info-bg);
 }
 
 .openapi__key {
@@ -97,8 +97,8 @@ $ curl -s 127.0.0.1:8000/api/mocks/import/openapi \\
 }
 
 .openapi__rules button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: linear-gradient(var(--link), var(--link)) 0 50% / 3px calc(100% - 20px) no-repeat, var(--info-bg);
 }
 
 .openapi__rules button:focus-visible,

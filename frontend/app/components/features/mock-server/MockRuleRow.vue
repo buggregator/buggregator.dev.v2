@@ -80,7 +80,7 @@ defineExpose({ focusArrow })
 }
 
 .rule--later::before {
-  border-left: 2px dashed #374151;
+  border-left: 2px dashed var(--line);
 }
 
 .rule__number {
@@ -93,7 +93,7 @@ defineExpose({ focusArrow })
   height: 26px;
   border: 2px solid theme('colors.accent.DEFAULT');
   border-radius: 50%;
-  background: #1f2937;
+  background: var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 600;
@@ -105,18 +105,18 @@ defineExpose({ focusArrow })
 }
 
 .rule--later .rule__number {
-  border-color: #4b5563;
-  color: #d1d5db;
+  border-color: var(--line-strong);
+  color: var(--text-2);
 }
 
 .rule--hit {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  background: var(--accent-soft);
 }
 
 .rule--hit .rule__number {
-  background: theme('colors.accent.DEFAULT');
-  color: #0b1220;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .rule__text {
@@ -136,11 +136,11 @@ defineExpose({ focusArrow })
 .rule__text em {
   padding: 0 5px;
   border-radius: 3px;
-  background: #374151;
+  background: var(--line);
   font-size: 11.5px;
   font-style: normal;
   font-weight: 600;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .rule__text small {
@@ -149,16 +149,16 @@ defineExpose({ focusArrow })
   font-size: 13px;
   line-height: 19px;
   overflow-wrap: anywhere;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .rule__text b {
   font-weight: 500;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .rule--hit .rule__text b {
-  color: theme('colors.accent.hover');
+  color: var(--accent-text);
 }
 
 .rule--off .rule__text p {
@@ -184,12 +184,12 @@ defineExpose({ focusArrow })
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .rule__controls button:hover:not(:disabled) {
-  background: #374151;
-  color: #fff;
+  background: var(--line);
+  color: var(--text);
 }
 
 .rule__controls button:disabled {
@@ -216,7 +216,7 @@ defineExpose({ focusArrow })
   position: absolute;
   inset: 0;
   border-radius: 12px;
-  background: #4b5563;
+  background: var(--line-strong);
 }
 
 .rule__switch::after {
@@ -227,7 +227,7 @@ defineExpose({ focusArrow })
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #e5e7eb;
+  background: var(--text);
   transition: transform 150ms ease;
 }
 

@@ -83,11 +83,8 @@ const story = computed(() => {
   padding: 0 32px;
 }
 
-/* The whole stage fits the first screen: the words above it stand closer. */
 .proxy-hero__intro {
-  --intro-title-gap: 8px;
-
-  margin-bottom: 18px;
+  margin-bottom: 40px;
 }
 
 .stage {

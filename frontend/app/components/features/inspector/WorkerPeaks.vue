@@ -47,7 +47,7 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
   font-size: 0.88em;
   font-weight: 500;
   font-variant-ligatures: none;
-  color: #fff;
+  color: var(--text);
 }
 
 .worker__controls {
@@ -113,7 +113,7 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
   position: absolute;
   inset: auto 0 0;
   border-radius: 4px 4px 0 0;
-  background: #2563eb;
+  background: var(--action);
   transition: height 350ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
@@ -122,7 +122,7 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
   position: absolute;
   right: calc(-1px - var(--job-padding));
   left: calc(-1 * var(--job-padding));
-  border-top: 2px dashed theme('colors.warn.DEFAULT');
+  border-top: 2px dashed var(--accent);
   transition: bottom 350ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
@@ -138,11 +138,11 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
   font-size: 21px;
   font-weight: 600;
   line-height: 1.3;
-  color: #fff;
+  color: var(--text);
 }
 
 .worker__foreign b {
-  color: #fde68a;
+  color: var(--accent-text);
 }
 
 .worker__key {
@@ -164,12 +164,12 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
   width: 18px;
   height: 10px;
   border-radius: 2px;
-  background: #2563eb;
+  background: var(--action);
 }
 
 .worker__key .worker__key-shown {
   height: 0;
-  border-top: 2px dashed theme('colors.warn.DEFAULT');
+  border-top: 2px dashed var(--accent);
   border-radius: 0;
   background: none;
 }
@@ -178,7 +178,7 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
   max-width: 48em;
   margin-top: 16px;
   line-height: 1.6;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .worker__laravel {

@@ -27,15 +27,15 @@ const guideX = computed(() => chartX(ORDER_COUNTS[props.countIndex]!))
     aria-label="Memory peak: get() grows from 29 to 125 MB and hits the limit of 128 MB, chunkById() stays at 29 MB, cursor() at 26 MB"
   >
     <g v-for="mb in [0, 64]" :key="mb">
-      <path :d="`M${CHART.left} ${chartY(mb)}H${CHART.right}`" stroke="#273142" />
+      <path :d="`M${CHART.left} ${chartY(mb)}H${CHART.right}`" stroke="var(--line)" />
       <text x="36" :y="chartY(mb) + 4" text-anchor="end">{{ mb }}</text>
     </g>
-    <path :d="`M${CHART.left} ${chartY(LIMIT_MB)}H${CHART.right}`" stroke="#fb7185" stroke-dasharray="5 4" />
+    <path :d="`M${CHART.left} ${chartY(LIMIT_MB)}H${CHART.right}`" stroke="var(--err)" stroke-dasharray="5 4" />
     <text x="36" :y="chartY(LIMIT_MB) + 4" text-anchor="end">{{ LIMIT_MB }}</text>
     <text x="50" :y="chartY(LIMIT_MB) - 6">memory_limit, MB</text>
     <text v-for="n in ORDER_COUNTS.slice(1)" :key="n" :x="chartX(n)" y="170" :text-anchor="n === 50000 ? 'end' : 'middle'">{{ formatCount(n) }}</text>
 
-    <path :d="`M${guideX} ${chartY(134)}V${CHART.bottom}`" stroke="#94a3b8" stroke-dasharray="2 3" />
+    <path :d="`M${guideX} ${chartY(134)}V${CHART.bottom}`" stroke="var(--text-3)" stroke-dasharray="2 3" />
     <path v-for="line in lines" :key="line.way" :d="line.path" fill="none" :stroke="line.color" :stroke-width="line.way === way ? 3 : 1.5" :opacity="line.way === way ? 1 : 0.55" />
     <circle v-for="(p, i) in chosenLine.points" :key="i" :cx="p.x" :cy="p.y" :r="i === countIndex ? 6 : 3" :fill="chosenLine.color" />
     <text v-for="line in lines" :key="line.way" :x="line.nameX" :y="line.nameY" :class="{ 'memory-chart__chosen': line.way === way }">{{ line.label }}</text>
@@ -53,12 +53,12 @@ const guideX = computed(() => chartX(ORDER_COUNTS[props.countIndex]!))
 .memory-chart text {
   font-family: "DM Sans", sans-serif;
   font-size: 12px;
-  fill: #aab2bf;
+  fill: var(--text-3);
 }
 
 .memory-chart .memory-chart__chosen {
   font-weight: 600;
-  fill: #fff;
+  fill: var(--text);
 }
 
 @media (max-width: 599px) {

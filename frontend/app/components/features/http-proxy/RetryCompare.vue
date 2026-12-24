@@ -52,8 +52,8 @@ const RETRIES: Array<{ title: string, verdict: string, isGood: boolean, conditio
 
 .retry {
   --icon-size: 20px;
-  --mark-bg: rgba(251, 191, 36, 0.18);
-  --mark-color: #fde68a;
+  --mark-bg: var(--warn-bg);
+  --mark-color: var(--warn);
 
   display: flex;
   flex-direction: column;
@@ -65,8 +65,8 @@ const RETRIES: Array<{ title: string, verdict: string, isGood: boolean, conditio
 }
 
 .retry--good {
-  --mark-bg: rgba(74, 222, 128, 0.16);
-  --mark-color: #bbf7d0;
+  --mark-bg: var(--ok-bg);
+  --mark-color: var(--ok);
 }
 
 .retry__head {
@@ -134,7 +134,7 @@ const RETRIES: Array<{ title: string, verdict: string, isGood: boolean, conditio
   height: 10px;
   min-width: 5px;
   border-radius: 3px;
-  background: #eb6263;
+  background: var(--err);
 }
 
 .retry__tries u {

@@ -57,7 +57,7 @@ const verb = computed(() => {
   justify-content: space-between;
   margin-bottom: 6px;
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 /* Lines break at any character, spaces included, so that a line is a number of characters (useWholeOrderLines). */
@@ -66,16 +66,16 @@ const verb = computed(() => {
   width: 100%;
   height: 112px;
   padding: 10px 12px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  background: #0d1117;
+  background: var(--code-bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 13.5px;
   font-variant-ligatures: none;
   line-height: 1.6;
   white-space: break-spaces;
   line-break: anywhere;
-  color: #e5e7eb;
+  color: var(--text);
   resize: vertical;
 }
 
@@ -85,7 +85,7 @@ const verb = computed(() => {
 }
 
 .replay-body textarea:hover {
-  border-color: #6b7280;
+  border-color: var(--line-strong);
 }
 
 .replay-body textarea:focus {
@@ -99,7 +99,7 @@ const verb = computed(() => {
   overflow-wrap: anywhere;
   font-size: 13.5px;
   line-height: 1.5;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .replay-body__change del,
@@ -113,13 +113,13 @@ const verb = computed(() => {
 }
 
 .replay-body__change del {
-  background: rgba(251, 113, 133, 0.16);
-  color: #fda4af;
+  background: var(--err-bg);
+  color: var(--err);
 }
 
 .replay-body__change ins {
-  background: rgba(74, 222, 128, 0.16);
-  color: #86efac;
+  background: var(--ok-bg);
+  color: var(--ok);
 }
 
 @media (max-width: 767px) {

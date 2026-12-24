@@ -101,7 +101,7 @@ const versions = [
 }
 
 .loops__code .loops__new-line {
-  background: rgba(74, 222, 128, 0.16);
+  background: var(--ok-bg);
 }
 
 .loops__passes,
@@ -123,7 +123,7 @@ const versions = [
 
 .loops__passes p b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .loops__passes ul {
@@ -162,13 +162,13 @@ const versions = [
 }
 
 .loops__passes ul .loops__row--wrong {
-  border-color: rgba(251, 113, 133, 0.5);
-  background: rgba(251, 113, 133, 0.12);
-  color: #fecdd3;
+  border-color: var(--err-line);
+  background: var(--err-bg);
+  color: var(--err);
 }
 
 .loops__passes ul .loops__row--wrong span:last-child {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .loops__passes ul .loops__row--read {

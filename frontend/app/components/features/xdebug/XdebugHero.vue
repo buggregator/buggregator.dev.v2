@@ -102,7 +102,7 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
   display: grid;
   grid-template-columns: minmax(0, 1fr) 292px;
   gap: 0 24px;
-  margin-top: 24px;
+  margin-top: 40px;
 }
 
 .stage__story {
@@ -189,7 +189,7 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
   font-size: 12px;
   font-weight: 600;
   line-height: 30px;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .window__side :deep(.debug-side__title span) {
@@ -206,11 +206,11 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 34px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .window__file b {
-  color: #fff;
+  color: var(--text);
 }
 
 .window--ended .source,

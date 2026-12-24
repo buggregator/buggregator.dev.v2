@@ -10,9 +10,9 @@ const props = defineProps<{ run: Run, way: LoadWay, story: string }>()
 const METER_MB = 134
 const isFailed = computed(() => props.run.result === 'error')
 const barColor = computed(() => {
-  if (isFailed.value) return '#fb7185'
+  if (isFailed.value) return 'var(--err)'
   // Red is for the run that failed: a get() that made it is amber.
-  return props.way === 'get' ? '#fbbf24' : LOAD_WAYS.find(w => w.value === props.way)!.color
+  return props.way === 'get' ? 'var(--warn)' : LOAD_WAYS.find(w => w.value === props.way)!.color
 })
 const bars = computed(() => segmentBars(props.run))
 const rowStyle = computed(() => {
@@ -74,9 +74,9 @@ const rowStyle = computed(() => {
 
 .run__memory {
   padding: 12px 14px 13px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #0f1623;
+  background: var(--code-bg);
 }
 
 .run__peak,
@@ -86,7 +86,7 @@ const rowStyle = computed(() => {
   align-items: baseline;
   justify-content: space-between;
   font-size: 14px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .run__scale {
@@ -99,7 +99,7 @@ const rowStyle = computed(() => {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-  color: #fff;
+  color: var(--text);
 }
 
 .run__meter {
@@ -107,7 +107,7 @@ const rowStyle = computed(() => {
   height: 22px;
   margin-top: 10px;
   border-radius: 5px;
-  background: #1c2534;
+  background: var(--surface-2);
 }
 
 .run__meter i {
@@ -121,7 +121,7 @@ const rowStyle = computed(() => {
   position: absolute;
   top: -4px;
   bottom: -4px;
-  border-left: 2px dashed #cbd5e1;
+  border-left: 2px dashed var(--text-2);
 }
 
 .run__facts {
@@ -134,14 +134,14 @@ const rowStyle = computed(() => {
 .run__facts div {
   min-width: 0;
   padding: 9px 12px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  background: #0f1623;
+  background: var(--code-bg);
 }
 
 .run__facts dt {
   font-size: 12px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .run__facts dd {
@@ -158,13 +158,13 @@ const rowStyle = computed(() => {
 
 .run__timeline {
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 
 .run__rows {
   position: relative;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), #1c2534 calc(20% - 1px) 20%);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--surface-2) calc(20% - 1px) 20%);
 }
 
 .run__row {
@@ -178,7 +178,7 @@ const rowStyle = computed(() => {
   bottom: var(--row-gap);
   min-width: 4px;
   border-radius: 3px;
-  background: #7d8fa9;
+  background: var(--text-3);
   transform-origin: left;
   animation: run-bar 300ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
@@ -197,7 +197,7 @@ const rowStyle = computed(() => {
   font-variant-ligatures: none;
   line-height: 1.6;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--text);
   transform: translateY(-50%);
 }
 
@@ -208,23 +208,23 @@ const rowStyle = computed(() => {
 
 .run__story {
   padding: 11px 14px;
-  border: 1px solid #1f5136;
+  border: 1px solid var(--ok-line);
   border-radius: 8px;
-  background: #10201a;
+  background: var(--ok-bg);
   font-size: 15px;
   line-height: 1.5;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .run__story--failed {
-  border-color: #7f3345;
-  background: #24141c;
+  border-color: var(--err-line);
+  background: var(--err-bg);
 }
 
 .run__story :deep(code) {
   overflow-wrap: anywhere;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 @keyframes run-bar {

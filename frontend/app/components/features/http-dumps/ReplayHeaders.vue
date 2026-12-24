@@ -41,11 +41,11 @@ const verdict = computed(() => {
   min-height: 34px;
   margin: 0 -8px;
   padding: 0 8px;
-  border-bottom: 1px solid #1f2937;
+  border-bottom: 1px solid var(--surface-2);
   border-radius: 6px;
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .replay-headers code,
@@ -57,7 +57,7 @@ const verdict = computed(() => {
 }
 
 .replay-headers code {
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .replay-headers b {
@@ -75,7 +75,7 @@ const verdict = computed(() => {
 
 .replay-headers .replay-headers__signature--broken {
   border-color: transparent;
-  background: rgba(251, 191, 36, 0.12);
+  background: var(--warn-bg);
 }
 
 @media (max-width: 767px) {

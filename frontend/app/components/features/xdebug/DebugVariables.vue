@@ -62,7 +62,7 @@ function shown({ type, value, count, className }: Variable): { text: string, kin
   line-height: 18px;
   text-align: left;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 button.variables__row:hover {
@@ -92,30 +92,30 @@ button.variables__row:hover {
   overflow: hidden;
   font-weight: 400;
   text-overflow: ellipsis;
-  color: #fff;
+  color: var(--text);
 }
 
 .variables__row em {
   padding: 0 5px;
   border-radius: 4px;
-  background: rgba(59, 130, 246, 0.22);
+  background: var(--info-bg);
   font-family: "DM Sans", sans-serif;
   font-size: 10px;
   font-style: normal;
   font-weight: 600;
   line-height: 15px;
-  color: #bfdbfe;
+  color: var(--link);
 }
 
-.variables__equals { color: #9ca3af; }
+.variables__equals { color: var(--text-3); }
 
 .variables__value {
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.variables__value--string { color: #86efac; }
-.variables__value--number { flex: none; color: #fcd34d; }
+.variables__value--string { color: var(--ok); }
+.variables__value--number { flex: none; color: var(--code-num); }
 
 .variables__value--type {
   font-size: 11px;

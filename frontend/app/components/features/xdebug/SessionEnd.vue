@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import type { Ending } from './story'
 
@@ -18,7 +19,7 @@ const ENDS: Record<Ending, { title: string, text: string, answer?: string, isGoo
 <template>
   <div class="session-end">
     <p><FeatureIcon v-if="ENDS[ending].isGood" name="check" /><b>{{ ENDS[ending].title }}</b> {{ ENDS[ending].text }}</p>
-    <code v-if="ENDS[ending].answer">{{ ENDS[ending].answer }}</code>
+    <code v-if="ENDS[ending].answer"><CodeText :code="ENDS[ending].answer!" lang="json" /></code>
   </div>
 </template>
 
@@ -29,10 +30,10 @@ const ENDS: Record<Ending, { title: string, text: string, answer?: string, isGoo
   left: 50%;
   width: min(400px, calc(100% - 32px));
   padding: 18px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
   background: var(--xd-panel);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-window);
   font-size: 14px;
   line-height: 1.5;
   transform: translate(-50%, -30%);
@@ -51,6 +52,6 @@ const ENDS: Record<Ending, { title: string, text: string, answer?: string, isGoo
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   font-variant-ligatures: none;
-  color: #dbe4ee;
+  color: var(--code-text);
 }
 </style>

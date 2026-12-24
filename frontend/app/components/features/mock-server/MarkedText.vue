@@ -24,8 +24,8 @@ defineProps<{ text: string }>()
 .marked-text mark {
   padding: 1px 4px;
   border-radius: 3px;
-  background: theme('colors.warn.DEFAULT');
+  background: var(--mark-bg, var(--accent));
   font-weight: 500;
-  color: #1a1300;
+  color: var(--mark-color, var(--on-accent));
 }
 </style>

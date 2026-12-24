@@ -59,7 +59,7 @@ function takeName(event: Event) {
   /* 16 px: iOS does not zoom into the field. */
   font-size: 16px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .address input::placeholder {
@@ -110,16 +110,16 @@ function takeName(event: Event) {
 .address__projects {
   min-height: 144px;
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .address__projects p {
   padding: 12px 16px;
-  border-bottom: 1px solid #273142;
+  border-bottom: 1px solid var(--line);
   font-size: 13px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .address__projects ul {
@@ -137,16 +137,16 @@ function takeName(event: Event) {
   font-family: "JetBrains Mono", monospace;
   font-size: 14px;
   font-weight: 500;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .address__projects li + li {
-  border-top: 1px solid #273142;
+  border-top: 1px solid var(--line);
 }
 
 .address__projects .address__target {
-  background: #1c3354;
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
 .address__projects small {

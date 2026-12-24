@@ -71,7 +71,7 @@ async function move(index: number, by: -1 | 1) {
   font-size: 13.5px;
   font-weight: 500;
   line-height: 20px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .rule-list__none::before {
@@ -80,7 +80,7 @@ async function move(index: number, by: -1 | 1) {
   top: -1px;
   bottom: 50%;
   left: 12px;
-  border-left: 2px dashed #374151;
+  border-left: 2px dashed var(--line);
 }
 
 .rule-list__mark {
@@ -91,9 +91,9 @@ async function move(index: number, by: -1 | 1) {
   place-items: center;
   width: 26px;
   height: 26px;
-  border: 2px solid #4b5563;
+  border: 2px solid var(--line-strong);
   border-radius: 50%;
-  background: #1f2937;
+  background: var(--surface-2);
 }
 
 .rule-list__status {
@@ -104,8 +104,8 @@ async function move(index: number, by: -1 | 1) {
 
 .rule-list__none--hit {
   border-color: theme('colors.warn.DEFAULT');
-  background: rgba(251, 191, 36, 0.08);
-  color: #fff;
+  background: var(--warn-bg);
+  color: var(--text);
 }
 
 .rule-list__none--hit::before {
@@ -115,7 +115,7 @@ async function move(index: number, by: -1 | 1) {
 .rule-list__none--hit .rule-list__mark {
   border-color: theme('colors.warn.DEFAULT');
   background: theme('colors.warn.DEFAULT');
-  color: #0b1220;
+  color: var(--code-bg);
 }
 
 .rule-list__mark :deep(svg) {

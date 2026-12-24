@@ -10,9 +10,9 @@ export type RunSet = { exports: Record<LoadWay, Run[]>, invoice: { unnamed: Run,
 export const LIMIT_MB = 128
 export const ORDER_COUNTS = [1000, 10000, 20000, 50000]
 export const LOAD_WAYS: { value: LoadWay, label: string, color: string }[] = [
-  { value: 'get', label: 'get()', color: '#fb7185' },
-  { value: 'chunk', label: 'chunkById()', color: '#60a5fa' },
-  { value: 'cursor', label: 'cursor()', color: '#34d399' },
+  { value: 'get', label: 'get()', color: 'var(--err)' },
+  { value: 'chunk', label: 'chunkById()', color: 'var(--link)' },
+  { value: 'cursor', label: 'cursor()', color: 'var(--ok)' },
 ]
 
 /** 50000 → «50 000», the space does not break. */
