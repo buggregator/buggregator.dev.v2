@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { composeFile } from '../app/composables/useServerBinary.ts'
+import { FEATURE_WINDOWS, neighbour, windowDocs, windowVideo } from '../app/data/feature-windows.ts'
 import { SITE_ICONS } from '../app/data/feature-icons.ts'
 import { FEATURE_PAGES } from '../app/data/features.ts'
 import { HELM_COMMAND, PROXY_RULES, PROXY_WALKS, proxyConfig, TEAM_CONFIG, TEAM_NEEDS } from '../app/data/home-config.ts'
@@ -88,6 +89,28 @@ test('every feature, each once, with a link to its page, in three columns', () =
     assert.ok(SITE_ICONS[feature.icon], id)
   }
   assert.deepEqual(HOME_FEATURE_COLUMNS.map(c => c.map(g => g.id)), [['broke', 'send'], ['slow', 'back'], ['talk', 'team']])
+})
+
+test('the window of a tool: its docs page, a video or a shot, a short text in every language', () => {
+  for (const [id, { to }] of Object.entries(FEATURE_PAGES) as [keyof typeof FEATURE_PAGES, { to: string }][]) {
+    const { shot } = FEATURE_WINDOWS[id]
+    assert.ok(read(`app/pages${to}.vue`).includes(windowDocs(id)), `${id}: not the docs link of its page`)
+    // One of the two: a shot nobody sees goes when the page gets its video.
+    assert.notEqual(Boolean(windowVideo(id)), Boolean(shot), id)
+    if (shot) assert.ok(existsSync(new URL(`../public/features/${shot}.webp`, import.meta.url)), shot)
+    for (const l of LOCALES) {
+      const text: string = home(l).features.about[id]
+      assert.ok(text.length > 100 && text.length < 270, `${l} ${id}: ${text.length}`)
+    }
+  }
+})
+
+test('from tool to tool: every one once, then the first again', () => {
+  const walk = ['sentry' as Parameters<typeof neighbour>[0]]
+  while (walk.length <= 27) walk.push(neighbour(walk.at(-1)!, 1))
+  assert.equal(new Set(walk).size, 27)
+  assert.equal(walk.at(-1), 'sentry')
+  assert.equal(neighbour('sentry', -1), 'jetbrains')
 })
 
 test('every tab of «See it in action» has a current video or a shot of its own', () => {

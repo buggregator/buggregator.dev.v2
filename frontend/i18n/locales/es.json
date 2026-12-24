@@ -13,7 +13,7 @@
     },
     "headline": "Errores, dumps, emails y logs de tu app.",
     "headlineSub": "En una sola ventana.",
-    "subheadline": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, apunta tu app hacia él y mira llegar los eventos en directo.",
+    "subheadline": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, conecta tu app y mira llegar los eventos en directo.",
     "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
     "cta": {
       "copy": "Copiar comando",
@@ -28,7 +28,7 @@
       "os": "Sistema operativo"
     },
     "languages": "PHP, Node.js, JavaScript en el navegador, Python, Go y Java envían errores con su Sentry SDK.",
-    "aiAgent": "Deja que un agente de IA lo configure",
+    "aiAgent": "Deja que un agente de IA configure Buggregator",
     "tour": "Ver el recorrido",
     "tourClose": "Cerrar el vídeo",
     "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux",
@@ -196,7 +196,7 @@
     "new": "NUEVO",
     "current": "estás aquí",
     "allTips": "Todos los consejos",
-    "docs": "Documentación ↗",
+    "docs": "Documentación",
     "whatsNew": "Novedades de la v{version}",
     "enMarker": "EN",
     "enMarkerLabel": "(página en inglés)",
@@ -253,7 +253,7 @@
         "trace": {
           "name": "Traza",
           "answer": "Espera: una llamada seguía en curso.",
-          "title": "La llamada al proveedor siguió sin él",
+          "title": "La llamada al proveedor siguió sin la tienda",
           "text": "El checkout dejó de escuchar a los 5,05 s. El proveedor respondió a los 6,25 s, con un 200."
         },
         "logs": {
@@ -332,6 +332,43 @@
         "teams": "Un servidor y una lista de quién puede entrar",
         "webhooks": "Cada error llega a tu n8n o a tu script",
         "jetbrains": "Los eventos en un panel de tu IDE"
+      },
+      "about": {
+        "sentry": "Recibe los errores que tu app envía con su SDK de Sentry. Ves la línea de código, la petición y los pasos anteriores al error. El SDK sigue igual, solo cambia la dirección, y los errores se quedan en tu máquina.",
+        "opentelemetry": "Recibe trazas, logs y métricas del SDK o Collector de OpenTelemetry que ya usas. Tu código sigue igual: solo cambias la dirección. Funciona por gRPC y HTTP.",
+        "traces": "Reúne las peticiones de todos los servicios en una lista, desde OpenTelemetry y el SDK de Sentry. Abre una lenta y verás qué paso se llevó el tiempo. La misma traza se puede ver como cascada, grafo de llamadas, secuencia o flame graph.",
+        "requestTimeline": "Muestra en una sola escala todo lo que hizo una petición: consultas, caché, llamadas, logs y tareas, cada cosa en su momento. Se ve enseguida cuando una línea de código se convierte en 200 consultas.",
+        "csp": "Reúne los informes que envía el navegador cuando tu Content Security Policy bloquea algo. Ves la página, la regla y lo que se bloqueó. Así corriges la política antes de que rompa el sitio a un cliente.",
+        "profiler": "Muestra lo que costó cada función PHP de una petición: tiempo, CPU, memoria y número de llamadas. Encuentra la lenta en el flame chart o en el grafo de llamadas. Tras el arreglo, compara dos ejecuciones para comprobar la mejora.",
+        "inspector": "Muestra el tiempo y la memoria de peticiones, comandos y tareas en PHP. Los datos llegan del SDK de Inspector para Laravel y PHP. Ves qué ejecución consumió demasiado y qué estaba haciendo.",
+        "metrics": "Dibuja un gráfico para cada métrica que tus servicios envían con OpenTelemetry o un SDK de Sentry. Los gráficos aparecen solos, agrupados por servicio. Abre uno y divídelo por atributo, por ejemplo por método de pago.",
+        "xdebug": "Detiene PHP en la línea que elijas y te deja avanzar paso a paso en el navegador. Ves las variables y la pila de llamadas, sin configurar un IDE. También puede grabar una petición como árbol de llamadas.",
+        "httpDumps": "Captura webhooks y cualquier otra petición HTTP tal como llegó: cabeceras, cuerpo, cookies y archivos. Reenvíala a tu código las veces que necesites. O expórtala como cURL, .http o HAR.",
+        "proxy": "Se coloca entre tu app y una API real y guarda cada llamada con su respuesta. Con una regla, la API se vuelve lenta, devuelve un error o se queda callada. Así ves cómo se comporta tu código cuando falla el otro lado.",
+        "mock": "Responde en lugar de una API que aún no existe. Tú describes qué respuesta corresponde a cada petición o importas un archivo OpenAPI. Se guardan todas las llamadas y, si ninguna regla encaja, ves cuál estuvo más cerca.",
+        "email": "Captura todos los emails que envía tu app, y ninguno llega a una dirección real. Los ves como los vería un cliente, en el ordenador y en el móvil. Basta con apuntar tu app al puerto 1025.",
+        "sms": "Recibe los SMS en lugar de Twilio o Vonage, así que no sale ningún mensaje real. Ves el texto en un iPhone y en Android. Al lado están el código de un solo uso y el número de partes que se pagan.",
+        "broadcast": "Muestra los eventos en tiempo real que tu backend envía con Laravel Reverb, Pusher o soketi: el canal, el nombre y los datos. Ves enseguida si el evento llegó a salir. Después puede seguir hacia tu servidor real.",
+        "dumps": "Lleva la salida de dump(), dd() y ray() a una ventana aparte. Tu página y tu respuesta JSON quedan intactas. Junto a cada valor están el archivo y la línea de donde salió.",
+        "htmlPages": "Muestra el HTML que le envías como una página real: un informe nocturno, una ejecución de tests, el resultado de una importación. Basta una petición POST. La página conserva sus estilos y scripts y se ejecuta en un marco propio, separada de Buggregator.",
+        "logs": "Reúne los logs de todos tus servicios en una lista, desde Monolog, Sentry y OpenTelemetry. Puedes buscar y filtrar. Todas las líneas de una misma petición se abren juntas.",
+        "queues": "Muestra cada tarea de tu cola de Laravel: cuánto esperó, cuánto tardó y cuántas veces se intentó. Un intento fallido lleva su error. También ves qué petición envió la tarea.",
+        "cron": "Vigila las tareas programadas: cada una informa de cuándo empieza y cuándo termina. Buggregator conoce el horario, así que también ve la ejecución que nunca llegó. Para informar basta curl o el SDK de Sentry.",
+        "llm": "Guarda cada llamada de tu app a OpenAI, Anthropic, Gemini u Ollama. Las llamadas de un mismo chat van juntas: prompts, herramientas, errores, tokens y coste. Ves lo que hizo el bot, no solo lo que dijo.",
+        "mcp": "Permite que tu asistente de IA, como Claude Code o Cursor, lea Buggregator por sí mismo: errores, logs, trazas, correo y llamadas HTTP. Ya no hace falta pegar stack traces en un chat. El acceso puede ser de solo lectura, y los mismos datos están por HTTP.",
+        "testing": "Permite que un test de extremo a extremo espere un SMS, un email o un webhook y lea su contenido. Al final, el test comprueba que ninguna tarea haya fallado por el camino. Funciona desde TypeScript, PHP, Go o curl.",
+        "feedFilters": "Deja solo tus eventos en el feed de un servidor compartido. Filtra por máquina, entorno, usuario, nivel o etiqueta. Tus compañeros siguen viendo los suyos, y la vista filtrada se comparte con un enlace.",
+        "teams": "Un solo Buggregator para todo el equipo, en una máquina accesible para todos. Cada app tiene su proyecto y la gente entra con su cuenta de trabajo. Tú decides quién puede entrar, y un enlace abre justo el evento del que hablas.",
+        "webhooks": "Envía cada evento nuevo a tu dirección: un flujo de n8n, un script o tu propio servicio. Tú eliges el tipo de evento y la dirección. Si una entrega falla, se vuelve a intentar.",
+        "jetbrains": "Pone Buggregator en un panel de PhpStorm, IntelliJ IDEA, WebStorm y otros IDE de JetBrains. Dumps, errores, emails y logs llegan junto al código que los generó. Muestra tu servidor Buggregator o Trap."
+      },
+      "window": {
+        "docs": "Documentación",
+        "page": "Página de la función",
+        "previous": "Anterior: {name}",
+        "next": "Siguiente: {name}",
+        "close": "Cerrar",
+        "shot": "{name} en Buggregator"
       }
     },
     "screens": {
@@ -343,10 +380,10 @@
     "replaces": {
       "title": "Nueve cosas que puedes dejar de ejecutar",
       "lead": "Cierra una pestaña: Buggregator hace su trabajo.",
-      "closeAll": "Cerrarlas todas",
-      "reopen": "Abrirlas de nuevo",
+      "closeAll": "Cerrar todas las pestañas",
+      "reopen": "Abrir las pestañas de nuevo",
       "close": "Cerrar {name}",
-      "done": "Todo esto. Un comando. Sin costo.",
+      "done": "Nueve tareas. Un comando. Sin costo.",
       "next": "Funciona junto a Laravel Telescope y Debugbar.",
       "before": {
         "email": "Mailpit · MailHog · el sandbox de Mailtrap",
@@ -372,7 +409,7 @@
       }
     },
     "start": {
-      "title": "Ejecútalo y apunta tu app hacia él",
+      "title": "Ejecuta Buggregator y conecta tu app",
       "lead": "Sin registro ni paquetes en tu proyecto. Tu app no sabe que existimos.",
       "run": "Ejecuta un comando",
       "pick": "Elige tu stack",
@@ -381,7 +418,7 @@
       "file": "Un solo archivo, unos 40 MB, para Intel/AMD y ARM. En Windows, VarDumper (puerto 9912) no está disponible.",
       "guide": "Guía completa de instalación",
       "downloads": "Todas las descargas",
-      "agent": "Tu agente de IA puede configurarlo",
+      "agent": "Tu agente de IA puede configurar Buggregator",
       "also": "También WordPress, Yii3 y Drupal. Sobre RoadRunner, FrankenPHP, Swoole y Laravel Octane.",
       "stack": "Stack",
       "port": {
@@ -434,7 +471,7 @@
       }
     },
     "team": {
-      "title": "Una instancia para todo tu equipo",
+      "title": "Un Buggregator para todo tu equipo",
       "lead": "Un archivo junto al binario. Todas sus líneas son opcionales.",
       "page": "Un servidor para todo el equipo",
       "all": "Todas las opciones de configuración",
@@ -471,7 +508,7 @@
       }
     },
     "ecosystem": {
-      "title": "Hecho por nosotros y nuestros socios",
+      "title": "Herramientas del equipo de Buggregator y sus socios",
       "trap": "dump() y dd() encadenables. Llama a tr() dos veces para ver el tiempo y la memoria entre medias.",
       "plugin": "Dumps, logs y datos de depuración dentro de PhpStorm.",
       "testo": "Un framework de testing para PHP: clases, funciones o atributos, sin TestCase. PHP 8.2+, beta abierta.",

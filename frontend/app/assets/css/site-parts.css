@@ -136,6 +136,23 @@
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
+/* ── A link that opens another tab: the arrow ↗ after its words, on the whole
+   site. The rule is the only place that draws it. The space in it keeps the
+   arrow on the line of the last word. A picture or an icon alone has none. ── */
+a[target="_blank"]:where(:not(:has(img), [data-icon-only]))::after {
+  content: "\00a0";
+  flex: none;
+  padding-left: 0.72em;
+  background: currentColor;
+  -webkit-mask: var(--new-tab) right center / 0.8em 0.8em no-repeat;
+  mask: var(--new-tab) right center / 0.8em 0.8em no-repeat;
+}
+
+/* Where the parts of a link stand apart by a gap, the arrow needs no space. */
+:is(.site-button, .site-link, .ft-link, .b .btn, .b .link)[target="_blank"]::after {
+  margin-left: -0.35em;
+}
+
 /* ── Link on a line of its own (SiteLink) ── */
 .site-link {
   --icon-size: 1.05em;

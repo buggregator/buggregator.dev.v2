@@ -69,7 +69,7 @@ useHead({
 // Without JavaScript the steps of the story stand under each other.
 useHead({
   noscript: [{
-    innerHTML: '<style>.part{display:block!important;visibility:visible!important;grid-area:auto!important;margin-bottom:48px}.story__next{display:none!important}</style>',
+    innerHTML: '<style>.part{display:block!important;visibility:visible!important;grid-area:auto!important;margin-bottom:48px}.story__next,.q .opens{display:none!important}</style>',
   }],
 })
 

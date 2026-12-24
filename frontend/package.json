@@ -16,6 +16,8 @@
     "test:features": "node --test tests/features.test.ts tests/code-pieces.test.ts",
     "test:feature-tips": "node --test tests/feature-tips.test.ts",
     "test:home": "node --test tests/home.test.ts",
+    "test:scroll": "node --test tests/router-scroll.test.ts",
+    "test:links": "node --test tests/new-tab-links.test.ts",
     "test:sms": "node --test tests/sms.test.ts",
     "test:sentry": "node --test tests/sentry.test.ts",
     "test:metrics": "node --test tests/metrics.test.ts",

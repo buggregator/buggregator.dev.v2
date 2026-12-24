@@ -125,7 +125,7 @@
 
 /* Small controls keep their look but get a 44×44 px hit area (WCAG 2.5.5).
    The control needs a position (relative or absolute) of its own. */
-.hit-area::after {
+.hit-area::before {
   content: "";
   position: absolute;
   top: 50%;

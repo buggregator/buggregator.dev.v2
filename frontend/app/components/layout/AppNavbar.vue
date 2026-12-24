@@ -62,8 +62,8 @@ onUnmounted(() => {
             {{ t('nav.howItWorks') }}
           </a>
           <FeaturesMenu />
-          <a :href="docsUrl" target="_blank" rel="noopener" class="nav-link marked">
-            {{ t('nav.docs') }}
+          <a :href="docsUrl" target="_blank" rel="noopener" class="nav-link">
+            <span class="marked">{{ t('nav.docs') }}</span>
           </a>
         </div>
 
@@ -80,6 +80,7 @@ onUnmounted(() => {
             target="_blank"
             rel="noopener"
             aria-label="Discord"
+            data-icon-only
             class="flex items-center justify-center w-11 h-11 rounded-lg text-on-dark-secondary hover:text-on-dark-primary transition-colors duration-150"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -122,7 +123,7 @@ onUnmounted(() => {
             {{ t('nav.howItWorks') }}
           </a>
           <a :href="docsUrl" target="_blank" rel="noopener" class="text-base font-medium text-on-dark-primary hover:text-accent transition-colors no-underline font-sans min-h-[48px] flex items-center border-b border-landing-border-subtle" @click="mobileOpen = false">
-            {{ t('nav.docs') }} ↗
+            {{ t('nav.docs') }}
           </a>
         </div>
 
@@ -137,6 +138,7 @@ onUnmounted(() => {
             target="_blank"
             rel="noopener"
             aria-label="Discord"
+            data-icon-only
             class="flex items-center justify-center w-11 h-11 rounded-lg text-on-dark-secondary hover:text-on-dark-primary transition-colors"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
