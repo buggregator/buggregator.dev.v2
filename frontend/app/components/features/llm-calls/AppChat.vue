@@ -87,7 +87,7 @@ const isBehind = (number: number) => props.explanation.calls.includes(number)
 
 .app-chat__why > :first-child {
   margin-top: 1px;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .app-chat__calls {

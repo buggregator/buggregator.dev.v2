@@ -86,11 +86,11 @@ const shown = computed(() => REENCODED.find(l => l.id === language.value)!)
   gap: 6px;
   align-items: center;
   font-weight: 600;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .reencoded dt .reencoded__fits {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .reencoded dd {
@@ -112,7 +112,7 @@ const shown = computed(() => REENCODED.find(l => l.id === language.value)!)
 }
 
 .reencoded__after {
-  --mark-bg: #fb7185;
+  --mark-bg: theme('colors.err.DEFAULT');
   --mark-color: #23040a;
 }
 

@@ -103,7 +103,7 @@ async function move(index: number, by: -1 | 1) {
 }
 
 .rule-list__none--hit {
-  border-color: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
   background: rgba(251, 191, 36, 0.08);
   color: #fff;
 }
@@ -113,8 +113,8 @@ async function move(index: number, by: -1 | 1) {
 }
 
 .rule-list__none--hit .rule-list__mark {
-  border-color: #fbbf24;
-  background: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
+  background: theme('colors.warn.DEFAULT');
   color: #0b1220;
 }
 

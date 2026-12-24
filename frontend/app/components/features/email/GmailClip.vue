@@ -208,11 +208,11 @@ const inputId = useId()
   align-items: center;
   margin-bottom: 4px;
   font-weight: 600;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .clip__verdict--over b {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .clip__mail {

@@ -96,8 +96,8 @@ const RETRIES: Array<{ title: string, verdict: string, isGood: boolean, conditio
   font-size: 15px;
 }
 
-.retry__ok { color: #4ade80; }
-.retry__warn { color: #fbbf24; }
+.retry__ok { color: theme('colors.ok.DEFAULT'); }
+.retry__warn { color: theme('colors.warn.DEFAULT'); }
 
 .retry__code {
   flex: 1;

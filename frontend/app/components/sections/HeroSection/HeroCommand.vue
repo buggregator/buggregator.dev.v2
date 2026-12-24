@@ -176,7 +176,7 @@ async function onCopy() {
 
 .hero-cmd__copy--done,
 .hero-cmd__copy--done:hover {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
   background: rgba(34, 197, 94, 0.12);
 }
 

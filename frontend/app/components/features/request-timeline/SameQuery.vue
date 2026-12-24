@@ -154,11 +154,11 @@ function show(example: typeof EXAMPLES[number]) {
   font-size: 18px;
   font-weight: 600;
   line-height: 1.6;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .same__answer--same {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .same__answer span:last-child {

@@ -24,10 +24,10 @@
   display: inline-block;
   min-width: 24px;
   padding: 1px 7px;
-  border: 1px solid #3a404b;
+  border: 1px solid theme('colors.landing-border-hover');
   border-bottom-width: 2px;
   border-radius: 5px;
-  background: #111318;
+  background: theme('colors.landing-base');
   font-size: 13px;
   line-height: 20px;
   text-align: center;
@@ -66,16 +66,16 @@
 .ff-choices button {
   min-height: 36px;
   padding: 0 13px;
-  border: 1px solid #3a404b;
+  border: 1px solid theme('colors.landing-border-hover');
   border-radius: 8px;
-  background: #1a1d24;
+  background: theme('colors.landing-surface');
   font-size: 14px;
   font-weight: 500;
-  color: #c9d1d9;
+  color: theme('colors.code.text');
 }
 
 .ff-choices button:hover {
-  background: #22262e;
+  background: theme('colors.landing-elevated');
   color: #fff;
 }
 

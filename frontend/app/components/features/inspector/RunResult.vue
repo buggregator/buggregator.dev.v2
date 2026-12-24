@@ -153,8 +153,8 @@ const rowStyle = computed(() => {
   line-height: 1.5;
 }
 
-.run__facts .run__error { color: #fb7185; }
-.run__facts .run__success { color: #4ade80; }
+.run__facts .run__error { color: theme('colors.err.DEFAULT'); }
+.run__facts .run__success { color: theme('colors.ok.DEFAULT'); }
 
 .run__timeline {
   overflow: hidden;
@@ -185,7 +185,7 @@ const rowStyle = computed(() => {
 
 .run__row .run__bar--exception {
   min-width: 5px;
-  background: #fb7185;
+  background: theme('colors.err.DEFAULT');
 }
 
 .run__row em {

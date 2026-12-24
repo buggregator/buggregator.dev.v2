@@ -322,11 +322,11 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
 }
 
 .result__note--ok > .feature-icon {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .result__note--warn > .feature-icon {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .settings__scope {

@@ -97,7 +97,7 @@ const rows = computed(() => factRows(facts.value, cuts.value, SMS_SENDER))
 }
 
 .sms-hero__problem > :first-child {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .sms-hero__problem code {

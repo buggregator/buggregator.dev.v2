@@ -142,7 +142,7 @@ watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port
   height: 8px;
   margin-top: 6px;
   border-radius: 2px;
-  background: #fb7185;
+  background: theme('colors.err.DEFAULT');
 }
 
 .arrivals__log {
@@ -157,7 +157,7 @@ watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port
   width: 46px;
 }
 
-.is-failed { color: #fb7185; }
+.is-failed { color: theme('colors.err.DEFAULT'); }
 .is-dim { color: #aab2bf; }
 .is-info { color: #86efac; }
 .is-warn { color: #fde68a; }

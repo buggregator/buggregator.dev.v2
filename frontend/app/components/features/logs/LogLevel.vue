@@ -18,7 +18,7 @@ defineProps<{ level: LogLevel }>()
 }
 
 .log-level--warn {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .log-level--error,

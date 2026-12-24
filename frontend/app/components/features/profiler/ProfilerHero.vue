@@ -105,7 +105,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
 }
 
 .report__time--fast {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .report__time b {

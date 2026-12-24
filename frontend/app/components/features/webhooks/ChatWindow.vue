@@ -74,7 +74,7 @@ defineProps<{ hasMessage: boolean, emptyText: string }>()
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: #1e40af;
+  background: theme('colors.accent.strong-press');
   font-size: 12px;
   font-weight: 600;
   color: #fff;

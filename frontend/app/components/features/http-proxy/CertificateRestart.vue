@@ -150,11 +150,11 @@ function restart() {
   display: flex;
   gap: 6px;
   align-items: center;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .cert li .cert__refused {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .cert__story {

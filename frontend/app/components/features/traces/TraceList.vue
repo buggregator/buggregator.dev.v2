@@ -167,7 +167,7 @@ async function showAll() {
 }
 
 .trace-row .trace-row__errors {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .trace-row__time {
@@ -196,7 +196,7 @@ async function showAll() {
 }
 
 .trace-row--failed .trace-row__bar i {
-  background: #fb7185;
+  background: theme('colors.err.DEFAULT');
 }
 
 .trace-list__none {

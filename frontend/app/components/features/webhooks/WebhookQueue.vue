@@ -155,8 +155,8 @@ const number = (n: number) => n.toLocaleString('en-US')
   line-height: 18px;
 }
 
-.hook-queue__state--down { color: #fb7185; }
-.hook-queue__state--up { color: #4ade80; }
+.hook-queue__state--down { color: theme('colors.err.DEFAULT'); }
+.hook-queue__state--up { color: theme('colors.ok.DEFAULT'); }
 
 .hook-queue__bar {
   height: 12px;
@@ -167,7 +167,7 @@ const number = (n: number) => n.toLocaleString('en-US')
 
 .hook-queue__bar div {
   height: 100%;
-  background: #4ade80;
+  background: theme('colors.ok.DEFAULT');
 }
 
 .hook-queue__counts {
@@ -209,6 +209,6 @@ const number = (n: number) => n.toLocaleString('en-US')
 }
 
 .hook-queue__key--work {
-  background: #fbbf24;
+  background: theme('colors.warn.DEFAULT');
 }
 </style>

@@ -260,7 +260,7 @@ const button = computed(() => {
 }
 
 .playhead__button:active {
-  background: #1e40af;
+  background: theme('colors.accent.strong-press');
 }
 
 .playhead__button:focus-visible,

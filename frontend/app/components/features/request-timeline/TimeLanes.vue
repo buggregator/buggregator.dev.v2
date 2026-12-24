@@ -126,10 +126,10 @@ const place = (bar: LaneBar) => ({
 }
 
 .bar--pickable:hover { background: #cbd5e1; }
-.bar--repeat { background: #fbbf24; }
+.bar--repeat { background: theme('colors.warn.DEFAULT'); }
 .bar--repeat:hover { background: #fcd34d; }
-.bar--failed { background: #fb7185; }
-.bar--warning { background: #fbbf24; }
+.bar--failed { background: theme('colors.err.DEFAULT'); }
+.bar--warning { background: theme('colors.warn.DEFAULT'); }
 
 .bar[aria-pressed="true"] {
   outline: 2px solid #fff;

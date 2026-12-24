@@ -41,7 +41,7 @@ const ENDS: Record<Ending, { title: string, text: string, answer?: string, isGoo
 .session-end .feature-icon {
   margin-right: 5px;
   vertical-align: -3px;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .session-end code {

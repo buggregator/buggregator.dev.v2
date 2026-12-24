@@ -132,7 +132,7 @@ function pick(id: string, event: MouseEvent) {
 
 .inbox__mail small.inbox__warning,
 .inbox__mail[aria-pressed="true"] small.inbox__warning {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 @media (max-width: 767px) {

@@ -111,7 +111,7 @@ a.ways__row:focus-visible {
 }
 
 .ways__path--answered i {
-  border-bottom: 2px solid #4ade80;
+  border-bottom: 2px solid theme('colors.ok.DEFAULT');
 }
 
 @media (max-width: 1239px) {

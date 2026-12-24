@@ -1,0 +1,74 @@
+/* Brand book tokens (#12290), copied as they are: colours and roles of the dark and the light theme.
+   A block with its own data-theme follows that theme. */
+:root {
+  --blue-50: #EDF3FF; --blue-100: #DCE7FF; --blue-200: #BFD6FE; --blue-300: #93C5FD; --blue-400: #60A5FA; --blue-500: #3B82F6; --blue-600: #2563EB; --blue-700: #174BB8; --blue-800: #133680; --blue-900: #10285C; --blue-950: #0C1A3A;
+  --ink-0: #FFFFFF; --ink-50: #F4F7FF; --ink-100: #E6ECF8; --ink-200: #CED8EA; --ink-300: #AEBBD2; --ink-400: #8E9CB8; --ink-500: #6C7C9B; --ink-600: #53637F; --ink-700: #3A4863; --ink-800: #2A3650; --ink-850: #1D2638; --ink-900: #151C2A; --ink-950: #0C0E14;
+  --orange-50: #FFF3EE; --orange-100: #FFE2D7; --orange-200: #FFC7B3; --orange-300: #FFA988; --orange-400: #FF875D; --orange-500: #F35E35; --orange-600: #B23713; --orange-700: #8F2C0D; --orange-800: #6E230C; --orange-900: #3D150A;
+  --event-sentry: #F43F5E; --event-profiler: #A78BFA; --event-smtp: #F59E0B; --event-http-dump: #22C55E; --event-ray: #06B6D4; --event-monolog: #6B7280; --event-var-dump: #EF4444; --event-sms: #C084FC;
+  --font: "DM Sans", "Manrope", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --r-s: 6px; --r: 10px; --r-shell: 6px 6px 22px 22px;
+}
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--ink-950);
+  --bg-soft: #11151E;
+  --surface: var(--ink-900);
+  --surface-2: var(--ink-850);
+  --line: var(--ink-800);
+  --line-strong: var(--ink-500);
+  --text: var(--ink-0);
+  --text-2: #C1CDE2;
+  --text-3: #94A3BF;
+  --link: var(--blue-300);
+  --action: var(--blue-600);
+  --action-hover: var(--blue-700);
+  --action-press: var(--blue-800);
+  --on-action: var(--ink-0);
+  --focus: var(--blue-300);
+  --accent: var(--orange-400);
+  --accent-text: var(--orange-400);
+  --accent-soft: #2B1812;
+  --on-accent: var(--ink-950);
+  --code-bg: #090B10;
+  --code-text: #D5DEEE;
+  --code-key: var(--blue-300);
+  --code-str: #8FE0B2;
+  --code-num: #D3BCFF;
+  --code-dim: #8E9CB8;
+  --ok: #5CDB95; --ok-bg: #0E261B; --ok-line: #1F5A3D;
+  --warn: #FACC4B; --warn-bg: #2A2110; --warn-line: #64501C;
+  --err: #FF8095; --err-bg: #301019; --err-line: #74283A;
+  --info: #93C5FD; --info-bg: #10213F; --info-line: #24468A;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--ink-50);
+  --bg-soft: var(--ink-100);
+  --surface: var(--ink-0);
+  --surface-2: var(--ink-100);
+  --line: var(--ink-200);
+  --line-strong: var(--ink-500);
+  --text: #111827;
+  --text-2: #3F506D;
+  --text-3: #596A88;
+  --link: var(--blue-700);
+  --action: var(--blue-600);
+  --action-hover: var(--blue-700);
+  --action-press: var(--blue-800);
+  --on-action: var(--ink-0);
+  --focus: var(--blue-600);
+  --accent: var(--orange-500);
+  --accent-text: var(--orange-600);
+  --accent-soft: var(--orange-100);
+  --on-accent: var(--ink-950);
+  --code-bg: var(--ink-0);
+  --code-text: #1C2740;
+  --code-key: var(--blue-700);
+  --code-str: #14693B;
+  --code-num: #6B3FC4;
+  --code-dim: #596A88;
+  --ok: #14693B; --ok-bg: #E6F6ED; --ok-line: #A5DBBD;
+  --warn: #7A5200; --warn-bg: #FFF5DB; --warn-line: #EACB7C;
+  --err: #B81237; --err-bg: #FFECEF; --err-line: #F3AEBC;
+  --info: #174BB8; --info-bg: #E8F0FF; --info-line: #A9C6FA;
+}

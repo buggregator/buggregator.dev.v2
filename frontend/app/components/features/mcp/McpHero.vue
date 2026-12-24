@@ -51,7 +51,7 @@ async function show(id: EvidenceId) {
   /* The app's own dark surfaces, and the mark of a proof: the same on /features/llm-calls. */
   --mcp-line: #374151;
   --mcp-muted: #aab2bf;
-  --mcp-mark: #fbbf24;
+  --mcp-mark: theme('colors.warn.DEFAULT');
   --mcp-on-mark: #1a1300;
 
   padding: var(--feature-hero-top) 0 72px;

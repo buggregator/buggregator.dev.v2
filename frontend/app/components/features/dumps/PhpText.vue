@@ -20,6 +20,6 @@ const pieces = computed(() => codePieces(props.code, 'phpFull'))
 
 .php-text__keyword { color: theme('colors.code.keyword'); }
 .php-text__string { color: theme('colors.code.string'); }
-.php-text__variable { color: #79c0ff; }
-.php-text__name { color: #d2a8ff; }
+.php-text__variable { color: theme('colors.code.number'); }
+.php-text__name { color: theme('colors.code.number'); }
 </style>

@@ -94,8 +94,8 @@ const code = computed(() => hasCursor.value
 }
 
 .cursor__sms--picked {
-  border-color: #fbbf24;
-  background: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
+  background: theme('colors.warn.DEFAULT');
 }
 
 .cursor__sms--picked,
@@ -161,11 +161,11 @@ const code = computed(() => hasCursor.value
 }
 
 .cursor__result .feature-icon {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .cursor__result--good .feature-icon {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 @media (max-width: 899px) {

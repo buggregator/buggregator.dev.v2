@@ -79,7 +79,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 25px;
-  color: #c9d1d9;
+  color: theme('colors.code.text');
 }
 
 .editor__code:focus-visible {

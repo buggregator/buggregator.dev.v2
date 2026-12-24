@@ -36,7 +36,7 @@ defineProps<{ drawing: Drawing, copied: Signal[] }>()
 
 .drawing .is-ours {
   fill: #10201a;
-  stroke: #4ade80;
+  stroke: theme('colors.ok.DEFAULT');
   stroke-width: 1.5;
 }
 

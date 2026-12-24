@@ -93,13 +93,13 @@ const measures = MEASURES.map(m => ({
   background: linear-gradient(90deg, rgba(251, 191, 36, 0.1), transparent 75%);
   font-size: 30px;
   letter-spacing: -0.02em;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .measure__gap--slowest i {
   width: 6px;
   margin-left: -1px;
-  background: #fbbf24;
+  background: theme('colors.warn.DEFAULT');
 }
 
 .measure__events {

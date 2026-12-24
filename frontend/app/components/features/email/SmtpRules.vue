@@ -173,7 +173,7 @@ const yaml = computed<CodeTab[]>(() => [{ id: 'yaml', label: 'buggregator.yaml',
   font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .rules__yours {

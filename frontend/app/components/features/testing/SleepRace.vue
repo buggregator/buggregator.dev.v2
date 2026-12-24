@@ -131,7 +131,7 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
   top: -6px;
   width: 2px;
   height: 42px;
-  background: #fbbf24;
+  background: theme('colors.warn.DEFAULT');
 }
 
 .race__result {
@@ -144,9 +144,9 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
   line-height: 1.4;
 }
 
-.race__result--good .feature-icon { color: #4ade80; }
-.race__result--wasteful .feature-icon { color: #fbbf24; }
-.race__result--failed .feature-icon { color: #fb7185; }
+.race__result--good .feature-icon { color: theme('colors.ok.DEFAULT'); }
+.race__result--wasteful .feature-icon { color: theme('colors.warn.DEFAULT'); }
+.race__result--failed .feature-icon { color: theme('colors.err.DEFAULT'); }
 
 .race__scale {
   display: flex;

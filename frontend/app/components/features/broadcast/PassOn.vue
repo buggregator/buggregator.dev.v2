@@ -111,7 +111,7 @@ const ORDER_STEPS = 4
 }
 
 .node--dead {
-  border-color: #fb7185;
+  border-color: theme('colors.err.DEFAULT');
 }
 
 .node__value {
@@ -138,9 +138,9 @@ const ORDER_STEPS = 4
   color: theme('colors.on-dark.secondary');
 }
 
-.node__value .node__note--ok { color: #4ade80; }
-.node__value .node__note--warn { color: #fbbf24; }
-.node__value .node__note--error { color: #fb7185; }
+.node__value .node__note--ok { color: theme('colors.ok.DEFAULT'); }
+.node__value .node__note--warn { color: theme('colors.warn.DEFAULT'); }
+.node__value .node__note--error { color: theme('colors.err.DEFAULT'); }
 
 .node__steps {
   display: flex;
@@ -167,7 +167,7 @@ const ORDER_STEPS = 4
 }
 
 .node__steps .is-done {
-  background: #4ade80;
+  background: theme('colors.ok.DEFAULT');
 }
 
 /* The line to the next node, the event running along it, the cross where it stops. */
@@ -181,11 +181,11 @@ const ORDER_STEPS = 4
 }
 
 .node--go:not(:last-child)::after {
-  border-top: 2px solid #4ade80;
+  border-top: 2px solid theme('colors.ok.DEFAULT');
 }
 
 .node--stop:not(:last-child)::after {
-  border-color: #fb7185;
+  border-color: theme('colors.err.DEFAULT');
 }
 
 .node__event {
@@ -196,7 +196,7 @@ const ORDER_STEPS = 4
   height: 12px;
   margin-top: -5px;
   border-radius: 50%;
-  background: #4ade80;
+  background: theme('colors.ok.DEFAULT');
   animation: pass-on-run 1.8s linear infinite;
 }
 
@@ -216,7 +216,7 @@ const ORDER_STEPS = 4
   margin-top: -11px;
   border-radius: 50%;
   background: theme('colors.landing-surface');
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .pass-on__answer {
@@ -291,11 +291,11 @@ const ORDER_STEPS = 4
 
   .node--go:not(:last-child)::after {
     border-top: 0;
-    border-left: 2px solid #4ade80;
+    border-left: 2px solid theme('colors.ok.DEFAULT');
   }
 
   .node--stop:not(:last-child)::after {
-    border-color: #fb7185;
+    border-color: theme('colors.err.DEFAULT');
   }
 
   .node__event {

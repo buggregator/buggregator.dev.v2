@@ -96,7 +96,7 @@ defineProps<{ job: QueueJob, isDone: boolean }>()
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .job-report__class {
@@ -139,13 +139,13 @@ defineProps<{ job: QueueJob, isDone: boolean }>()
 
 .job-report dl .job-report__waited {
   grid-column: 1 / -1;
-  border-color: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
 }
 
 .job-report__waited dd {
   font-size: 34px;
   letter-spacing: -0.03em;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .job-report__from {

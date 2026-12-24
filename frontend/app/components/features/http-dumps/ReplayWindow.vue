@@ -175,7 +175,7 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 }
 
 .replay__button:active {
-  background: #1e40af;
+  background: theme('colors.accent.strong-press');
 }
 
 .replay__answer {

@@ -111,11 +111,11 @@ const isCut = computed(() => current.value.rows.length > 1)
 .wire {
   position: relative;
   height: 74px;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .wire--cut {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .wire::before {
@@ -226,7 +226,7 @@ const isCut = computed(() => current.value.rows.length > 1)
 }
 
 .rows__errors {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .header-demo__text {

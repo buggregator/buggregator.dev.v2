@@ -115,7 +115,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
 }
 
 .feature-intro__button:active {
-  background: #1e40af;
+  background: theme('colors.accent.strong-press');
 }
 
 .feature-intro__button--ghost {

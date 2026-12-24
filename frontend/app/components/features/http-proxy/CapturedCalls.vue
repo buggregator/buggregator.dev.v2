@@ -178,9 +178,9 @@ const text = computed(() => {
   background: theme('colors.accent.DEFAULT');
 }
 
-.call__bar .call__bar--ok { background: #4ade80; }
-.call__bar .call__bar--warn { background: #fbbf24; }
-.call__bar .call__bar--err { background: #fb7185; }
+.call__bar .call__bar--ok { background: theme('colors.ok.DEFAULT'); }
+.call__bar .call__bar--warn { background: theme('colors.warn.DEFAULT'); }
+.call__bar .call__bar--err { background: theme('colors.err.DEFAULT'); }
 
 .captured__axis {
   position: relative;

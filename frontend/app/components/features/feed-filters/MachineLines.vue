@@ -84,7 +84,7 @@ button.machine-lines__name:hover {
 }
 
 .machine-lines path.error {
-  stroke: #fb7185;
+  stroke: theme('colors.err.DEFAULT');
   stroke-width: 5;
 }
 

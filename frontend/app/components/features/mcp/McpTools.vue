@@ -182,7 +182,7 @@ const summary = computed(() => {
 }
 
 .tool :deep(.feature-icon) {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .tool--added {
@@ -197,8 +197,8 @@ const summary = computed(() => {
 }
 
 .tool--found {
-  border-color: #fbbf24;
-  background: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
+  background: theme('colors.warn.DEFAULT');
   font-weight: 500;
   color: #1a1300;
 }

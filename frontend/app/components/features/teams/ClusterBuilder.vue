@@ -136,12 +136,12 @@ const tabs = computed<CodeTab[]>(() => [
 }
 
 .cluster__error {
-  border-color: #fb7185;
+  border-color: theme('colors.err.DEFAULT');
   background: #1f1118;
 }
 
 .cluster__error b .feature-icon {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .cluster__error code {

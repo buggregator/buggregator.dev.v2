@@ -122,7 +122,7 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .span-row--failed .span-row__track i {
-  box-shadow: 0 0 0 1.5px #fb7185;
+  box-shadow: 0 0 0 1.5px theme('colors.err.DEFAULT');
 }
 
 .span-row__track u {

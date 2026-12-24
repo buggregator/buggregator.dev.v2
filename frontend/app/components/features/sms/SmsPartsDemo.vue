@@ -103,7 +103,7 @@ const parts = computed(() => smsParts(text.value, facts.value, [quoteAt]))
 .parts__part mark {
   padding: 0 3px;
   border-radius: 3px;
-  background: #fbbf24;
+  background: theme('colors.warn.DEFAULT');
   font-weight: 600;
   color: #1a1300;
 }

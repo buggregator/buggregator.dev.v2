@@ -79,7 +79,7 @@ import { CSP_STAIR, STAIR_LABELS } from '~/data/csp-demo'
 
 .csp-stair__stack > .csp-stair__stranger {
   background: rgba(251, 113, 133, 0.16);
-  box-shadow: inset 0 0 0 1.5px #fb7185;
+  box-shadow: inset 0 0 0 1.5px theme('colors.err.DEFAULT');
   color: #fecdd3;
 }
 
@@ -101,7 +101,7 @@ import { CSP_STAIR, STAIR_LABELS } from '~/data/csp-demo'
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   line-height: 1.6;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
   overflow-wrap: anywhere;
 }
 

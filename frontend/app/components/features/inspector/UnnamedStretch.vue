@@ -156,7 +156,7 @@ const gap = computed(() => isNamed.value ? null : unnamedStretch(run.value))
   display: grid;
   place-content: center;
   padding: 4px;
-  border: 1.5px dashed #fbbf24;
+  border: 1.5px dashed theme('colors.warn.DEFAULT');
   border-radius: 6px;
   background: rgba(251, 191, 36, 0.07);
   font-size: 14px;

@@ -132,7 +132,7 @@ watch(() => [props.frame, props.moves], () => {
 }
 
 .source button .feature-icon {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .source button span:last-child {

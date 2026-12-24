@@ -22,21 +22,21 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
 <style scoped>
 .wire {
   --tone: theme('colors.landing-border-hover');
-  --line: theme('colors.landing-border-hover');
+  --wire-line: theme('colors.landing-border-hover');
 
   min-width: 0;
   padding-top: 29px;
 }
 
-.wire--ok { --tone: #4ade80; }
-.wire--warn { --tone: #fbbf24; }
-.wire--err { --tone: #fb7185; }
+.wire--ok { --tone: theme('colors.ok.DEFAULT'); }
+.wire--warn { --tone: theme('colors.warn.DEFAULT'); }
+.wire--err { --tone: theme('colors.err.DEFAULT'); }
 
 .wire--go,
 .wire--back,
-.wire--hold { --line: theme('colors.accent.DEFAULT'); }
-.wire--done { --line: var(--tone); }
-.wire--cut { --line: #fb7185; }
+.wire--hold { --wire-line: theme('colors.accent.DEFAULT'); }
+.wire--done { --wire-line: var(--tone); }
+.wire--cut { --wire-line: theme('colors.err.DEFAULT'); }
 
 .wire__track {
   position: relative;
@@ -49,7 +49,7 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   top: 50%;
   right: 0;
   left: 0;
-  border-top: 2px solid var(--line);
+  border-top: 2px solid var(--wire-line);
 }
 
 .wire--off .wire__track::before {
@@ -95,7 +95,7 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   top: 50%;
   left: 50%;
   margin: -11px;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 /* As wide as the wire: moved with `transform`, it is no layout shift. */

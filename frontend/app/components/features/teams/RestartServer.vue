@@ -119,7 +119,7 @@ const { left, note, isRestarting, restart } = useRestart(storage)
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .restart__server ul {
@@ -175,7 +175,7 @@ const { left, note, isRestarting, restart } = useRestart(storage)
   font-size: 13px;
   font-weight: 600;
   line-height: 1.6;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .restart__server li.is-half {
@@ -184,7 +184,7 @@ const { left, note, isRestarting, restart } = useRestart(storage)
 }
 
 .is-half .restart__result {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .restart__server li.is-gone {
@@ -198,7 +198,7 @@ const { left, note, isRestarting, restart } = useRestart(storage)
 }
 
 .is-gone .restart__result {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 @media (max-width: 1199px) {

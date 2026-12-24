@@ -74,7 +74,7 @@ defineProps<{ title: string, crumbs: Crumb[] }>()
   color: #aab2bf;
 }
 
-.crumbs__item--warning > :not(.crumbs__time) { color: #fbbf24; }
+.crumbs__item--warning > :not(.crumbs__time) { color: theme('colors.warn.DEFAULT'); }
 .crumbs__item--error > :not(.crumbs__time) { color: #fda4af; }
 
 @media (max-width: 639px) {

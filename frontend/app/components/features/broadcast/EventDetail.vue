@@ -93,7 +93,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
 .detail li i {
   margin-right: 8px;
   font-style: normal;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .detail s {
@@ -118,7 +118,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
 
 .detail__note .feature-icon {
   margin-top: 2px;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .detail__note--ok {
@@ -126,7 +126,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
 }
 
 .detail__note--ok .feature-icon {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .detail__note code {

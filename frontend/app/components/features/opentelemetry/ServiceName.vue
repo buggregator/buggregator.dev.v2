@@ -169,7 +169,7 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
   color: #d1d5db;
 }
 
-.is-failed { color: #fb7185; }
+.is-failed { color: theme('colors.err.DEFAULT'); }
 .is-error { color: #fda4af; }
 .is-dim { color: #aab2bf; }
 

@@ -62,11 +62,11 @@ const counts = computed(() => [
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1.45;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .email-facts dd.email-facts__insight--warning {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 /* Two lines are kept: a warning does not move the page. */

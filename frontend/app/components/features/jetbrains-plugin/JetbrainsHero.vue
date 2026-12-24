@@ -276,11 +276,11 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
 }
 
 .caption--failed > .feature-icon {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .caption--ok > .feature-icon {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 @media (max-width: 1199px) {

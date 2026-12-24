@@ -83,7 +83,7 @@ const icon = computed(() => {
 }
 
 .ticket--anna {
-  background: #fbbf24;
+  background: theme('colors.warn.DEFAULT');
   color: #1c1500;
 }
 

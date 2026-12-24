@@ -61,7 +61,7 @@ function choose(id: number) {
 }
 
 .graph-section__hottest .feature-icon {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .graph-section__hottest:hover {

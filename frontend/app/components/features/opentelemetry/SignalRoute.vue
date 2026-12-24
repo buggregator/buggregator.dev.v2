@@ -74,9 +74,9 @@ const icon = computed(() => {
   margin-top: 1px;
 }
 
-.is-ok { color: #4ade80; }
-.is-warn { color: #fbbf24; }
-.is-error { color: #fb7185; }
+.is-ok { color: theme('colors.ok.DEFAULT'); }
+.is-warn { color: theme('colors.warn.DEFAULT'); }
+.is-error { color: theme('colors.err.DEFAULT'); }
 
 @media (max-width: 899px) {
   .route {

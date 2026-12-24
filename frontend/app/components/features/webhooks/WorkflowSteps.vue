@@ -50,16 +50,16 @@ defineProps<{ state: 'idle' | 'passed' | 'failed' }>()
   color: #fff;
 }
 
-.workflow--passed :deep(.feature-icon) { color: #4ade80; }
+.workflow--passed :deep(.feature-icon) { color: theme('colors.ok.DEFAULT'); }
 .workflow--passed i { background: #2f8f57; }
 
 .workflow--failed span:first-child:not(.feature-icon) {
-  border-color: #fb7185;
+  border-color: theme('colors.err.DEFAULT');
   background: #2b161c;
   color: #fff;
 }
 
-.workflow--failed span:first-child :deep(.feature-icon) { color: #fb7185; }
+.workflow--failed span:first-child :deep(.feature-icon) { color: theme('colors.err.DEFAULT'); }
 
 @media (max-width: 767px) {
   .workflow span:not(.feature-icon) {

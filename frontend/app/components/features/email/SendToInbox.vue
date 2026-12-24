@@ -82,7 +82,7 @@ const RELAY: CodeTab[] = [{
 
 .send li > :first-child {
   margin-top: 3px;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 @media (max-width: 899px) {

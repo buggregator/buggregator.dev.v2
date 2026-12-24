@@ -84,7 +84,7 @@ OrderStatusUpdated::
 }
 
 .backend__db .backend__shipped {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .backend__ship {

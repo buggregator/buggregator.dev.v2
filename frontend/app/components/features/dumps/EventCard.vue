@@ -35,7 +35,7 @@ defineProps<{
 }
 
 .event-card--hot {
-  border-color: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
 }
 
 .event-card__head {

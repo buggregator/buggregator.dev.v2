@@ -67,7 +67,7 @@ defineExpose({ focus: () => first.value?.focus({ preventScroll: true }) })
 }
 
 .pause-buttons .feature-icon {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .pause-buttons i {
@@ -82,7 +82,7 @@ defineExpose({ focus: () => first.value?.focus({ preventScroll: true }) })
   color: #c3cad5;
 }
 
-.pause-buttons__state--continued { color: #4ade80; }
+.pause-buttons__state--continued { color: theme('colors.ok.DEFAULT'); }
 .pause-buttons__state--stopped { color: #fda4af; }
 
 @media (max-width: 767px) {

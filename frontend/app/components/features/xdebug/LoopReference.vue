@@ -76,11 +76,11 @@ const versions = [
   font-family: "JetBrains Mono", monospace;
   font-size: 18px;
   font-weight: 500;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .loops__version header .loops__total--right {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .loops__code {

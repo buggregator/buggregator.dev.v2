@@ -86,7 +86,7 @@ onMounted(() => {
 }
 
 .graph path.on {
-  stroke: #fbbf24;
+  stroke: theme('colors.warn.DEFAULT');
   stroke-width: 3;
 }
 
@@ -104,7 +104,7 @@ onMounted(() => {
 }
 
 .graph__box--on {
-  border-color: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
 }
 
 .graph__box:focus-visible {

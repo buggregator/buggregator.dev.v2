@@ -152,7 +152,7 @@ function onInput(event: Event) {
 .word__note .feature-icon {
   margin-right: 6px;
   vertical-align: -4px;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .word__addresses {
@@ -205,7 +205,7 @@ function onInput(event: Event) {
 .word__addresses mark.is-number {
   background: #451a03;
   color: #fde68a;
-  box-shadow: inset 0 0 0 1px #fbbf24;
+  box-shadow: inset 0 0 0 1px theme('colors.warn.DEFAULT');
 }
 
 @media (max-width: 999px) {

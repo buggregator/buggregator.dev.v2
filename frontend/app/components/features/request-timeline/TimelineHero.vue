@@ -147,7 +147,7 @@ function onPickBar(id: string) {
   flex: none;
   padding: 0 6px;
   border-radius: 4px;
-  background: #fbbf24;
+  background: theme('colors.warn.DEFAULT');
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 600;

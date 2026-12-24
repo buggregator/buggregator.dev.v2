@@ -72,8 +72,8 @@ const total = computed(() => ways.value[props.load.isEager ? 1 : 0]!.ms)
   transition: width 250ms ease;
 }
 
-.cost__way .cost__bar--slow { background: #fbbf24; }
-.cost__way .cost__bar--good { background: #4ade80; }
+.cost__way .cost__bar--slow { background: theme('colors.warn.DEFAULT'); }
+.cost__way .cost__bar--good { background: theme('colors.ok.DEFAULT'); }
 
 .cost__way b {
   font-family: "JetBrains Mono", monospace;

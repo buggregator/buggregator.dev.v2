@@ -74,7 +74,7 @@ const isOn = (pair: { sender: number, id: string }) =>
 }
 
 .pairs__wires .pairs__wire--on {
-  stroke: #fbbf24;
+  stroke: theme('colors.warn.DEFAULT');
   stroke-width: 2.5;
 }
 
@@ -105,7 +105,7 @@ const isOn = (pair: { sender: number, id: string }) =>
 }
 
 .pairs button[aria-pressed="true"] {
-  border-color: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
   background: #2a2414;
 }
 

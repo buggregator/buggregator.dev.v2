@@ -18,6 +18,6 @@ defineProps<{ tone: Tone }>()
   font-weight: 600;
 }
 
-.verdict--ok { color: #4ade80; }
-.verdict--warn { color: #fbbf24; }
+.verdict--ok { color: theme('colors.ok.DEFAULT'); }
+.verdict--warn { color: theme('colors.warn.DEFAULT'); }
 </style>

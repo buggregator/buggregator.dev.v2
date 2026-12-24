@@ -133,8 +133,8 @@ const rows = props.functions.map(f => ({
   color: theme('colors.on-dark.secondary');
 }
 
-.comparison .comparison__better { color: #4ade80; }
-.comparison .comparison__worse { color: #fb7185; }
+.comparison .comparison__better { color: theme('colors.ok.DEFAULT'); }
+.comparison .comparison__worse { color: theme('colors.err.DEFAULT'); }
 
 .comparison-note {
   max-width: 46em;

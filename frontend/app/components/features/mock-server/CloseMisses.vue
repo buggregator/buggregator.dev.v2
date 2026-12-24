@@ -62,7 +62,7 @@ import { CLOSE_MISSES } from '~/data/mock-demo'
 }
 
 .misses p :deep(.feature-icon) {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .misses small {

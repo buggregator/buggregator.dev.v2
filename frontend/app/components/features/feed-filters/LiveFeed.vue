@@ -99,7 +99,7 @@ async function moveRow(id: number) {
 
 .live-feed__button--paused,
 .live-feed__button--paused:hover {
-  border-color: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
   background: #3a2f1a;
   color: #fcd34d;
 }

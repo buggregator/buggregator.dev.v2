@@ -25,7 +25,7 @@ const isDesktop = useIsDesktop()
   height: 70vh;
   border-radius: 12px 0 0 12px;
   overflow: hidden;
-  background: #1a1d24;
+  background: theme('colors.landing-surface');
   border: 1px solid #1e2128;
   border-right: none;
 }

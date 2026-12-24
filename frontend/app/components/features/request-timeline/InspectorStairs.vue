@@ -78,7 +78,7 @@ const steps = (run as Array<[string, string, number, number]>).map(([type, label
 }
 
 .stairs .stairs__good {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .stairs__steps {
@@ -96,7 +96,7 @@ const steps = (run as Array<[string, string, number, number]>).map(([type, label
 }
 
 .stairs .stairs__step--view { background: #3b82f6; }
-.stairs .stairs__step--repeat { background: #fbbf24; }
+.stairs .stairs__step--repeat { background: theme('colors.warn.DEFAULT'); }
 
 .stairs p {
   display: flex;

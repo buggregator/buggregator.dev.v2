@@ -108,7 +108,7 @@ watch([openChannel, rows], () => {
 }
 
 .console__channel--stray {
-  box-shadow: inset 0 0 0 1.5px #fbbf24;
+  box-shadow: inset 0 0 0 1.5px theme('colors.warn.DEFAULT');
 }
 
 .console__channel:focus-visible,

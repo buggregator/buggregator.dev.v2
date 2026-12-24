@@ -56,7 +56,7 @@ const label = computed(() => props.run.jobs
 
 .queue-chart__row--anna {
   font-weight: 600;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .queue-chart__track {
@@ -83,7 +83,7 @@ const label = computed(() => props.run.jobs
 }
 
 .queue-chart__row--anna .queue-chart__wait {
-  background: repeating-linear-gradient(115deg, #fbbf24 0 2px, transparent 2px 6px);
+  background: repeating-linear-gradient(115deg, theme('colors.warn.DEFAULT') 0 2px, transparent 2px 6px);
 }
 
 .queue-chart__row--anna .queue-chart__run {

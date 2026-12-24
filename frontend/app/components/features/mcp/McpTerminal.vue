@@ -124,7 +124,7 @@ const services = new Set(LOG.map(line => line.service)).size
   height: 8px;
   margin-right: 10px;
   border-radius: 50%;
-  background: #4ade80;
+  background: theme('colors.ok.DEFAULT');
   vertical-align: 1px;
 }
 

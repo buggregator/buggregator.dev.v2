@@ -131,7 +131,7 @@ const TYPES: Record<PanelEventKind, { label: string, icon: FeatureIconName, type
 .event pre {
   margin: 0;
   white-space: pre-wrap;
-  color: #c9d1d9;
+  color: theme('colors.code.text');
 }
 
 .event pre i {

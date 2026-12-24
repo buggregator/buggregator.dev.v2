@@ -115,7 +115,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
   top: 4px;
   width: var(--knot);
   height: var(--knot);
-  border: 2px solid #fb7185;
+  border: 2px solid theme('colors.err.DEFAULT');
   border-radius: 50%;
   background: #33161f;
   font-size: 18px;
@@ -126,7 +126,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 }
 
 .refund__knot--good {
-  border-color: #4ade80;
+  border-color: theme('colors.ok.DEFAULT');
   background: #12301f;
 }
 
@@ -154,7 +154,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
   align-items: center;
   font-size: 13.5px;
   white-space: nowrap;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
   transform: translateX(-50%);
 }
 
@@ -166,7 +166,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 .refund__knot--good .refund__result {
   right: 0;
   left: auto;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
   transform: none;
 }
 
@@ -238,11 +238,11 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
   border: 1px solid theme('colors.landing-border-hover');
   border-radius: 4px;
   font: 500 12px/18px "JetBrains Mono", monospace;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .refund__tag--good {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .refund__error {
@@ -257,7 +257,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 .refund__error b {
   display: block;
   font-weight: 500;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .refund__error--none {
@@ -265,7 +265,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 }
 
 .refund__error--none b {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .refund__code {

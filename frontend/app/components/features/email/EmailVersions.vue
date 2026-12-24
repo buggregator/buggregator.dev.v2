@@ -246,7 +246,7 @@ const GUESTS = [{ name: 'Anna', hasAccepted: true }, { name: 'Leo', hasAccepted:
   display: inline-flex;
   gap: 5px;
   align-items: center;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 @media (max-width: 1279px) {

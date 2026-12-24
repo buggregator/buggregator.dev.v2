@@ -162,11 +162,11 @@ function choose(id: ExampleId | null) {
 
 .html-hero__answer b {
   font-weight: 600;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .html-hero__answer .is-refused {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .html-hero__says {

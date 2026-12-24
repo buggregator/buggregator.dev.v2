@@ -169,8 +169,8 @@ async function restart() {
   margin-left: auto;
 }
 
-.worker__outbox .worker__receipt--sent { color: #4ade80; }
-.worker__outbox .worker__receipt--unsent { color: #fb7185; }
+.worker__outbox .worker__receipt--sent { color: theme('colors.ok.DEFAULT'); }
+.worker__outbox .worker__receipt--unsent { color: theme('colors.err.DEFAULT'); }
 
 @media (max-width: 1199px) {
   .worker {

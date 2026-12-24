@@ -28,10 +28,10 @@ defineProps<{ text: string, color: 'red' | 'green' }>()
   height: 10px;
   margin-right: 9px;
   border-radius: 50%;
-  background: #4ade80;
+  background: theme('colors.ok.DEFAULT');
 }
 
 .color-log--red::before {
-  background: #fb7185;
+  background: theme('colors.err.DEFAULT');
 }
 </style>

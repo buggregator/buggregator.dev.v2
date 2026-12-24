@@ -281,7 +281,7 @@ ${taken.value.curl}`,
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
   overflow-wrap: anywhere;
 }
 

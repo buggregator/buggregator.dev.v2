@@ -131,7 +131,7 @@ const drawn = computed(() => props.bars.map(bar => ({
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 @media (max-width: 767px) {

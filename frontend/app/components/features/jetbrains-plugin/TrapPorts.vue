@@ -200,11 +200,11 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
 }
 
 .ports__verdict--ok > .feature-icon {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .ports__verdict--warn > .feature-icon {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 @media (max-width: 999px) {

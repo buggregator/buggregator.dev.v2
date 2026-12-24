@@ -15,7 +15,7 @@ const pieces = computed(() => bodyPieces(props.text))
 .body-text mark {
   padding: 1px 2px;
   border-radius: 3px;
-  background: var(--mark-bg, #fbbf24);
+  background: var(--mark-bg, theme('colors.warn.DEFAULT'));
   font-weight: 500;
   color: var(--mark-color, #1a1300);
 }

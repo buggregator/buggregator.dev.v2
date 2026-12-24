@@ -66,11 +66,11 @@ const verdict = computed(() => {
   align-items: center;
   font-family: "DM Sans", sans-serif;
   font-weight: 600;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .replay-headers .replay-headers__signature--fits b {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .replay-headers .replay-headers__signature--broken {

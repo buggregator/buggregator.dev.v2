@@ -71,7 +71,7 @@ const WORDS: Record<StepState, string> = {
 }
 
 .steps__passed {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .steps__dot {

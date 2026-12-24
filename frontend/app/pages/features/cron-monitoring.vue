@@ -121,9 +121,9 @@ const LIMITS = [
 <style scoped>
 /* The colours of the app (its _cron-tokens.scss, dark). */
 .cron-page {
-  --cron-ok: #4ade80;
+  --cron-ok: theme('colors.ok.DEFAULT');
   --cron-err: #f87171;
-  --cron-miss: #fbbf24;
+  --cron-miss: theme('colors.warn.DEFAULT');
   --cron-run: #60a5fa;
   --cron-wait: #aab0ba;
 }

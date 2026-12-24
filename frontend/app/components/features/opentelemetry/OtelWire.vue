@@ -83,7 +83,7 @@ onBeforeUnmount(() => observer?.disconnect())
   justify-items: center;
   min-width: 74px;
   padding: 9px 8px;
-  border: 1.5px solid #4ade80;
+  border: 1.5px solid theme('colors.ok.DEFAULT');
   border-radius: 10px;
   background: #0f1a17;
   font-family: "JetBrains Mono", monospace;
@@ -101,7 +101,7 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 
 .otel-wire--refused .otel-wire__port {
-  border-color: #fb7185;
+  border-color: theme('colors.err.DEFAULT');
   background: #22121a;
 }
 

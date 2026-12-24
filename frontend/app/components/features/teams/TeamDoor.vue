@@ -108,11 +108,11 @@ useMovingCards(box, () => state.value)
 .door__verdict .feature-icon {
   margin-right: 8px;
   vertical-align: -4px;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .door__verdict.is-open .feature-icon {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .door__rooms {
@@ -212,7 +212,7 @@ useMovingCards(box, () => state.value)
 .door__wall {
   display: grid;
   place-items: center;
-  background: repeating-linear-gradient(45deg, #2a2f38 0 8px, #1a1d24 8px 16px);
+  background: repeating-linear-gradient(45deg, theme('colors.landing-border') 0 8px, theme('colors.landing-surface') 8px 16px);
 }
 
 .door__wall > span {

@@ -1,16 +1,13 @@
 /* What the blocks of the home page share: the colours of the app in its
    pictures, links, buttons, chips and code boxes. Loaded by pages/index.vue. */
 .home {
-  --home-line: #3a404b;
-  --home-text: #c9d1d9;
+  --home-line: theme('colors.landing-border-hover');
+  --home-text: theme('colors.code.text');
   --app-bg: #111827;
   --app-bar: #1f2937;
   --app-line: #374151;
   --app-dim: #9ca3af;
   --app-text: #e5e7eb;
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --err: #fb7185;
   --teal: #5eead4;
   --sky: #93c5fd;
 

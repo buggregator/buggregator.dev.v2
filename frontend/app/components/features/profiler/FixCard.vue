@@ -140,8 +140,8 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
 
 .fix__string { color: theme('colors.code.string'); }
 .fix__keyword { color: theme('colors.code.keyword'); }
-.fix__variable { color: #79c0ff; }
-.fix__name { color: #d2a8ff; }
+.fix__variable { color: theme('colors.code.number'); }
+.fix__name { color: theme('colors.code.number'); }
 
 .fix__saved {
   display: flex;
@@ -154,7 +154,7 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
 
 .fix__saved--on {
   font-weight: 600;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 @media (max-width: 767px) {

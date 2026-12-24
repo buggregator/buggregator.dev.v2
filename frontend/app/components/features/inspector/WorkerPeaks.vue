@@ -122,7 +122,7 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
   position: absolute;
   right: calc(-1px - var(--job-padding));
   left: calc(-1 * var(--job-padding));
-  border-top: 2px dashed #fbbf24;
+  border-top: 2px dashed theme('colors.warn.DEFAULT');
   transition: bottom 350ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
@@ -169,7 +169,7 @@ const height = (mb: number) => `${Math.max(2, mb / FULL_MB * 100)}%`
 
 .worker__key .worker__key-shown {
   height: 0;
-  border-top: 2px dashed #fbbf24;
+  border-top: 2px dashed theme('colors.warn.DEFAULT');
   border-radius: 0;
   background: none;
 }

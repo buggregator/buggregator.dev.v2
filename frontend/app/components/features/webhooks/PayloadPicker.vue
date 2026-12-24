@@ -115,7 +115,7 @@ const NOTE = 'Without an exception the text is in `payload.message`, in `payload
 
 .picker__json b {
   font-weight: 400;
-  color: #d2a8ff;
+  color: theme('colors.code.number');
 }
 
 .picker__json button:hover {
@@ -172,7 +172,7 @@ const NOTE = 'Without an exception the text is in `payload.message`, in `payload
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: #1e40af;
+  background: theme('colors.accent.strong-press');
   color: #fff;
 }
 

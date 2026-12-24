@@ -49,7 +49,7 @@ const COUNTERS = { src: '/features/webhooks-metrics.webp', width: 446, height: 1
 }
 
 .hook-screens__warning :deep(.feature-icon) {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .hook-screens__warning code {

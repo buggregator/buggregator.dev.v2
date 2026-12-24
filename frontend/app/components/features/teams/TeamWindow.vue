@@ -69,7 +69,7 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
   --w-text: #f9fafb;
   --w-muted: #9ca3af;
   --w-link: #93c5fd;
-  --w-error: #fb7185;
+  --w-error: theme('colors.err.DEFAULT');
   --w-error-bg: #4c1522;
   --w-error-text: #fecdd3;
 

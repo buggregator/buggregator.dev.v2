@@ -136,7 +136,7 @@ const results = computed(() => [
 }
 
 .ways__line--lost em {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .ways__results {
@@ -169,11 +169,11 @@ const results = computed(() => [
   margin: 2px 0 0;
   font-size: 18px;
   font-weight: 600;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .ways__results .ways__result--lost {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 @media (max-width: 899px) {

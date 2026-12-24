@@ -58,8 +58,8 @@ defineProps<{ rows: FactRow[] }>()
   overflow-wrap: anywhere;
 }
 
-.facts__icon--ok { color: #4ade80; }
-.facts__icon--warn { color: #fbbf24; }
+.facts__icon--ok { color: theme('colors.ok.DEFAULT'); }
+.facts__icon--warn { color: theme('colors.warn.DEFAULT'); }
 
 /* Two lines are kept, so another text does not move the page. */
 .facts__text {

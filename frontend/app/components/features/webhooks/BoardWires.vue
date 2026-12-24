@@ -52,7 +52,7 @@ const dots = computed(() => {
 }
 
 .wires__route--on .wires__broken {
-  stroke: #fb7185;
+  stroke: theme('colors.err.DEFAULT');
   stroke-dasharray: 5 6;
 }
 
