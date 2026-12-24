@@ -1,28 +1,17 @@
 /* What the pages of the design (brand-pages.css) need changed on the home page.
    Loaded by pages/index.vue. */
 /* The menu of the site lies over the page: the first screen starts under it. */
-.b.home .home-hero {
-  padding-top: 132px;
+.b.home .v-whole {
+  padding-top: 128px;
 }
 
-.b.home .home-hero .win {
-  top: 386px;
-}
-
-@container (max-width: 1239px) {
-  .b.home .home-hero .win {
-    top: 0;
-  }
+.b.home .v-whole .pattern {
+  top: 64px;
 }
 
 @container (max-width: 760px) {
-  .b.home .home-hero {
-    padding-top: 230px !important;
-  }
-
-  /* A phone gets the phone's screenshot, as wide as its window. */
-  .b.home .home-hero .win img {
-    width: 100% !important;
+  .b.home .v-whole {
+    padding: 228px 20px 72px;
   }
 }
 

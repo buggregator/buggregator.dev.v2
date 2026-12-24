@@ -10,17 +10,20 @@ export const FLY = {
   back: [9000, 16000], // it comes back after this long, ms
 }
 const BUG_START = 'M-52-52A52' // how brand.js begins a beetle
-const mixOut = t => 1 - (1 - t) ** 3
-const over = t => 1 + 2.3 * (t - 1) ** 3 + 1.3 * (t - 1) ** 2 // a little past the end and back
-const part = (t, from, long) => Math.max(0, Math.min(1, (t - from) / long))
+export const mixOut = t => 1 - (1 - t) ** 3
+export const over = t => 1 + 2.3 * (t - 1) ** 3 + 1.3 * (t - 1) ** 2 // a little past the end and back
+export const part = (t, from, long) => Math.max(0, Math.min(1, (t - from) / long))
 
 // Under the shell. The wing and its vein are lines of the same weight as the braces.
 const UNDER = { '#FF875D': '#B23713', '#F35E35': '#B23713', '#60A5FA': '#2563EB', '#93C5FD': '#2563EB', '#174BB8': '#3B82F6' }
 const WING = 'M0 0C34-50 122-74 172-40C200-20 188 22 146 32C92 44 34 34 0 0Z'
 const VEIN = 'M22-4C68-28 112-32 148-16M46 8C80 2 104 2 126 8'
 
-/** The beetle with its shell `open` 0…1, wings `out` 0…1, at a moment of the beat `beat` 0…1. */
-export function beetle(c, paper, { open = 0, out = 0, beat = 0, tuck = 0, dark = true }) {
+// Legs in the order they step: three and three.
+export const LEGS = [[-75, -47, -24, -25], [75, -47, 24, -25], [78, 7, 24, 0], [-78, 7, -24, 0], [-59, 67, -22, 23], [59, 67, 22, 23]]
+
+/** The beetle with its shell `open` 0…1, wings `out` 0…1, at a moment of the beat `beat` 0…1; `step`: the phase of its walk. */
+export function beetle(c, paper, { open = 0, out = 0, beat = 0, tuck = 0, step, dark = true }) {
   const wing = dark ? '#DCE7FF' : '#2563EB', side = s => {
     const lift = open * 90, w = (b, o) => `<g transform="translate(9 -30) rotate(${(56 * (1 - out) + 26 - 26 * b).toFixed(1)}) scale(${(.4 + .95 * out).toFixed(3)} ${((.4 + .95 * out) * (.66 + .34 * b)).toFixed(3)})" opacity="${o}"><path d="${WING}" fill="${wing}" fill-opacity=".2" stroke="${wing}" stroke-width="6.5" stroke-linejoin="round"/><path d="${VEIN}" fill="none" stroke="${wing}" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/></g>`
     return {
@@ -28,7 +31,7 @@ export function beetle(c, paper, { open = 0, out = 0, beat = 0, tuck = 0, dark =
       shell: `<g transform="scale(${s} 1)"><g transform="rotate(${(-lift).toFixed(1)} 24 -34)"><path d="M${open ? 1.5 : -.5}-41H68V-11Q68 97 ${open ? 1.5 : -.5} 97Z" fill="${c}"/><path d="M21-3L0 18L21 39" fill="none" stroke="${paper}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></g>`,
     }
   }, a = side(-1), b = side(1), k = 1 - .16 * tuck
-  return `<g transform="scale(${k.toFixed(3)} ${(1 - .06 * tuck).toFixed(3)})"><path d="M-75-47l-24-25M75-47l24-25M-78 7h-24M78 7h24M-59 67l-22 23M59 67l22 23" stroke="${c}" stroke-linecap="round" stroke-width="17"/></g>` +
+  return `<g transform="scale(${k.toFixed(3)} ${(1 - .06 * tuck).toFixed(3)})"><g stroke="${c}" stroke-linecap="round" stroke-width="17">${step === undefined ? '<path d="M-75-47l-24-25M75-47l24-25M-78 7h-24M78 7h24M-59 67l-22 23M59 67l22 23"/>' : LEGS.map(([x, y, dx, dy], i) => `<path transform="translate(${x} ${y}) rotate(${(Math.sin(step + (i % 2 ? Math.PI : 0)) * 24 * (x < 0 ? -1 : 1)).toFixed(1)})" d="M0 0l${dx} ${dy}"/>`).join('')}</g></g>` +
     (open ? `<path d="M-50-38H50V-8Q50 84 0 84Q-50 84-50-8Z" fill="${UNDER[c] || c}"/><path d="M-30 8H30M-25 32H25M-14 55H14" stroke="${paper}" stroke-width="7" stroke-linecap="round" opacity=".55"/>` : '') +
     a.wings + b.wings + a.shell + b.shell + `<path d="M-52-52A52 52 0 0 1 52-52Z" fill="${c}"${open ? ` stroke="${paper}" stroke-width="${(20 * Math.min(1, open)).toFixed(1)}" paint-order="stroke"` : ''}/>`
 }

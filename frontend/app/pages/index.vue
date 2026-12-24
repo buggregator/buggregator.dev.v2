@@ -75,7 +75,6 @@ useHead({
 // The demo stand is down: the section shows only when DEMO_ENABLED=true.
 const { demoEnabled } = useRuntimeConfig().public
 
-const hero = ref<InstanceType<typeof HeroSection> | null>(null)
 const story = ref<InstanceType<typeof HomeStory> | null>(null)
 </script>
 
@@ -84,11 +83,11 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
        what happened, then what each tool is for, how it looks, what it
        replaces, how to start, what is new, for teams, partners, community. -->
   <div class="home b page">
-    <HeroSection ref="hero" />
+    <HeroSection />
     <HomePay @open="story?.open($event)" />
     <HomeStory ref="story" />
     <HomeFeatures />
-    <HomeScreens @tour="hero?.watchTour('home_screens')" />
+    <HomeScreens />
     <DemoSection v-if="demoEnabled" />
     <HomeReplaces />
     <HomeStart />

@@ -7,9 +7,9 @@ import { parse } from 'yaml'
 import { composeFile } from '../app/composables/useServerBinary.ts'
 import { SITE_ICONS } from '../app/data/feature-icons.ts'
 import { FEATURE_PAGES } from '../app/data/features.ts'
-import { HELM_COMMAND, PROXY_RULES, PROXY_WALKS, proxyConfig, TEAM_CONFIG, TEAM_NEEDS, yamlPieces } from '../app/data/home-config.ts'
+import { HELM_COMMAND, PROXY_RULES, PROXY_WALKS, proxyConfig, TEAM_CONFIG, TEAM_NEEDS } from '../app/data/home-config.ts'
 import { HOME_FEATURE_COLUMNS, HOME_FEATURE_GROUPS, homeFeature, nextOpenTab, REPLACED_TOOLS } from '../app/data/home-features.ts'
-import { PORTS, portPieces, portsOf, STACKS } from '../app/data/home-start.ts'
+import { PORTS, portsOf, STACKS, stackRows } from '../app/data/home-start.ts'
 import {
   FAILED_PAYMENTS, FEED_FILTERS, feedAfter, filterFeed, GAVE_UP_MS, MOST_DECLINED, onAxis, ORDER, PAY_ENDS_AFTER, PAY_EVENTS,
   PAY_FAILS_AFTER, PAY_WALK_MS, spanLength, stepAnchor, stepOfAnchor, STORY_LOGS, STORY_SPANS, STORY_STEPS, TIMEOUTS, TRACE_SCALE_MS,
@@ -98,12 +98,13 @@ test('closing a tab moves the focus on, after the last one there is none', () =>
 })
 
 test('a snippet lights the ports it uses, and stays as it is', () => {
-  for (const { id, code } of STACKS) assert.equal(portPieces(code).map(p => p.text).join(''), code, id)
-  const lit = (id: string) => [...portsOf(STACKS.find(s => s.id === id)!.code)].sort((a, b) => a - b)
+  for (const s of STACKS) assert.equal(stackRows(s).map(row => row.map(p => p.text).join('')).join('\n'), s.code, s.id)
+  const lit = (id: string) => [...portsOf(STACKS.find(s => s.id === id)!)].sort((a, b) => a - b)
   assert.deepEqual(lit('laravel'), [1025, 8000, 9912])
   assert.deepEqual(lit('otel'), [4317, 8000])
   assert.deepEqual(lit('browser'), [8000])
-  assert.deepEqual([...portsOf('PORT=18000')], [8000])
+  assert.deepEqual([...portsOf({ id: 'x', label: '', file: '', lang: 'env', code: 'PORT=18000 1025' })], [8000, 1025])
+  for (const s of STACKS) assert.ok(stackRows(s).flat().some(p => p.kind), `${s.id} has no colours`)
 })
 
 test('Docker Compose publishes every port of the list on this computer only', () => {
@@ -112,7 +113,7 @@ test('Docker Compose publishes every port of the list on this computer only', ()
   assert.deepEqual([...ports].sort(), PORTS.map(p => `127.0.0.1:${p}:${p}`).sort())
 })
 
-test('the configs are valid YAML, and the pieces are the text', () => {
+test('the configs are valid YAML', () => {
   assert.equal(parse(proxyConfig('off')), null)
   const rule = (id: Parameters<typeof proxyConfig>[0]) => parse(proxyConfig(id)).proxy_rules[0]
   assert.equal(rule('wait').delay, '6s')
@@ -121,10 +122,6 @@ test('the configs are valid YAML, and the pieces are the text', () => {
   assert.equal(rule('hang').action, 'timeout')
   const file = TEAM_CONFIG.map(c => c.yaml).join('\n')
   assert.deepEqual(Object.keys(parse(file)), ['auth', 'database', 'retention', 'projects', 'webhooks', 'metrics'])
-  for (const yaml of [file, ...PROXY_RULES.map(r => proxyConfig(r.id))]) {
-    assert.equal(yamlPieces(yaml).map(p => p.text).join(''), yaml)
-  }
-  assert.deepEqual(yamlPieces('a:\n  - b_c: d'), [{ text: 'a', kind: 'key' }, { text: ':\n' }, { text: '  - b_c', kind: 'key' }, { text: ': d' }])
   assert.match(HELM_COMMAND, /^helm install/)
 })
 

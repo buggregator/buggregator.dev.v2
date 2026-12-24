@@ -3,16 +3,17 @@ import BrandPattern from '~/components/brand/BrandPattern.vue'
 import CopyButton from '~/components/home/CopyButton.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
 import HomeLink from '~/components/home/HomeLink.vue'
-import YamlText from '~/components/home/YamlText.vue'
+import CodeRows from '~/components/ui/CodeRows.vue'
 import { FEATURE_PAGES } from '~/data/features'
 import { HELM_COMMAND, TEAM_CONFIG, TEAM_NEEDS, type TeamNeed } from '~/data/home-config'
+import { codeRows } from '~/shared/lib/code/code-pieces'
 
 // What a team needs, and the lines of `buggregator.yaml` that give it. Wide:
 // the whole file beside the list, the picked lines lit. On a phone only the
 // picked lines, right under the pressed item.
 const { t } = useI18n()
 const need = ref<TeamNeed>('sso')
-const linesOf = (id: TeamNeed) => TEAM_CONFIG.find(c => c.id === id)?.yaml
+const rowsOf = (id: TeamNeed) => (id === 'k8s' ? codeRows(HELM_COMMAND, 'sh') : codeRows(TEAM_CONFIG.find(c => c.id === id)!.yaml, 'config'))
 </script>
 
 <template>
@@ -26,18 +27,18 @@ const linesOf = (id: TeamNeed) => TEAM_CONFIG.find(c => c.id === id)?.yaml
             <b>{{ t(`home.team.items.${id}.name`) }}</b><small>{{ t(`home.team.items.${id}.text`) }}</small>
           </button>
           <div v-if="need === id" class="cmd team__below">
-            <pre class="rows" tabindex="0" :aria-label="t(`home.team.items.${id}.name`)"><YamlText :yaml="linesOf(id) ?? HELM_COMMAND" /></pre>
+            <pre class="rows" tabindex="0" :aria-label="t(`home.team.items.${id}.name`)"><CodeRows :rows="rowsOf(id)" /></pre>
           </div>
         </li>
       </ul>
       <div>
         <div v-if="need === 'k8s'" class="cmd team__file">
           <div class="bar"><span class="file">Helm</span><CopyButton :text="HELM_COMMAND" /></div>
-          <pre class="rows" tabindex="0" aria-label="Helm"><YamlText :yaml="HELM_COMMAND" /></pre>
+          <pre class="rows" tabindex="0" aria-label="Helm"><CodeRows :rows="rowsOf('k8s')" /></pre>
         </div>
         <div v-else class="cmd team__file">
           <div class="bar"><span class="file">buggregator.yaml</span></div>
-          <pre class="rows yaml" tabindex="0" aria-label="buggregator.yaml"><YamlText v-for="c in TEAM_CONFIG" :key="c.id" :yaml="c.yaml" :class="{ lit: need === c.id }" /></pre>
+          <pre class="rows yaml" tabindex="0" aria-label="buggregator.yaml"><CodeRows v-for="c in TEAM_CONFIG" :key="c.id" :rows="rowsOf(c.id)" :class="{ lit: need === c.id }" /></pre>
         </div>
         <div class="links">
           <HomeLink :to="FEATURE_PAGES.teams.to">{{ t('home.team.page') }}</HomeLink>

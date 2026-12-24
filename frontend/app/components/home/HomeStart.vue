@@ -5,12 +5,13 @@ import spiralLogo from '~/assets/img/spiral.svg'
 import symfonyLogo from '~/assets/img/symfony.svg'
 import wordpressLogo from '~/assets/img/wordpress.svg'
 import yii3Logo from '~/assets/img/yii3.svg'
+import CodeRows from '~/components/ui/CodeRows.vue'
 import CopyButton from '~/components/home/CopyButton.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
 import HomeLink from '~/components/home/HomeLink.vue'
 import HomeWindow from '~/components/home/HomeWindow.vue'
 import HeroCommand from '~/components/sections/HeroSection/HeroCommand.vue'
-import { PORTS, portPieces, portsOf, STACKS } from '~/data/home-start'
+import { PORTS, portsOf, STACKS, stackRows } from '~/data/home-start'
 
 // Three steps: the command, the snippet of the visitor's stack, the browser.
 // The ports in the snippet light up in the list of the third step.
@@ -31,8 +32,8 @@ const LINKS = [
 ]
 
 const stack = ref(STACKS[0]!)
-const rows = computed(() => stack.value.code.split('\n').map(portPieces))
-const lit = computed(() => portsOf(stack.value.code))
+const rows = computed(() => stackRows(stack.value))
+const lit = computed(() => portsOf(stack.value))
 </script>
 
 <template>
@@ -52,7 +53,7 @@ const lit = computed(() => portsOf(stack.value.code))
         </div>
         <div class="cmd">
           <div class="bar"><span class="file">{{ stack.file }}</span><CopyButton :text="stack.code" /></div>
-          <pre class="rows start__code" tabindex="0" :aria-label="`${stack.label}, ${stack.file}`"><span v-for="(row, i) in rows" :key="i"><template v-if="!row.length">{{ ' ' }}</template><component :is="p.isPort ? 'mark' : 'span'" v-for="(p, j) in row" :key="j">{{ p.text }}</component></span></pre>
+          <pre class="rows start__code" tabindex="0" :aria-label="`${stack.label}, ${stack.file}`"><CodeRows :rows="rows" /></pre>
         </div>
         <p class="small-note">
           <i18n-t keypath="languages.docker" scope="global">
@@ -85,7 +86,7 @@ const lit = computed(() => portsOf(stack.value.code))
 
 /* As tall as most snippets, so the page moves little between two stacks. */
 .start__code {
-  min-height: 156px;
+  min-height: 206px;
 }
 
 /* A long address may break on a phone. */

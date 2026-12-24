@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
-import BrandNotFound from '~/components/brand/BrandNotFound.vue'
+import BugYard from '~/components/brand/BugYard.vue'
 
-// The site's error page: 404 says «Bug not found — but we will catch it» under
-// the 404 of the brand book; any other error shows its code and its own words.
+// The site's error page: 404 says «Bug not found — but we will catch it» and
+// the bug walks about the page; any other error shows its code and its own words.
 const props = defineProps<{ error: NuxtError }>()
 
 const { t } = useI18n()
@@ -21,21 +21,31 @@ const goHome = () => clearError({ redirect: localePath('/') })
 
 <template>
   <NuxtLayout name="landing">
-    <section class="b nf">
-      <BrandNotFound v-if="notFound" />
-      <p v-else class="nf__code">{{ error.statusCode || 500 }}</p>
-      <h1>{{ title }}</h1>
-      <p class="nf__line">{{ line }}</p>
-      <div class="nf__actions">
-        <button type="button" class="btn" @click="goHome">{{ t('notFound.home') }}</button>
-        <a :href="docsUrl" target="_blank" rel="noopener" class="btn second">{{ t('notFound.docs') }}</a>
-      </div>
-    </section>
+    <div class="b page">
+      <BugYard v-if="notFound">
+        <h1>{{ title }}</h1>
+        <p class="lead">{{ line }}</p>
+        <div class="go">
+          <a :href="localePath('/')" class="btn" @click.prevent="goHome">{{ t('notFound.home') }}</a>
+          <a :href="`${localePath('/')}#features`" class="btn second">{{ t('notFound.features') }}</a>
+          <a :href="docsUrl" target="_blank" rel="noopener" class="btn second">{{ t('notFound.docs') }}</a>
+        </div>
+      </BugYard>
+      <section v-else class="broken">
+        <p class="broken__code">{{ error.statusCode || 500 }}</p>
+        <h1>{{ title }}</h1>
+        <p class="broken__line">{{ line }}</p>
+        <div class="broken__actions">
+          <button type="button" class="btn" @click="goHome">{{ t('notFound.home') }}</button>
+          <a :href="docsUrl" target="_blank" rel="noopener" class="btn second">{{ t('notFound.docs') }}</a>
+        </div>
+      </section>
+    </div>
   </NuxtLayout>
 </template>
 
 <style scoped>
-.nf {
+.broken {
   display: grid;
   justify-items: center;
   align-content: center;
@@ -45,25 +55,25 @@ const goHome = () => clearError({ redirect: localePath('/') })
   text-align: center;
 }
 
-.nf h1 {
+.broken h1 {
   margin-top: 40px;
   font-size: 54px;
 }
 
-.nf__code {
+.broken__code {
   font-size: 200px;
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.05em;
 }
 
-.nf__line {
+.broken__line {
   margin-bottom: 14px;
   font-size: 20px;
   color: var(--text-2);
 }
 
-.nf__actions {
+.broken__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -71,12 +81,12 @@ const goHome = () => clearError({ redirect: localePath('/') })
 }
 
 @media (max-width: 700px) {
-  .nf h1 {
+  .broken h1 {
     margin-top: 24px;
     font-size: 38px;
   }
 
-  .nf__code {
+  .broken__code {
     font-size: 130px;
   }
 }

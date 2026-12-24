@@ -4,8 +4,8 @@
 // picture is still; with `isAlive` the beetles near the orange one can be
 // clicked. For that the drawing goes into the page, after the page is loaded
 // and only when the block comes near, so the first screen pays nothing for it.
-// `isWideOnly`: a phone shows none and loads none.
-const props = defineProps<{ name: string, isAlive?: boolean, away?: 'left' | 'right' | '', isEager?: boolean, isWideOnly?: boolean }>()
+// `isWideOnly`: a phone shows none and loads none. `isFading`: ends softly.
+const props = defineProps<{ name: string, isAlive?: boolean, away?: 'left' | 'right' | '', isEager?: boolean, isWideOnly?: boolean, isFading?: boolean }>()
 
 const PHONE = '(max-width: 760px)'
 const box = ref<HTMLElement | null>(null)
@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="box" class="pattern" :class="{ 'pattern--wide': isWideOnly }" aria-hidden="true">
+  <div ref="box" class="pattern" :class="{ 'pattern--wide': isWideOnly, 'pattern--fading': isFading }" aria-hidden="true">
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div v-if="drawing" class="pattern__live" v-html="drawing" />
     <picture v-else>
@@ -75,6 +75,11 @@ onBeforeUnmount(() => {
   max-width: none;
   height: auto;
   transform: translateX(-50%);
+}
+
+.pattern--fading img,
+.pattern--fading .pattern__live :deep(svg) {
+  mask-image: linear-gradient(#000 62%, transparent);
 }
 
 @media (max-width: 760px) {

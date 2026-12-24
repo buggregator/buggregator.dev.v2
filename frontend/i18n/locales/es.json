@@ -210,6 +210,9 @@
     "line": "Pero lo atraparemos. La página que abriste no está aquí.",
     "home": "Inicio",
     "docs": "Documentación",
+    "features": "Características",
+    "catch": "Atrápalo",
+    "caught": "atrapados",
     "errorTitle": "Algo se rompió",
     "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento."
   },
@@ -337,8 +340,6 @@
       "title": "Míralo en acción",
       "lead": "El mismo pago en la interfaz real, versión 2.23.0.",
       "tabs": "Pantallas",
-      "tour": "Recorrido",
-      "play": "Buggregator en un minuto y medio",
       "alt": "{name} en Buggregator 2.23.0: el pago del pedido NW-20418"
     },
     "replaces": {

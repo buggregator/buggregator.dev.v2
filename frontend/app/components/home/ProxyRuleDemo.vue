@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import BrandBug from '~/components/brand/BrandBug.vue'
-import YamlText from '~/components/home/YamlText.vue'
+import CodeRows from '~/components/ui/CodeRows.vue'
 import { PROXY_RULES, type ProxyRule, proxyConfig } from '~/data/home-config'
+import { codeRows } from '~/shared/lib/code/code-pieces'
 
 // Pick a rule of the HTTP proxy: the request walks as far as it can get, the
 // result and the YAML follow. The five results were tried on 2.23.0 (#12114).
@@ -32,7 +33,7 @@ useProxyWalk(wire, walker, rule)
     </div>
     <div class="outcome">
       <p aria-live="polite">{{ t(`home.news.rules.${rule}.result`) }}</p>
-      <div class="cmd"><pre class="rows" tabindex="0" aria-label="buggregator.yaml"><YamlText :yaml="proxyConfig(rule)" /></pre></div>
+      <div class="cmd"><pre class="rows" tabindex="0" aria-label="buggregator.yaml"><CodeRows :rows="codeRows(proxyConfig(rule), 'config')" /></pre></div>
     </div>
   </div>
 </template>

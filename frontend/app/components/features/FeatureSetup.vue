@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import BinaryInstall from '~/components/ui/BinaryInstall.vue'
 import InstallPlatformsNote from '~/components/ui/InstallPlatformsNote.vue'
 
@@ -132,9 +133,9 @@ async function copyCode(stepIndex: number, code: string) {
                   v-for="(line, li) in getActiveCode(i, step).replace(/{imageTag}/g, imageTag).split('\n')"
                   :key="li"
                 ><template v-if="line.startsWith('#')"><span class="text-code-comment">{{ line }}</span>
-</template><template v-else-if="line.startsWith('$ ')"><span class="text-code-prompt select-none">$ </span><span class="text-code-text">{{ line.slice(2) }}</span>
+</template><template v-else-if="line.startsWith('$ ')"><span class="text-code-prompt select-none">$ </span><span class="text-code-text"><CodeText :code="line.slice(2)" lang="sh" /></span>
 </template><template v-else-if="/^[A-Za-z_][\w.]*=/.test(line)"><span class="text-code-keyword">{{ line.split('=')[0] }}</span><span class="text-code-text">=</span><span class="text-code-string">{{ line.split('=').slice(1).join('=') }}</span>
-</template><template v-else>{{ line }}
+</template><template v-else><CodeText :code="line" lang="sh" />
 </template></template></pre>
 
                 <!-- Copy button -->

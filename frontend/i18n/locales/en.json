@@ -210,6 +210,9 @@
     "line": "But we will catch it. The page you opened is not here.",
     "home": "Home",
     "docs": "Documentation",
+    "features": "Features",
+    "catch": "Catch it",
+    "caught": "caught",
     "errorTitle": "Something broke",
     "errorLine": "Something went wrong on our side. Try again in a moment."
   },
@@ -337,8 +340,6 @@
       "title": "See it in action",
       "lead": "The same payment in the real interface, version 2.23.0.",
       "tabs": "Screens",
-      "tour": "Tour",
-      "play": "Buggregator in a minute and a half",
       "alt": "{name} in Buggregator 2.23.0: the payment of order NW-20418"
     },
     "replaces": {

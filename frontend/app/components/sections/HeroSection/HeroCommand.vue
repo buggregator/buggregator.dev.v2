@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 
 // The one action of the first screen: run Buggregator on this computer.
@@ -70,7 +71,7 @@ async function onCopy() {
       v-for="(line, i) in lines"
       :key="`${tab}-${i}`"
       class="ln"
-    ><span v-if="!isCompose" class="p" aria-hidden="true">{{ prompt }} </span>{{ line }}</span></pre>
+    ><span v-if="!isCompose" class="p" aria-hidden="true">{{ prompt }} </span><CodeText :code="line" :lang="isCompose ? 'config' : 'sh'" /></span></pre>
     <span class="sr-only" aria-live="polite">{{ copied ? t('hero.cta.copied') : '' }}</span>
   </div>
 </template>
