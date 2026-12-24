@@ -1,5 +1,5 @@
 // Draws the pictures of the pages (scenes.cjs): public/brand/pages/<id>.svg and <id>-phone.svg, the first screen
-// of home and the strips of the footer. Run after a change and commit the files:
+// of home and the parts of the footer. Run after a change and commit the files:
 //   node scripts/brand/pages.cjs
 const fs = require('fs'), path = require('path'), { S, FOOT, PAGES, homeHero, homeHeroPhone, TONES } = require('./scenes.cjs')
 const out = path.join(__dirname, '../../public'), W = 2560
@@ -40,6 +40,6 @@ function page(id, tone, phone) {
 }
 for (const [id, [tone]] of Object.entries(PAGES)) for (const phone of [0, 1]) { const f = id + (phone ? '-phone' : ''); save(`brand/pages/${f}.svg`, page(id, tone, phone)) }
 save('brand/home-hero.svg', svg(W, 960, live('home', `<g transform="translate(1280)">${homeHero(TONES.dark)}</g>`))); save('brand/home-hero-phone.svg', svg(760, 176, live('home-p', `<g transform="translate(380)">${homeHeroPhone(TONES.dark)}</g>`)))
-for (const k in FOOT) for (const [dir, tone, bg] of [['brand', 'dark', '#11151E']]) save(`${dir}/footer-${k}.svg`, svg(W, 150, live('foot-' + k, `<g opacity=".5">${FOOT[k]({ ...TONES[tone], bg })}</g>`)))
+for (const k in FOOT) { const [w, h, draw] = FOOT[k]; save(`brand/footer-${k}.svg`, svg(w, h, draw(TONES.dark))) }
 const size = d => fs.readdirSync(d, { withFileTypes: true }).map(e => e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size).reduce((a, b) => a + b, 0)
 console.log(Object.keys(PAGES).length, 'pages', Math.round(size(out + '/brand/pages') / 1024), 'KB')

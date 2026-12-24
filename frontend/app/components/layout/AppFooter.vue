@@ -2,19 +2,18 @@
 import FooterBrand from '~/components/layout/AppFooter/FooterBrand.vue'
 import FooterGroup from '~/components/layout/AppFooter/FooterGroup.vue'
 import FooterLink from '~/components/layout/AppFooter/FooterLink.vue'
-import FooterBottom from '~/components/layout/AppFooter/FooterBottom.vue'
+import FooterSea from '~/components/layout/AppFooter/FooterSea.vue'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES } from '~/data/features'
-import { FOOTER_RESOURCES, footerCommunity, footerPicture } from '~/data/footer'
+import { FOOTER_RESOURCES, footerCommunity } from '~/data/footer'
 import type { FooterLink as FooterLinkData } from '~/data/footer'
 
 // Site footer (#6758, design #6756 A): brand with install and stars, the
 // feature groups of the «Features» menu in three columns (an accordion on
-// phones), Resources and Community, then the bottom row.
+// phones), Resources and Community, then the sea with the author, the
+// languages, the badge and the license on it.
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { discordUrl } = useRuntimeConfig().public
-const route = useRoute()
-const picture = computed(() => footerPicture(route.path))
 
 const side = computed(() => [
   { id: 'resources', title: t('footer.resources'), links: FOOTER_RESOURCES },
@@ -31,10 +30,6 @@ function linkProps(link: FooterLinkData) {
 
 <template>
   <footer class="ft">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" :srcset="`/brand/footer-${picture}.svg#still`">
-      <img :src="`/brand/footer-${picture}.svg`" alt="" width="2560" height="150" loading="lazy" decoding="async" class="ft__picture">
-    </picture>
     <div class="ft__inner">
       <div class="ft__grid">
         <FooterBrand />
@@ -67,31 +62,19 @@ function linkProps(link: FooterLinkData) {
           </FooterGroup>
         </div>
       </div>
-
-      <FooterBottom />
     </div>
+
+    <FooterSea />
   </footer>
 </template>
 
 <style scoped>
-/* A row of beetles stands on the bottom edge, under the last line. */
 .ft {
   position: relative;
   overflow: hidden;
-  padding: 72px 0 140px;
+  padding: 72px 0 0;
   border-top: 1px solid var(--line);
   background: var(--bg-soft);
-}
-
-.ft__picture {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 2560px;
-  max-width: none;
-  height: 150px;
-  pointer-events: none;
-  transform: translateX(-50%);
 }
 
 .ft__inner {
@@ -119,6 +102,17 @@ function linkProps(link: FooterLinkData) {
 
 .ft__side > * + * {
   margin-top: 28px;
+}
+
+/* The brand takes a line of its own: with «EN» marks the columns need the width. */
+@media (max-width: 1279px) {
+  .ft__grid {
+    grid-template-columns: minmax(0, 1fr) 170px;
+  }
+
+  .ft__grid > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 1023px) {

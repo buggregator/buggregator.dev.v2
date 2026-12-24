@@ -280,18 +280,16 @@ const S = {
   },
 }
 
-// Strips at the bottom of the footer: quiet, one colour, no orange.
+// The sea at the end of every page: braces lying on their side are the waves, the same brace turned over is a hull.
+// A wave is a tile (AppFooter repeats, stacks and rocks them), one brace long, filled with the ground, so that a row hides the one behind it.
+const SEA = { w: 416, h: 160, ground: '#11151E' }
+const wave = (c, o) => LONG(SEA.w / 2, 3, 386, 62, c, 2, { fill: SEA.ground, o }) + `<path d="M0 65H${SEA.w}V${SEA.h}H0z" fill="${SEA.ground}"/>`
+const hull = (len, deep, t) => LONG(len / 2, deep - 2, len - 4, deep - 4, t.bug, 2, { a: 180, fill: t.panel }) + line(`M2 2H${len - 2}`, t.bug, 2, 'stroke-opacity=".45"')
 const FOOT = {
-  // Home, tips: they look out from under the edge.
-  peek: t => { const r = rand(12); let d = ''; for (let x = 30, i = 0; x < 2560; i++) { const z = 74 + r() * 62; d += B(x, 176 - r() * 48, z, i % 3 ? t.brace : t.bug, t, (r() - .5) * 26); x += z * 1.16 + 8 + r() * 30 } return d },
-  // Errors, performance: a ridge.
-  ridge: t => { let d = ''; for (let i = 0; i < 6; i++) for (let k = -1; k < 6; k++) d += LONG(k * 560 + (i % 2 ? 280 : 40) + i * 22, 34 + i * 20, 520, 84, i % 2 ? t.brace : t.bug, 2.4, { fill: t.bg, o: .9 - i * .08 }); return d },
-  // HTTP, logs and jobs: in single file.
-  walk: t => line('M0 104H2560', t.brace, 3) + g(range(30).map(i => at(i * 96 - 96, 78, .2, bug(i % 4 ? t.brace : t.bug, t.bg), 90)).join(''), 'class="walk w96"'),
-  // Mail, AI: empty braces, a voice in between.
-  echo: t => range(9).map(k => range(6).map(i => P(160 + k * 280, 78, 84 + i * 7, 34 + i * 17, i ? t.brace : t.bug, i ? 2 : 6).replace('<g ', `<g stroke-opacity="${n1(1 - i / 6.5)}" `)).join('')).join(''),
-  // The team: shoulder to shoulder.
-  crowd: t => { let d = ''; for (let i = 0; i < 4; i++) for (let j = 0; j < 46; j++) d += op(.35 + i * .2, B(j * 58 + (i % 2) * 29, 44 + i * 37, 38, i % 2 ? t.brace : t.bug, t, (i + j) % 2 * 180)); return d },
+  wave: [SEA.w, SEA.h, t => wave(t.brace, .75)],
+  'wave-2': [SEA.w, SEA.h, t => wave(t.bug, .5)],
+  boat: [264, 112, t => hull(264, 112, t)],
+  raft: [264, 64, t => hull(264, 64, t)],
 }
 
 // Home: one pair of braces holds the words, its echo goes out to the edges and breathes; the beetle stands on top.
