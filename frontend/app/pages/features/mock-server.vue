@@ -45,7 +45,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div>
+  <div class="mock-page">
     <MockHero />
 
     <FeatureSection
@@ -129,6 +129,10 @@ const steps: FeatureStep[] = [
 </template>
 
 <style scoped>
+.mock-page :deep(.feature-section__title) {
+  text-wrap: balance;
+}
+
 .mock-screens {
   display: grid;
   gap: 36px;

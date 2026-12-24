@@ -103,6 +103,10 @@ In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 
 `CodeSample` (`code`, `lang`, `isWrapped`) is the highlighted text alone, without box and button.
 
+## StatusCode
+
+`<StatusCode :status="402" />`: an HTTP status in the colour of its class; size and line height come from the parent.
+
 ## FeatureSetupSteps
 
 The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your steps, three at most.

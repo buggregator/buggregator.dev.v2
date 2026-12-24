@@ -53,6 +53,11 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
 
 .mock-hero :deep(.feature-intro__title) {
   margin: 10px 0 8px;
+  text-wrap: balance;
+}
+
+.mock-hero :deep(.feature-intro__text) {
+  max-width: 44em;
 }
 
 .mock-hero__window {
