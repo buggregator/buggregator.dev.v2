@@ -123,6 +123,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // away. One line per page; a page without a line shows no video block.
 // SMS and Metrics wait for their 2.23.0 videos (#12090): the `sms` video above
 // shows the old screen. Then: '/features/sms': ['sms'], '/features/metrics': ['metrics'].
+// LLM calls too: '/features/llm-calls': ['llm-calls'].
 // Sentry too, the `errors` video is of the old screen: '/features/sentry': ['errors'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/request-timeline': ['traces', 'inspector'],

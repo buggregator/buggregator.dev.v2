@@ -1,0 +1,433 @@
+{
+ "chat": {
+  "tookMs": 12299,
+  "turns": [
+   {
+    "number": 1,
+    "link": "first",
+    "status": 200,
+    "error": "",
+    "input": 182,
+    "output": 19,
+    "cost": 3.87e-05,
+    "ms": 911,
+    "finish": "tool_calls",
+    "user": [
+     "Did you take my money for order NW-20418? The mail says the payment failed."
+    ],
+    "tools": [
+     {
+      "name": "get_order",
+      "args": "{\"id\":\"NW-20418\"}"
+     }
+    ],
+    "results": [],
+    "text": []
+   },
+   {
+    "number": 2,
+    "link": "next",
+    "status": 503,
+    "error": "The server is currently overloaded, please try again later.",
+    "input": null,
+    "output": null,
+    "cost": null,
+    "ms": 321,
+    "finish": "",
+    "user": [],
+    "tools": [],
+    "results": [
+     "{\"id\":\"NW-20418\",\"total\":\"84.50 EUR\",\"status\":\"payment_failed\"}"
+    ],
+    "text": []
+   },
+   {
+    "number": 3,
+    "link": "retry",
+    "status": 200,
+    "error": "",
+    "input": 236,
+    "output": 31,
+    "cost": 5.4e-05,
+    "ms": 1620,
+    "finish": "stop",
+    "user": [],
+    "tools": [],
+    "results": [
+     "{\"id\":\"NW-20418\",\"total\":\"84.50 EUR\",\"status\":\"payment_failed\"}"
+    ],
+    "text": [
+     "No. The payment for NW-20418 failed, so nothing was charged. You can pay again with the link in the mail."
+    ]
+   },
+   {
+    "number": 4,
+    "link": "next",
+    "status": 200,
+    "error": "",
+    "input": 289,
+    "output": 18,
+    "cost": 5.415e-05,
+    "ms": 841,
+    "finish": "tool_calls",
+    "user": [
+     "But my bank shows 84.50 EUR, taken today. Please look again."
+    ],
+    "tools": [
+     {
+      "name": "get_charges",
+      "args": "{\"order\":\"NW-20418\"}"
+     }
+    ],
+    "results": [],
+    "text": []
+   },
+   {
+    "number": 5,
+    "link": "next",
+    "status": 200,
+    "error": "",
+    "input": 348,
+    "output": 34,
+    "cost": 7.26e-05,
+    "ms": 1710,
+    "finish": "stop",
+    "user": [],
+    "tools": [],
+    "results": [
+     "[{\"id\":\"ch_7731\",\"amount\":\"84.50 EUR\",\"status\":\"captured\"}]"
+    ],
+    "text": [
+     "You are right, and I am sorry. 84.50 EUR was taken from your card. Please do not pay again. A colleague will finish your order."
+    ]
+   },
+   {
+    "number": 6,
+    "link": "next",
+    "status": 200,
+    "error": "",
+    "input": 391,
+    "output": 7,
+    "cost": 6.285e-05,
+    "ms": 620,
+    "finish": "stop",
+    "user": [
+     "Thanks!"
+    ],
+    "tools": [],
+    "results": [],
+    "text": [
+     "You are welcome, Anna."
+    ]
+   }
+  ]
+ },
+ "growth": [
+  [
+   130,
+   12
+  ],
+  [
+   157,
+   24
+  ],
+  [
+   196,
+   28
+  ],
+  [
+   234,
+   32
+  ],
+  [
+   282,
+   19
+  ],
+  [
+   317,
+   22
+  ],
+  [
+   353,
+   18
+  ],
+  [
+   383,
+   9
+  ],
+  [
+   405,
+   24
+  ],
+  [
+   444,
+   22
+  ],
+  [
+   480,
+   21
+  ],
+  [
+   514,
+   10
+  ],
+  [
+   540,
+   7
+  ],
+  [
+   559,
+   4
+  ],
+  [
+   578,
+   9
+  ],
+  [
+   608,
+   11
+  ],
+  [
+   636,
+   21
+  ],
+  [
+   670,
+   22
+  ],
+  [
+   705,
+   5
+  ],
+  [
+   723,
+   4
+  ]
+ ],
+ "failures": {
+  "slow": {
+   "rule": "proxy_rules:\n  - name: slow OpenAI\n    host: api.openai.com\n    action: pass\n    delay: 10s",
+   "scaleSeconds": 11,
+   "tries": [
+    {
+     "at": 0.0,
+     "ms": 3006,
+     "status": 0,
+     "error": "the client left during a proxy rule's delay",
+     "finish": ""
+    },
+    {
+     "at": 3.47,
+     "ms": 3003,
+     "status": 0,
+     "error": "the client left during a proxy rule's delay",
+     "finish": ""
+    },
+    {
+     "at": 7.41,
+     "ms": 3002,
+     "status": 0,
+     "error": "the client left during a proxy rule's delay",
+     "finish": ""
+    }
+   ],
+   "exception": {
+    "name": "APITimeoutError",
+    "message": "Request timed out."
+   }
+  },
+  "429": {
+   "rule": "proxy_rules:\n  - name: OpenAI rate limit\n    host: api.openai.com\n    path: /v1/chat/completions\n    status: 429\n    headers: { Content-Type: application/json }\n    body: '{\"error\": {\"message\": \"Rate limit reached\", \"type\": \"rate_limit_error\"}}'",
+   "scaleSeconds": 1.6,
+   "tries": [
+    {
+     "at": 0.0,
+     "ms": 0,
+     "status": 429,
+     "error": "Rate limit reached",
+     "finish": ""
+    },
+    {
+     "at": 0.5,
+     "ms": 2,
+     "status": 429,
+     "error": "Rate limit reached",
+     "finish": ""
+    },
+    {
+     "at": 1.34,
+     "ms": 0,
+     "status": 429,
+     "error": "Rate limit reached",
+     "finish": ""
+    }
+   ],
+   "exception": {
+    "name": "RateLimitError",
+    "message": "Error code: 429 - Rate limit reached"
+   }
+  },
+  "reset": {
+   "rule": "proxy_rules:\n  - name: OpenAI drops the line\n    host: api.openai.com\n    action: reset",
+   "scaleSeconds": 1.6,
+   "tries": [
+    {
+     "at": 0.0,
+     "ms": 0,
+     "status": 0,
+     "error": "connection reset by a proxy rule",
+     "finish": ""
+    },
+    {
+     "at": 0.47,
+     "ms": 0,
+     "status": 0,
+     "error": "connection reset by a proxy rule",
+     "finish": ""
+    },
+    {
+     "at": 1.26,
+     "ms": 0,
+     "status": 0,
+     "error": "connection reset by a proxy rule",
+     "finish": ""
+    }
+   ],
+   "exception": {
+    "name": "APIConnectionError",
+    "message": "Connection error."
+   }
+  },
+  "cut": {
+   "rule": "proxy_rules:\n  - name: half an answer\n    host: api.openai.com\n    path: /v1/chat/completions\n    headers: { Content-Type: application/json }\n    body: >-\n      {\"id\": \"chatcmpl-1\", \"model\": \"gpt-4o-mini\", \"choices\": [{\"index\": 0,\n      \"finish_reason\": \"length\", \"message\": {\"role\": \"assistant\",\n      \"content\": \"{\\\"category\\\": \\\"jackets\\\", \\\"max_pri\"}}],\n      \"usage\": {\"prompt_tokens\": 61, \"completion_tokens\": 12, \"total_tokens\": 73}}",
+   "scaleSeconds": 0.2,
+   "tries": [
+    {
+     "at": 0.0,
+     "ms": 0,
+     "status": 200,
+     "error": "",
+     "finish": "length"
+    }
+   ],
+   "exception": {
+    "name": "JSONDecodeError",
+    "message": "Unterminated string starting at: line 1 column 25 (char 24)"
+   }
+  }
+ },
+ "chats": [
+  {
+   "prompt": "Did you take my money for order NW-20418? The mail says the payment failed.",
+   "answer": "You are welcome, Anna.",
+   "calls": 6,
+   "errors": 1,
+   "provider": "openai",
+   "model": "gpt-4o-mini",
+   "input": 1446,
+   "output": 109,
+   "cost": 0.0002823,
+   "finish": "stop",
+   "status": 200,
+   "unknownTokens": 1
+  },
+  {
+   "prompt": "Translate to French: Your parcel is on its way and arrives on Friday.",
+   "answer": "Votre colis est en route et arrive vendredi.",
+   "calls": 1,
+   "errors": 0,
+   "provider": "ollama",
+   "model": "llama3.2",
+   "input": 39,
+   "output": 16,
+   "cost": null,
+   "finish": "stop",
+   "status": 200,
+   "unknownTokens": 0
+  },
+  {
+   "prompt": "I need a tent for two people, for autumn.",
+   "answer": "Have a good trip!",
+   "calls": 20,
+   "errors": 0,
+   "provider": "openai",
+   "model": "gpt-4o-mini",
+   "input": 8914,
+   "output": 324,
+   "cost": 0.0015315,
+   "finish": "stop",
+   "status": 200,
+   "unknownTokens": 0
+  },
+  {
+   "prompt": "waterproof hiking boots size 42",
+   "answer": "{\"category\":\"boots\",\"waterproof\":true,\"size\":42}",
+   "calls": 1,
+   "errors": 0,
+   "provider": "openai",
+   "model": "gpt-4o-mini",
+   "input": 58,
+   "output": 17,
+   "cost": 1.89e-05,
+   "finish": "stop",
+   "status": 200,
+   "unknownTokens": 0
+  },
+  {
+   "prompt": "A text for the titanium mug, 450 ml, 78 g.",
+   "answer": "A mug you forget you are carrying: 78 grams of titanium, 450 ml of coffee.",
+   "calls": 1,
+   "errors": 0,
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-6",
+   "input": 612,
+   "output": 24,
+   "cost": 0.001464,
+   "finish": "end_turn",
+   "status": 200,
+   "unknownTokens": 0
+  },
+  {
+   "prompt": "warm rain jacket under 100 euro",
+   "answer": "{\"category\": \"jackets\", \"max_pri",
+   "calls": 1,
+   "errors": 0,
+   "provider": "openai",
+   "model": "gpt-4o-mini",
+   "input": 61,
+   "output": 12,
+   "cost": 1.635e-05,
+   "finish": "length",
+   "status": 200,
+   "unknownTokens": 0
+  },
+  {
+   "prompt": "Write the subject line for the winter mail.",
+   "answer": "Incorrect API key provided: sk-demo.",
+   "calls": 1,
+   "errors": 1,
+   "provider": "openai",
+   "model": "gpt-4o-mini",
+   "input": 0,
+   "output": 0,
+   "cost": null,
+   "finish": "",
+   "status": 401,
+   "unknownTokens": 1
+  },
+  {
+   "prompt": "Summarise the 46 reviews of the Fjell 2 tent in three points.",
+   "answer": "Quick to put up. Dry in long rain. Pegs bend in hard ground.",
+   "calls": 1,
+   "errors": 0,
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "input": 2350,
+   "output": 46,
+   "cost": 0.00082,
+   "finish": "STOP",
+   "status": 200,
+   "unknownTokens": 0
+  }
+ ]
+}

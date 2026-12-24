@@ -17,6 +17,7 @@
     "test:sms": "node --test tests/sms.test.ts",
     "test:sentry": "node --test tests/sentry.test.ts",
     "test:metrics": "node --test tests/metrics.test.ts",
+    "test:llm-calls": "node --test tests/llm-calls.test.ts",
     "test:traces": "node --test tests/traces.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
     "test:testing": "node --test tests/testing.test.ts",

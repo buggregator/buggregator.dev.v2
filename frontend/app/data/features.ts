@@ -8,7 +8,7 @@ export type FeatureId =
   | 'email' | 'sms' | 'broadcast'
   | 'dumps' | 'logs' | 'cron'
   | 'requestTimeline' | 'queues' | 'feedFilters'
-  | 'mcp' | 'testing' | 'htmlPages'
+  | 'llm' | 'mcp' | 'testing' | 'htmlPages'
 
 export type FeaturePage = {
   label: string
@@ -38,6 +38,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   queues: { label: 'Queue jobs', to: '/features/queue-jobs', icon: 'layers' },
   cron: { label: 'Cron monitoring', to: '/features/cron-monitoring', icon: 'clock' },
   feedFilters: { label: 'Feed filters', to: '/features/feed-filters', icon: 'filter' },
+  llm: { label: 'LLM calls', to: '/features/llm-calls', icon: 'llm', isNew: true },
   mcp: { label: 'MCP & API', to: '/features/mcp-api', icon: 'agent', isNew: true },
   testing: { label: 'Testing API', to: '/features/testing-api', icon: 'testing', isNew: true },
 }
@@ -57,7 +58,7 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   ],
   [
     { id: 'mail', features: ['email', 'sms', 'broadcast'] },
-    { id: 'agents', features: ['mcp', 'testing', 'feedFilters'] },
+    { id: 'agents', features: ['llm', 'mcp', 'testing', 'feedFilters'] },
   ],
 ]
 
