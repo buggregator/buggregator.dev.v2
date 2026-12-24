@@ -80,7 +80,7 @@ test('the change is one part, a number is whole', () => {
   assert.deepEqual(changedPart('abc', 'abcd'), { removed: '', added: 'd' })
   assert.deepEqual(changedPart('abc', ''), { removed: 'abc', added: '' })
   assert.deepEqual(changedPart('', 'abc'), { removed: '', added: 'abc' })
-  assert.equal(visiblePart(' '), 'a space')
+  assert.deepEqual([' ', '  ', '\n', '\n\n', '\t', ' \n'].map(visiblePart), ['a space', '2 spaces', 'a line break', '2 line breaks', 'a tab', 'white space'])
   assert.equal(visiblePart('x'.repeat(45)).length, 45)
   assert.equal(visiblePart('x'.repeat(46)), `${'x'.repeat(45)}…`)
 })

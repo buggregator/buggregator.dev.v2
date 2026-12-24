@@ -27,9 +27,13 @@ export function changedPart(from: string, to: string): { removed: string, added:
 
 const LONGEST_SHOWN = 45
 
-/** A changed part in words the eye can catch. */
+const WHITE_SPACE: Array<[RegExp, string]> = [[/^ +$/, 'space'], [/^\n+$/, 'line break'], [/^\t+$/, 'tab']]
+
+/** A changed part in words the eye can catch: white space has a name. */
 export function visiblePart(part: string): string {
-  if (part === ' ') return 'a space'
+  const name = WHITE_SPACE.find(([pattern]) => pattern.test(part))?.[1]
+  if (name) return part.length === 1 ? `a ${name}` : `${part.length} ${name}s`
+  if (/^\s+$/.test(part)) return 'white space'
   return part.length > LONGEST_SHOWN ? `${part.slice(0, LONGEST_SHOWN)}…` : part
 }
 

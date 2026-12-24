@@ -50,7 +50,6 @@ export const UI_ICONS = {
   'edit': outline('M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4', 'M13.5 6.5l4 4'),
   'chevron-right': outline('M9 6l6 6l-6 6'),
   'check': outline('M5 12l5 5l10 -10'),
-  'times': outline('M18 6l-12 12', 'M6 6l12 12'),
   'refresh': outline('M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'),
   'cut': outline('M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M8.6 8.6l10.4 10.4', 'M8.6 15.4l10.4 -10.4'),
   'blocked': outline('M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M5.7 5.7l12.6 12.6'),
