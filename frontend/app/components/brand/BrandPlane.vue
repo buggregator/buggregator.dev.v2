@@ -5,7 +5,8 @@ import StencilText from '~/components/brand/StencilText.vue'
 // propeller, an open cockpit, the hull, the tail. One unit of the drawing is
 // `--u` (brand-404.css), so the nose and the tail keep their shape at any width
 // and only the hull between them grows. The slot is what is painted on the hull.
-// `.spine`, `.keep-off` and `.perch` tell runaway.js where the beetle may be.
+// `.spine`, `.keep-off` and `.perch` tell runaway.js where the beetle may be,
+// `.gun` where the shots come from: the pilot.
 const ship = ref<HTMLElement | null>(null)
 
 /** A mark was stamped: the machine shakes; at a round number it hops. */
@@ -69,7 +70,7 @@ defineExpose({ shake })
       <StencilText text="BUGGREGATOR" class="plane__name" />
       <slot />
       <div class="plane__glint" aria-hidden="true" />
-      <i class="perch perch--wing" /><i class="perch perch--spine" />
+      <i class="gun" /><i class="perch perch--wing" /><i class="perch perch--spine" />
     </div>
   </div>
 </template>
