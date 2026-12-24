@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { Chart } from '~/shared/lib/metrics/chart'
 
-// One chart as SVG. The numbers are said by the card or the legend next to it.
-defineProps<{ chart: Chart, width: number, height: number }>()
+// One chart as SVG. `label` says it in words (chartText); without it the
+// numbers are said by the card around it.
+defineProps<{ chart: Chart, width: number, height: number, label?: string }>()
 </script>
 
 <template>
-  <svg class="metric-chart" :viewBox="`0 0 ${width} ${height}`" :width="width" :height="height" aria-hidden="true">
+  <svg class="metric-chart" :viewBox="`0 0 ${width} ${height}`" :width="width" :height="height" :role="label ? 'img' : undefined" :aria-label="label" :aria-hidden="label ? undefined : true">
     <g v-for="line in chart.grid" :key="line.y">
       <path class="metric-chart__grid" :d="`M${chart.plot.left} ${line.y}H${chart.plot.right}`" />
       <text :x="chart.plot.left - 5" :y="line.y + 3" text-anchor="end">{{ line.label }}</text>
