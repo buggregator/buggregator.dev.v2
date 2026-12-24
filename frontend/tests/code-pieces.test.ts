@@ -25,6 +25,17 @@ test('env, yaml, php, js', () => {
   assert.deepEqual(marked('const constant = \'c\'', 'js'), [['keyword', 'const'], ['string', '\'c\'']])
 })
 
+test('phpFull: variables and names too, and a string stays whole', () => {
+  assert.deepEqual(marked('$order = $this->orders->find($number);', 'phpFull'), [
+    ['variable', '$order'], ['variable', '$this'], ['name', 'find'], ['variable', '$number'],
+  ])
+  assert.deepEqual(marked('final class A { function b(string $c)', 'phpFull'), [
+    ['keyword', 'final'], ['keyword', 'class'], ['name', 'A'], ['keyword', 'function'], ['name', 'b'], ['keyword', 'string'], ['variable', '$c'],
+  ])
+  assert.deepEqual(marked('ray("Next: $number")', 'phpFull'), [['name', 'ray'], ['string', '"Next: $number"']])
+  assert.deepEqual(marked('foreach ($a as $b)', 'phpFull').map(([kind]) => kind), ['keyword', 'variable', 'keyword', 'variable'])
+})
+
 test('python, ruby', () => {
   assert.deepEqual(marked('with a(\'b\') as c: # d', 'python'), [['keyword', 'with'], ['string', '\'b\''], ['keyword', 'as'], ['comment', '# d']])
   assert.deepEqual(marked('# a\nb: \'c\'', 'ruby'), [['comment', '# a'], ['string', '\'c\'']])

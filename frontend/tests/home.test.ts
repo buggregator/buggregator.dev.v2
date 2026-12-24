@@ -1,5 +1,5 @@
 // Run: npm run test:home (node --test). The home page (#12147): the story of
-// order NW-20418, the 22 features, the stacks with their ports, the configs.
+// order NW-20418, the features, the stacks with their ports, the configs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -77,10 +77,9 @@ test('failed payments are the ones of the Metrics page', () => {
   assert.equal(MOST_DECLINED, 7)
 })
 
-test('22 features, each once; one with a page is a link to it, one without is not', () => {
+test('every feature, each once; one with a page is a link to it, one without is not', () => {
   const ids = HOME_FEATURE_GROUPS.flatMap(g => g.features)
-  assert.equal(ids.length, 22)
-  assert.equal(new Set(ids).size, 22)
+  assert.equal(new Set(ids).size, ids.length)
   for (const id of Object.keys(FEATURE_PAGES)) assert.ok(ids.includes(id as never), id)
   for (const id of ids) {
     const feature = homeFeature(id)
@@ -141,4 +140,8 @@ test('every language has every text of the page', () => {
   PORTS.forEach(p => has(`start.port.p${p}`))
   PROXY_RULES.forEach(r => [`news.rules.${r.id}.name`, `news.rules.${r.id}.result`].forEach(has))
   TEAM_NEEDS.forEach(n => [`team.items.${n}.name`, `team.items.${n}.text`].forEach(has))
+})
+
+test('a webhook never goes straight to a chat: chats take only their own JSON', () => {
+  assert.doesNotMatch(TEAM_CONFIG.find(c => c.id === 'hook')!.yaml, /chat|slack|discord|telegram/i)
 })

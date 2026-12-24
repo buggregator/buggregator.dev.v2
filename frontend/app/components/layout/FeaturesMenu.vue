@@ -3,7 +3,7 @@ import FeatureMenuLink from '~/components/layout/FeaturesMenu/FeatureMenuLink.vu
 import FeatureMenuFooter from '~/components/layout/FeaturesMenu/FeatureMenuFooter.vue'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES } from '~/data/features'
 
-// «Features» mega-menu (desktop): six task groups in three columns.
+// «Features» mega-menu (desktop): seven task groups in three columns.
 // Opens on click, Enter, Space or ↓, and on hover after a short pause.
 // Keys inside: ↑/↓ in a column, ←/→ to the next column, Home/End;
 // Esc closes and gives focus back to «Features»; tabbing out closes it.
