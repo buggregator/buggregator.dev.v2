@@ -21,14 +21,14 @@ const { t } = useI18n()
 <style scoped>
 .round-over {
   position: absolute;
-  top: 50%;
+  top: 43%;
   left: 50%;
   z-index: 2;
   display: grid;
   gap: 10px;
   justify-items: stretch;
-  width: min(360px, 100% - 24px);
-  padding: 24px;
+  width: min(360px, 100% - 40px);
+  padding: 20px;
   text-align: center;
   background: var(--bg);
   border: 1px solid var(--line-strong);
@@ -45,7 +45,7 @@ const { t } = useI18n()
 }
 
 .round-over__result {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   color: var(--text-2);
 }
 </style>

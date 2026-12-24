@@ -18,6 +18,8 @@ const track = () => trackEvent('cta_click', { cta_location: props.place, cta_tex
 
 <style scoped>
 .star {
+  padding-block: 8px;
+  line-height: 1.25;
   white-space: normal;
 }
 
