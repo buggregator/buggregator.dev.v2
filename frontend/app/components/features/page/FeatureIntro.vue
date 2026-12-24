@@ -15,6 +15,8 @@ const props = defineProps<{
   layout?: 'stack' | 'row'
   // No video yet: the second button leads to the real screens at this anchor.
   appHref?: string
+  // Its words, when «See it in the app» is not what is there.
+  appLabel?: string
 }>()
 
 const page = FEATURE_PAGES[props.feature]
@@ -33,7 +35,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
       <a v-if="hasVideo" href="#video" class="feature-intro__button feature-intro__button--ghost">
         <FeatureIcon name="play" />Watch the guide
       </a>
-      <a v-else-if="appHref" :href="appHref" class="feature-intro__button feature-intro__button--ghost">See it in the app</a>
+      <a v-else-if="appHref" :href="appHref" class="feature-intro__button feature-intro__button--ghost">{{ appLabel ?? 'See it in the app' }}</a>
     </div>
   </div>
 </template>
