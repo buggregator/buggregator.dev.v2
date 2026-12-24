@@ -31,7 +31,10 @@ function linkProps(link: FooterLinkData) {
 
 <template>
   <footer class="ft">
-    <img :src="`/brand/footer-${picture}.svg`" alt="" width="2560" height="150" loading="lazy" decoding="async" class="ft__picture">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" :srcset="`/brand/footer-${picture}.svg#still`">
+      <img :src="`/brand/footer-${picture}.svg`" alt="" width="2560" height="150" loading="lazy" decoding="async" class="ft__picture">
+    </picture>
     <div class="ft__inner">
       <div class="ft__grid">
         <FooterBrand />

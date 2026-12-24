@@ -3,7 +3,7 @@
 //   node scripts/brand/pages.cjs
 const fs = require('fs'), path = require('path'), { S, FOOT, PAGES, homeHero, homeHeroPhone, TONES } = require('./scenes.cjs')
 const out = path.join(__dirname, '../../public'), W = 2560
-// Life of its own. Names carry the id: an inlined picture never touches another.
+// Life of its own; <file>.svg#still shows the same picture without it (an <img> does not always learn of reduced motion). Names carry the id: an inlined picture never touches another.
 const LIFE = {
   run: 'stroke-dashoffset:0;animation:run 5.2s linear infinite|to{stroke-dashoffset:-260px}',
   moment: 'animation:moment 5s ease-in-out infinite|0%,30%,to{opacity:var(--o)}8%{opacity:1}',
@@ -24,12 +24,12 @@ function live(id, body) {
   body = body.replace(/class="walk w(\d+)"/g, (_, n) => { const name = `${id}-w${n}`; if (!css.includes(name + '{')) css += `.${name}{animation:${name} ${(n / 26).toFixed(1)}s linear infinite}@keyframes ${name}{to{translate:${n}px 0}}`; return `class="${name}"` })
   // a flicker goes back to the strength of its own thing
   body = body.replace(/opacity="([\d.]+)" class="([\w-]+-(?:moment|tick))" style="/g, 'opacity="$1" class="$2" style="--o:$1;')
-  return (css ? `<style>@media (prefers-reduced-motion:no-preference){${css}}</style>` : '') + body
+  return css ? `<style>@media (prefers-reduced-motion:no-preference){${css}}#still:target *{animation:none!important}</style><g id="still">${body}</g>` : body
 }
 const svg = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`
 const save = (f, t) => { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.writeFileSync(path.join(out, f), t) }
 // Pages laid out in their own way. Email: a band above the demo, y 72…272; HTTP dumps, SMS: round the demo, in px of the page.
-const PLACE = { email: { x: 170, y: 176, k: .66 }, httpDumps: { x: 0, y: 0, k: 1, h: 1220 }, sms: { x: 0, y: 0, k: 1, h: 960 }, tips: { x: 500, y: 208, k: .92 }, sponsors: { x: 500, y: 246, k: 1 } }
+const PLACE = { email: { x: 170, y: 176, k: .66 }, httpDumps: { x: 0, y: 0, k: 1, h: 1220 }, sms: { x: 0, y: 0, k: 1, h: 960 }, tips: { x: 500, y: 186, k: .74, h: 400 }, sponsors: { x: 500, y: 246, k: 1 } }
 function page(id, tone, phone) {
   const H = PLACE[id]?.h || 620, t = TONES[tone], at = !phone && PLACE[id], s = phone ? { L: -430, R: 880, ph: true } : at ? { L: ((id === 'sponsors' ? -1280 : id === 'tips' ? 290 : -190) - at.x) / at.k, R: (1300 - at.x) / at.k } : { L: -230, R: 800 }, k = phone ? .445 : at ? at.k : 1
   // in: things that run in from the side of the text; low: the end of the picture

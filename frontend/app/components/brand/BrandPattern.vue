@@ -50,8 +50,11 @@ onBeforeUnmount(() => {
   <div ref="box" class="pattern" :class="{ 'pattern--wide': isWideOnly, 'pattern--fading': isFading }" aria-hidden="true">
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div v-if="drawing" class="pattern__live" v-html="drawing" />
+    <!-- `#still`: a picture that moves by itself, without its movement. -->
     <picture v-else>
+      <source v-if="!isWideOnly" :media="`${PHONE} and (prefers-reduced-motion: reduce)`" :srcset="`/brand/${name}-phone.svg#still`">
       <source v-if="!isWideOnly" :media="PHONE" :srcset="`/brand/${name}-phone.svg`">
+      <source media="(prefers-reduced-motion: reduce)" :srcset="`/brand/${name}.svg#still`">
       <img :src="`/brand/${name}.svg`" alt="" :loading="isEager ? 'eager' : 'lazy'" decoding="async" fetchpriority="low">
     </picture>
   </div>

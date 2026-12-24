@@ -267,7 +267,7 @@ const S = {
   // Found: a glass over the crowd.
   tips: (t, s) => {
     const r = rand(9), R = 118, cx = -30, cy = -10; let d = ''
-    for (let i = -4; i <= 7; i++) for (let j = -8; j <= 15; j++) { const x = j * 62 + (Math.abs(i) % 2) * 31, y = i * 50; if (x < s.L || x > s.R || Math.hypot(x - cx, y - cy) < R + 20 || (x > 40 && x < 150 && Math.abs(x - cx - (y - cy)) < 40 && y > 40)) continue; d += op(near(s, x + 40) * (.4 + r() * .45), B(x, y, 30, r() < .35 ? t.bug : t.brace, t, r() * 360)) }
+    for (let i = -4; i <= (s.ph ? 7 : 2); i++) for (let j = -8; j <= 15; j++) { const x = j * 62 + (Math.abs(i) % 2) * 31, y = i * 50; if (x < s.L || x > s.R || Math.hypot(x - cx, y - cy) < R + 20 || (x > 40 && x < 150 && Math.abs(x - cx - (y - cy)) < 40 && y > 40)) continue; d += op(near(s, x + 40) * (.4 + r() * .45), B(x, y, 30, r() < .35 ? t.bug : t.brace, t, r() * 360)) }
     return d + `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${t.hotBrace}" stroke-width="16"/>` + line(`M${cx + 96} ${cy + 96}L${cx + 158} ${cy + 158}`, t.hotBrace, 26) + B(cx, cy, 142, t.hot, t, 16)
   },
 
