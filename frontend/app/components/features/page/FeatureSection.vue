@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // One section of a feature page: ground, width, heading and the short text
-// under it. Every second section is `mid`.
+// under it. Every second section is `mid`. A longer title: set `--title-width`
+// on it (22em by default).
 defineProps<{
   title: string
   // Plain text; the slot `lead` takes one with code in it.
@@ -53,7 +54,7 @@ const headingId = useId()
 }
 
 .feature-section__title {
-  max-width: 22em;
+  max-width: var(--title-width, 22em);
   font-size: 32px;
   font-weight: 700;
   line-height: 1.2;

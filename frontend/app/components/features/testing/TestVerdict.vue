@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import { TIMES_ICON } from '~/components/features/testing/testing-icons'
 import { seconds, type Verdict } from '~/shared/lib/testing/run'
 
 // The result line above the test. The running clock is not read out.
 const props = defineProps<{ verdict: Verdict, isRunning: boolean, clock: number }>()
 
 const LOOK = {
-  running: { icon: 'clock', word: 'Running' },
-  passed: { icon: 'check', word: 'Passed' },
-  failed: { icon: 'times', word: 'Failed' },
+  running: { icon: { name: 'clock' }, word: 'Running' },
+  passed: { icon: { name: 'check' }, word: 'Passed' },
+  failed: { icon: { svg: TIMES_ICON }, word: 'Failed' },
 } as const
 const state = computed(() => (props.isRunning ? 'running' : props.verdict.state))
 </script>
@@ -16,7 +17,7 @@ const state = computed(() => (props.isRunning ? 'running' : props.verdict.state)
 <template>
   <div class="verdict">
     <p class="verdict__line" aria-live="polite" aria-atomic="true">
-      <span class="verdict__mark" :class="`verdict__mark--${state}`"><FeatureIcon :name="LOOK[state].icon" />{{ LOOK[state].word }}</span>
+      <span class="verdict__mark" :class="`verdict__mark--${state}`"><FeatureIcon v-bind="LOOK[state].icon" />{{ LOOK[state].word }}</span>
       <span v-if="!isRunning"><b>{{ verdict.strong }}</b> {{ verdict.text }}</span>
     </p>
     <span v-if="isRunning" class="verdict__clock" aria-hidden="true">{{ seconds(clock) }}</span>

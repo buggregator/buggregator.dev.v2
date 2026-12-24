@@ -2,13 +2,14 @@
 import { SITE_ICONS, type SiteIconName } from '~/data/feature-icons'
 
 // One icon of the site, in the text colour: static markup, the same on server
-// and client. 16 px, or the `--icon-size` the parent sets.
-defineProps<{ name: SiteIconName }>()
+// and client. 16 px, or the `--icon-size` the parent sets. `name`: from the
+// shared set; `svg`: an icon of one page, made with `outlineIcon`.
+defineProps<{ name: SiteIconName, svg?: undefined } | { svg: string, name?: undefined }>()
 </script>
 
 <template>
   <!-- eslint-disable-next-line vue/no-v-html -->
-  <span class="feature-icon" aria-hidden="true" v-html="SITE_ICONS[name]" />
+  <span class="feature-icon" aria-hidden="true" v-html="svg ?? SITE_ICONS[name!]" />
 </template>
 
 <style scoped>

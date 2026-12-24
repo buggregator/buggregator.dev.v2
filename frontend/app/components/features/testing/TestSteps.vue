@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import { TIMES_ICON } from '~/components/features/testing/testing-icons'
 import type { RunStep, StepState } from '~/shared/lib/testing/run'
 
 // The lines of the test, each with its state. The last one can be deleted.
@@ -19,7 +20,7 @@ const WORDS: Record<StepState, string> = {
   <ol class="steps" aria-label="The test">
     <li v-for="(step, i) in steps" :key="step.code" class="steps__line" :class="`steps__line--${step.state}`">
       <FeatureIcon v-if="step.state === 'passed'" name="check" class="steps__passed" />
-      <FeatureIcon v-else-if="step.state === 'failed'" name="times" />
+      <FeatureIcon v-else-if="step.state === 'failed'" :svg="TIMES_ICON" />
       <span v-else class="steps__dot" aria-hidden="true" />
       <code>{{ step.code }}<span class="sr-only">, {{ WORDS[step.state] }}</span></code>
       <span class="steps__time">{{ step.time }}</span>

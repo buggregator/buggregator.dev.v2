@@ -19,6 +19,7 @@ test('env, yaml, php, js', () => {
   assert.deepEqual(marked('A=b   # c', 'env'), [['string', 'b'], ['comment', '# c']])
   assert.deepEqual(marked('endpoint: http://a:1', 'yaml'), [['string', 'http://a:1']])
   assert.deepEqual(marked('use A;\nf(\'http://a\'); // x', 'php'), [['keyword', 'use'], ['string', '\'http://a\''], ['comment', '// x']])
+  assert.deepEqual(marked('} catch (E $e) { throw $thrown', 'php'), [['keyword', 'catch'], ['keyword', 'throw']])
   assert.deepEqual(marked('const constant = \'c\'', 'js'), [['keyword', 'const'], ['string', '\'c\'']])
 })
 

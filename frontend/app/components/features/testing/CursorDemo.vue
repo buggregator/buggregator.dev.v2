@@ -2,6 +2,7 @@
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import CodeSample from '~/components/features/page/CodeSample.vue'
 import FeatureSwitch from '~/components/features/page/FeatureSwitch.vue'
+import { TIMES_ICON } from '~/components/features/testing/testing-icons'
 import { SHOP } from '~/data/testing-demo'
 
 // Two SMS, one of an earlier test: which one the waiting call answers with.
@@ -33,7 +34,7 @@ const code = computed(() => hasCursor.value
           <FeatureIcon name="check" /><span><b>Thank you.</b> It waited for the new SMS.</span>
         </p>
         <p v-else class="cursor__result">
-          <FeatureIcon name="times" /><span><b>Wrong code.</b> The SMS of an earlier test matched first.</span>
+          <FeatureIcon :svg="TIMES_ICON" /><span><b>Wrong code.</b> The SMS of an earlier test matched first.</span>
         </p>
       </div>
     </div>

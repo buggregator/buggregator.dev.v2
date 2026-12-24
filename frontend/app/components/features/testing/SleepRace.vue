@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import { TIMES_ICON } from '~/components/features/testing/testing-icons'
 import { SCALE_SECONDS, shortSeconds, sleepRace, type Outcome } from '~/shared/lib/testing/sleep-race'
 
 // A fixed pause next to a waiting call: the visitor moves the SMS.
@@ -7,7 +8,7 @@ const arrival = ref(0.3)
 const race = computed(() => sleepRace(arrival.value))
 const sliderId = useId()
 
-const ICONS: Record<Outcome, 'check' | 'clock' | 'times'> = { good: 'check', wasteful: 'clock', failed: 'times' }
+const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { svg: TIMES_ICON } } as const satisfies Record<Outcome, object>
 </script>
 
 <template>
@@ -32,7 +33,7 @@ const ICONS: Record<Outcome, 'check' | 'clock' | 'times'> = { good: 'check', was
         <i class="race__bar" :class="{ 'race__bar--failed': row.outcome === 'failed' }" :style="{ width: `${row.works}%` }" />
         <b :style="{ left: `${race.arrival}%` }" />
       </div>
-      <p class="race__result" :class="`race__result--${row.outcome}`"><FeatureIcon :name="ICONS[row.outcome]" />{{ row.text }}</p>
+      <p class="race__result" :class="`race__result--${row.outcome}`"><FeatureIcon v-bind="ICONS[row.outcome]" />{{ row.text }}</p>
     </div>
     <div class="race__scale" aria-hidden="true"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
   </div>

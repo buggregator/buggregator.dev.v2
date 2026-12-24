@@ -59,3 +59,12 @@ test('the Docker commands of the site publish the OTLP ports, as the docs do', (
     assert.match(read(path), /-p 127\.0\.0\.1:4317:4317 -p 127\.0\.0\.1:4318:4318 ghcr\.io/, path)
   }
 })
+
+test('no v-show in a v-for over a constant: Vue never updates it', () => {
+  const dir = new URL('../app/components/features/', import.meta.url)
+  for (const file of readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.vue'))) {
+    for (const [tag] of readFileSync(new URL(file, dir), 'utf8').matchAll(/<\w+\s[^>]*v-for="[^"]*? in [A-Z][A-Z_]*"[^>]*>/g)) {
+      assert.doesNotMatch(tag, /v-show/, file)
+    }
+  }
+})
