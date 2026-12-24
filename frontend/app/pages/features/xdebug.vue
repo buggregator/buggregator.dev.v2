@@ -37,7 +37,7 @@ const hasVideo = featureVideosFor('/features/xdebug').length > 0
 const imageTag = useServerImageTag()
 const turnOn = computed<CodeTab[]>(() => [
   { id: 'binary', label: 'Binary' },
-  { id: 'compose', label: 'Docker Compose', lang: 'yaml', code: compose(imageTag.value) },
+  { id: 'compose', label: 'Docker', lang: 'yaml', code: compose(imageTag.value) },
   { id: 'ide', label: 'With an IDE', lang: 'env', code: WITH_IDE },
 ])
 

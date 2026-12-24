@@ -33,8 +33,8 @@ const hasVideo = featureVideosFor('/features/feed-filters').length > 0
 // binds 127.0.0.1, where no colleague could reach it.
 const imageTag = useServerImageTag()
 const start = computed<CodeTab[]>(() => [
-  { id: 'docker', label: 'Docker', code: `$ docker run -p 8000:8000 -p 1025:1025 -p 9912:9912 -p 9913:9913 ghcr.io/buggregator/server:${imageTag.value}` },
   { id: 'binary', label: 'Binary', code: `$ ${binaryInstallCommand('unix')}\n$ ~/.local/bin/buggregator` },
+  { id: 'docker', label: 'Docker', code: `$ docker run -p 8000:8000 -p 1025:1025 -p 9912:9912 -p 9913:9913 ghcr.io/buggregator/server:${imageTag.value}` },
 ])
 const steps: FeatureStep[] = [
   {
