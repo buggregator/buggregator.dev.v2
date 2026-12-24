@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SegmentedControl from './SegmentedControl.vue'
+import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import SourceTag from './SourceTag.vue'
 import TraceStatus from './TraceStatus.vue'
 import { CHECKOUT, HEADER_CASES } from './trace-story'
@@ -16,7 +16,7 @@ const isCut = computed(() => current.value.rows.length > 1)
   <div class="header-demo">
     <div class="header-demo__head">
       <h3>checkout calls payments</h3>
-      <SegmentedControl v-model="chosen" :options="options" label="Header" />
+      <SegmentedButtons v-model="chosen" :options="options" label="Header" />
     </div>
 
     <div class="path">
@@ -301,7 +301,7 @@ const isCut = computed(() => current.value.rows.length > 1)
     width: 100%;
   }
 
-  .header-demo__head :deep(.segments__item) {
+  .header-demo__head :deep(.segments__button) {
     flex: 1;
     padding: 0 6px;
   }

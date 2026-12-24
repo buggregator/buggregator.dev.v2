@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
-import SegmentedControl from './SegmentedControl.vue'
+import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 
 // Five real screens of 2.23.0 with the checkout of the page. A hidden screen
 // is not loaded until it is chosen.
@@ -16,7 +16,7 @@ const shown = ref(SHOTS[0]!.value)
 
 <template>
   <div class="shots">
-    <SegmentedControl v-model="shown" :options="SHOTS" label="View" />
+    <SegmentedButtons v-model="shown" :options="SHOTS" label="View" />
     <figure v-for="shot in SHOTS" v-show="shown === shot.value" :key="shot.value">
       <AppShot
         :wide="{ src: `/features/traces-${shot.value}.webp`, width: 1500, height: 938 }"

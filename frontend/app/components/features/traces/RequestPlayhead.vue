@@ -21,6 +21,14 @@ const seconds = computed(() => (at.value / 1000).toFixed(2))
 const moment = computed(() => momentAt(at.value))
 const isAnswered = computed(() => at.value >= ANSWER_SENT)
 const isPaid = computed(() => at.value >= MONEY_TAKEN)
+// An arrow key moves 100 ms: by the range's own step of 1 ms nothing seems to move.
+function onKeydown(event: KeyboardEvent) {
+  const step = { ArrowLeft: -100, ArrowDown: -100, ArrowRight: 100, ArrowUp: 100 }[event.key]
+  if (!step) return
+  event.preventDefault()
+  moveTo(Math.min(end, Math.max(0, Math.round(at.value) + step)))
+}
+
 const button = computed(() => {
   if (isCalm.value) return { label: 'Next moment', icon: null }
   return isPlaying.value ? { label: 'Pause', icon: 'pause' as const } : { label: 'Play', icon: 'play' as const }
@@ -62,6 +70,7 @@ const button = computed(() => {
             :max="end"
             step="1"
             aria-label="Moment of the request"
+            @keydown="onKeydown"
             :aria-valuetext="`${seconds} seconds. ${moment.text}`"
             @input="moveTo(Number(($event.target as HTMLInputElement).value))"
           >

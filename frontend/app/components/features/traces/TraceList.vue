@@ -21,6 +21,13 @@ function onKeydown(event: KeyboardEvent) {
   if (row?.dataset.id) emit('open', row.dataset.id, 'key')
 }
 
+// So does this one: the focus goes on to the first row.
+async function reset() {
+  emit('reset')
+  await nextTick()
+  list.value?.querySelector<HTMLElement>('.trace-row')?.focus()
+}
+
 // The button goes away: the focus goes on to the first row it showed.
 async function showAll() {
   isAllShown.value = true
@@ -63,7 +70,7 @@ async function showAll() {
     </ul>
     <div v-else class="trace-list__none">
       No trace matches these filters.
-      <button type="button" class="trace-list__reset" @click="emit('reset')">Reset filters</button>
+      <button type="button" class="trace-list__reset" @click="reset">Reset filters</button>
     </div>
     <button v-if="traces.length > PHONE_ROWS && !isAllShown" type="button" class="trace-list__more" @click="showAll">Show all traces</button>
   </div>

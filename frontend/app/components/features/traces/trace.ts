@@ -27,7 +27,8 @@ export type Trace = {
   spans: TraceSpan[]
 }
 
-export type SpanLog = { spanId: string, body: string }
+// A span id is unique in its trace only, so a log names both.
+export type SpanLog = { traceId: string, spanId: string, body: string }
 export type SpanRow = TraceSpan & { depth: number, selfMs: number }
 export type Period = [from: number, to: number]
 
@@ -49,16 +50,17 @@ const endOf = (span: TraceSpan) => span.startMs + span.durationMs
 
 export function formatDuration(ms: number): string {
   if (ms < 1000) return `${Math.round(ms)} ms`
-  return `${(ms / 1000).toFixed(ms >= 9950 ? 0 : 1).replace('.0', '')} s`
+  const s = ms / 1000
+  return `${s < 10 ? s.toFixed(1) : Math.round(s)} s`
 }
 
-/** «Slower than» asks the root request, as in 2.23.0; the order is by the whole trace. */
+/** «Slower than» and «Slowest first» ask the root request, as in 2.23.0. */
 export function filterTraces(traces: Trace[], filters: TraceFilters): Trace[] {
   return traces
     .filter(t => (filters.source === 'all' || t.source === filters.source)
       && (!filters.withErrors || t.errorCount > 0)
       && t.requestMs >= filters.slowerThan)
-    .sort((a, b) => filters.sort === 'duration' ? b.durationMs - a.durationMs : b.startedAt.localeCompare(a.startedAt))
+    .sort((a, b) => filters.sort === 'duration' ? b.requestMs - a.requestMs : b.startedAt.localeCompare(a.startedAt))
 }
 
 /** The time not covered by `busy` inside from–to; overlaps count once. */
@@ -96,6 +98,8 @@ export function repeatCount(span: TraceSpan, spans: TraceSpan[]): number {
   const count = spans.filter(s => s.name === span.name).length
   return count >= REPEATED ? count : 0
 }
+
+export const logsOf = (trace: Trace, logs: SpanLog[]): SpanLog[] => logs.filter(log => log.traceId === trace.id)
 
 /** The span a trace opens with: a repeated query, else the one that worked longest. */
 export const mainSpan = (rows: SpanRow[]): SpanRow =>

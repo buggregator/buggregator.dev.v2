@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import FeatureIntro from '~/components/features/page/FeatureIntro.vue'
-import SegmentedControl from './SegmentedControl.vue'
+import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import TraceList from './TraceList.vue'
 import TraceSpanDetail from './TraceSpanDetail.vue'
 import TraceWaterfall from './TraceWaterfall.vue'
-import { formatDuration, serviceColors, SOURCE_LABELS, type SpanLog, type Trace } from './trace'
+import { formatDuration, logsOf, serviceColors, SOURCE_LABELS, type SpanLog, type Trace } from './trace'
 import { useTraceBrowser } from './useTraceBrowser'
 
 // The hero of /features/traces: the app's Traces page, the list on the left
@@ -17,6 +17,7 @@ const SOURCES = [{ value: 'all', label: 'All' }, { value: 'sentry', label: 'Sent
 const LIMITS = [{ value: 0, label: 'Any time' }, { value: 500, label: '> 500 ms' }, { value: 2000, label: '> 2 s' }]
 
 const longestMs = Math.max(...props.traces.map(t => t.durationMs))
+const traceLogs = computed(() => logsOf(trace.value, props.logs))
 const colors = computed(() => serviceColors(trace.value.spans))
 const chips = computed(() => {
   const { requestMs, durationMs, spans, services, source, errorCount } = trace.value
@@ -57,8 +58,8 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
 
       <div class="browser">
         <div class="browser__filters">
-          <SegmentedControl :model-value="filters.source" :options="SOURCES" label="Source" tone="app" @update:model-value="setFilters({ source: $event })" />
-          <SegmentedControl :model-value="filters.slowerThan" :options="LIMITS" label="Slower than" tone="app" @update:model-value="setFilters({ slowerThan: $event })" />
+          <SegmentedButtons :model-value="filters.source" :options="SOURCES" label="Source" tone="app" @update:model-value="setFilters({ source: $event })" />
+          <SegmentedButtons :model-value="filters.slowerThan" :options="LIMITS" label="Slower than" tone="app" @update:model-value="setFilters({ slowerThan: $event })" />
           <button type="button" class="browser__errors" :aria-pressed="filters.withErrors" @click="setFilters({ withErrors: !filters.withErrors })">With errors</button>
         </div>
         <div class="browser__body">
@@ -78,7 +79,7 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
             </div>
             <TraceWaterfall :trace="trace" :rows="rows" :colors="colors" :open-id="span.id" @open="onOpenSpan" />
             <div ref="detail" class="browser__detail">
-              <TraceSpanDetail :span="span" :rows="rows" :logs="logs" />
+              <TraceSpanDetail :span="span" :rows="rows" :logs="traceLogs" />
             </div>
           </div>
         </div>

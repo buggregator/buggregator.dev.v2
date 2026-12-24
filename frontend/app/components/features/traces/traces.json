@@ -96,11 +96,11 @@
     ]}
   ],
   "logs": [
-    {"spanId": "c1c1c1c1c1c1c1c1", "body": "Payment captured for NW-20418: 84.50 EUR, provider answered in 6.17 s"},
-    {"spanId": "b1b1b1b1b1b1b1b1", "body": "Mail queued: payment-failed to anna@example.com"},
-    {"spanId": "b1b1b1b1b1b1b1b1", "body": "Payment failed for NW-20418: no answer from payments after 5.00 s"},
-    {"spanId": "b1b1b1b1b1b1b1b1", "body": "payments is slow: no answer after 3 s"},
-    {"spanId": "c1c1c1c1c1c1c1c1", "body": "Capture sent to the provider for NW-20418"},
-    {"spanId": "b1b1b1b1b1b1b1b1", "body": "Checkout started for order NW-20418, 84.50 EUR"}
+    {"traceId": "7c1e4b9a2f6d4e0c8a35b1d2f0e79a64", "spanId": "c1c1c1c1c1c1c1c1", "body": "Payment captured for NW-20418: 84.50 EUR, provider answered in 6.17 s"},
+    {"traceId": "7c1e4b9a2f6d4e0c8a35b1d2f0e79a64", "spanId": "b1b1b1b1b1b1b1b1", "body": "Mail queued: payment-failed to anna@example.com"},
+    {"traceId": "7c1e4b9a2f6d4e0c8a35b1d2f0e79a64", "spanId": "b1b1b1b1b1b1b1b1", "body": "Payment failed for NW-20418: no answer from payments after 5.00 s"},
+    {"traceId": "7c1e4b9a2f6d4e0c8a35b1d2f0e79a64", "spanId": "b1b1b1b1b1b1b1b1", "body": "payments is slow: no answer after 3 s"},
+    {"traceId": "7c1e4b9a2f6d4e0c8a35b1d2f0e79a64", "spanId": "c1c1c1c1c1c1c1c1", "body": "Capture sent to the provider for NW-20418"},
+    {"traceId": "7c1e4b9a2f6d4e0c8a35b1d2f0e79a64", "spanId": "b1b1b1b1b1b1b1b1", "body": "Checkout started for order NW-20418, 84.50 EUR"}
   ]
 }

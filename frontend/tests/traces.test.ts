@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { filterTraces, formatDuration, freePeriods, mainSpan, NO_FILTERS, serviceColors, serviceLane, spanTree, traceEnd, type SpanLog, type Trace } from '../app/components/features/traces/trace.ts'
+import { filterTraces, formatDuration, freePeriods, logsOf, mainSpan, NO_FILTERS, serviceColors, serviceLane, spanTree, traceEnd, type SpanLog, type Trace } from '../app/components/features/traces/trace.ts'
 import { CHECKOUT, HEADER_CASES, lanes, MOMENTS, momentAt, nextMoment, spanNote } from '../app/components/features/traces/trace-story.ts'
 
 const { traces, logs }: { traces: Trace[], logs: SpanLog[] } = JSON.parse(readFileSync(new URL('../app/components/features/traces/traces.json', import.meta.url), 'utf8'))
@@ -13,7 +13,7 @@ const span = (id: string, parent: string | null, startMs: number, durationMs: nu
   ({ id, parent, op: 'x', name: id, service: 's', startMs, durationMs, isFailed: false })
 
 test('durations read as in the app', () => {
-  assert.deepEqual([84, 999, 1000, 2310, 6271, 9949, 9950].map(formatDuration), ['84 ms', '999 ms', '1 s', '2.3 s', '6.3 s', '9.9 s', '10 s'])
+  assert.deepEqual([84, 999, 1000, 2310, 6271, 9949, 9950].map(formatDuration), ['84 ms', '999 ms', '1.0 s', '2.3 s', '6.3 s', '9.9 s', '9.9 s'])
 })
 
 test('filters: source, errors and the time of the root request', () => {
@@ -110,6 +110,14 @@ test('notes: story, logs, a failed span, waiting, and the plain start', () => {
   assert.equal(spanNote(stock[2]!, stock, []).text, 'This span failed.')
   const search = spanTree(byName('GET /api/search').spans)
   assert.equal(spanNote(search[1]!, search, []).text, 'It lasted 648 ms and worked for 10 ms. The rest is waiting for the spans below it.')
+})
+
+test('logs belong to their trace: other traces have spans with the same ids', () => {
+  assert.equal(logsOf(checkout, logs).length, logs.length)
+  for (const t of traces.filter(t => t !== checkout)) {
+    const rows = spanTree(t.spans)
+    for (const row of rows) assert.doesNotMatch(spanNote(row, rows, logsOf(t, logs)).text, /logs in this span/, `${t.name}: ${row.name}`)
+  }
 })
 
 test('lanes: what each service worked and waited, from the trace', () => {
