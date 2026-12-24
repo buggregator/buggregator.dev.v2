@@ -22,6 +22,8 @@ const labels = computed<Record<View, string>>(() => ({
   source: 'HTML Source',
   files: props.mail.files.length ? `Attachments ${props.mail.files.length}` : 'Attachments',
 }))
+// Not the constant itself: in a v-for over a constant Vue never updates v-show.
+const panels = computed(() => VIEWS.map(id => ({ id, isOpen: view.value === id })))
 </script>
 
 <template>
@@ -47,8 +49,8 @@ const labels = computed<Record<View, string>>(() => ({
     </div>
     <div class="viewer__stage">
       <div
-        v-for="id in VIEWS"
-        v-show="view === id"
+        v-for="{ id, isOpen } in panels"
+        v-show="isOpen"
         :id="`${uid}-panel-${id}`"
         :key="id"
         role="tabpanel"
@@ -67,7 +69,7 @@ const labels = computed<Record<View, string>>(() => ({
             </div>
           </div>
         </div>
-        <template v-else-if="view === id">
+        <template v-else-if="isOpen">
           <EmailFiles v-if="id === 'files'" :mail="mail" />
           <EmailNothing
             v-else-if="id === 'text' && !mail.text"
