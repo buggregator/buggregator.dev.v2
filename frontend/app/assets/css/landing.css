@@ -135,6 +135,17 @@
   transform: translate(-50%, -50%);
 }
 
+/* ── Where the hero of a feature page starts, under the fixed navbar ── */
+.landing {
+  --feature-hero-top: 108px;
+}
+
+@media (max-width: 767px) {
+  .landing {
+    --feature-hero-top: 92px;
+  }
+}
+
 /* ── Custom scrollbar (global for landing) ── */
 .landing,
 .landing * {

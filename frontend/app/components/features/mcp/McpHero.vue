@@ -54,7 +54,7 @@ async function show(id: EvidenceId) {
   --mcp-mark: #fbbf24;
   --mcp-on-mark: #1a1300;
 
-  padding: 108px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 50% 50% at 75% 40%, rgba(74, 222, 128, 0.05), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -89,10 +89,6 @@ async function show(id: EvidenceId) {
 }
 
 @media (max-width: 767px) {
-  .mcp-hero {
-    padding-top: 92px;
-  }
-
   .mcp-hero__wrap {
     padding: 0 16px;
   }

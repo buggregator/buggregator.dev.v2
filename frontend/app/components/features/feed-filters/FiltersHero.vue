@@ -82,7 +82,7 @@ onUnmounted(stopIntro)
 .filters-hero {
   --title-width: 17em;
 
-  padding: 108px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(96, 165, 250, 0.06), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -188,10 +188,6 @@ onUnmounted(stopIntro)
 }
 
 @media (max-width: 767px) {
-  .filters-hero {
-    padding-top: 92px;
-  }
-
   .filters-hero__wrap {
     padding: 0 16px;
   }

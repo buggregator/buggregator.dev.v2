@@ -28,7 +28,7 @@ const { log } = replay
 
 <style scoped>
 .dumps-hero {
-  padding: 100px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 45% 60% at 70% 30%, rgba(52, 211, 153, 0.07), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -59,10 +59,6 @@ const { log } = replay
 }
 
 @media (max-width: 767px) {
-  .dumps-hero {
-    padding-top: 90px;
-  }
-
   .dumps-hero__wrap {
     padding: 0 16px;
   }

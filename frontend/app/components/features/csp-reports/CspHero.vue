@@ -42,7 +42,7 @@ const step = computed(() => stepOf(verdict.value))
 
 <style scoped>
 .csp-hero {
-  padding: 94px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 44% 50% at 50% 40%, rgba(96, 165, 250, 0.08), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
@@ -173,7 +173,7 @@ const step = computed(() => stepOf(verdict.value))
 
 @media (max-width: 767px) {
   .csp-hero {
-    padding: 90px 0 44px;
+    padding: var(--feature-hero-top) 0 44px;
   }
 
   .csp-hero__wrap {

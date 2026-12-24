@@ -38,7 +38,7 @@ const { mugs, total, setMugs, isPaying, elapsed, crumbs, draft, error, status, p
 
 <style scoped>
 .sentry-hero {
-  padding: 96px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -62,10 +62,6 @@ const { mugs, total, setMugs, isPaying, elapsed, crumbs, draft, error, status, p
 }
 
 @media (max-width: 767px) {
-  .sentry-hero {
-    padding-top: 88px;
-  }
-
   .sentry-hero__wrap {
     padding: 0 16px;
   }

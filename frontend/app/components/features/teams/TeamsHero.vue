@@ -79,7 +79,7 @@ watch(index, async () => {
 .teams-hero {
   --title-width: 26em;
 
-  padding: 108px 0 40px;
+  padding: var(--feature-hero-top) 0 40px;
   background: theme('colors.landing-deepest');
 }
 
@@ -250,7 +250,7 @@ watch(index, async () => {
 
 @media (max-width: 767px) {
   .teams-hero {
-    padding: 92px 0 32px;
+    padding: var(--feature-hero-top) 0 32px;
   }
 
   .teams-hero__wrap {

@@ -93,7 +93,7 @@ const hasArrived = computed(() => !flight.value)
 .hooks-hero {
   --title-width: 30em;
 
-  padding: 98px 0 40px;
+  padding: var(--feature-hero-top) 0 40px;
   background: theme('colors.landing-deepest');
 }
 
@@ -198,7 +198,7 @@ const hasArrived = computed(() => !flight.value)
 
 @media (max-width: 767px) {
   .hooks-hero {
-    padding: 92px 0 32px;
+    padding: var(--feature-hero-top) 0 32px;
   }
 
   .hooks-hero__wrap {

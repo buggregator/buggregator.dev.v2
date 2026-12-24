@@ -39,7 +39,7 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
 
 <style scoped>
 .mock-hero {
-  padding: 92px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 45% 60% at 75% 45%, rgba(96, 165, 250, 0.08), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
@@ -52,7 +52,7 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
 }
 
 .mock-hero :deep(.feature-intro__title) {
-  margin: 10px 0 8px;
+  margin: 16px 0 8px;
   text-wrap: balance;
 }
 
@@ -131,7 +131,7 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
 
 @media (max-width: 767px) {
   .mock-hero {
-    padding: 90px 0 44px;
+    padding: var(--feature-hero-top) 0 44px;
   }
 
   .mock-hero__wrap {

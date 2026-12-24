@@ -92,7 +92,7 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
 .traces-hero {
   --title-width: 20em;
 
-  padding: 108px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -215,10 +215,6 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
 }
 
 @media (max-width: 767px) {
-  .traces-hero {
-    padding-top: 92px;
-  }
-
   .traces-hero__wrap {
     padding: 0 16px;
   }

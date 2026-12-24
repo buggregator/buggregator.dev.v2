@@ -56,7 +56,7 @@ watch([selected, openCall], measure, { flush: 'post' })
 
 <style scoped>
 .llm-hero {
-  padding: 108px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 50% 50% at 20% 40%, rgba(96, 165, 250, 0.07), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -121,10 +121,6 @@ watch([selected, openCall], measure, { flush: 'post' })
 }
 
 @media (max-width: 767px) {
-  .llm-hero {
-    padding-top: 92px;
-  }
-
   .llm-hero__wrap {
     padding: 0 16px;
   }

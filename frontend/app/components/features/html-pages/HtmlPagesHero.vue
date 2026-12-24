@@ -65,7 +65,7 @@ function choose(id: ExampleId | null) {
 
 <style scoped>
 .html-hero {
-  padding: 92px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 45% 60% at 75% 45%, rgba(251, 191, 36, 0.05), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
@@ -79,7 +79,7 @@ function choose(id: ExampleId | null) {
 
 .html-hero__intro {
   --title-width: 22em;
-  --intro-title-margin: 10px 0 8px;
+  --intro-title-gap: 8px;
 
   margin-bottom: 18px;
 }
@@ -199,10 +199,6 @@ function choose(id: ExampleId | null) {
 }
 
 @media (max-width: 767px) {
-  .html-hero {
-    padding-top: 82px;
-  }
-
   .html-hero__wrap {
     padding: 0 16px;
   }

@@ -47,7 +47,7 @@ const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'Th
 .broadcast-hero {
   --title-width: 17em;
 
-  padding: 94px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 50% 60% at 50% 40%, rgba(196, 181, 253, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -237,7 +237,7 @@ const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'Th
 
 @media (max-width: 767px) {
   .broadcast-hero {
-    padding: 90px 0 44px;
+    padding: var(--feature-hero-top) 0 44px;
   }
 
   .broadcast-hero__wrap {

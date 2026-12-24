@@ -56,7 +56,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
 .profiler-hero {
   --title-width: 20em;
 
-  padding: 108px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(255, 95, 95, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -186,7 +186,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
 /* The number and the story stay in sight while the switches are used. */
 @media (max-width: 767px) {
   .profiler-hero {
-    padding: 92px 0 44px;
+    padding: var(--feature-hero-top) 0 44px;
   }
 
   .profiler-hero__wrap {

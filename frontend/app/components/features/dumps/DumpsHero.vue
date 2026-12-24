@@ -57,7 +57,7 @@ async function onRelease(lock: Lock) {
 
 <style scoped>
 .dump-hero {
-  padding: 96px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 60% 50% at 60% 0, rgba(34, 211, 238, 0.06), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -69,7 +69,7 @@ async function onRelease(lock: Lock) {
 
 .dump-hero__intro {
   --title-width: 18em;
-  --intro-title-margin: 14px 0 10px;
+  --intro-title-gap: 10px;
 }
 
 .dump-hero__intro :deep(h1) {
@@ -159,7 +159,7 @@ async function onRelease(lock: Lock) {
 
 @media (max-width: 767px) {
   .dump-hero {
-    padding: 86px 0 44px;
+    padding: var(--feature-hero-top) 0 44px;
   }
 
   .dump-hero__wrap {

@@ -62,7 +62,7 @@ const ordersId = useId()
 .inspector-hero {
   --title-width: 20em;
 
-  padding: 108px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -198,7 +198,7 @@ const ordersId = useId()
 
 @media (max-width: 767px) {
   .inspector-hero {
-    padding: 92px 0 56px;
+    padding: var(--feature-hero-top) 0 56px;
   }
 
   .inspector-hero__wrap {

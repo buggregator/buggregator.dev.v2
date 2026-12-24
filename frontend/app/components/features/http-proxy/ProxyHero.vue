@@ -75,7 +75,7 @@ const story = computed(() => {
 
 <style scoped>
 .proxy-hero {
-  padding: 92px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 50% 60% at 50% 40%, rgba(59, 130, 246, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -87,7 +87,7 @@ const story = computed(() => {
 
 /* The whole stage fits the first screen: the words above it stand closer. */
 .proxy-hero__intro {
-  --intro-title-margin: 10px 0 8px;
+  --intro-title-gap: 8px;
 
   margin-bottom: 18px;
 }
@@ -177,10 +177,6 @@ const story = computed(() => {
 }
 
 @media (max-width: 767px) {
-  .proxy-hero {
-    padding-top: 90px;
-  }
-
   .proxy-hero__wrap {
     padding: 0 16px;
   }

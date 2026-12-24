@@ -49,9 +49,9 @@ function fix(change: Partial<Address>) {
 <style scoped>
 .otel-hero {
   --title-width: none;
-  --intro-title-margin: 14px 0 10px;
+  --intro-title-gap: 10px;
 
-  padding: 108px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -89,10 +89,6 @@ function fix(change: Partial<Address>) {
 }
 
 @media (max-width: 767px) {
-  .otel-hero {
-    padding-top: 92px;
-  }
-
   .otel-hero__wrap {
     padding: 0 16px;
   }

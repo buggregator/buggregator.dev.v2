@@ -62,7 +62,7 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
 
 <style scoped>
 .cron-hero {
-  padding: 94px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 60% 60% at 60% 30%, rgba(99, 102, 241, 0.1), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
@@ -234,7 +234,7 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
 
 @media (max-width: 767px) {
   .cron-hero {
-    padding: 90px 0 44px;
+    padding: var(--feature-hero-top) 0 44px;
   }
 
   .cron-hero__wrap {

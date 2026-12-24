@@ -71,7 +71,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
 .jetbrains-hero {
   --title-width: 24em;
 
-  padding: 98px 0 40px;
+  padding: var(--feature-hero-top) 0 40px;
   background: theme('colors.landing-deepest');
 }
 
@@ -299,7 +299,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
 
 @media (max-width: 767px) {
   .jetbrains-hero {
-    padding: 92px 0 32px;
+    padding: var(--feature-hero-top) 0 32px;
   }
 
   .jetbrains-hero__wrap {

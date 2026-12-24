@@ -69,7 +69,7 @@ async function choose(step: number) {
 
 <style scoped>
 .metrics-hero {
-  padding: 108px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
@@ -176,10 +176,6 @@ async function choose(step: number) {
 }
 
 @media (max-width: 767px) {
-  .metrics-hero {
-    padding-top: 92px;
-  }
-
   .metrics-hero__wrap {
     padding: 0 16px;
   }

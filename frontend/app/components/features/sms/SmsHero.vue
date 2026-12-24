@@ -52,7 +52,7 @@ const rows = computed(() => factRows(facts.value, cuts.value, SMS_SENDER))
 
 <style scoped>
 .sms-hero {
-  padding: 108px 0 56px;
+  padding: var(--feature-hero-top) 0 56px;
   background: radial-gradient(ellipse 50% 60% at 72% 20%, rgba(192, 132, 252, 0.07), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
@@ -120,10 +120,6 @@ const rows = computed(() => factRows(facts.value, cuts.value, SMS_SENDER))
 }
 
 @media (max-width: 767px) {
-  .sms-hero {
-    padding-top: 92px;
-  }
-
   .sms-hero__wrap {
     padding: 0 16px;
   }

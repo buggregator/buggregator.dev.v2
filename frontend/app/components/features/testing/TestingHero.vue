@@ -56,7 +56,7 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 
 <style scoped>
 .testing-hero {
-  padding: 108px 0 72px;
+  padding: var(--feature-hero-top) 0 72px;
   background: radial-gradient(ellipse 50% 50% at 70% 45%, rgba(251, 113, 133, 0.06), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
@@ -169,10 +169,6 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 }
 
 @media (max-width: 767px) {
-  .testing-hero {
-    padding-top: 92px;
-  }
-
   .testing-hero__wrap {
     padding: 0 16px;
   }
