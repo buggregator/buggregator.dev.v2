@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PHONE_ICONS } from '~/components/features/sms/phone-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import PhoneFrame from '~/components/features/sms/PhoneFrame.vue'
@@ -43,7 +44,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
         :aria-label="theme === 'dark' ? 'Light phone' : 'Dark phone'"
         @click="theme = theme === 'dark' ? 'light' : 'dark'"
       >
-        <FeatureIcon :name="theme === 'dark' ? 'sun' : 'moon'" />
+        <FeatureIcon :svg="PHONE_ICONS[theme === 'dark' ? 'sun' : 'moon']" />
       </button>
     </div>
     <div ref="row" class="phones__row" role="group" aria-label="The SMS on a phone" :tabindex="isScrollable ? 0 : undefined">
