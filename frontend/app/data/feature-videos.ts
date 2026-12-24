@@ -64,9 +64,10 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   'http-dumps': {
     name: 'http-dumps',
     title: 'HTTP dumps in Buggregator',
-    description: 'A short guide to HTTP dumps and the HTTP proxy: what reached your app, copy as cURL, outgoing calls, request and response.',
-    seconds: 63,
-    published: PUBLISHED,
+    description: 'A short guide to HTTP dumps: a payment webhook as it arrives, its body and signature, sent again to your handler until it answers 200, with a changed amount it gets 401, and the export as cURL, .http and HAR.',
+    seconds: 67,
+    published: '2026-12-24',
+    isCurrent: true,
   },
   'mock-server': {
     name: 'mock-server',
@@ -146,7 +147,6 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // away. One line per page; a page without a line shows no video block.
 // HTTP proxy has none: the `http-dumps` video says nothing of rules.
 // Profiler too, the `profiler` video is of the old screen: '/features/profiler': ['profiler'].
-// HTTP dumps too, the `http-dumps` video has no Replay: '/features/http-dumps': ['http-dumps'].
 // Dumps too, `var-dumps` and `ray` are of the old screen and another shop: '/features/dumps': ['var-dumps', 'ray'].
 // Mock server too, its video shows the old screen: '/features/mock-server': ['mock-server'].
 // Request timeline too: its `inspector` video shows the old screen.
@@ -159,6 +159,7 @@ export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/logs': ['logs'],
   '/features/sentry': ['errors'],
   '/features/email-testing': ['mail'],
+  '/features/http-dumps': ['http-dumps'],
   '/features/xdebug': ['xdebug'],
   '/features/mcp-api': ['ai-agents'],
 }

@@ -1,77 +1,83 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.686
-This is HTTP dumps
-in Buggregator.
+00:00:00.000 --> 00:00:04.347
+HTTP dumps keeps every request
+you send to it.
 
 2
-00:00:03.686 --> 00:00:06.693
-Requests sent to it are
-caught and listed here,
+00:00:04.347 --> 00:00:07.587
+Here comes a webhook from
+a payment provider.
 
 3
-00:00:06.693 --> 00:00:10.381
-like these webhooks
-from a payment sandbox.
+00:00:07.590 --> 00:00:11.046
+Open it to read the
+body as a tree.
 
 4
-00:00:10.880 --> 00:00:13.759
-Open one to see
-exactly what arrived:
+00:00:11.046 --> 00:00:15.610
+A charge was captured, with
+its order and its amount.
 
 5
-00:00:13.759 --> 00:00:17.509
-the JSON body as a tree,
-the query parameters,
+00:00:15.610 --> 00:00:19.844
+Raw shows the body exactly
+as it was sent.
 
 6
-00:00:17.509 --> 00:00:21.697
-and every header,
-down to the signature.
+00:00:19.844 --> 00:00:23.350
+Below it are the headers,
+with the signature.
 
 7
-00:00:22.201 --> 00:00:25.893
-Copy it as a cURL
-command to replay it.
+00:00:23.350 --> 00:00:26.170
+What does your code make of it?
 
 8
-00:00:25.893 --> 00:00:32.971
-The Raw tab shows that command,
-and the request as raw HTTP.
+00:00:26.170 --> 00:00:31.105
+Click Replay, type the address
+of your handler, and send.
 
 9
-00:00:33.469 --> 00:00:36.685
-Calls your app makes
-through the built-in HTTP
+00:00:31.109 --> 00:00:35.433
+The handler answers 500,
+and here is why:
 
 10
-00:00:36.685 --> 00:00:39.808
-proxy land here too,
-marked proxy,
+00:00:35.433 --> 00:00:39.207
+it wants the id of something
+that is not there.
 
 11
-00:00:39.808 --> 00:00:44.286
-with the status code and
-how long each one took.
+00:00:39.210 --> 00:00:42.814
+Fix the code and click
+Send again.
 
 12
-00:00:44.789 --> 00:00:48.841
-Open one. Response
-shows what came back,
+00:00:42.814 --> 00:00:47.587
+The same webhook gets 200,
+and the order is paid.
 
 13
-00:00:48.841 --> 00:00:53.462
-here a refused refund.
-Request shows exactly what your
+00:00:47.589 --> 00:00:50.794
+Or change the request first.
 
 14
-00:00:53.462 --> 00:00:58.160
-app sent, with the amount
-that was too large.
+00:00:50.794 --> 00:00:54.196
+With another amount the
+signature no longer fits,
 
 15
-00:00:58.660 --> 00:01:03.347
-See exactly what reached your
-app, and what it sent out.
+00:00:54.196 --> 00:00:56.298
+and you get 401.
 
+16
+00:00:56.300 --> 00:01:00.383
+Every send is in the list
+with its answer.
+
+17
+00:01:00.383 --> 00:01:06.734
+Take any of them along as cURL,
+an HTTP file or HAR.

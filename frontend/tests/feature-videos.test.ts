@@ -15,6 +15,7 @@ test('a page finds its video by path, with or without a locale prefix or trailin
   for (const path of [page, `${page}/`, `/ru${page}`, `${page}?x=1#setup`]) assert.deepEqual(names(path), videos)
   assert.deepEqual(names('/features/sms'), ['sms'])
   assert.deepEqual(names('/features/xdebug'), ['xdebug'])
+  assert.deepEqual(names('/features/http-dumps'), ['http-dumps'])
   assert.deepEqual(names('/features/mcp-api'), ['ai-agents'])
   assert.deepEqual(names('/features/ide-integration'), [])
   assert.deepEqual(names(`${page}-old`), [])
