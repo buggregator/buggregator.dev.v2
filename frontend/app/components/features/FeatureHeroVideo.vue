@@ -12,6 +12,8 @@ const props = defineProps<{
   videos: FeatureVideo[]
   // Hidden until opened (the home tour dialog): the poster waits until shown.
   lazyPoster?: boolean
+  // The video stands on its feature page too: that page tells search engines.
+  isRepeated?: boolean
 }>()
 
 const current = ref(0)
@@ -49,10 +51,12 @@ defineExpose({ play, stop })
 
 const { public: { siteUrl } } = useRuntimeConfig()
 useHead({
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: JSON.stringify(props.videos.map(v => videoSchema(v, siteUrl))),
-  }],
+  script: props.isRepeated
+    ? []
+    : [{
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify(props.videos.map(v => videoSchema(v, siteUrl))),
+      }],
 })
 </script>
 

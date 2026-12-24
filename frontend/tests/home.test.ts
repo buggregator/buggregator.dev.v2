@@ -2,13 +2,14 @@
 // order NW-20418, the features, the stacks with their ports, the configs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { composeFile } from '../app/composables/useServerBinary.ts'
 import { SITE_ICONS } from '../app/data/feature-icons.ts'
 import { FEATURE_PAGES } from '../app/data/features.ts'
 import { HELM_COMMAND, PROXY_RULES, PROXY_WALKS, proxyConfig, TEAM_CONFIG, TEAM_NEEDS } from '../app/data/home-config.ts'
 import { HOME_FEATURE_COLUMNS, HOME_FEATURE_GROUPS, homeFeature, nextOpenTab, REPLACED_TOOLS } from '../app/data/home-features.ts'
+import { HOME_SCREENS, screenVideo } from '../app/data/home-screens.ts'
 import { PORTS, portsOf, STACKS, stackRows } from '../app/data/home-start.ts'
 import {
   FAILED_PAYMENTS, FEED_FILTERS, feedAfter, filterFeed, GAVE_UP_MS, MOST_DECLINED, onAxis, ORDER, PAY_ENDS_AFTER, PAY_EVENTS,
@@ -87,6 +88,16 @@ test('every feature, each once, with a link to its page, in three columns', () =
     assert.ok(SITE_ICONS[feature.icon], id)
   }
   assert.deepEqual(HOME_FEATURE_COLUMNS.map(c => c.map(g => g.id)), [['broke', 'send'], ['slow', 'back'], ['talk', 'team']])
+})
+
+test('every tab of «See it in action» has a current video or a shot of its own', () => {
+  for (const { id, shot } of HOME_SCREENS) {
+    assert.ok(screenVideo(id) || shot, id)
+    if (shot) for (const size of ['', '-390']) assert.ok(existsSync(new URL(`../public/features/${shot}${size}.webp`, import.meta.url)), shot + size)
+  }
+  assert.equal(screenVideo('metrics')?.name, 'metrics')
+  // On its page, but of the old app.
+  assert.equal(screenVideo('logs'), undefined)
 })
 
 test('closing a tab moves the focus on, after the last one there is none', () => {

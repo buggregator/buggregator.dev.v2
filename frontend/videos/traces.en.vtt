@@ -1,115 +1,93 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.687
-This is the Traces page.
+00:00:00.000 --> 00:00:03.720
+Every request your services
+trace lands here,
 
 2
-00:00:02.687 --> 00:00:04.870
-Every request your app traces,
+00:00:03.720 --> 00:00:07.343
+through OpenTelemetry
+or the Sentry SDK,
 
 3
-00:00:04.870 --> 00:00:07.064
-through the Sentry SDK or
+00:00:07.343 --> 00:00:10.230
+with its duration
+and its errors.
 
 4
-00:00:07.064 --> 00:00:09.758
-OpenTelemetry, lands here live,
+00:00:10.230 --> 00:00:12.441
+Keep only the failed ones,
 
 5
-00:00:09.758 --> 00:00:14.375
-with its duration,
-its spans and its errors.
+00:00:12.441 --> 00:00:15.564
+or click Duration to put
+the slowest first.
 
 6
-00:00:14.870 --> 00:00:19.235
-Filter by source,
-Sentry or OpenTelemetry,
+00:00:15.564 --> 00:00:19.814
+Here, it is a checkout
+of 6.3 seconds.
 
 7
-00:00:19.235 --> 00:00:23.133
-and keep only the
-requests that failed.
+00:00:19.912 --> 00:00:25.839
+Open it, and read what the
+request did, by time: queries,
 
 8
-00:00:23.631 --> 00:00:25.941
-Or show only the slow ones:
+00:00:25.839 --> 00:00:30.228
+outgoing calls, log lines,
+a queued job.
 
 9
-00:00:25.941 --> 00:00:30.454
-here, everything
-slower than one second.
+00:00:30.329 --> 00:00:34.561
+The waterfall shows who
+waited for whom.
 
 10
-00:00:30.950 --> 00:00:33.818
-Open a request, and the
-waterfall puts every
+00:00:34.561 --> 00:00:38.974
+Checkout waited five seconds
+for payments, then gave up.
 
 11
-00:00:33.818 --> 00:00:38.067
-span on one timeline.
-One database query
+00:00:39.070 --> 00:00:42.117
+At the dashed line the
+request was over,
 
 12
-00:00:38.067 --> 00:00:43.067
-takes 2.1 of the 2.2 seconds.
+00:00:42.117 --> 00:00:44.475
+but payments worked on.
 
 13
-00:00:43.571 --> 00:00:46.938
-The flame graph shows
-the same time as widths,
+00:00:44.580 --> 00:00:50.124
+The flame graph ranks the time
+by service and by operation.
 
 14
-00:00:46.938 --> 00:00:52.716
-and Where the time went ranks
-each operation by its own time.
+00:00:50.124 --> 00:00:54.153
+Nearly all of it went into one
+call to the payment provider.
 
 15
-00:00:53.212 --> 00:00:56.916
-Open a failed request, and
-the Request view lists what
+00:00:54.249 --> 00:00:58.957
+The sequence shows the calls
+and their answers in order.
 
 16
-00:00:56.916 --> 00:01:00.201
-it did: the queries,
-the cache call,
+00:00:58.957 --> 00:01:02.754
+The answer from payments
+came, but too late.
 
 17
-00:01:00.201 --> 00:01:06.119
-the declined payment call,
-its log lines and the error.
+00:01:02.859 --> 00:01:08.264
+The logs of the trace tell both
+sides: checkout says failed,
 
 18
-00:01:06.620 --> 00:01:08.791
-Related errors links
-to the exception the
+00:01:08.264 --> 00:01:10.342
+payments says captured.
 
 19
-00:01:08.791 --> 00:01:12.355
-Sentry SDK reported
-in this request,
-
-20
-00:01:12.355 --> 00:01:16.276
-with its stack trace
-one click away.
-
-21
-00:01:16.780 --> 00:01:20.263
-Back in the list,
-sort by Slowest first,
-
-22
-00:01:20.263 --> 00:01:24.114
-and the requests worth
-a look come to the top.
-
-23
-00:01:24.610 --> 00:01:26.549
-See where each
-request spends its
-
-24
-00:01:26.549 --> 00:01:29.390
-time, and what failed in it.
-
+00:01:10.342 --> 00:01:13.593
+A timeout is not a
+failed payment.

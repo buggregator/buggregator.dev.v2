@@ -1,23 +1,24 @@
 <script setup lang="ts">
 import BrandPattern from '~/components/brand/BrandPattern.vue'
+import FeatureHeroVideo from '~/components/features/FeatureHeroVideo.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
+import type { FeatureId } from '~/data/features'
+import { HOME_SCREENS, screenVideo } from '~/data/home-screens'
 
-// The real interface: six screens of the same payment. The tour video is on
-// the first screen (HeroSection).
-type ScreenId = 'error' | 'trace' | 'logs' | 'metrics' | 'mail' | 'llm'
+// The real interface, a tab for each kind of event: its video guide, or a shot
+// until it has one. A video loads after a click; leaving its tab stops it.
 const { t } = useI18n()
 
-const screens: { id: ScreenId, label: string }[] = [
-  { id: 'error', label: 'Errors' },
-  { id: 'trace', label: 'Traces' },
-  { id: 'logs', label: 'Logs' },
-  { id: 'metrics', label: 'Metrics' },
-  { id: 'mail', label: 'Email' },
-  { id: 'llm', label: 'LLM calls' },
-]
-const active = ref<ScreenId>('error')
+const screens = HOME_SCREENS.map(s => ({ ...s, video: screenVideo(s.id) }))
+const active = ref<FeatureId>(screens[0]!.id)
 const { setTabRef, tabindex, onKeydown } = useRovingTabs(screens.map(s => s.id), active)
-const file = (id: ScreenId, size = '') => `/features/home/${id}${size}.webp`
+
+const players = new Map<FeatureId, InstanceType<typeof FeatureHeroVideo>>()
+const setPlayer = (id: FeatureId, el: unknown) => {
+  if (el) players.set(id, el as InstanceType<typeof FeatureHeroVideo>)
+  else players.delete(id)
+}
+watch(active, (_, before) => players.get(before)?.stop())
 </script>
 
 <template>
@@ -41,25 +42,27 @@ const file = (id: ScreenId, size = '') => `/features/home/${id}${size}.webp`
         {{ s.label }}
       </button>
     </div>
-    <div
-      v-for="s in screens"
-      v-show="active === s.id"
-      :id="`screen-${s.id}`"
-      :key="s.id"
-      class="screen"
-      role="tabpanel"
-      :aria-labelledby="`screen-tab-${s.id}`"
-    >
-      <picture>
-        <source media="(max-width: 639px)" :srcset="file(s.id, '-390')" width="780" height="1560">
-        <img :src="file(s.id)" width="1600" height="1000" loading="lazy" decoding="async" :alt="t('home.screens.alt', { name: s.label })">
+    <div v-for="s in screens" v-show="active === s.id" :id="`screen-${s.id}`" :key="s.id" role="tabpanel" :aria-labelledby="`screen-tab-${s.id}`">
+      <FeatureHeroVideo v-if="s.video" :ref="el => setPlayer(s.id, el)" class="screens__video" :videos="[s.video]" lazy-poster is-repeated />
+      <picture v-else class="screen">
+        <source media="(max-width: 639px)" :srcset="`/features/${s.shot}-390.webp`" width="780" height="1560">
+        <img :src="`/features/${s.shot}.webp`" width="1600" height="1000" loading="lazy" decoding="async" :alt="t('home.screens.alt', { name: s.label })">
       </picture>
     </div>
   </section>
 </template>
 
 <style scoped>
+.screen {
+  display: block;
+}
+
 .screen img {
   height: auto;
+}
+
+.screens__video {
+  --video-margin: 0;
+  --video-width: none;
 }
 </style>
