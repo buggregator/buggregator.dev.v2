@@ -136,15 +136,15 @@ const steps: FeatureStep[] = [
 <style scoped>
 /* The app's own dark surfaces: every drawn part of its screen uses them. */
 .xdebug-page {
-  --xd-line: #374151;
-  --xd-panel: #1f2937;
-  --xd-bar: #111a2a;
-  --xd-code: #0d1320;
-  --xd-paused: #2b2517;
-  --xd-muted: #aab2bf;
+  --xd-line: var(--line);
+  --xd-panel: var(--surface-2);
+  --xd-bar: var(--bg-soft);
+  --xd-code: var(--code-bg);
+  --xd-paused: var(--accent-soft);
+  --xd-muted: var(--text-3);
 
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .xdebug-page__foot {

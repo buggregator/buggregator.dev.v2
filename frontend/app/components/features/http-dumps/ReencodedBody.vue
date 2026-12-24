@@ -37,6 +37,8 @@ const shown = computed(() => REENCODED.find(l => l.id === language.value)!)
 
 <style scoped>
 .reencoded {
+  --mark-bg: var(--link);
+
   padding: 22px 24px;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
@@ -113,7 +115,7 @@ const shown = computed(() => REENCODED.find(l => l.id === language.value)!)
 
 .reencoded__after {
   --mark-bg: theme('colors.err.DEFAULT');
-  --mark-color: #23040a;
+  --mark-color: var(--on-accent);
 }
 
 .reencoded__fix {

@@ -46,12 +46,13 @@ const WAYS: Way[] = [
   border: 1px solid theme('colors.landing-border');
   border-radius: 12px;
   background: theme('colors.landing-surface');
-  color: #fff;
+  color: var(--text);
   text-decoration: none;
 }
 
 div.ways__row {
-  border-color: theme('colors.accent.DEFAULT');
+  border-color: transparent;
+  background: linear-gradient(var(--link), var(--link)) 0 50% / 3px calc(100% - 20px) no-repeat, var(--info-bg);
 }
 
 a.ways__row:hover {
@@ -99,7 +100,7 @@ a.ways__row:focus-visible {
 
 .ways__path .ways__ours {
   border-color: theme('colors.accent.DEFAULT');
-  color: #fff;
+  color: var(--text);
 }
 
 .ways__path i {

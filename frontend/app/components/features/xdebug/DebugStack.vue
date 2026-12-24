@@ -38,7 +38,7 @@ const model = defineModel<number>({ required: true })
 }
 
 .stack button:hover { background: var(--xd-line); }
-.stack button[aria-current] { background: rgba(59, 130, 246, 0.2); }
+.stack button[aria-current] { background: linear-gradient(var(--link), var(--link)) 0 50% / 3px calc(100% - 12px) no-repeat, var(--info-bg); }
 
 .stack button:focus-visible {
   outline: 3px solid var(--focus);

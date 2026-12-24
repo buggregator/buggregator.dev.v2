@@ -54,6 +54,11 @@ test('counter: bars are stacked and start at zero', () => {
   assert.deepEqual(chart.legend.map(l => l.label), ['a', '500'])
 })
 
+test('only the culprits of the story are orange', () => {
+  const hot = set.metrics.flatMap(m => buildChart(m, set, { ...options, split: true }).legend.filter(l => l.color === 'var(--m-hot)').map(l => `${m.name} ${l.label}`))
+  assert.deepEqual(hot, ['payments.failed timeout', 'queue.jobs.waiting emails'])
+})
+
 test('gauge: one line, no legend, a gap where there is no value', () => {
   const chart = buildChart(tiny({ type: 'gauge', all: { avg: [1, 2, null, 4] } }), tinySet, options)
   assert.equal(chart.lines.length, 1)

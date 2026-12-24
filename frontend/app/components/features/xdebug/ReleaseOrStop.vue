@@ -100,7 +100,7 @@ const results = computed(() => [
   padding: 0 16px;
   font-size: 13px;
   line-height: 30px;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .ways__line--paused {
@@ -127,7 +127,7 @@ const results = computed(() => [
   font-style: normal;
   font-weight: 500;
   white-space: nowrap;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .ways__line--lost .php-line {

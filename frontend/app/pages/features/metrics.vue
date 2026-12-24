@@ -116,7 +116,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
 <style scoped>
 .metrics-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .metrics-page__split {

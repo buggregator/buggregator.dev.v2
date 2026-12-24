@@ -83,7 +83,7 @@ async function choose(step: number) {
   flex-wrap: wrap;
   gap: 14px 20px;
   align-items: center;
-  margin-top: 32px;
+  margin-top: 40px;
   padding: 16px 18px;
   border: 1px solid theme('colors.landing-border');
   border-bottom: 0;
@@ -114,14 +114,15 @@ async function choose(step: number) {
 
 .story__step:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .story__step[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--action);
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px var(--action);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .story__step:focus-visible,
@@ -147,7 +148,7 @@ async function choose(step: number) {
   padding: 18px;
   border: 1px solid theme('colors.landing-border');
   border-radius: 0 0 14px 14px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .wall--focus > :not(.metric-card--marked) {

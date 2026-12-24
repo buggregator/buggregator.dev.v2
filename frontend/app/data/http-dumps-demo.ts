@@ -85,7 +85,7 @@ export const REENCODED: Reencoded[] = [
   },
 ]
 
-export type ExportFile = { id: string, label: string, use: string, name: string, text: string }
+export type ExportFile = { id: 'curl' | 'http' | 'har', label: string, use: string, name: string, text: string }
 
 // What 2.23.0 exports for the webhook; the port is written as 8000 and the
 // time is the one of the page.

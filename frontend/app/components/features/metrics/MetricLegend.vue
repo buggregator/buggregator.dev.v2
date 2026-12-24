@@ -19,7 +19,7 @@ defineProps<{ items: Array<{ label: string, color: string }>, isLine: boolean }>
   margin-top: 4px;
   font-size: 12px;
   line-height: 18px;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .legend i {

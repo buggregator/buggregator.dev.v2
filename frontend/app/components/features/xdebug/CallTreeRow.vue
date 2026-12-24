@@ -46,7 +46,7 @@ const emit = defineEmits<{ toggle: [], details: [] }>()
 }
 
 .call:hover { background: var(--xd-panel); }
-.call--found { background: rgba(234, 179, 8, 0.2); }
+.call--found { background: var(--accent-soft); }
 
 .call__name {
   display: flex;
@@ -95,7 +95,7 @@ button.call__twist:hover { background: var(--xd-line); }
   background: var(--xd-panel);
   font-size: 11px;
   line-height: 16px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .call__args {
@@ -112,10 +112,10 @@ button.call__twist:hover { background: var(--xd-line); }
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
-.call__number--self { color: #fff; }
+.call__number--self { color: var(--text); }
 
 .call dl {
   display: grid;
@@ -134,12 +134,12 @@ button.call__twist:hover { background: var(--xd-line); }
 .call dd {
   margin: 0;
   overflow-wrap: anywhere;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .call .call__result {
   font-weight: 500;
-  color: #fcd34d;
+  color: var(--accent-text);
 }
 
 @media (max-width: 767px) {

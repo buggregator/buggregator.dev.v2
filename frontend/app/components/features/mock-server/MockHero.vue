@@ -40,7 +40,7 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
 .mock-hero {
   padding: var(--feature-hero-top) 0 56px;
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .mock-hero__wrap {
@@ -49,24 +49,15 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
   padding: 0 32px;
 }
 
-.mock-hero :deep(.feature-intro__title) {
-  margin: 16px 0 8px;
-  text-wrap: balance;
-}
-
-.mock-hero :deep(.feature-intro__text) {
-  max-width: 44em;
-}
-
 .mock-hero__window {
   display: grid;
   grid-template-columns: minmax(0, 452px) minmax(0, 1fr);
-  margin-top: 20px;
+  margin-top: 40px;
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .mock-hero__side {
@@ -75,8 +66,8 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
 }
 
 .mock-hero__side--rules {
-  border-left: 1px solid #374151;
-  background: #0f1623;
+  border-left: 1px solid var(--line);
+  background: var(--code-bg);
 }
 
 .mock-hero__side h2 {
@@ -92,14 +83,14 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
   font-size: 13px;
   font-weight: 400;
   line-height: 21px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .mock-hero__story {
   grid-column: 1 / -1;
   min-height: 50px;
   padding: 12px 20px;
-  border-top: 1px solid #374151;
+  border-top: 1px solid var(--line);
   background: theme('colors.landing-surface');
   font-size: 16px;
   font-weight: 500;
@@ -122,7 +113,7 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
   }
 
   .mock-hero__side--rules {
-    border-top: 1px solid #374151;
+    border-top: 1px solid var(--line);
     border-left: 0;
   }
 }
@@ -137,7 +128,7 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
   }
 
   .mock-hero__window {
-    margin: 20px -8px 0;
+    margin: 32px -8px 0;
   }
 
   .mock-hero__side {

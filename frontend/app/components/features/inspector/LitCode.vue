@@ -50,8 +50,8 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 }
 
 .lit-code__line--lit {
-  background: #1c3354;
-  color: #fff;
+  background: var(--info-bg);
+  color: var(--text);
 }
 
 .lit-code__comment { color: theme('colors.code.comment'); }
