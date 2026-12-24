@@ -9,11 +9,14 @@ import { featureVideosFor } from '~/data/feature-videos'
 const props = defineProps<{
   feature: FeatureId
   title: string
-  text: string
+  // Plain text; the slot `text` takes one with code in it.
+  text?: string
   // `row`: the buttons stand on the right of the text.
   layout?: 'stack' | 'row'
   // No video yet: the second button leads to the real screens at this anchor.
   appHref?: string
+  // Its words, when «See it in the app» is not what is there.
+  appLabel?: string
 }>()
 
 const page = FEATURE_PAGES[props.feature]
@@ -25,14 +28,14 @@ const hasVideo = featureVideosFor(page.to).length > 0
     <div>
       <p class="feature-intro__name"><FeatureIcon :name="page.icon" />{{ page.label }}</p>
       <h1 class="feature-intro__title">{{ title }}</h1>
-      <p class="feature-intro__text">{{ text }}</p>
+      <p class="feature-intro__text"><slot name="text">{{ text }}</slot></p>
     </div>
     <div class="feature-intro__actions">
       <a href="#setup" class="feature-intro__button">Get started</a>
       <a v-if="hasVideo" href="#video" class="feature-intro__button feature-intro__button--ghost">
         <FeatureIcon name="play" />Watch the guide
       </a>
-      <a v-else-if="appHref" :href="appHref" class="feature-intro__button feature-intro__button--ghost">See it in the app</a>
+      <a v-else-if="appHref" :href="appHref" class="feature-intro__button feature-intro__button--ghost">{{ appLabel ?? 'See it in the app' }}</a>
     </div>
   </div>
 </template>
@@ -71,6 +74,13 @@ const hasVideo = featureVideosFor(page.to).length > 0
   font-size: 17px;
   line-height: 1.6;
   color: theme('colors.on-dark.secondary');
+}
+
+.feature-intro__text :slotted(code) {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92em;
+  font-variant-ligatures: none;
+  color: theme('colors.code.text');
 }
 
 .feature-intro__actions {

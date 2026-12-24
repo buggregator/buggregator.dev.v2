@@ -2,8 +2,8 @@
 // strings, keywords and the shell prompt. It needs no library, so the page
 // stays light, and the server renders the same pieces as the browser.
 
-export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'config' | 'php' | 'js' | 'json' | 'ini' | 'python' | 'ruby' | 'go'
-export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt'
+export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'config' | 'php' | 'phpFull' | 'js' | 'json' | 'ini' | 'python' | 'ruby' | 'go'
+export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt' | 'variable' | 'name'
 export type CodePiece = { text: string, kind?: CodeKind, isMarked?: boolean }
 
 const QUOTED = String.raw`'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"`
@@ -18,6 +18,14 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   // A proxy rule: the keys stand out, the JSON inside is plain.
   rule: [['keyword', String.raw`(?<=^\s*(?:- )?)\w+(?=:)`]],
   php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|final|class|extends|implements|public|private)\b`]],
+  // PHP as an editor shows it, for code that is a picture: variables and names too.
+  phpFull: [
+    ['comment', String.raw`//[^\n]*`],
+    ['string', QUOTED],
+    ['variable', String.raw`\$\w+|\b(?:true|false|null)\b`],
+    ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|final|class|extends|public|foreach|as|echo|string|array|void)\b`],
+    ['name', String.raw`\b[A-Za-z_]\w*(?=\()|(?<=\bclass )\w+`],
+  ],
   js: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:const|let|import|from|async|await|new|return)\b`]],
   json: [['string', QUOTED]],
   ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`]],

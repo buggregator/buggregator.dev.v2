@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { traceEnd, type SpanRow, type Trace } from './trace'
-import { focusSibling } from './row-keys'
+import { focusSibling } from '~/components/features/page/row-keys'
 
 // The spans of one trace on its time line; ↑ and ↓ go from span to span. The
 // dashed line is the end of the request, where work went on after it.

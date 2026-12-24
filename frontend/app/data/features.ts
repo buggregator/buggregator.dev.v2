@@ -45,7 +45,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
 
 export type FeatureGroup = { id: string, features: FeatureId[] }
 
-// «Features» menu: grouped by the visitor's task, two groups a column.
+// «Features» menu: grouped by the visitor's task, two or three groups a column.
 // Group titles: nav.menu.groups.<id>.
 export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   [
@@ -58,7 +58,8 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   ],
   [
     { id: 'mail', features: ['email', 'sms', 'broadcast'] },
-    { id: 'agents', features: ['llm', 'mcp', 'testing', 'feedFilters'] },
+    { id: 'agents', features: ['llm', 'mcp', 'testing'] },
+    { id: 'team', features: ['feedFilters'] },
   ],
 ]
 

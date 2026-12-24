@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import CodeBox from '~/components/features/http-proxy/CodeBox.vue'
-import CodeWords from '~/components/features/http-proxy/CodeWords.vue'
+import CodeWords from '~/components/ui/CodeWords.vue'
 import { CLIENT_VERSIONS, HTTP_CLIENTS, PROXY_HOLDS_S } from '~/data/proxy-demo'
 
 // Ten HTTP clients against an API that never answers: how long each waited
