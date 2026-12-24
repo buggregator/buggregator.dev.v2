@@ -48,6 +48,16 @@ function Content() {
   pointer-events: auto;
 }
 
+/* The empty right side of the words is the picture's too. */
+.feature-page > :deep(:first-child) .feature-intro,
+.feature-page > :deep(:first-child) .feature-intro > div {
+  pointer-events: none;
+}
+
+.feature-page > :deep(:first-child) .feature-intro > div > * {
+  pointer-events: auto;
+}
+
 /* The first screen on a ground of its own; the sections after it keep theirs. */
 .feature-page--blue { background: var(--blue-700); }
 .feature-page--light { background: var(--ink-50); }
