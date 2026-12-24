@@ -1,111 +1,81 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.442
-This is the Errors
-page in Buggregator.
+00:00:00.000 --> 00:00:02.443
+Errors your services
+send through the
 
 2
-00:00:03.442 --> 00:00:05.996
-Every exception your app
-sends through the Sentry
+00:00:02.443 --> 00:00:06.148
+Sentry SDK land here
+while they run.
 
 3
-00:00:05.996 --> 00:00:11.635
-SDK shows up here, live,
-on your own machine.
+00:00:07.049 --> 00:00:12.814
+Grouped folds repeats into one
+card: how many, first seen,
 
 4
-00:00:12.130 --> 00:00:14.754
-The timeline lists
-each error as it
+00:00:12.814 --> 00:00:14.347
+last seen.
 
 5
-00:00:14.754 --> 00:00:17.436
-happens: the exception class,
+00:00:14.448 --> 00:00:17.097
+Open an error.
 
 6
-00:00:17.436 --> 00:00:21.600
-the message, and the
-code where it was thrown.
+00:00:17.097 --> 00:00:20.231
+What the customer wrote
+about it comes first:
 
 7
-00:00:22.099 --> 00:00:25.036
-Switch to Grouped,
-and repeats of the same
+00:00:20.231 --> 00:00:22.496
+the bank shows the money.
 
 8
-00:00:25.036 --> 00:00:27.196
-error fold into one card,
+00:00:22.600 --> 00:00:26.818
+The stack trace opens at
+the line that threw.
 
 9
-00:00:27.196 --> 00:00:32.312
-with a count, and when it
-was first and last seen.
+00:00:26.818 --> 00:00:31.509
+One line above, the order
+is marked as failed.
 
 10
-00:00:32.809 --> 00:00:35.595
-Open an error for
-the full stack trace,
+00:00:31.609 --> 00:00:37.490
+Breadcrumbs are the steps
+before: two queries, a log line,
 
 11
-00:00:35.595 --> 00:00:38.509
-with the code
-around every frame,
+00:00:37.490 --> 00:00:40.857
+a warning that payments is slow.
 
 12
-00:00:38.509 --> 00:00:43.115
-from the line that threw
-down to the entry point.
+00:00:40.959 --> 00:00:46.526
+Context names the runtime and
+the tags your code sets,
 
 13
-00:00:43.620 --> 00:00:46.406
-Breadcrumbs show what
-the app did just before
+00:00:46.526 --> 00:00:48.396
+like the order number.
 
 14
-00:00:46.406 --> 00:00:50.284
-it failed: the sign-in,
-the database queries,
+00:00:48.498 --> 00:00:52.463
+The full trace shows the
+same request by time,
 
 15
-00:00:50.284 --> 00:00:53.787
-and the call to the payment API.
+00:00:52.463 --> 00:00:56.585
+across three services, with
+the error in its place.
 
 16
-00:00:54.290 --> 00:00:57.912
-Request shows the
-URL and headers.
+00:00:56.690 --> 00:01:01.084
+And a second after the error,
+payments took the money.
 
 17
-00:00:57.912 --> 00:01:00.060
-Context adds the runtime,
-
-18
-00:01:00.060 --> 00:01:05.246
-the tags, and a summary of the
-trace the error belongs to.
-
-19
-00:01:05.748 --> 00:01:09.277
-View full trace opens
-the whole request:
-
-20
-00:01:09.277 --> 00:01:11.971
-every query, the cache call,
-
-21
-00:01:11.971 --> 00:01:17.586
-the failed call to the payment
-API, and the error in its place.
-
-22
-00:01:18.088 --> 00:01:21.002
-Errors, traces
-and logs from your
-
-23
-00:01:21.002 --> 00:01:24.307
-app, together, on your machine.
-
+00:01:01.084 --> 00:01:04.184
+Checkout had only
+stopped waiting.

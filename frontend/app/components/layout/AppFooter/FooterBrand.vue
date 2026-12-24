@@ -2,11 +2,10 @@
 import logoSvg from '~/assets/img/logo.svg'
 import FooterAuthor from '~/components/layout/AppFooter/FooterAuthor.vue'
 import FooterBadge from '~/components/layout/AppFooter/FooterBadge.vue'
-import FooterStars from '~/components/layout/AppFooter/FooterStars.vue'
 import FooterBugToast from '~/components/layout/AppFooter/FooterBugToast.vue'
 
 // Brand column: the logo («catch the bug» easter egg), one line about the
-// product, who made it, GitHub stars and the SeguriScan badge.
+// product, who made it and the SeguriScan badge.
 const { t } = useI18n()
 const { toast, catchOne, close } = useBugCatch()
 
@@ -34,7 +33,6 @@ function onLogo() {
     <p class="ft-brand__tagline">{{ t('footer.tagline') }}</p>
     <div class="ft-brand__who">
       <FooterAuthor />
-      <FooterStars />
       <FooterBadge />
     </div>
     <FooterBugToast :toast="toast" @close="close" />
@@ -96,7 +94,7 @@ function onLogo() {
   margin-top: 24px;
 }
 
-/* The brand has the whole width here: the three stand side by side. */
+/* The brand has the whole width here: the two stand side by side. */
 @media (min-width: 640px) and (max-width: 1279px) {
   .ft-brand__tagline {
     max-width: 480px;

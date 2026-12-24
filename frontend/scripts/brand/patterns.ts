@@ -13,8 +13,10 @@ const out = join(import.meta.dirname, '../../public/brand')
 // next to the text on a screen of any width. `pitch`: px between the rows.
 type Pattern = { w: number, h: number, x: number, y: number, pitch: number, seed: number, free: string, edge: number, tone?: string, power?: number, hot?: boolean }
 
+// `home-screens` lies on the blue blocks: higher than the highest of them, so
+// its rows run on to the end of any block, which cuts it with its own edge.
 const PATTERNS: Record<string, Pattern> = {
-  'home-screens': { w: 2560, h: 1200, x: 374, y: 118, pitch: 132, seed: 4, free: 'left', edge: 0.5, tone: 'blue', power: 0.9 },
+  'home-screens': { w: 2560, h: 3000, x: 374, y: 118, pitch: 132, seed: 4, free: 'left', edge: 0.5, tone: 'blue', power: 0.9 },
   'home-screens-phone': { w: 760, h: 900, x: 117, y: 62, pitch: 92, seed: 4, free: 'bottom', edge: 0.84, tone: 'blue' },
 }
 

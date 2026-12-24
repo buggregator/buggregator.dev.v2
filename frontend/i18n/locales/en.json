@@ -152,7 +152,6 @@
     "copy": "Copy",
     "copyLabel": "Copy the install command",
     "star": "Star on GitHub",
-    "starLabel": "Star Buggregator on GitHub, {count} stars",
     "newTab": "opens in a new tab",
     "language": "Language",
     "license": "MIT license",

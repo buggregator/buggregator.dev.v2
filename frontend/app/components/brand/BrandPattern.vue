@@ -85,6 +85,14 @@ onBeforeUnmount(() => {
   mask-image: linear-gradient(#000 62%, transparent);
 }
 
+/* The pictures are 2560 wide: past that their sides fade, they never end in a line. */
+@media (min-width: 2561px) {
+  .pattern img,
+  .pattern__live :deep(svg) {
+    mask-image: linear-gradient(90deg, transparent, #000 240px calc(100% - 240px), transparent);
+  }
+}
+
 @media (max-width: 760px) {
   .pattern--wide {
     display: none;

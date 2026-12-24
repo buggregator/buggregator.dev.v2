@@ -59,5 +59,5 @@ test('the schema gives absolute links and an ISO duration', () => {
   assert.equal(schema['@type'], 'VideoObject')
   assert.equal(schema.contentUrl, 'https://buggregator.dev/videos/errors.mp4')
   assert.equal(schema.thumbnailUrl, 'https://buggregator.dev/videos/errors-poster.jpg')
-  assert.equal(schema.duration, 'PT1M24S')
+  assert.equal(schema.duration, 'PT1M5S')
 })

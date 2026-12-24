@@ -152,7 +152,6 @@
     "copy": "Копировать",
     "copyLabel": "Скопировать команду установки",
     "star": "Звезда на GitHub",
-    "starLabel": "Поставить звезду Buggregator на GitHub, звёзд: {count}",
     "newTab": "откроется в новой вкладке",
     "language": "Язык",
     "license": "Лицензия MIT",

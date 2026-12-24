@@ -97,7 +97,7 @@ test('every tab of «See it in action» has a current video or a shot of its own
   }
   assert.equal(screenVideo('metrics')?.name, 'metrics')
   // On its page, but of the old app.
-  assert.equal(screenVideo('logs'), undefined)
+  assert.equal(screenVideo('xdebug'), undefined)
 })
 
 test('closing a tab moves the focus on, after the last one there is none', () => {
