@@ -4,7 +4,7 @@ title: Add Buggregator to your OTel Collector as one more exporter
 description: Add an otlphttp exporter to your Collector config. Traces and logs from every service show up in Buggregator, and the apps stay as they are.
 query: otel collector
 feature: OpenTelemetry
-feature_page: /features/sentry
+feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#opentelemetry-collector
 requires: "v2.12.0"
 related: [python-opentelemetry-fastapi, node-opentelemetry-traces, sentry-traces-as-waterfall, projects-per-service]

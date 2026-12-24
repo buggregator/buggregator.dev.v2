@@ -4,7 +4,7 @@ title: Node.js OpenTelemetry traces with no code changes
 description: Run your Node service with OpenTelemetry auto-instrumentation and point OTLP at Buggregator. Each request shows as a waterfall of spans locally.
 query: opentelemetry nodejs
 feature: OpenTelemetry
-feature_page: /features/sentry
+feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
 related: [otel-collector-one-more-exporter, express-errors-locally, python-opentelemetry-fastapi, go-opentelemetry-traces]

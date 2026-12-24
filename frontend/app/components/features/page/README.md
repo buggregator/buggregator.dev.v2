@@ -3,7 +3,7 @@
 A new page (`app/pages/features/<slug>.vue`) is made of these blocks and of its own parts in
 `app/components/features/<slug>/`. Patterns to copy the order from: `pages/features/sms.vue` and `metrics.vue`.
 A block lacks something? Add an optional prop and its line here, do not copy the block.
-The old blocks one level up (`FeatureHero`, `FeatureSetup`, `FeatureHighlights`, …) serve the pages not redone yet: no new use of them.
+`FeatureSetup` one level up is for tips and cases, not for a feature page.
 
 Import the blocks by path (`~/components/features/page/<Block>.vue`). Every page starts with:
 

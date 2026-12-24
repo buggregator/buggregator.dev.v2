@@ -46,13 +46,6 @@ export function useTipList() {
   return useFetch<TipSummary[]>('/api/tips', { key: 'tips', default: () => [] })
 }
 
-// Tips that name this page as their feature page («Tips for <feature>»), newest first.
-export async function usePageTips(featurePage: string, limit = 5) {
-  const { data, error } = await useTipList()
-  const tips = computed(() => (data.value ?? []).filter(t => t.featurePage === featurePage).slice(0, limit))
-  return { tips, error }
-}
-
 // The index filter: ?feature=<key>; unknown keys show every tip.
 export function useTipFilter(tips: Ref<TipSummary[] | null | undefined>) {
   const route = useRoute()

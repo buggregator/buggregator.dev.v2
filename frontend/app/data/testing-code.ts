@@ -12,7 +12,7 @@ export const LANGUAGE_SAMPLES: LanguageSample[] = [
     label: 'Playwright',
     lang: 'js',
     code: `import { test, expect } from '@playwright/test';
-import { Buggregator } from './buggregator/index.js';
+import { Buggregator } from '@buggregator/testing';
 
 const bg = new Buggregator();
 
@@ -115,20 +115,11 @@ WEBHOOK_URL=http://127.0.0.1:8000/webhooks/orders
 MAILER_DSN=smtp://127.0.0.1:1025
 SENTRY_DSN=http://sentry@127.0.0.1:8000/1`
 
-// The clients live in the server's repository, not in a package registry.
-const RAW = `https://raw.githubusercontent.com/buggregator/server/${CLIENT_TAG}/sdk/js`
+// TypeScript is on npm (#12333); PHP lives in the server's repository, not on Packagist.
 const VERSION = CLIENT_TAG.slice(1)
 
 export const CLIENT_DOWNLOADS = [
-  {
-    id: 'ts',
-    label: 'TypeScript',
-    code: `mkdir -p tests/buggregator
-curl -fsSL -o tests/buggregator/index.js \\
-  ${RAW}/index.js
-curl -fsSL -o tests/buggregator/index.d.ts \\
-  ${RAW}/index.d.ts`,
-  },
+  { id: 'ts', label: 'TypeScript', code: 'npm i -D @buggregator/testing' },
   {
     id: 'php',
     label: 'PHP',

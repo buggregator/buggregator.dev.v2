@@ -40,3 +40,8 @@ test('every filter of /tips is reached from a page, by the key the filter reads'
   }
   assert.equal(tipsLinkFor('/features/mock-server', { 'Mock server': 5 })?.to, `/tips?feature=${featureKey('Mock server')}`)
 })
+
+test('a tip on OpenTelemetry names the OpenTelemetry page', () => {
+  const pages = tips.filter(t => t.feature === 'OpenTelemetry').map(t => t.featurePage)
+  assert.deepEqual([...new Set(pages)], ['/features/opentelemetry'])
+})
