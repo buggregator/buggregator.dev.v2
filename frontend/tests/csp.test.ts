@@ -4,7 +4,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { allowSource, escapeAttribute, isEmptyPolicy, policyForFrame, resourceOf, samePolicy, sourceOf } from '../app/shared/lib/csp/policy.ts'
 import { checkoutFrame } from '../app/shared/lib/csp/checkout-frame.ts'
 import {
@@ -31,6 +31,7 @@ test('allow: a new directive takes over default-src, so nothing else gets blocke
 test('allow: an existing directive gets one more source, the -elem one first', () => {
   assert.equal(allowSource('IMG-SRC a; script-src b', 'img-src', 'c'), 'IMG-SRC a c;\nscript-src b;')
   assert.equal(allowSource('script-src a; script-src-elem b', 'script-src', 'c'), 'script-src a;\nscript-src-elem b c;')
+  assert.equal(allowSource('frame-src \'none\'', 'frame-src', 'c'), 'frame-src c;')
 })
 
 test('allowing everything of the shop gives the policy of step 3', () => {
@@ -61,6 +62,10 @@ test('the hash allows exactly the inline script of the frame', () => {
   assert.ok(checkoutFrame('').includes(`<script>${CART_SCRIPT}</script>`))
 })
 
+test('the frame says «end» only after the payment frame, whose report comes last', () => {
+  assert.match(checkoutFrame(''), /document\.addEventListener\('load', e => e\.target\.tagName === 'IFRAME'[^]*Promise\.all\(\[isParsed, isFrameDone\]\)/)
+})
+
 test('a violation finds its part, also by the origin only or an older directive', () => {
   const part = (d: string, b: string) => resourceOf(CHECKOUT, d, b)
   assert.equal(part('script-src-elem', 'https://js.payments.example/v3'), 'pay')
@@ -81,7 +86,9 @@ test('the first screen is step 1 with seven things blocked', () => {
 
 test('the story follows the verdict', () => {
   assert.match(storyOf(verdict([], 'enforce', ' ;')), /^There is no policy/)
-  assert.match(storyOf(verdict(['pay'])), /^You allowed a script nobody knows/)
+  assert.match(storyOf(verdict(['pay'])), /^You allowed a script nobody knows\. And the payment form is still gone/)
+  assert.match(storyOf(verdict(['pay'], 'report')), /It can read the card number/)
+  assert.match(storyOf(verdict(['img'])), /It can read the card number/)
   assert.match(storyOf(verdict(['spy'], 'report')), /^One report is left/)
   assert.match(storyOf(verdict(['spy'])), /^The shop works/)
   assert.equal(onlyStrangerLeft(verdict(['spy', 'img'])), false)
@@ -115,6 +122,9 @@ test('the stair goes 7, 5, 3, 1, 1 and ends with the stranger', () => {
 })
 
 test('report-to is offered over https only, as the docs say (config/csp.md)', () => {
-  const page = readFileSync(new URL('../app/pages/features/csp-reports.vue', import.meta.url), 'utf8')
-  assert.doesNotMatch(page, /You can set both|https or localhost|Reporting-Endpoints: [^\n]*http:/)
+  const folder = new URL('../app/components/features/csp-reports/', import.meta.url)
+  const files = [new URL('../app/pages/features/csp-reports.vue', import.meta.url), ...readdirSync(folder).filter(f => f.endsWith('.vue')).map(f => new URL(f, folder))]
+  const texts = files.map(f => readFileSync(f, 'utf8')).join('\n')
+  assert.match(texts, /Have https on both sides\? Then use <code>report-to/)
+  assert.doesNotMatch(texts, /You can set both|https or localhost/)
 })

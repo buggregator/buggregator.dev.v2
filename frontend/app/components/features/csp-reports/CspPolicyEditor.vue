@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CSP_ICONS } from '~/components/features/csp-reports/csp-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import type { CspMode } from '~/shared/lib/csp/policy'
 
@@ -31,7 +32,7 @@ const fieldId = useId()
       <code>report-uri http://localhost:8000/csp/shop</code>
     </div>
     <p class="csp-policy__judge">
-      <FeatureIcon name="shield-check" /><span>Edit it. Your own browser checks every version, in a closed frame.</span>
+      <FeatureIcon :svg="CSP_ICONS['shield-check']" /><span>Edit it. Your own browser checks every version, in a closed frame.</span>
     </p>
   </div>
 </template>

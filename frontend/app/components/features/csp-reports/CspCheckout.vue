@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CSP_ICONS } from '~/components/features/csp-reports/csp-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import candle from '~/components/features/csp-reports/art/candle.svg'
 import lamp from '~/components/features/csp-reports/art/lamp.svg'
@@ -31,7 +32,7 @@ const headingNote = computed(() => (isGone('css') ? 'font blocked' : isGone('own
         <div class="csp-shop__title">Checkout<em v-if="headingNote" class="csp-shop__missing">{{ headingNote }}</em></div>
         <div class="csp-shop__goods">
           <span v-for="(picture, i) in PICTURES" :key="i" :class="{ 'csp-shop__hole': isGone('img') }">
-            <FeatureIcon v-if="isGone('img')" name="blocked" />
+            <FeatureIcon v-if="isGone('img')" :svg="CSP_ICONS.blocked" />
             <img v-else :src="picture" alt="">
           </span>
         </div>
@@ -41,14 +42,14 @@ const headingNote = computed(() => (isGone('css') ? 'font blocked' : isGone('own
           <b v-else>€84.50</b>
         </div>
         <div v-if="paymentGone(verdict)" class="csp-shop__form csp-shop__form--gone csp-shop__hole">
-          <FeatureIcon name="credit-card" />
+          <FeatureIcon :svg="CSP_ICONS['credit-card']" />
           <b>The payment form was here</b>
           <code>{{ isGone('pay') ? 'script-src' : 'frame-src' }}</code>
         </div>
         <div v-else class="csp-shop__form">
           <span class="csp-shop__label">Card number</span>
           <div class="csp-shop__field">4242 4242 4242 4242</div>
-          <div v-if="!isGone('spy')" class="csp-shop__spy"><FeatureIcon name="eye-off" />t.js copies it to stat-cnt.example</div>
+          <div v-if="!isGone('spy')" class="csp-shop__spy"><FeatureIcon :svg="CSP_ICONS['eye-off']" />t.js copies it to stat-cnt.example</div>
           <div v-else class="csp-shop__row">
             <div class="csp-shop__field">12 / 29</div>
             <div class="csp-shop__field">•••</div>

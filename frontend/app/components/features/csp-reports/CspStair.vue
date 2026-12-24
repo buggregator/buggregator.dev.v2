@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CSP_ICONS } from '~/components/features/csp-reports/csp-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { CSP_STAIR, STAIR_LABELS } from '~/data/csp-demo'
 
@@ -11,7 +12,7 @@ import { CSP_STAIR, STAIR_LABELS } from '~/data/csp-demo'
       <p class="csp-stair__count">{{ step.left.length }}<small>{{ step.left.length === 1 ? 'report' : 'reports' }}</small></p>
       <div class="csp-stair__stack">
         <span v-for="part in step.left" :key="part" :class="{ 'csp-stair__stranger': part === 'spy' }">
-          <FeatureIcon v-if="part === 'spy'" name="blocked" />{{ STAIR_LABELS[part] }}
+          <FeatureIcon v-if="part === 'spy'" :svg="CSP_ICONS.blocked" />{{ STAIR_LABELS[part] }}
         </span>
       </div>
       <div class="csp-stair__change">

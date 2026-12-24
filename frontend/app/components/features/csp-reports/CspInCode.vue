@@ -25,7 +25,10 @@ const SEND: CodeTab[] = [
     label: 'Laravel',
     lang: 'env',
     code: `# .env, with spatie/laravel-csp
-CSP_REPORT_URI=http://localhost:8000/csp/shop`,
+CSP_REPORT_URI=http://localhost:8000/csp/shop
+
+# Report only: in config/csp.php, move your presets
+# from presets to report_only_presets`,
   },
   {
     id: 'express',

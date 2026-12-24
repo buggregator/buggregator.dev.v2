@@ -71,7 +71,9 @@ const things = (n: number) => `${n} ${n === 1 ? 'thing' : 'things'}`
 export function storyOf(verdict: CspVerdict): string {
   const { policy, mode, blocked } = verdict
   if (isEmptyPolicy(policy)) return 'There is no policy, so the page may load anything. Also the script nobody knows.'
-  if (!blocked.includes('spy')) return 'You allowed a script nobody knows. It can read the card number.'
+  if (!blocked.includes('spy')) {
+    return `You allowed a script nobody knows. ${paymentGone(verdict) ? 'And the payment form is still gone.' : 'It can read the card number.'}`
+  }
   if (onlyStrangerLeft(verdict)) {
     return mode === 'enforce'
       ? 'The shop works, and the one script nobody added is out. If it comes back, you get a report.'

@@ -27,12 +27,14 @@ export function allowSource(policy: string, directive: string, source: string): 
   const list = parts(policy)
   // `script-src-elem` wins over `script-src`, so the source has to go there.
   const at = [`${directive}-elem`, directive].map(name => list.findIndex(p => nameOf(p) === name)).find(i => i >= 0)
+  // `'none'` means something only when it stands alone.
+  const sources = (part = '') => part.split(' ').slice(1).filter(s => s.toLowerCase() !== '\'none\'')
   if (at !== undefined) {
-    list[at] += ` ${source}`
+    list[at] = [list[at]!.split(' ')[0], ...sources(list[at]), source].join(' ')
   }
   else {
-    const inherited = (list.find(p => nameOf(p) === 'default-src') ?? '').split(' ').slice(1)
-      .filter(s => s.toLowerCase() !== '\'none\'' && !(directive === 'frame-src' && s.toLowerCase() === '\'self\''))
+    const inherited = sources(list.find(p => nameOf(p) === 'default-src'))
+      .filter(s => !(directive === 'frame-src' && s.toLowerCase() === '\'self\''))
     list.push([directive, ...inherited, source].join(' '))
   }
   return `${list.join(';\n')};`

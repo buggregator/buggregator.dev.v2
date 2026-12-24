@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { CSP_ICONS } from '~/components/features/csp-reports/csp-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import { SITE_ICONS } from '~/data/feature-icons'
 
 // The three ways to name the address on a local http page, measured with
 // Chromium against server 2.23.0 (#12113).
@@ -19,10 +21,10 @@ const LANES = [
           <code>{{ lane.code }}</code>
         </div>
         <div class="csp-lanes__wire" aria-hidden="true">
-          <span>Browser</span><i /><FeatureIcon v-if="!lane.reports" name="times" class="csp-lanes__stop" />
+          <span>Browser</span><i /><FeatureIcon v-if="!lane.reports" :svg="CSP_ICONS.times" class="csp-lanes__stop" />
         </div>
         <div class="csp-lanes__result">
-          <b><FeatureIcon :name="lane.reports ? 'check' : 'times'" />{{ lane.reports }} reports</b>
+          <b><FeatureIcon :svg="lane.reports ? SITE_ICONS.check : CSP_ICONS.times" />{{ lane.reports }} reports</b>
           <span>{{ lane.text }}</span>
         </div>
       </li>
