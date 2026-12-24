@@ -9,10 +9,7 @@ const props = defineProps<{ evidence: EvidenceId, hasEvents: boolean }>()
 
 const proof = computed(() => EVIDENCE[props.evidence])
 const isCode = computed(() => proof.value.source === 'code')
-const title = computed(() => {
-  if (isCode.value) return 'What it read: the code'
-  return props.hasEvents ? 'What it read: the logs of both services' : 'What it read: no events'
-})
+const title = computed(() => (isCode.value ? 'What it read: the code' : 'What it read: the logs of both services'))
 const isMarked = (id: number) => proof.value.marks.includes(id)
 </script>
 
@@ -93,6 +90,7 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
 
 .proof__log .proof__entry--marked,
 .proof__line--marked {
+  scroll-margin: 80px 0 16px;
   background: var(--mcp-mark);
   font-weight: 500;
   color: var(--mcp-on-mark);

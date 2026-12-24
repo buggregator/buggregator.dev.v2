@@ -112,7 +112,7 @@ const steps: FeatureStep[] = [
 
     <FeatureSetupSteps
       start-title="Turn MCP on"
-      start-text="It is off until you say so. On your machine it listens on a Unix socket. In Docker it needs a port: keep it on 127.0.0.1 or set a token."
+      start-text="It is off until you say so. On your machine it listens on a Unix socket. In Docker it needs a port: keep it on 127.0.0.1 or set MCP_AUTH_TOKEN."
       :start-tabs="turnOn"
       :ports="[8000, 8001]"
       :steps="steps"

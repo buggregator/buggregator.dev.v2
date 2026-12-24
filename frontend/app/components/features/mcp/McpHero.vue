@@ -17,10 +17,13 @@ watch(run, ({ first }) => { evidence.value = first })
 async function show(id: EvidenceId) {
   evidence.value = id
   await nextTick()
-  // The proof stands below the terminal there and may be off screen.
+  // The proof stands below the terminal there and may be off screen. It is
+  // taller than a phone: go to its last marked line.
   if (!window.matchMedia('(max-width: 899px)').matches) return
   const isCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  proof.value?.scrollIntoView({ block: 'nearest', behavior: isCalm ? 'auto' : 'smooth' })
+  const marked = proof.value?.querySelectorAll('.proof__entry--marked, .proof__line--marked')
+  // Not `auto`: that is the smooth scroll of <html>.
+  ;([...marked ?? []].at(-1) ?? proof.value)?.scrollIntoView({ block: 'nearest', behavior: isCalm ? 'instant' : 'smooth' })
 }
 </script>
 

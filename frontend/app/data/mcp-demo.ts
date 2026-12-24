@@ -115,7 +115,7 @@ export const STARTS: Record<StartId, Start> = {
     call: 'debug_correlate { "uuid": "…" }',
     signals: correlate.uuid as Signal[],
     fact: 'The mail has no trace id',
-    text: ', so it is only close in time and may belong to something else. The other eleven are the same request. The likely cause is the earliest failure among them: the call to payments.',
+    text: ', so it is only close in time and may belong to something else. The other eleven are the same request. The likely cause is the call to payments: it failed first, and the two requests around it failed after it.',
   },
   trace: {
     label: 'From the trace',
