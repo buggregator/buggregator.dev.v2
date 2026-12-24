@@ -214,7 +214,7 @@ button.terminal__read[aria-pressed="true"] {
 /* 44 px for a finger: the padding is outside of the line and of the colour. */
 @media (max-width: 767px) {
   .terminal__claim {
-    padding: 13px 3px;
+    padding: 16px 3px;
     background-clip: content-box;
     box-shadow: none;
     text-decoration: underline 2px theme('colors.accent.DEFAULT');
