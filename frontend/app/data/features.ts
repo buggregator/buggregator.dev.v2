@@ -9,6 +9,7 @@ export type FeatureId =
   | 'dumps' | 'logs' | 'cron'
   | 'requestTimeline' | 'queues' | 'feedFilters'
   | 'llm' | 'mcp' | 'testing' | 'htmlPages'
+  | 'webhooks'
 
 export type FeaturePage = {
   label: string
@@ -41,6 +42,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   llm: { label: 'LLM calls', to: '/features/llm-calls', icon: 'llm', isNew: true },
   mcp: { label: 'MCP & API', to: '/features/mcp-api', icon: 'agent', isNew: true },
   testing: { label: 'Testing API', to: '/features/testing-api', icon: 'testing', isNew: true },
+  webhooks: { label: 'Webhooks', to: '/features/webhooks', icon: 'webhook' },
 }
 
 export type FeatureGroup = { id: string, features: FeatureId[] }
@@ -59,7 +61,7 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   [
     { id: 'mail', features: ['email', 'sms', 'broadcast'] },
     { id: 'agents', features: ['llm', 'mcp', 'testing'] },
-    { id: 'team', features: ['feedFilters'] },
+    { id: 'team', features: ['feedFilters', 'webhooks'] },
   ],
 ]
 

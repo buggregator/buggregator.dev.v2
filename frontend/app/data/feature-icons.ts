@@ -33,6 +33,7 @@ export const FEATURE_ICONS = {
   'filter': outline('M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227'),
   'metrics': outline('M4 19l16 0', 'M4 15l4 -6l4 2l4 -5l4 4'),
   'testing': outline('M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2', 'M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2', 'M9 14h.01', 'M9 17h.01', 'M12 16l1 1l3 -3'),
+  'webhook': outline('M4.876 13.61a4 4 0 1 0 6.124 3.39h6', 'M15.066 20.502a4 4 0 1 0 1.934 -7.502c-.706 0 -1.424 .179 -2 .5l-3 -5.5', 'M16 8a4 4 0 1 0 -8 0c0 1.506 .77 2.818 2 3.5l-3 5.5'),
 } as const
 
 export type FeatureIconName = keyof typeof FEATURE_ICONS
