@@ -72,6 +72,24 @@ test('distribution: percentiles together, p95 of each when split', () => {
   assert.deepEqual(buildChart(metric, set, { ...options, split: true }).legend.map(l => l.label), ['card', 'paypal'])
 })
 
+test('geometry: steps fill the plot, bars stand in the middle of theirs, the band covers whole steps', () => {
+  // 260 wide: the plot is 34…256, four steps of 55.5; 96 high: 6…80.
+  const box = { ...options, labelEvery: 2 }
+  const bars = buildChart(tiny({ type: 'counter', all: { increase: [10, 5, 0, 10] } }), tinySet, { ...box, band: [1, 2] })
+  assert.deepEqual(bars.plot, { left: 34, right: 256, top: 6, height: 74 })
+  assert.deepEqual(bars.bars.map(b => [b.x, b.y, b.width, b.height]), [[35, 6, 53.5, 74], [90.5, 43, 53.5, 37], [201.5, 6, 53.5, 74]])
+  assert.deepEqual(bars.band, { x: 89.5, width: 111 })
+  assert.deepEqual(bars.ticks, [{ x: 117.3, label: '00:01' }, { x: 228.3, label: '00:03' }])
+  assert.equal(buildChart(tiny({ type: 'gauge', all: { avg: [0, 10] } }), tinySet, options).lines[0]!.d, 'M89.5 80L200.5 6')
+})
+
+test('axis: thousands are short, memory goes up from its own low', () => {
+  const grid = (values: number[], unit = '') => buildChart(tiny({ type: 'gauge', unit, all: { avg: values } }), tinySet, options).grid.map(g => g.label)
+  assert.deepEqual(grid([2000]), ['0', '1k', '2k'])
+  assert.deepEqual(grid([5]), ['0', '2.5', '5'])
+  assert.deepEqual(grid([110, 190], 'MiB'), ['100', '150', '200'])
+})
+
 test('nothing is drawn outside the plot; the band covers its steps', () => {
   for (const metric of set.metrics) {
     for (const split of [false, true]) {
@@ -93,5 +111,7 @@ test('the number on a card says what it is', () => {
   assert.match(latest('checkout.duration').value, /^\d+ ms$/)
   assert.equal(latest('process.memory.usage').note, 'average')
   assert.equal(latest('queue.jobs.waiting').note, 'jobs')
+  assert.equal(latestValue(tiny({ type: 'gauge', unit: '%', all: { avg: [99.64] } }), 2).value, '99.6 %')
+  assert.equal(latestValue(tiny({ type: 'gauge', unit: 'ms', all: { avg: [100.4] } }), 2).value, '100 ms')
   assert.deepEqual(latestValue(tiny({ type: 'gauge', unit: 'job', all: { avg: [1234.4, null] } }), 2), { value: '1,234', note: 'jobs' })
 })

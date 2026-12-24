@@ -29,6 +29,9 @@ test('a code needs its word; digits in a link or an order number are no code', (
   assert.deepEqual(smsFacts(CODE_LAST).code, { value: '482913', at: CODE_LAST.indexOf('482913') })
   assert.equal(smsFacts('Order 44170 is ready. Your code is 9921.').code?.value, '9921')
   assert.equal(smsFacts('Ваш код 730518').code?.value, '730518')
+  // Several words and several numbers: the closest pair wins, the first of equals.
+  assert.equal(smsFacts('Code for order 44170 is here, PIN 9921, order 44172').code?.value, '9921')
+  assert.equal(smsFacts('1111 code 2222').code?.value, '1111')
   for (const text of ['Your order 44170 is on its way', 'Get a code: https://shop.example/123456', '']) {
     assert.equal(smsFacts(text).code, null, text)
   }
@@ -79,6 +82,9 @@ test('facts: cut on one phone, http, several parts, foreign characters, empty', 
   assert.deepEqual([row(sample('quote'), 'length').value, row(sample('quote'), 'length').tone], ['3 parts', 'warn'])
   assert.equal(said(row(sample('quote'), 'encoding')), 'Because of «’». With plain ones: 1 part.')
   assert.equal(said(row('a\u00a0b', 'encoding')), 'Because of no-break space.')
+  assert.deepEqual([row(sample('quote'), 'encoding').tone, row('Привет', 'encoding').tone], ['warn', undefined])
+  // The last digit is behind the cut on Android only.
+  assert.equal(said(row('code 9921', 'code', { ios: 9, android: 8 })), 'Cut off in the notification on Android.')
   assert.equal(said(row('Привет', 'encoding')), 'Because of «П» «р» «и».')
   assert.deepEqual(['length', 'encoding', 'code', 'link'].map(k => row('', k as FactRow['key']).value), ['Empty', 'None', 'No code', 'No link'])
 })
@@ -97,6 +103,12 @@ test('the paid parts keep the text and mark the character', () => {
   assert.deepEqual(parts.map(p => [p.units, p.perPart]), [[67, 67], [67, 67], [13, 67]])
   assert.equal(parts.flatMap(p => p.pieces.map(x => x.text)).join(''), text)
   assert.deepEqual(parts.flatMap(p => p.pieces.filter(x => x.marked).map(x => x.text)), ['’'])
+})
+
+test('a character on the border belongs to one part, a mark is one character', () => {
+  const text = `${'a'.repeat(67)}’b${'a'.repeat(66)}`
+  const parts = smsParts(text, smsFacts(text), [67])
+  assert.deepEqual(parts.map(p => p.pieces.map(x => [x.text.length, x.marked])), [[[67, false]], [[1, true], [66, false]], [[1, false]]])
 })
 
 test('42 providers, none twice', () => {
