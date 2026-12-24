@@ -41,3 +41,7 @@ test('group titles exist in every language', () => {
 test('the SMS page has no example that does not work', () => {
   assert.doesNotMatch(read('app/pages/features/sms.vue'), /(?:twilio|vonage):\/\/|_DSN/)
 })
+
+test('styles of a page are in its <style>: a script import is missing from the server HTML', () => {
+  for (const { to } of pages) assert.doesNotMatch(read(`app/pages${to}.vue`), /^import .*\.css'/m, to)
+})

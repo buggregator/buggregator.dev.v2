@@ -10,7 +10,6 @@ import SmsHero from '~/components/features/sms/SmsHero.vue'
 import SmsInCode from '~/components/features/sms/SmsInCode.vue'
 import SmsPartsDemo from '~/components/features/sms/SmsPartsDemo.vue'
 import { SMS_PROVIDERS } from '~/data/sms-demo'
-import '~/components/features/sms/phone.css'
 
 // Design #12089. The page's own ideas are the phone, the parts and the code.
 definePageMeta({ layout: 'landing' })
@@ -106,6 +105,9 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
     />
   </div>
 </template>
+
+<!-- Not an import in the script: that one is missing from the server's HTML. -->
+<style src="~/components/features/sms/phone.css"></style>
 
 <style scoped>
 .sms-feed-title {

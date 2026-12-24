@@ -13,7 +13,6 @@ import metricSet from '~/data/mocks/metrics-feature.json'
 import { metricByName } from '~/data/metrics-demo'
 import { featureVideosFor } from '~/data/feature-videos'
 import type { MetricSet } from '~/shared/lib/metrics/metric'
-import '~/components/features/metrics/metrics.css'
 
 // Design #12089. The page's own ideas: the wall of charts with a story, the
 // kinds of charts, splitting one of them.
@@ -109,6 +108,9 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
     />
   </div>
 </template>
+
+<!-- Not an import in the script: that one is missing from the server's HTML. -->
+<style src="~/components/features/metrics/metrics.css"></style>
 
 <style scoped>
 .metrics-page {
