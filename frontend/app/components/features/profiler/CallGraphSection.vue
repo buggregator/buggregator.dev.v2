@@ -81,7 +81,7 @@ function choose(id: number) {
 /* Narrow: the path is only marked in the graph. */
 .graph-section__path {
   display: none;
-  min-height: 330px;
+  min-height: 373px;
   margin: 22px 0 0;
   padding: 0;
   list-style: none;

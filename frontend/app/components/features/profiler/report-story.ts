@@ -12,7 +12,7 @@ export const STORY: Record<RunId, StoryPart[]> = {
   none: ['The December report lists 800 orders and runs 800 queries, one for each. ', { strong: 'Fix that first?' }, ' Try the switch below.'],
   orders: ['800 queries are now one, and the page is ', { strong: '7.4 ms' }, ' faster. The queries were not the problem. Look at the widest bar at the bottom.'],
   formatter: ['One changed line, ', { strong: '213.7 ms' }, ' gone. The report made a new formatter for every price. The 800 queries are still there and take 10.6 ms.'],
-  both: ['From 242.6 to 21.8 ms. The formatter gave 213.7 of it, the queries 7.0.'],
+  both: ['From 242.6 to 21.8 ms, and nearly all of it is the formatter.'],
 }
 
 export type DiffLine = { mark: '−' | '+' | ' ', code: string }

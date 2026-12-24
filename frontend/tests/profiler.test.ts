@@ -31,7 +31,6 @@ test('the story says the measured numbers', () => {
   assert.ok(text([false, true]).includes(`${savedBy(runs, [false, true], 1).toFixed(1)} ms`))
   assert.ok(text([false, true]).includes(formatMs(functionIn(barsOf(runs.formatter), 'App\\Orders::linesOf')!.ms)))
   assert.ok(text([true, true]).includes('From 242.6 to 21.8 ms'))
-  assert.match(text([true, true]), /213\.7 .* 7\.0/)
   assert.equal(functionIn(barsOf(runs.none), HOT_FUNCTION)!.calls, 4015)
   assert.match(FIXES[1].title, /4,015/)
 })

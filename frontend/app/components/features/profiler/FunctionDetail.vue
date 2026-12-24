@@ -22,13 +22,15 @@ const share = computed(() => props.bar ? `${(props.bar.ms / props.total * 100).t
       <div><dt>One call</dt><dd>{{ formatCallTime(bar.ms, bar.calls) }}</dd></div>
       <div v-if="bar.caller"><dt>Called by</dt><dd>{{ bar.caller }}</dd></div>
     </dl>
-    <p v-else>Takes less than 0.05 ms in this run.</p>
+    <p v-else>Not called in this run.</p>
   </article>
 </template>
 
 <style scoped>
+/* The heights: as with all five lines, so the page does not jump. */
 .function {
   min-width: 0;
+  min-height: 208px;
   padding: 16px 20px 14px;
   font-size: 14px;
   line-height: 1.6;
@@ -77,6 +79,10 @@ const share = computed(() => props.bar ? `${(props.bar.ms / props.total * 100).t
 }
 
 @media (max-width: 1199px) {
+  .function {
+    min-height: 91px;
+  }
+
   .function dl {
     display: flex;
     flex-wrap: wrap;
@@ -90,6 +96,7 @@ const share = computed(() => props.bar ? `${(props.bar.ms / props.total * 100).t
 
 @media (max-width: 767px) {
   .function {
+    min-height: 189px;
     padding: 14px;
   }
 }

@@ -6,7 +6,6 @@ import FlameChart from './FlameChart.vue'
 import FunctionDetail from './FunctionDetail.vue'
 import type { Runs } from './profile'
 import { FIXES, STORY } from './report-story'
-import { useCountedNumber } from './useCountedNumber'
 import { useReportFixes } from './useReportFixes'
 
 // The hero of /features/profiler: two fixes of a slow report as switches, and
@@ -14,7 +13,8 @@ import { useReportFixes } from './useReportFixes'
 const props = defineProps<{ runs: Runs }>()
 
 const { fixes, isFilled, chosen, run, total, width, bars, chosenBar, saved, rows } = useReportFixes(props.runs)
-const shownTotal = useCountedNumber(total)
+// Counted in tenths: the shared counter runs over whole numbers.
+const shownTenths = useCountTo(() => Math.round(total.value * 10), 500)
 const isFast = computed(() => total.value < 100)
 
 const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fill the width' }]
@@ -33,7 +33,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
 
       <div class="report">
         <div class="report__top">
-          <p class="report__time" :class="{ 'report__time--fast': isFast }"><b>{{ shownTotal.toFixed(1) }}</b> ms</p>
+          <p class="report__time" :class="{ 'report__time--fast': isFast }"><b>{{ (shownTenths / 10).toFixed(1) }}</b> ms</p>
           <p class="report__story" aria-live="polite">
             <template v-for="(part, i) in STORY[run]" :key="i"><template v-if="typeof part === 'string'">{{ part }}</template><b v-else>{{ part.strong }}</b></template>
           </p>
@@ -144,6 +144,10 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
 }
 
 @media (max-width: 1199px) {
+  .report__top {
+    min-height: 99px;
+  }
+
   .report__controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
