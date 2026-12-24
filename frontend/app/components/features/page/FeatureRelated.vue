@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
+import { countTips, tipsLinkFor } from '~/data/feature-tips'
 import { FEATURE_PAGES, type FeatureId } from '~/data/features'
 
-// «Goes well with»: four other feature pages, each with a few words on why.
+// «Goes well with»: four other feature pages, each with a few words on why,
+// and a line to the tips of this page, where there are any.
 defineProps<{ links: Array<{ feature: FeatureId, text: string }> }>()
+
+const path = useRoute().path.replace(/\/+$/, '')
+// Only the counts go into the page, not the list of all tips.
+const { data: counts } = useFetch('/api/tips', { key: 'tip-counts', transform: countTips, default: () => ({}) })
+const tips = computed(() => tipsLinkFor(path, counts.value))
 </script>
 
 <template>
@@ -17,6 +24,7 @@ defineProps<{ links: Array<{ feature: FeatureId, text: string }> }>()
         </NuxtLink>
       </li>
     </ul>
+    <NuxtLink v-if="tips" :to="tips.to" class="feature-related__tips">{{ tips.text }}</NuxtLink>
   </FeatureSection>
 </template>
 
@@ -65,6 +73,25 @@ defineProps<{ links: Array<{ feature: FeatureId, text: string }> }>()
   font-weight: 400;
   line-height: 1.45;
   color: theme('colors.on-dark.secondary');
+}
+
+.feature-related__tips {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: theme('colors.accent.DEFAULT');
+  text-decoration: none;
+}
+
+.feature-related__tips:hover {
+  text-decoration: underline;
+}
+
+.feature-related__tips:focus-visible {
+  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline-offset: 2px;
 }
 
 @media (max-width: 1023px) {

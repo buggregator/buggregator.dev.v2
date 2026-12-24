@@ -151,6 +151,7 @@ Four steps only when something is installed before the start (`before`), as the 
 ## FeatureRelated
 
 «Goes well with»: four other pages. `links`: `{ feature, text }[]`.
+Under them a line to the tips, «22 tips for Email testing», on a page named in `FEATURE_TIPS` (`app/data/feature-tips.ts`); the number is that of the filter it opens.
 
 ```vue
 <FeatureRelated :links="[{ feature: 'email', text: 'Every email your app sends' }, …]" />
