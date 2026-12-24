@@ -2,7 +2,7 @@
 // strings, keywords and the shell prompt. It needs no library, so the page
 // stays light, and the server renders the same pieces as the browser.
 
-export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'php' | 'js' | 'json' | 'ini' | 'python' | 'go' | 'text'
+export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'php' | 'js' | 'json' | 'ini' | 'python' | 'go'
 export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt'
 export type CodePiece = { text: string, kind?: CodeKind }
 
@@ -21,14 +21,11 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`]],
   python: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`\b(?:from|import|def|return|with|as|for|in|if|None|True|False)\b`]],
   go: [['comment', String.raw`//[^\n]*`], ['string', `${QUOTED}|` + '`[^`]*`'], ['keyword', String.raw`\b(?:package|import|func|return|if|nil|defer|var|const)\b`]],
-  // Output of a program: nothing to highlight.
-  text: [],
 }
 
 /** The code in pieces, in order; joined they are the code itself. */
 export function codePieces(code: string, lang: CodeLang): CodePiece[] {
   const rules = RULES[lang]
-  if (!rules.length) return code ? [{ text: code }] : []
   const pattern = new RegExp(rules.map(([kind, source]) => `(?<${kind}>${source})`).join('|'), 'gm')
   const pieces: CodePiece[] = []
   let at = 0

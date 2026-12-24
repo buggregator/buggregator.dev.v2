@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { ERROR_CASES, ERROR_SOURCES, RUNS } from '../app/data/testing-demo.ts'
 import { endOf, eventsAt, momentsOf, seconds, shopStageAt, stepsAt, verdictOf, type RunOptions } from '../app/shared/lib/testing/run.ts'
 import { shortSeconds, sleepRace } from '../app/shared/lib/testing/sleep-race.ts'
+import { codePieces } from '../app/shared/lib/code/code-pieces.ts'
 import { errorSummary, judge, noErrorsCommand } from '../app/shared/lib/testing/error-sources.ts'
 
 const job: RunOptions = { scenario: 'job', hasCheck: true }
@@ -100,6 +101,12 @@ test('each source adds its own errors; what is never an error never counts', () 
   ])
   assert.match(noErrorsCommand(ERROR_SOURCES), /include=sentry,monolog_error,proxy_5xx -d/)
   assert.match(noErrorsCommand([]), /include=sentry -d/)
+})
+
+test('the samples show the keywords of a PHP class and an async test', () => {
+  const keywords = (code: string, lang: 'php' | 'js') => codePieces(code, lang).filter(p => p.kind === 'keyword').map(p => p.text)
+  assert.deepEqual(keywords('final class A extends B', 'php'), ['final', 'class', 'extends'])
+  assert.deepEqual(keywords('async () => await f()', 'js'), ['async', 'await'])
 })
 
 test('the customer is Anna, and the clients come from GitHub at the tag', () => {

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CodeSample from '~/components/features/page/CodeSample.vue'
 import CodeTabs from '~/components/features/page/CodeTabs.vue'
 import { LANGUAGE_SAMPLES } from '~/data/testing-code'
 
@@ -14,7 +13,7 @@ const output = computed(() => LANGUAGE_SAMPLES.find(s => s.id === active.value)!
     <CodeTabs :tabs="TABS" label="Language" @pick="active = $event" />
     <div class="languages__output">
       <h3>What the failed test prints</h3>
-      <div class="languages__box" aria-live="polite"><CodeSample :code="output" lang="text" is-wrapped /></div>
+      <pre class="languages__box" aria-live="polite">{{ output }}</pre>
       <p>The message names the error, and the id opens it in Buggregator. There you see the stack trace of the job.</p>
     </div>
   </div>
@@ -37,9 +36,18 @@ const output = computed(() => LANGUAGE_SAMPLES.find(s => s.id === active.value)!
 
 .languages__box {
   min-height: 150px;
+  margin: 0;
+  padding: 18px;
   border: 1px solid theme('colors.code.border');
   border-radius: 12px;
   background: theme('colors.code.bg');
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-variant-ligatures: none;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: theme('colors.code.text');
 }
 
 .languages__output p {
@@ -47,6 +55,13 @@ const output = computed(() => LANGUAGE_SAMPLES.find(s => s.id === active.value)!
   font-size: 15px;
   line-height: 1.6;
   color: theme('colors.on-dark.secondary');
+}
+
+@media (max-width: 767px) {
+  .languages__box {
+    padding: 14px;
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 1199px) {

@@ -90,7 +90,7 @@ A code box with a copy button; several samples are tabs with arrow keys. All sam
 | `isWrapped` | `boolean` | long lines break instead of scrolling |
 | `@pick` | `id` | the tab now shown, for a page with something beside it |
 
-`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `php`, `js`, `json`, `ini`, `python`, `go`, `text` (no highlighting, for output). A tab without `code` takes the slot named by its `id`.
+`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `php`, `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
 In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 
 ```vue

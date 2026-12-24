@@ -8,6 +8,7 @@
     "preview": "nuxt preview",
     "test:tips": "node --test tests/tips.test.ts",
     "test:cases": "node --test tests/cases.test.ts",
+    "test:testing": "node --test tests/testing.test.ts",
     "test:install": "node --test tests/install-target.test.ts",
     "test:footer": "node --test tests/footer.test.ts",
     "test:picture": "node --test tests/site-picture.test.ts",
@@ -20,7 +21,6 @@
     "test:llm-calls": "node --test tests/llm-calls.test.ts",
     "test:traces": "node --test tests/traces.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
-    "test:testing": "node --test tests/testing.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },
   "dependencies": {
