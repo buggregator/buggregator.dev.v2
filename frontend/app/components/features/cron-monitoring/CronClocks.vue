@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { INFO_ICON } from '~/components/features/cron-monitoring/cron-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
+import { SITE_ICONS } from '~/data/feature-icons'
 import { CLOCK_ZONES, clockNights, hoursLabel, JOB_TIMES, type JobTime, type ZoneId } from '~/shared/lib/cron/clock-change'
 
 // The two nights when the clocks change, for the job and zone of the visitor.
@@ -29,7 +31,7 @@ const nights = computed(() => clockNights(CLOCK_ZONES.find(z => z.id === zone.va
         </div>
       </div>
       <div class="clocks__verdict">
-        <b :class="{ 'clocks__verdict--ok': night.runs }"><FeatureIcon :name="night.runs ? 'check' : 'info'" />{{ night.verdict }}</b>
+        <b :class="{ 'clocks__verdict--ok': night.runs }"><FeatureIcon :svg="night.runs ? SITE_ICONS.check : INFO_ICON" />{{ night.verdict }}</b>
         <p>{{ night.text }}</p>
       </div>
     </div>

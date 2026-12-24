@@ -1,15 +1,16 @@
 <script setup lang="ts">
+import { STATE_ICONS } from '~/components/features/cron-monitoring/cron-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { CRON_STATES, type CronState } from '~/shared/lib/cron/night'
 
 // A status as the app shows it: icon, word and colour (the page sets the
-// colours, --cron-*). `label`: other words with the same mark.
-defineProps<{ state: CronState, label?: string }>()
+// colours, --cron-*).
+defineProps<{ state: CronState }>()
 </script>
 
 <template>
   <b class="cron-status" :class="`cron-status--${CRON_STATES[state].tone}`">
-    <FeatureIcon :name="CRON_STATES[state].icon" />{{ label ?? CRON_STATES[state].label }}
+    <FeatureIcon :svg="STATE_ICONS[CRON_STATES[state].icon]" />{{ CRON_STATES[state].label }}
   </b>
 </template>
 

@@ -91,8 +91,8 @@ export function runAt(job: CronJob, minute: number, now: number): CronRun | null
   return job.runs.length === 1 || Math.abs(nearest.due - minute) < 20 ? nearest : null
 }
 
-export type NightReport = { icon: CronIcon, tone: CronTone, title: string, text: string, output: string }
-type CronIcon = typeof CRON_STATES[CronState]['icon']
+export type NightReport = { icon: CronStateIcon, tone: CronTone, title: string, text: string, output: string }
+export type CronStateIcon = typeof CRON_STATES[CronState]['icon']
 
 const needs = (n: number) => (n === 1 ? 'needs' : 'need')
 

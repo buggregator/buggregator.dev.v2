@@ -3,6 +3,7 @@ import MetricChart from '~/components/features/metrics/MetricChart.vue'
 import MetricLegend from '~/components/features/metrics/MetricLegend.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import { buildChart } from '~/shared/lib/metrics/chart'
+import { chartText } from '~/shared/lib/metrics/chart-text'
 import type { Metric, MetricSet } from '~/shared/lib/metrics/metric'
 
 // One metric, large: all together or split by its attribute. The wide and
@@ -21,6 +22,7 @@ watch(() => props.metric, () => { isSplit.value = true })
 const options = computed(() => [{ value: false, label: 'All together' }, { value: true, label: props.metric.by ?? '' }])
 const charts = computed(() => SIZES.map(size => ({ ...size, chart: buildChart(props.metric, props.set, { ...size, split: isSplit.value }) })))
 const legend = computed(() => charts.value[0]!.chart.legend)
+const text = computed(() => chartText(props.metric, props.set, isSplit.value))
 const isP95 = computed(() => isSplit.value && props.metric.type === 'distribution' && !!props.metric.split)
 </script>
 
@@ -31,7 +33,7 @@ const isP95 = computed(() => isSplit.value && props.metric.type === 'distributio
       <SegmentedButtons v-if="metric.by" v-model="isSplit" :options="options" label="Split by" />
     </div>
     <div v-for="size in charts" :key="size.id" :class="`split__${size.id}`">
-      <MetricChart :chart="size.chart" :width="size.width" :height="size.height" />
+      <MetricChart :chart="size.chart" :width="size.width" :height="size.height" :label="text" />
     </div>
     <MetricLegend class="split__legend" :items="legend" :is-line="metric.type !== 'counter'">
       <span v-if="!legend.length">one line</span>

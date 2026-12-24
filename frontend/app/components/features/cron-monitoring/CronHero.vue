@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { PAUSE_ICON, STATE_ICONS } from '~/components/features/cron-monitoring/cron-icons'
 import CronTimeline from '~/components/features/cron-monitoring/CronTimeline.vue'
 import { useCronNight } from '~/components/features/cron-monitoring/useCronNight'
 import FeatureIntro from '~/components/features/page/FeatureIntro.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { CRON_MOMENTS, type CronMoment } from '~/data/cron-demo'
+import { SITE_ICONS } from '~/data/feature-icons'
 import { clockOf } from '~/shared/lib/cron/night'
 
 // The hero of /features/cron-monitoring: one night of six jobs. The visitor
@@ -34,7 +36,7 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
       <div ref="night" class="cron-hero__night">
         <div ref="story" class="cron-hero__story">
           <button type="button" class="cron-hero__play" @click="togglePlay">
-            <FeatureIcon :name="isPlaying ? 'pause' : 'play'" />{{ isPlaying ? 'Pause' : 'Play the night' }}
+            <FeatureIcon :svg="isPlaying ? PAUSE_ICON : SITE_ICONS.play" />{{ isPlaying ? 'Pause' : 'Play the night' }}
           </button>
           <ol aria-label="Moments of the night">
             <li v-for="moment in CRON_MOMENTS" :key="moment.at">
@@ -48,7 +50,7 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
         <CronTimeline :now="now" :chosen="chosen" @move="goTo($event)" @pick="pick" @pick-last="pickLast" />
         <div class="cron-hero__report" :aria-live="isPlaying ? 'off' : 'polite'">
           <div>
-            <p class="cron-hero__title"><FeatureIcon :name="report.icon" :class="`cron-hero__mark--${report.tone}`" />{{ report.title }}</p>
+            <p class="cron-hero__title"><FeatureIcon :svg="STATE_ICONS[report.icon]" :class="`cron-hero__mark--${report.tone}`" />{{ report.title }}</p>
             <p class="cron-hero__text">{{ report.text }}</p>
           </div>
           <pre>{{ report.output }}</pre>
