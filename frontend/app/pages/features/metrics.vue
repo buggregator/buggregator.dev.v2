@@ -100,7 +100,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
 
     <FeatureRelated
       :links="[
-        { feature: 'requestTimeline', text: 'The slow request behind a point on the chart' },
+        { feature: 'traces', text: 'The slow request behind a point on the chart' },
         { feature: 'logs', text: 'Every line of that minute, from every source' },
         { feature: 'profiler', text: 'Which function burns the time' },
         { feature: 'mcp', text: 'Your assistant reads the same data' },

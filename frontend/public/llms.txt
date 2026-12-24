@@ -8,6 +8,7 @@
 
 ## Features
 - [Sentry: errors, traces, logs and metrics](https://buggregator.dev/features/sentry)
+- [Traces (OpenTelemetry, Sentry)](https://buggregator.dev/features/traces): every request of every service in one list, the waterfall, call graph, sequence and flame graph of each, self time of every span
 - [Email testing (SMTP)](https://buggregator.dev/features/email-testing)
 - [Profiler (XHProf)](https://buggregator.dev/features/profiler)
 - [HTTP proxy](https://buggregator.dev/features/http-proxy)

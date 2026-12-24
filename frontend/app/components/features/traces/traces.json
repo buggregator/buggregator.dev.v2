@@ -1,0 +1,106 @@
+{
+  "traces": [
+    {"id": "7c1e4b9a2f6d4e0c8a35b1d2f0e79a64", "name": "POST /api/checkout", "services": ["gateway", "checkout", "payments"], "source": "otel", "errorCount": 6, "durationMs": 6271, "requestMs": 5148, "startedAt": "2026-12-24T08:36:04.118000128Z", "spans": [
+      {"id": "a1a1a1a1a1a1a1a1", "parent": null, "op": "http.server", "name": "POST /api/checkout", "service": "gateway", "startMs": 0, "durationMs": 5148, "isFailed": true},
+      {"id": "b1b1b1b1b1b1b1b1", "parent": "a1a1a1a1a1a1a1a1", "op": "server", "name": "checkout.place_order", "service": "checkout", "startMs": 12, "durationMs": 5126, "isFailed": true},
+      {"id": "b2b2b2b2b2b2b2b2", "parent": "b1b1b1b1b1b1b1b1", "op": "db", "name": "SELECT carts", "service": "checkout", "startMs": 17, "durationMs": 8, "isFailed": false},
+      {"id": "b3b3b3b3b3b3b3b3", "parent": "b1b1b1b1b1b1b1b1", "op": "db", "name": "INSERT orders", "service": "checkout", "startMs": 30, "durationMs": 13, "isFailed": false},
+      {"id": "b4b4b4b4b4b4b4b4", "parent": "b1b1b1b1b1b1b1b1", "op": "http.client", "name": "POST payments /charges", "service": "checkout", "startMs": 52, "durationMs": 5000, "isFailed": true},
+      {"id": "c1c1c1c1c1c1c1c1", "parent": "b4b4b4b4b4b4b4b4", "op": "server", "name": "POST /charges", "service": "payments", "startMs": 57, "durationMs": 6212, "isFailed": false},
+      {"id": "c2c2c2c2c2c2c2c2", "parent": "c1c1c1c1c1c1c1c1", "op": "db", "name": "INSERT charges", "service": "payments", "startMs": 65, "durationMs": 9, "isFailed": false},
+      {"id": "c3c3c3c3c3c3c3c3", "parent": "c1c1c1c1c1c1c1c1", "op": "http.client", "name": "POST provider /v1/captures", "service": "payments", "startMs": 80, "durationMs": 6171, "isFailed": false},
+      {"id": "b5b5b5b5b5b5b5b5", "parent": "b1b1b1b1b1b1b1b1", "op": "db", "name": "UPDATE orders SET status", "service": "checkout", "startMs": 5060, "durationMs": 8, "isFailed": false},
+      {"id": "b6b6b6b6b6b6b6b6", "parent": "b1b1b1b1b1b1b1b1", "op": "queue.publish", "name": "queue payment-failed mail", "service": "checkout", "startMs": 5077, "durationMs": 6, "isFailed": false}
+    ]},
+    {"id": "82de52fe31cff958950ae4d76b93efcc", "name": "GET /api/products", "services": ["gateway", "catalog"], "source": "otel", "errorCount": 0, "durationMs": 212, "requestMs": 211, "startedAt": "2026-12-24T08:35:29.118000128Z", "spans": [
+      {"id": "a1a1a1a1a1a1a1a1", "parent": null, "op": "server", "name": "GET /api/products", "service": "gateway", "startMs": 0, "durationMs": 211, "isFailed": false},
+      {"id": "b1b1b1b1b1b1b1b1", "parent": "a1a1a1a1a1a1a1a1", "op": "server", "name": "GET /products", "service": "catalog", "startMs": 3, "durationMs": 205, "isFailed": false},
+      {"id": "b2b2b2b2b2b2b2b2", "parent": "b1b1b1b1b1b1b1b1", "op": "db", "name": "SELECT catalog", "service": "catalog", "startMs": 7, "durationMs": 195, "isFailed": false}
+    ]},
+    {"id": "3acedcbb243f50f18eb310f6bff6654e", "name": "GET /products/{id}", "services": ["storefront"], "source": "sentry", "errorCount": 0, "durationMs": 118, "requestMs": 118, "startedAt": "2026-12-24T08:35:04.118Z", "spans": [
+      {"id": "fadef28d662c5553", "parent": null, "op": "http.server", "name": "GET /products/{id}", "service": "storefront", "startMs": 0, "durationMs": 118, "isFailed": false},
+      {"id": "8860646b40f17b10", "parent": "fadef28d662c5553", "op": "db.sql.query", "name": "select * from `stock` where `id` = ?", "service": "storefront", "startMs": 4, "durationMs": 3, "isFailed": false},
+      {"id": "274c9ccdd7cc9ac3", "parent": "fadef28d662c5553", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 21, "durationMs": 3, "isFailed": false},
+      {"id": "bdcfc6ac707b82e8", "parent": "fadef28d662c5553", "op": "db.sql.query", "name": "select * from `stock` where `id` = ?", "service": "storefront", "startMs": 39, "durationMs": 3, "isFailed": false},
+      {"id": "dc9251edd5241fd4", "parent": "fadef28d662c5553", "op": "db.sql.query", "name": "select * from `stock` where `id` = ?", "service": "storefront", "startMs": 57, "durationMs": 4, "isFailed": false},
+      {"id": "b11e9a1a5e0b8e53", "parent": "fadef28d662c5553", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 74, "durationMs": 3, "isFailed": false},
+      {"id": "839dcfec1c9ef899", "parent": "fadef28d662c5553", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 92, "durationMs": 3, "isFailed": false}
+    ]},
+    {"id": "fcf598dfa8521b0cbfa46804dd3d6303", "name": "GET /api/search", "services": ["gateway", "catalog"], "source": "otel", "errorCount": 0, "durationMs": 655, "requestMs": 654, "startedAt": "2026-12-24T08:34:49.118000128Z", "spans": [
+      {"id": "a1a1a1a1a1a1a1a1", "parent": null, "op": "server", "name": "GET /api/search", "service": "gateway", "startMs": 0, "durationMs": 654, "isFailed": false},
+      {"id": "b1b1b1b1b1b1b1b1", "parent": "a1a1a1a1a1a1a1a1", "op": "server", "name": "GET /search", "service": "catalog", "startMs": 3, "durationMs": 648, "isFailed": false},
+      {"id": "b2b2b2b2b2b2b2b2", "parent": "b1b1b1b1b1b1b1b1", "op": "db", "name": "SELECT catalog", "service": "catalog", "startMs": 7, "durationMs": 638, "isFailed": false}
+    ]},
+    {"id": "00000000000000000000000000acefd1", "name": "GET /api/cart", "services": ["gateway", "checkout"], "source": "otel", "errorCount": 0, "durationMs": 337, "requestMs": 336, "startedAt": "2026-12-24T08:34:42.118000128Z", "spans": [
+      {"id": "a1a1a1a1a1a1a1a1", "parent": null, "op": "server", "name": "GET /api/cart", "service": "gateway", "startMs": 0, "durationMs": 336, "isFailed": false},
+      {"id": "b1b1b1b1b1b1b1b1", "parent": "a1a1a1a1a1a1a1a1", "op": "server", "name": "handle", "service": "checkout", "startMs": 8, "durationMs": 319, "isFailed": false}
+    ]},
+    {"id": "2af6f00faab3da570eba074149180620", "name": "GET /admin/orders", "services": ["storefront"], "source": "sentry", "errorCount": 0, "durationMs": 112, "requestMs": 111, "startedAt": "2026-12-24T08:34:29.118Z", "spans": [
+      {"id": "b56f34b92977b77b", "parent": null, "op": "http.server", "name": "GET /admin/orders", "service": "storefront", "startMs": 0, "durationMs": 111, "isFailed": false},
+      {"id": "04890323ef89a1f7", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select count(*) as aggregate from `orders`", "service": "storefront", "startMs": 14, "durationMs": 2, "isFailed": false},
+      {"id": "25f43b1486ad95a1", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `orders` order by `id` desc limit 20 offset 0", "service": "storefront", "startMs": 18, "durationMs": 3, "isFailed": false},
+      {"id": "1c142b2d01aa34e9", "parent": "b56f34b92977b77b", "op": "cache.get", "name": "settings:admin", "service": "storefront", "startMs": 23, "durationMs": 0, "isFailed": false},
+      {"id": "a91f03728b77f15f", "parent": "b56f34b92977b77b", "op": "view.render", "name": "admin.orders.index", "service": "storefront", "startMs": 26, "durationMs": 78, "isFailed": false},
+      {"id": "4fc2b5673a201ad9", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 30, "durationMs": 2, "isFailed": false},
+      {"id": "110198831a426807", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 33, "durationMs": 2, "isFailed": false},
+      {"id": "69b5406538c5c095", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 36, "durationMs": 2, "isFailed": false},
+      {"id": "d32fd530119b149b", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 40, "durationMs": 2, "isFailed": false},
+      {"id": "a5e35483f1745c0f", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 43, "durationMs": 2, "isFailed": false},
+      {"id": "d52092671b4141fd", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 47, "durationMs": 2, "isFailed": false},
+      {"id": "5af8e0e30c774a6b", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 50, "durationMs": 2, "isFailed": false},
+      {"id": "30cdc6c9b0a19ff3", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 53, "durationMs": 2, "isFailed": false},
+      {"id": "0f6b31b40e622d92", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 57, "durationMs": 2, "isFailed": false},
+      {"id": "114663ab194edcb3", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 60, "durationMs": 2, "isFailed": false},
+      {"id": "b5045cc120e1fcd1", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 64, "durationMs": 2, "isFailed": false},
+      {"id": "6aefc8c2f15c52a5", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 67, "durationMs": 2, "isFailed": false},
+      {"id": "0a972c76dba97965", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 70, "durationMs": 2, "isFailed": false},
+      {"id": "ca4a30807c088c49", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 74, "durationMs": 2, "isFailed": false},
+      {"id": "67097fd922237bdc", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 77, "durationMs": 2, "isFailed": false},
+      {"id": "d34b061ed9cc93ae", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 81, "durationMs": 2, "isFailed": false},
+      {"id": "4a0d12426920dfb3", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 84, "durationMs": 2, "isFailed": false},
+      {"id": "86642fc06170e36c", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 87, "durationMs": 2, "isFailed": false},
+      {"id": "bd9a07b48444ee19", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 91, "durationMs": 2, "isFailed": false},
+      {"id": "fb118ff846721fea", "parent": "b56f34b92977b77b", "op": "db.sql.query", "name": "select * from `customers` where `customers`.`id` = ? limit 1", "service": "storefront", "startMs": 94, "durationMs": 2, "isFailed": false}
+    ]},
+    {"id": "d294095570f60920d17862ba45144726", "name": "GET /", "services": ["storefront"], "source": "sentry", "errorCount": 0, "durationMs": 84, "requestMs": 84, "startedAt": "2026-12-24T08:33:54.118Z", "spans": [
+      {"id": "e8c715d1a4bc8dda", "parent": null, "op": "http.server", "name": "GET /", "service": "storefront", "startMs": 0, "durationMs": 84, "isFailed": false},
+      {"id": "c1e2cf4aaa4b3565", "parent": "e8c715d1a4bc8dda", "op": "db.sql.query", "name": "select * from `products` where `id` = ?", "service": "storefront", "startMs": 4, "durationMs": 3, "isFailed": false},
+      {"id": "689771c7fe3352ff", "parent": "e8c715d1a4bc8dda", "op": "db.sql.query", "name": "select * from `products` where `id` = ?", "service": "storefront", "startMs": 28, "durationMs": 3, "isFailed": false},
+      {"id": "e4e81fe70854bfee", "parent": "e8c715d1a4bc8dda", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 52, "durationMs": 3, "isFailed": false}
+    ]},
+    {"id": "c66a65bb6501f34dec3a5eeab36c3029", "name": "GET /api/stock", "services": ["gateway", "catalog"], "source": "otel", "errorCount": 3, "durationMs": 38, "requestMs": 38, "startedAt": "2026-12-24T08:33:24.118000128Z", "spans": [
+      {"id": "a1a1a1a1a1a1a1a1", "parent": null, "op": "server", "name": "GET /api/stock", "service": "gateway", "startMs": 0, "durationMs": 38, "isFailed": true},
+      {"id": "b1b1b1b1b1b1b1b1", "parent": "a1a1a1a1a1a1a1a1", "op": "server", "name": "GET /stock", "service": "catalog", "startMs": 3, "durationMs": 31, "isFailed": true},
+      {"id": "b2b2b2b2b2b2b2b2", "parent": "b1b1b1b1b1b1b1b1", "op": "db", "name": "SELECT catalog", "service": "catalog", "startMs": 7, "durationMs": 21, "isFailed": true}
+    ]},
+    {"id": "9ca209e3f3a42c239cdf05a7faf0b7a7", "name": "POST /login", "services": ["storefront"], "source": "sentry", "errorCount": 0, "durationMs": 96, "requestMs": 95, "startedAt": "2026-12-24T08:32:34.118Z", "spans": [
+      {"id": "55987c38e42d8a38", "parent": null, "op": "http.server", "name": "POST /login", "service": "storefront", "startMs": 0, "durationMs": 95, "isFailed": false},
+      {"id": "e9266ccd10a1aeb5", "parent": "55987c38e42d8a38", "op": "db.sql.query", "name": "select * from `stock` where `id` = ?", "service": "storefront", "startMs": 4, "durationMs": 3, "isFailed": false},
+      {"id": "57b8361ff5051fb4", "parent": "55987c38e42d8a38", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 32, "durationMs": 3, "isFailed": false},
+      {"id": "9f4aa745d9a5704e", "parent": "55987c38e42d8a38", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 60, "durationMs": 3, "isFailed": false}
+    ]},
+    {"id": "4a87ba9cbd2b396037cb8993beac88b1", "name": "App\\Jobs\\SendInvoice", "services": ["storefront"], "source": "sentry", "errorCount": 0, "durationMs": 2310, "requestMs": 2309, "startedAt": "2026-12-24T08:31:54.118Z", "spans": [
+      {"id": "eac0bcfc572927c8", "parent": null, "op": "queue.process", "name": "App\\Jobs\\SendInvoice", "service": "storefront", "startMs": 0, "durationMs": 2309, "isFailed": false},
+      {"id": "535e3d623df2fc0d", "parent": "eac0bcfc572927c8", "op": "db.sql.query", "name": "select * from `products` where `id` = ?", "service": "storefront", "startMs": 4, "durationMs": 3, "isFailed": false},
+      {"id": "70fac0602f1d58a8", "parent": "eac0bcfc572927c8", "op": "db.sql.query", "name": "select * from `products` where `id` = ?", "service": "storefront", "startMs": 1153, "durationMs": 3, "isFailed": false}
+    ]},
+    {"id": "edd3ffc8179102ff6b623bfa2726bdbf", "name": "GET /products", "services": ["storefront"], "source": "sentry", "errorCount": 0, "durationMs": 133, "requestMs": 132, "startedAt": "2026-12-24T08:31:04.118Z", "spans": [
+      {"id": "fa43878201e1084e", "parent": null, "op": "http.server", "name": "GET /products", "service": "storefront", "startMs": 0, "durationMs": 132, "isFailed": false},
+      {"id": "875636a511dab3de", "parent": "fa43878201e1084e", "op": "db.sql.query", "name": "select * from `stock` where `id` = ?", "service": "storefront", "startMs": 4, "durationMs": 3, "isFailed": false},
+      {"id": "6705145165222d30", "parent": "fa43878201e1084e", "op": "db.sql.query", "name": "select * from `stock` where `id` = ?", "service": "storefront", "startMs": 21, "durationMs": 3, "isFailed": false},
+      {"id": "a94f9df4fc60abe6", "parent": "fa43878201e1084e", "op": "db.sql.query", "name": "select * from `products` where `id` = ?", "service": "storefront", "startMs": 38, "durationMs": 4, "isFailed": false},
+      {"id": "0e6b686287406f89", "parent": "fa43878201e1084e", "op": "db.sql.query", "name": "select * from `products` where `id` = ?", "service": "storefront", "startMs": 55, "durationMs": 3, "isFailed": false},
+      {"id": "0de60270c38a3c4f", "parent": "fa43878201e1084e", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 73, "durationMs": 4, "isFailed": false},
+      {"id": "c929233e246be142", "parent": "fa43878201e1084e", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 90, "durationMs": 3, "isFailed": false},
+      {"id": "abc744e0b85dc182", "parent": "fa43878201e1084e", "op": "db.sql.query", "name": "select * from `users` where `id` = ?", "service": "storefront", "startMs": 107, "durationMs": 4, "isFailed": false}
+    ]}
+  ],
+  "logs": [
+    {"spanId": "c1c1c1c1c1c1c1c1", "body": "Payment captured for NW-20418: 84.50 EUR, provider answered in 6.17 s"},
+    {"spanId": "b1b1b1b1b1b1b1b1", "body": "Mail queued: payment-failed to anna@example.com"},
+    {"spanId": "b1b1b1b1b1b1b1b1", "body": "Payment failed for NW-20418: no answer from payments after 5.00 s"},
+    {"spanId": "b1b1b1b1b1b1b1b1", "body": "payments is slow: no answer after 3 s"},
+    {"spanId": "c1c1c1c1c1c1c1c1", "body": "Capture sent to the provider for NW-20418"},
+    {"spanId": "b1b1b1b1b1b1b1b1", "body": "Checkout started for order NW-20418, 84.50 EUR"}
+  ]
+}

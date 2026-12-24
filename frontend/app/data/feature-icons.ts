@@ -45,6 +45,7 @@ export const UI_ICONS = {
   'bluetooth': outline('M7 8l10 8l-5 4v-16l5 4l-10 8'),
   'bell': outline('M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6', 'M9 17v1a3 3 0 0 0 6 0v-1'),
   'flashlight': outline('M9 3h6v4l-1.5 3v11h-3v-11l-1.5 -3z', 'M9 6h6'),
+  'pause': outline('M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z', 'M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z'),
   'play': outline('M7 4v16l13 -8z'),
   'chevron-right': outline('M9 6l6 6l-6 6'),
   'check': outline('M5 12l5 5l10 -10'),
