@@ -43,12 +43,11 @@ const listId = computed(() => `ft-${props.id}`)
 .ft-group__title {
   margin: 0 0 12px;
   font-family: "DM Sans", sans-serif;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 600;
-  line-height: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: theme('colors.on-dark.secondary');
+  line-height: 20px;
+  letter-spacing: 0;
+  color: theme('colors.on-dark.primary');
 }
 
 .ft-group__toggle {
@@ -73,8 +72,6 @@ const listId = computed(() => `ft-${props.id}`)
     margin: 0;
     font-size: 15px;
     line-height: 1.4;
-    letter-spacing: normal;
-    text-transform: none;
   }
 
   .ft-group--collapsible .ft-group__label {

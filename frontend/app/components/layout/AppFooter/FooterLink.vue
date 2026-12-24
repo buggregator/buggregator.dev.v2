@@ -23,7 +23,7 @@ const { t } = useI18n()
     </a>
     <NuxtLink v-else :to="to" class="ft-link">
       <span class="ft-link__text">{{ label }}</span>
-      <span v-if="isNew" class="ft-link__new">{{ t('featureMenu.new') }}</span>
+      <span v-if="isNew" class="site-tag site-tag--link">{{ t('featureMenu.new') }}</span>
       <EnMarker v-if="enOnly" />
     </NuxtLink>
   </li>
@@ -37,14 +37,14 @@ const { t } = useI18n()
   min-height: 30px;
   border-radius: 4px;
   font-family: "DM Sans", sans-serif;
-  font-size: 0.875rem;
-  color: theme('colors.on-dark.muted');
+  font-size: 15.5px;
+  color: theme('colors.on-dark.secondary');
   text-decoration: none;
   transition: color 150ms ease;
 }
 
 .ft-link:hover {
-  color: theme('colors.on-dark.primary');
+  color: theme('colors.accent.DEFAULT');
 }
 
 .ft-link:hover .ft-link__text {
@@ -63,17 +63,6 @@ const { t } = useI18n()
   opacity: 0.7;
 }
 
-.ft-link__new {
-  padding: 0 5px;
-  border: 1px solid theme('colors.landing-border-hover');
-  border-radius: 3px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 16px;
-  letter-spacing: 0.02em;
-  color: theme('colors.on-dark.secondary');
-}
 
 @media (max-width: 639px) {
   .ft-link {

@@ -109,7 +109,7 @@ const year = new Date().getFullYear()
   align-items: center;
   gap: 6px;
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   color: theme('colors.on-dark.primary');
 }
@@ -117,15 +117,12 @@ const year = new Date().getFullYear()
 .ft-bottom__in {
   width: 12px;
   height: 12px;
-  color: #0a66c2;
+  color: theme('colors.accent.DEFAULT');
 }
 
 .ft-bottom__role {
   display: block;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
   color: theme('colors.on-dark.muted');
 }
 
@@ -133,8 +130,7 @@ const year = new Date().getFullYear()
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
+  font-size: 14px;
   color: theme('colors.on-dark.muted');
 }
 
@@ -182,8 +178,7 @@ const year = new Date().getFullYear()
   align-items: center;
   gap: 16px;
   margin-left: auto;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+  font-size: 14px;
   color: theme('colors.on-dark.muted');
 }
 

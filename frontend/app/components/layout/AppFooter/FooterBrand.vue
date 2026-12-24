@@ -28,7 +28,7 @@ function onLogo() {
       @click="onLogo"
       @animationend="wiggle = false"
     >
-      <img :src="logoSvg" alt="" width="127" height="24">
+      <img :src="logoSvg" alt="" width="159" height="30">
     </button>
     <p class="ft-brand__tagline">{{ t('footer.tagline') }}</p>
     <FooterInstall cta-location="footer" class="ft-brand__install" />
@@ -48,7 +48,7 @@ function onLogo() {
 .ft-brand__logo img {
   display: block;
   width: auto;
-  height: 24px;
+  height: 30px;
 }
 
 .ft-brand__logo:hover {
@@ -79,7 +79,7 @@ function onLogo() {
   max-width: 300px;
   margin: 12px 0 0;
   font-family: "DM Sans", sans-serif;
-  font-size: 0.875rem;
+  font-size: 16px;
   line-height: 1.5;
   color: theme('colors.on-dark.secondary');
 }

@@ -25,7 +25,7 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
   >
     <FeatureIcon :name="feature.icon" class="feature-link__icon" />
     <span class="feature-link__name">{{ feature.label }}</span>
-    <span v-if="feature.isNew" class="feature-link__new">{{ t('featureMenu.new') }}</span>
+    <span v-if="feature.isNew" class="site-tag site-tag--link">{{ t('featureMenu.new') }}</span>
     <EnMarker />
     <span v-if="isCurrent" class="feature-link__here">{{ t('featureMenu.current') }}</span>
   </NuxtLink>
@@ -40,15 +40,16 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
   padding: 6px 10px;
   border-radius: 8px;
   font-family: "DM Sans", sans-serif;
-  font-size: 0.875rem;
+  font-size: 15.5px;
+  font-weight: 500;
   white-space: nowrap;
-  color: theme('colors.code.text');
+  color: theme('colors.on-dark.primary');
   text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .feature-link__icon {
-  --icon-size: 20px;
+  --icon-size: 22px;
 
   margin-right: 4px;
   color: theme('colors.on-dark.secondary');
@@ -62,6 +63,8 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
 
 .feature-link:hover .feature-link__icon,
 .feature-link:focus-visible .feature-link__icon {
+  --icon-accent: var(--accent-text);
+
   color: theme('colors.on-dark.primary');
 }
 
@@ -83,19 +86,7 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
 }
 
 .feature-link[aria-current="page"] .feature-link__icon {
-  color: theme('colors.accent.DEFAULT');
-}
-
-.feature-link__new {
-  padding: 0 5px;
-  border: 1px solid theme('colors.landing-border-hover');
-  border-radius: 3px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 16px;
-  letter-spacing: 0.02em;
-  color: theme('colors.code.text');
+  --icon-accent: var(--accent-text);
 }
 
 .feature-link__here {
@@ -114,6 +105,6 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
 }
 
 .feature-link--sheet .feature-link__icon {
-  --icon-size: 22px;
+  --icon-size: 24px;
 }
 </style>

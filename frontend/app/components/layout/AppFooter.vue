@@ -29,6 +29,7 @@ function linkProps(link: FooterLinkData) {
 
 <template>
   <footer class="ft">
+    <img src="/brand/footer-pattern.svg" alt="" width="1000" height="720" loading="lazy" decoding="async" class="ft__pattern">
     <div class="ft__inner">
       <div class="ft__grid">
         <FooterBrand />
@@ -69,12 +70,28 @@ function linkProps(link: FooterLinkData) {
 
 <style scoped>
 .ft {
-  padding: 56px 0 0;
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 0;
   border-top: 1px solid theme('colors.landing-border-subtle');
   background: theme('colors.section-mid');
 }
 
+/* The quiet pattern of the brand book: no orange, it fades where the links are. */
+.ft__pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  opacity: 0.5;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 40%, #000);
+}
+
 .ft__inner {
+  position: relative;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 32px;
@@ -82,14 +99,14 @@ function linkProps(link: FooterLinkData) {
 
 .ft__grid {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr) 170px;
+  grid-template-columns: 280px minmax(0, 1fr) 150px;
   gap: 40px;
 }
 
 .ft__features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(3, auto);
+  gap: 28px;
 }
 
 .ft__column > * + * {
@@ -103,6 +120,13 @@ function linkProps(link: FooterLinkData) {
 @media (max-width: 1023px) {
   .ft__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ft__pattern {
+    top: auto;
+    bottom: 0;
+    height: 420px;
+    opacity: 0.35;
   }
 
   .ft__side {
@@ -121,7 +145,21 @@ function linkProps(link: FooterLinkData) {
     padding-top: 40px;
   }
 
-  .ft__inner {
+  /* The quiet pattern of the brand book: no orange, it fades where the links are. */
+.ft__pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  opacity: 0.5;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 40%, #000);
+}
+
+.ft__inner {
+  position: relative;
     padding: 0 16px;
   }
 
