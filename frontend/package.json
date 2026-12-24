@@ -28,6 +28,7 @@
     "test:mcp": "node --test tests/mcp.test.ts",
     "test:feed-filters": "node --test tests/feed-filters.test.ts",
     "test:http-dumps": "node --test tests/http-dumps.test.ts",
+    "test:dumps": "node --test tests/dumps.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },
   "dependencies": {

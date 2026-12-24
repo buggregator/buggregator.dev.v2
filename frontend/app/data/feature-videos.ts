@@ -128,12 +128,12 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // LLM calls too: '/features/llm-calls': ['llm-calls'].
 // Sentry too, the `errors` video is of the old screen: '/features/sentry': ['errors'].
 // HTTP dumps too, the `http-dumps` video has no Replay: '/features/http-dumps': ['http-dumps'].
+// Dumps too, `var-dumps` and `ray` are of the old screen and another shop: '/features/dumps': ['var-dumps', 'ray'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/request-timeline': ['traces', 'inspector'],
   '/features/logs': ['logs'],
   '/features/mock-server': ['mock-server'],
   '/features/profiler': ['profiler'],
-  '/features/dumps': ['var-dumps', 'ray'],
   '/features/xdebug': ['xdebug'],
   '/features/mcp-api': ['ai-agents'],
 }
