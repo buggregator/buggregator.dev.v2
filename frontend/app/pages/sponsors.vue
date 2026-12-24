@@ -19,6 +19,7 @@ useSeoMeta({
   ogTitle: () => t('seo.sponsors.ogTitle'),
   ogDescription: () => t('seo.sponsors.ogDescription'),
 })
+useSharePicture(() => t('seo.sponsors.ogTitle'))
 
 const hasSponsors = computed(() => sponsors.length > 0)
 

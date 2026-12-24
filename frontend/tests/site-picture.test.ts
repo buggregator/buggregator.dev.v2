@@ -1,5 +1,5 @@
 // Run: npm run test:picture (node --test). The words of the
-// 404 page and the home og:image; the old workshop picture stays gone (#12344).
+// 404 page and the alt of the home share picture; the old workshop picture stays gone (#12344).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
@@ -21,7 +21,7 @@ test('the 404 page and the share picture speak en, ru and es', () => {
 
 test('the workshop with beetles is nowhere on the site', () => {
   assert.equal(existsSync(join(root, 'public/img/assembly-line')), false)
-  for (const f of ['app/error.vue', 'app/pages/index.vue', 'scripts/home-og-image.ts']) {
+  for (const f of ['app/error.vue', 'app/pages/index.vue', 'scripts/share/template.ts']) {
     assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /assembly-?line/i, f)
   }
 })
@@ -33,23 +33,4 @@ test('the marks on the aeroplane of 404 are the logo itself, beetle included', (
   assert.deepEqual(shapes('app/components/brand/BrandMark.vue'), logo)
   // As an <img> the beetle of the logo turned black and only the braces were seen.
   assert.doesNotMatch(readFileSync(join(root, 'app/components/brand/BugYard.vue'), 'utf8'), /<img/)
-})
-
-// The size from the JPEG frame header (SOF0..SOF2).
-function jpegSize(buf: Buffer): [number, number] {
-  let i = 2
-  while (i < buf.length) {
-    const marker = buf[i + 1]!
-    const len = buf.readUInt16BE(i + 2)
-    if (marker >= 0xc0 && marker <= 0xc2) return [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)]
-    i += 2 + len
-  }
-  throw new Error('no frame header')
-}
-
-test('the home og:image is a 1200×630 JPEG and the page points at it', () => {
-  assert.deepEqual(jpegSize(readFileSync(join(root, 'public/og/home.jpg'))), [1200, 630])
-  const page = readFileSync(join(root, 'app/pages/index.vue'), 'utf8')
-  assert.match(page, /ogImage: `\$\{siteUrl\}\/og\/home\.jpg`/)
-  assert.match(page, /twitterImage: `\$\{siteUrl\}\/og\/home\.jpg`/)
 })

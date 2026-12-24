@@ -17,12 +17,11 @@ useSeoMeta({
   description: seoDescription,
   ogTitle: seoTitle,
   ogDescription: seoDescription,
-  ogImage: 'https://buggregator.dev/buggregator.png',
   ogType: 'website',
-  twitterCard: 'summary_large_image',
   twitterTitle: seoTitle,
   twitterDescription: seoDescription,
 })
+useSharePicture(seoTitle)
 
 const { data: tips, error } = await useTipList()
 const { active, features, visible } = useTipFilter(tips)

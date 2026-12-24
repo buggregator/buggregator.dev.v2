@@ -68,9 +68,7 @@ export default defineNuxtConfig({
         { name: 'author', content: 'Pavel Buchnev' },
         { name: 'theme-color', content: '#0c0e14' },
         { property: 'og:site_name', content: 'Buggregator' },
-        { property: 'og:image', content: 'https://buggregator.dev/buggregator.png' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:image', content: 'https://buggregator.dev/buggregator.png' },
       ],
       style: [
         {

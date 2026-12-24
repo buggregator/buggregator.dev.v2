@@ -19,25 +19,18 @@ if (error.value || !tip.value) {
 
 const { siteUrl } = useRuntimeConfig().public
 const pageTitle = computed(() => `${tip.value!.title} — Buggregator Tips`)
-// Code card drawn by `npm run tips:og` (public/og/tips/<slug>.png).
-const ogImage = computed(() => `${siteUrl}/og/tips/${tip.value!.slug}.png`)
+const image = useSharePicture(pageTitle)
 
 useSeoMeta({
   title: pageTitle,
   description: () => tip.value!.description,
   ogTitle: pageTitle,
   ogDescription: () => tip.value!.description,
-  ogImage,
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
-  ogImageAlt: pageTitle,
   ogType: 'article',
   articlePublishedTime: () => tip.value!.published,
   articleModifiedTime: () => tip.value!.modified,
-  twitterCard: 'summary_large_image',
   twitterTitle: pageTitle,
   twitterDescription: () => tip.value!.description,
-  twitterImage: ogImage,
 })
 
 // TechArticle, not HowTo: Google no longer shows HowTo rich results (proposal #4748 §1).
@@ -53,7 +46,7 @@ useHead({
       dateModified: tip.value!.modified,
       wordCount: tip.value!.wordCount,
       inLanguage: 'en',
-      image: ogImage.value,
+      image,
       url: `${siteUrl}/tips/${tip.value!.slug}`,
       mainEntityOfPage: `${siteUrl}/tips/${tip.value!.slug}`,
       author: { '@type': 'Organization', name: 'Buggregator', url: `${siteUrl}/` },
