@@ -1,0 +1,578 @@
+{
+ "runs": {
+  "none": {
+   "name": "main()",
+   "start": 0,
+   "ms": 242.557,
+   "calls": 1,
+   "color": "#FF5F5F",
+   "children": [
+    {
+     "name": "{closure}",
+     "start": 0.002,
+     "ms": 242.398,
+     "calls": 1,
+     "color": "#FF5F5F",
+     "children": [
+      {
+       "name": "App\\MonthReport::render",
+       "start": 0.002,
+       "ms": 242.288,
+       "calls": 1,
+       "color": "#FF5F5F",
+       "children": [
+        {
+         "name": "App\\Orders::latest",
+         "start": 0.002,
+         "ms": 0.315,
+         "calls": 1,
+         "color": "#B3E5FC",
+         "children": [
+          {"name": "PDOStatement::fetchAll", "start": 0.002, "ms": 0.203, "calls": 1, "color": "#B3E5FC", "children": []},
+          {"name": "PDO::query", "start": 0.205, "ms": 0.105, "calls": 1, "color": "#B3E5FC", "children": []}
+         ]
+        },
+        {
+         "name": "App\\MonthReport::row",
+         "start": 0.317,
+         "ms": 241.007,
+         "calls": 800,
+         "color": "#FF5F5F",
+         "children": [
+          {
+           "name": "App\\Orders::linesOf",
+           "start": 0.317,
+           "ms": 16.369,
+           "calls": 800,
+           "color": "#B3E5FC",
+           "children": [
+            {"name": "PDO::prepare", "start": 0.317, "ms": 5.491, "calls": 800, "color": "#B3E5FC", "children": []},
+            {"name": "PDOStatement::fetchAll", "start": 5.808, "ms": 2.62, "calls": 800, "color": "#B3E5FC", "children": []},
+            {"name": "PDOStatement::execute", "start": 8.428, "ms": 5.929, "calls": 800, "color": "#B3E5FC", "children": []}
+           ]
+          },
+          {"name": "htmlspecialchars", "start": 16.686, "ms": 1.7, "calls": 3215, "color": "#B3E5FC", "children": []},
+          {
+           "name": "App\\Money::format",
+           "start": 18.386,
+           "ms": 210.909,
+           "calls": 4015,
+           "color": "#FF7474",
+           "children": [
+            {
+             "name": "App\\Money::create",
+             "start": 18.386,
+             "ms": 142.063,
+             "calls": 4015,
+             "color": "#FFB2B2",
+             "children": [{"name": "NumberFormatter::__construct", "start": 18.386, "ms": 136.455, "calls": 4015, "color": "#FFB2B2", "children": []}]
+            },
+            {"name": "NumberFormatter::formatCurrency", "start": 160.449, "ms": 61.16, "calls": 4015, "color": "#4FC3F7", "children": []}
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {"name": "PDO::__construct", "start": 242.293, "ms": 0.095, "calls": 1, "color": "#B3E5FC", "children": []}
+     ]
+    }
+   ]
+  },
+  "orders": {
+   "name": "main()",
+   "start": 0,
+   "ms": 235.182,
+   "calls": 1,
+   "color": "#FF5F5F",
+   "children": [
+    {
+     "name": "{closure}",
+     "start": 0.005,
+     "ms": 234.761,
+     "calls": 1,
+     "color": "#FF5F5F",
+     "children": [
+      {"name": "PDO::__construct", "start": 0.005, "ms": 0.107, "calls": 1, "color": "#B3E5FC", "children": []},
+      {
+       "name": "App\\MonthReport::render",
+       "start": 0.113,
+       "ms": 234.635,
+       "calls": 1,
+       "color": "#FF5F5F",
+       "children": [
+        {
+         "name": "App\\Orders::latest",
+         "start": 0.113,
+         "ms": 2.611,
+         "calls": 1,
+         "color": "#B3E5FC",
+         "children": [
+          {"name": "PDO::query", "start": 0.113, "ms": 0.174, "calls": 1, "color": "#B3E5FC", "children": []},
+          {"name": "PDOStatement::fetchAll", "start": 0.287, "ms": 0.229, "calls": 1, "color": "#B3E5FC", "children": []},
+          {
+           "name": "App\\Orders::load",
+           "start": 0.516,
+           "ms": 2.136,
+           "calls": 1,
+           "color": "#B3E5FC",
+           "children": [
+            {"name": "PDOStatement::fetchAll", "start": 0.516, "ms": 1.544, "calls": 1, "color": "#B3E5FC", "children": []},
+            {"name": "PDO::query", "start": 2.06, "ms": 0.564, "calls": 1, "color": "#B3E5FC", "children": []}
+           ]
+          }
+         ]
+        },
+        {
+         "name": "App\\MonthReport::row",
+         "start": 2.724,
+         "ms": 231.01,
+         "calls": 800,
+         "color": "#FF5F5F",
+         "children": [
+          {
+           "name": "App\\Money::format",
+           "start": 2.724,
+           "ms": 216.815,
+           "calls": 4015,
+           "color": "#FF5F5F",
+           "children": [
+            {
+             "name": "App\\Money::create",
+             "start": 2.724,
+             "ms": 144.275,
+             "calls": 4015,
+             "color": "#FF9E9E",
+             "children": [{"name": "NumberFormatter::__construct", "start": 2.724, "ms": 138.184, "calls": 4015, "color": "#FFB2B2", "children": []}]
+            },
+            {"name": "NumberFormatter::formatCurrency", "start": 146.999, "ms": 64.111, "calls": 4015, "color": "#4FC3F7", "children": []}
+           ]
+          },
+          {"name": "App\\Orders::linesOf", "start": 219.539, "ms": 0.355, "calls": 800, "color": "#B3E5FC", "children": []},
+          {"name": "htmlspecialchars", "start": 219.894, "ms": 1.767, "calls": 3215, "color": "#B3E5FC", "children": []}
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "formatter": {
+   "name": "main()",
+   "start": 0,
+   "ms": 28.816,
+   "calls": 1,
+   "color": "#FF5F5F",
+   "children": [
+    {
+     "name": "{closure}",
+     "start": 0.002,
+     "ms": 28.658,
+     "calls": 1,
+     "color": "#FF5F5F",
+     "children": [
+      {
+       "name": "App\\MonthReport::render",
+       "start": 0.002,
+       "ms": 28.554,
+       "calls": 1,
+       "color": "#FF5F5F",
+       "children": [
+        {
+         "name": "App\\Orders::latest",
+         "start": 0.002,
+         "ms": 0.33,
+         "calls": 1,
+         "color": "#B3E5FC",
+         "children": [
+          {"name": "PDO::query", "start": 0.002, "ms": 0.115, "calls": 1, "color": "#B3E5FC", "children": []},
+          {"name": "PDOStatement::fetchAll", "start": 0.117, "ms": 0.208, "calls": 1, "color": "#B3E5FC", "children": []}
+         ]
+        },
+        {
+         "name": "App\\MonthReport::row",
+         "start": 0.332,
+         "ms": 27.552,
+         "calls": 800,
+         "color": "#FF5F5F",
+         "children": [
+          {
+           "name": "App\\Orders::linesOf",
+           "start": 0.332,
+           "ms": 10.593,
+           "calls": 800,
+           "color": "#29B6F6",
+           "children": [
+            {"name": "PDO::prepare", "start": 0.332, "ms": 2.863, "calls": 800, "color": "#B3E5FC", "children": []},
+            {"name": "PDOStatement::execute", "start": 3.195, "ms": 3.844, "calls": 800, "color": "#81D4FA", "children": []},
+            {"name": "PDOStatement::fetchAll", "start": 7.039, "ms": 1.961, "calls": 800, "color": "#B3E5FC", "children": []}
+           ]
+          },
+          {
+           "name": "App\\Money::format",
+           "start": 10.925,
+           "ms": 9.485,
+           "calls": 4015,
+           "color": "#29B6F6",
+           "children": [
+            {"name": "NumberFormatter::formatCurrency", "start": 10.925, "ms": 5.569, "calls": 4015, "color": "#81D4FA", "children": []},
+            {
+             "name": "App\\Money::create",
+             "start": 16.494,
+             "ms": 0.104,
+             "calls": 1,
+             "color": "#B3E5FC",
+             "children": [{"name": "NumberFormatter::__construct", "start": 16.494, "ms": 0.1, "calls": 1, "color": "#B3E5FC", "children": []}]
+            }
+           ]
+          },
+          {"name": "htmlspecialchars", "start": 20.41, "ms": 1.267, "calls": 3215, "color": "#B3E5FC", "children": []}
+         ]
+        }
+       ]
+      },
+      {"name": "PDO::__construct", "start": 28.558, "ms": 0.09, "calls": 1, "color": "#B3E5FC", "children": []}
+     ]
+    }
+   ]
+  },
+  "both": {
+   "name": "main()",
+   "start": 0,
+   "ms": 21.807,
+   "calls": 1,
+   "color": "#FF5F5F",
+   "children": [
+    {
+     "name": "{closure}",
+     "start": 0.003,
+     "ms": 21.442,
+     "calls": 1,
+     "color": "#FF5F5F",
+     "children": [
+      {
+       "name": "App\\MonthReport::render",
+       "start": 0.006,
+       "ms": 21.298,
+       "calls": 1,
+       "color": "#FF5F5F",
+       "children": [
+        {
+         "name": "App\\MonthReport::row",
+         "start": 0.006,
+         "ms": 18.013,
+         "calls": 800,
+         "color": "#FF7474",
+         "children": [
+          {
+           "name": "App\\Money::format",
+           "start": 0.006,
+           "ms": 9.95,
+           "calls": 4015,
+           "color": "#FFCDD2",
+           "children": [
+            {"name": "NumberFormatter::formatCurrency", "start": 0.006, "ms": 5.508, "calls": 4015, "color": "#4FC3F7", "children": []},
+            {
+             "name": "App\\Money::create",
+             "start": 5.514,
+             "ms": 0.12,
+             "calls": 1,
+             "color": "#B3E5FC",
+             "children": [{"name": "NumberFormatter::__construct", "start": 5.514, "ms": 0.113, "calls": 1, "color": "#B3E5FC", "children": []}]
+            }
+           ]
+          },
+          {"name": "htmlspecialchars", "start": 9.956, "ms": 1.338, "calls": 3215, "color": "#B3E5FC", "children": []},
+          {"name": "App\\Orders::linesOf", "start": 11.294, "ms": 0.321, "calls": 800, "color": "#B3E5FC", "children": []}
+         ]
+        },
+        {
+         "name": "App\\Orders::latest",
+         "start": 18.019,
+         "ms": 2.585,
+         "calls": 1,
+         "color": "#81D4FA",
+         "children": [
+          {
+           "name": "App\\Orders::load",
+           "start": 18.019,
+           "ms": 2.067,
+           "calls": 1,
+           "color": "#B3E5FC",
+           "children": [
+            {"name": "PDOStatement::fetchAll", "start": 18.019, "ms": 1.454, "calls": 1, "color": "#B3E5FC", "children": []},
+            {"name": "PDO::query", "start": 19.484, "ms": 0.586, "calls": 1, "color": "#B3E5FC", "children": []}
+           ]
+          },
+          {"name": "PDO::query", "start": 20.086, "ms": 0.157, "calls": 1, "color": "#B3E5FC", "children": []},
+          {"name": "PDOStatement::fetchAll", "start": 20.243, "ms": 0.292, "calls": 1, "color": "#B3E5FC", "children": []}
+         ]
+        }
+       ]
+      },
+      {"name": "PDO::__construct", "start": 21.304, "ms": 0.125, "calls": 1, "color": "#B3E5FC", "children": []}
+     ]
+    }
+   ]
+  }
+ },
+ "functions": [
+  {"name": "main()", "calls": 1, "total": 242.557, "own": 0.157},
+  {"name": "{closure}", "calls": 1, "total": 242.398, "own": 0.012},
+  {"name": "App\\MonthReport::render", "calls": 1, "total": 242.288, "own": 0.966},
+  {"name": "App\\MonthReport::row", "calls": 800, "total": 241.007, "own": 12.029},
+  {"name": "App\\Money::format", "calls": 4015, "total": 210.909, "own": 7.686},
+  {"name": "App\\Money::create", "calls": 4015, "total": 142.063, "own": 5.608},
+  {"name": "NumberFormatter::__construct", "calls": 4015, "total": 136.455, "own": 136.455},
+  {"name": "NumberFormatter::formatCurrency", "calls": 4015, "total": 61.16, "own": 61.16},
+  {"name": "App\\Orders::linesOf", "calls": 800, "total": 16.369, "own": 2.329},
+  {"name": "PDOStatement::execute", "calls": 800, "total": 5.929, "own": 5.929},
+  {"name": "PDO::prepare", "calls": 800, "total": 5.491, "own": 5.491},
+  {"name": "PDOStatement::fetchAll", "calls": 801, "total": 2.823, "own": 2.823},
+  {"name": "htmlspecialchars", "calls": 3215, "total": 1.7, "own": 1.7},
+  {"name": "App\\Orders::latest", "calls": 1, "total": 0.315, "own": 0.007},
+  {"name": "PDO::query", "calls": 1, "total": 0.105, "own": 0.105}
+ ],
+ "graph": {
+  "width": 653.2,
+  "height": 578,
+  "nodes": [
+   {
+    "id": 0,
+    "name": "App\\Money::create",
+    "percent": 58.783,
+    "ms": 142.063,
+    "calls": 4015,
+    "color": "#862323",
+    "textColor": "#FFFFFF",
+    "x": 164.4,
+    "y": 440.0,
+    "width": 173.6,
+    "height": 50
+   },
+   {
+    "id": 1,
+    "name": "App\\MonthReport::render",
+    "percent": 99.889,
+    "ms": 242.288,
+    "calls": 1,
+    "color": "#000000",
+    "textColor": "#FFFFFF",
+    "x": 228.3,
+    "y": 176.0,
+    "width": 199.9,
+    "height": 50
+   },
+   {
+    "id": 2,
+    "name": "PDO::prepare",
+    "percent": 2.346,
+    "ms": 5.491,
+    "calls": 800,
+    "color": "#FFFFFF",
+    "textColor": "#000000",
+    "x": 507.6,
+    "y": 440.0,
+    "width": 145.6,
+    "height": 50
+   },
+   {
+    "id": 3,
+    "name": "App\\Orders::linesOf",
+    "percent": 6.776,
+    "ms": 16.369,
+    "calls": 800,
+    "color": "#FFFFFF",
+    "textColor": "#000000",
+    "x": 428.8,
+    "y": 352.0,
+    "width": 145.6,
+    "height": 50
+   },
+   {
+    "id": 4,
+    "name": "NumberFormatter::formatCurrency",
+    "percent": 25.626,
+    "ms": 61.16,
+    "calls": 4015,
+    "color": "#d93939",
+    "textColor": "#FFFFFF",
+    "x": 0.0,
+    "y": 440.0,
+    "width": 152.4,
+    "height": 50
+   },
+   {
+    "id": 5,
+    "name": "App\\Money::format",
+    "percent": 87.142,
+    "ms": 210.909,
+    "calls": 4015,
+    "color": "#340707",
+    "textColor": "#FFFFFF",
+    "x": 67.8,
+    "y": 352.0,
+    "width": 191.8,
+    "height": 50
+   },
+   {
+    "id": 6,
+    "name": "{closure}",
+    "percent": 99.935,
+    "ms": 242.398,
+    "calls": 1,
+    "color": "#000000",
+    "textColor": "#FFFFFF",
+    "x": 228.3,
+    "y": 88.0,
+    "width": 200.0,
+    "height": 50
+   },
+   {
+    "id": 7,
+    "name": "main()",
+    "percent": 100,
+    "ms": 242.557,
+    "calls": 1,
+    "color": "#000000",
+    "textColor": "#FFFFFF",
+    "x": 228.3,
+    "y": 0.0,
+    "width": 200,
+    "height": 50
+   },
+   {
+    "id": 8,
+    "name": "NumberFormatter::__construct",
+    "percent": 56.736,
+    "ms": 136.455,
+    "calls": 4015,
+    "color": "#862323",
+    "textColor": "#FFFFFF",
+    "x": 165.1,
+    "y": 528.0,
+    "width": 172.3,
+    "height": 50
+   },
+   {
+    "id": 9,
+    "name": "PDOStatement::execute",
+    "percent": 2.504,
+    "ms": 5.929,
+    "calls": 800,
+    "color": "#FFFFFF",
+    "textColor": "#000000",
+    "x": 350.0,
+    "y": 440.0,
+    "width": 145.6,
+    "height": 50
+   },
+   {
+    "id": 10,
+    "name": "App\\MonthReport::row",
+    "percent": 99.43,
+    "ms": 241.007,
+    "calls": 800,
+    "color": "#000000",
+    "textColor": "#FFFFFF",
+    "x": 228.5,
+    "y": 264.0,
+    "width": 199.6,
+    "height": 50
+   }
+  ],
+  "edges": [
+   {"from": 5, "to": 0},
+   {"from": 6, "to": 1},
+   {"from": 3, "to": 2},
+   {"from": 10, "to": 3},
+   {"from": 5, "to": 4},
+   {"from": 10, "to": 5},
+   {"from": 7, "to": 6},
+   {"from": 0, "to": 8},
+   {"from": 3, "to": 9},
+   {"from": 1, "to": 10}
+  ]
+ },
+ "comparison": [
+  {"name": "NumberFormatter::__construct", "time": [136.455, 0.113], "calls": [4015, 1], "memory": [552, 552]},
+  {"name": "NumberFormatter::formatCurrency", "time": [61.16, 5.508], "calls": [4015, 4015], "memory": [161152, 161792]},
+  {"name": "PDOStatement::execute", "time": [5.929, 0.0], "calls": [800, 0], "memory": [480584, 0]},
+  {"name": "PDO::prepare", "time": [5.491, 0.0], "calls": [800, 0], "memory": [326936, 0]},
+  {"name": "PDOStatement::fetchAll", "time": [2.823, 1.746], "calls": [801, 2], "memory": [1886240, 1906776]},
+  {"name": "PDO::query", "time": [0.105, 0.743], "calls": [1, 2], "memory": [1120, 2560]}
+ ],
+ "looks": [
+  {
+   "at": 9,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 19,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 29,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 39,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 49,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 59,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {"at": 70, "stack": ["App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]},
+  {
+   "at": 80,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {"at": 90, "stack": ["App\\Orders::linesOf", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]},
+  {"at": 100, "stack": ["App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]},
+  {
+   "at": 110,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 120,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {"at": 130, "stack": ["App\\Orders::linesOf", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]},
+  {
+   "at": 140,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 150,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 160,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 171,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 181,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 191,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {
+   "at": 201,
+   "stack": ["App\\Money::create", "App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]
+  },
+  {"at": 211, "stack": ["App\\Money::format", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]},
+  {"at": 221, "stack": ["App\\Orders::linesOf", "App\\MonthReport::row", "App\\MonthReport::render", "{closure}", "/shop/excimer.php"]}
+ ]
+}
