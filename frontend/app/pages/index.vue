@@ -3,6 +3,7 @@ import HeroSection from '~/components/sections/HeroSection.vue'
 import HomeCommunity from '~/components/home/HomeCommunity.vue'
 import HomeEcosystem from '~/components/home/HomeEcosystem.vue'
 import HomeFeatures from '~/components/home/HomeFeatures.vue'
+import HomeHarnsy from '~/components/home/HomeHarnsy.vue'
 import HomeLast from '~/components/home/HomeLast.vue'
 import HomeNews from '~/components/home/HomeNews.vue'
 import HomePay from '~/components/home/HomePay.vue'
@@ -95,6 +96,7 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
     <HomeTeam />
     <HomeEcosystem />
     <HomeCommunity />
+    <HomeHarnsy />
     <HomeLast />
   </div>
 </template>

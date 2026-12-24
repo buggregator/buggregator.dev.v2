@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import HarnsyCard from '~/components/home/HarnsyCard.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
 import SiteLink from '~/components/ui/SiteLink.vue'
 import SponsorCard from '~/components/sections/SponsorsSection/SponsorCard.vue'
@@ -58,13 +57,13 @@ const track = (text: string) => trackEvent('cta_click', { cta_location: 'communi
           <SiteLink :to="localePath('/sponsors')">{{ t('home.community.ways') }}</SiteLink>
         </div>
       </div>
-      <HarnsyCard />
     </div>
   </section>
 </template>
 
 <style scoped>
 .community__sponsors {
+  align-items: baseline;
   color: var(--text-2);
 }
 </style>

@@ -497,12 +497,6 @@
       "sponsors": "Los sponsors hacen posible lo «gratis».",
       "patreon": "Apoyar en Patreon",
       "ways": "Todas las formas de ayudar"
-    },
-    "harnsy": {
-      "title": "Un equipo de IA desarrolla Buggregator. Las decisiones las tomamos nosotros.",
-      "text": "El servidor, la interfaz, la documentación y este sitio se hacen en harnsy, con Claude Code y Codex, en nuestra propia máquina.",
-      "cta": "Visitar harnsy.dev",
-      "operator": "Contrata al operador de Buggregator para tu proyecto"
     }
   },
   "closing": {

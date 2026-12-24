@@ -53,12 +53,10 @@ onBeforeUnmount(() => {
   margin-top: 64px;
 }
 
-.row-of {
-  align-items: center;
-  gap: 18px;
-}
 
 .row-of img {
+  width: auto;
+  height: 30px;
   animation: drop 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 </style>
