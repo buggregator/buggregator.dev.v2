@@ -4,14 +4,15 @@ import FeaturePicture from '~/components/home/FeaturePicture.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { HOME_FEATURE_GROUPS, homeFeature } from '~/data/home-features'
 
-// 22 features under six questions. A card is a link once its page exists.
+// Every feature under six questions. A card is a link once its page exists.
 const { t } = useI18n()
 const groups = HOME_FEATURE_GROUPS.map(g => ({ id: g.id, features: g.features.map(homeFeature) }))
+const count = groups.reduce((sum, g) => sum + g.features.length, 0)
 const NuxtLink = resolveComponent('NuxtLink')
 </script>
 
 <template>
-  <FeatureSection id="features" :title="t('home.features.title')" :lead="t('home.features.lead')">
+  <FeatureSection id="features" :title="t('home.features.title')" :lead="t('home.features.lead', { count })">
     <div v-for="g in groups" :key="g.id" class="home-features__group">
       <h3>{{ t(`home.features.groups.${g.id}`) }}</h3>
       <div class="home-features__row" :style="{ '--n': g.features.length }">

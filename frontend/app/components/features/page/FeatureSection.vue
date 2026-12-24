@@ -11,9 +11,8 @@ defineProps<{
   tone?: 'deep' | 'mid'
   // Max width of the content, 1280 by default.
   width?: number
-  // The heading on the left, the content on the right; the slot `aside` stands
-  // under the heading, the slot `below` takes the whole width under them.
-  // Other columns: set `--split-columns` on it.
+  // The heading on the left, the content on the right; the slot `aside` is
+  // under the heading, `below` takes the whole width under both.
   split?: boolean
 }>()
 

@@ -298,7 +298,7 @@
     },
     "features": {
       "title": "What do you need to find out?",
-      "lead": "22 tools in one server. Start from the question.",
+      "lead": "{count} tools in one server. Start from the question.",
       "groups": {
         "broke": "What broke?",
         "slow": "Why is it slow?",

@@ -47,7 +47,7 @@ It draws no background and no width: the page's own hero component does.
 | `lead` | `string` | text under the title; the slot `lead` takes one with `<code>` in it |
 | `tone` | `'deep' \| 'mid'` | ground; alternate them, `deep` by default |
 | `width` | `number` | max width in px, 1280 by default |
-| `split` | `boolean` | heading on the left, content on the right; the slot `aside` stands under the heading, `below` takes the whole width under both; other columns: `--split-columns` |
+| `split` | `boolean` | heading on the left, content on the right; the slot `aside` stands under the heading, `below` takes the whole width under both; other widths: `--split-columns` |
 
 A longer title: set `--title-width` on it (22em by default).
 
