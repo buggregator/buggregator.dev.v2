@@ -190,3 +190,9 @@ export function useInstallTarget() {
 
   return { target, select }
 }
+
+/** The third way to run it: a service for docker-compose.yml, on 127.0.0.1 only. */
+export function composeFile(imageTag: string): string {
+  const ports = LOCAL_BINDS.map(b => `      - 127.0.0.1:${b.port}:${b.port}`).join('\n')
+  return `services:\n  buggregator:\n    image: ghcr.io/buggregator/server:${imageTag}\n    ports:\n${ports}`
+}

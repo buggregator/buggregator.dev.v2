@@ -1,20 +1,22 @@
 <script setup lang="ts">
 import HeroSection from '~/components/sections/HeroSection.vue'
-import ProductPreviewSection from '~/components/sections/ProductPreviewSection.vue'
-import ReplacesSection from '~/components/sections/ReplacesSection.vue'
-import StepsSection from '~/components/sections/StepsSection.vue'
-import FrameworksSection from '~/components/sections/FrameworksSection.vue'
+import HomeCommunity from '~/components/home/HomeCommunity.vue'
+import HomeEcosystem from '~/components/home/HomeEcosystem.vue'
+import HomeFeatures from '~/components/home/HomeFeatures.vue'
+import HomeNews from '~/components/home/HomeNews.vue'
+import HomePay from '~/components/home/HomePay.vue'
+import HomeReplaces from '~/components/home/HomeReplaces.vue'
+import HomeScreens from '~/components/home/HomeScreens.vue'
+import HomeStart from '~/components/home/HomeStart.vue'
+import HomeStory from '~/components/home/HomeStory.vue'
+import HomeTeam from '~/components/home/HomeTeam.vue'
 import DemoSection from '~/components/sections/DemoSection.vue'
-import WhatsNewSection from '~/components/sections/WhatsNewSection.vue'
-import AdvancedFeaturesSection from '~/components/sections/AdvancedFeaturesSection.vue'
-import EcosystemSection from '~/components/sections/EcosystemSection.vue'
-import CommunitySection from '~/components/sections/CommunitySection.vue'
-import HarnsySection from '~/components/sections/HarnsySection.vue'
 import AssemblyLineSection from '~/components/sections/AssemblyLineSection.vue'
+import { FIRST_SCREEN_FONTS } from '~/components/features/page/useFeatureHead'
 
 definePageMeta({ layout: 'landing' })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { siteUrl } = useRuntimeConfig().public
 
 useSeoMeta({
@@ -57,26 +59,46 @@ useHead({
     ]),
   }],
 })
+// The fonts of the first screen, so that nothing moves when they arrive.
+const fonts = [...FIRST_SCREEN_FONTS, 'JetBrainsMono-Regular', ...(locale.value === 'ru' ? ['Manrope-Cyrillic'] : [])]
+useHead({
+  link: [...new Set(fonts)].map(name => ({ rel: 'preload', as: 'font', type: 'font/woff2', href: `/fonts/${name}.woff2`, crossorigin: 'anonymous' as const })),
+})
+
+// Without JavaScript the steps of the story stand under each other.
+useHead({
+  noscript: [{
+    innerHTML: '<style>.home-story__panel{display:block!important;visibility:visible!important;grid-area:auto!important;margin-bottom:48px}.home-story__next{display:none!important}</style>',
+  }],
+})
+
 // The demo stand is down: the section shows only when DEMO_ENABLED=true.
 const { demoEnabled } = useRuntimeConfig().public
+
+const hero = ref<InstanceType<typeof HeroSection> | null>(null)
+const story = ref<InstanceType<typeof HomeStory> | null>(null)
 </script>
 
 <template>
-  <!-- Ten blocks, each said once: what it is and the command, the real UI
-       (one tab per feature), what it replaces, how it works, your stack, what's new, for teams,
-       ecosystem, open source (with sponsors), the AI team, then the assembly line band by the footer. -->
-  <div>
-    <HeroSection />
-    <ProductPreviewSection />
+  <!-- One failed payment leads through the page (#12114): the product in use,
+       what happened, then what each tool is for, how it looks, what it
+       replaces, how to start, what is new, for teams, partners, community. -->
+  <div class="home">
+    <HeroSection ref="hero" />
+    <HomePay @open="story?.open($event)" />
+    <HomeStory ref="story" />
+    <HomeFeatures />
+    <HomeScreens @tour="hero?.watchTour('home_screens')" />
     <DemoSection v-if="demoEnabled" />
-    <ReplacesSection />
-    <StepsSection />
-    <FrameworksSection />
-    <WhatsNewSection />
-    <AdvancedFeaturesSection />
-    <EcosystemSection />
-    <CommunitySection />
-    <HarnsySection />
+    <HomeReplaces />
+    <HomeStart />
+    <HomeNews />
+    <HomeTeam />
+    <HomeEcosystem />
+    <HomeCommunity />
     <AssemblyLineSection />
   </div>
 </template>
+
+<style src="~/components/home/home.css"></style>
+<style src="~/components/home/story/story.css"></style>
