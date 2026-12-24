@@ -132,6 +132,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // Dumps too, `var-dumps` and `ray` are of the old screen and another shop: '/features/dumps': ['var-dumps', 'ray'].
 // Mock server too, its video shows the old screen: '/features/mock-server': ['mock-server'].
 // Request timeline too: its `traces` and `inspector` videos show the old screens.
+// Inspector too, the `inspector` video is of the old screen: '/features/inspector': ['inspector'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/logs': ['logs'],
   '/features/xdebug': ['xdebug'],

@@ -3,7 +3,7 @@ import type { FeatureIconName } from '~/data/feature-icons'
 // The feature pages of the site. They are English only
 // (defineI18nRoute(false)): the path has no locale prefix in any locale.
 export type FeatureId =
-  | 'sentry' | 'opentelemetry' | 'traces' | 'csp' | 'profiler' | 'metrics' | 'xdebug'
+  | 'sentry' | 'opentelemetry' | 'traces' | 'csp' | 'profiler' | 'inspector' | 'metrics' | 'xdebug'
   | 'httpDumps' | 'proxy' | 'mock'
   | 'email' | 'sms' | 'broadcast'
   | 'dumps' | 'logs' | 'cron'
@@ -27,6 +27,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   csp: { label: 'CSP reports', to: '/features/csp-reports', icon: 'shield' },
   requestTimeline: { label: 'Request timeline', to: '/features/request-timeline', icon: 'view-timeline' },
   profiler: { label: 'Profiler', to: '/features/profiler', icon: 'profiler' },
+  inspector: { label: 'Inspector', to: '/features/inspector', icon: 'inspector' },
   metrics: { label: 'Metrics', to: '/features/metrics', icon: 'metrics', isNew: true },
   xdebug: { label: 'Xdebug', to: '/features/xdebug', icon: 'bug' },
   httpDumps: { label: 'HTTP dumps', to: '/features/http-dumps', icon: 'http-dump' },
@@ -55,7 +56,7 @@ export type FeatureGroup = { id: string, features: FeatureId[] }
 export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   [
     { id: 'errors', features: ['sentry', 'opentelemetry', 'traces', 'requestTimeline', 'csp'] },
-    { id: 'perf', features: ['profiler', 'metrics', 'xdebug'] },
+    { id: 'perf', features: ['profiler', 'inspector', 'metrics', 'xdebug'] },
   ],
   [
     { id: 'http', features: ['httpDumps', 'proxy', 'mock'] },

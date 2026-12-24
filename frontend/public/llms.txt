@@ -12,6 +12,7 @@
 - [Traces (OpenTelemetry, Sentry)](https://buggregator.dev/features/traces): every request of every service in one list, the waterfall, call graph, sequence and flame graph of each, self time of every span
 - [Email testing (SMTP)](https://buggregator.dev/features/email-testing)
 - [Profiler (XHProf)](https://buggregator.dev/features/profiler)
+- [Inspector](https://buggregator.dev/features/inspector): duration, result and memory peak of every request, command and job from the Inspector SDK for Laravel and PHP; projects through the URL
 - [HTTP proxy](https://buggregator.dev/features/http-proxy)
 - [SMS testing](https://buggregator.dev/features/sms): a local gateway for 42 providers; shows the text on an iPhone and Android screen, counts parts, finds the one-time code; tests can wait for an SMS
 - [Metrics (OpenTelemetry, Sentry)](https://buggregator.dev/features/metrics): a chart for every counter, gauge and distribution, split by any attribute
