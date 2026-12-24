@@ -2,7 +2,12 @@
 import { codePieces, type CodeLang } from '~/shared/lib/code/code-pieces'
 
 // Highlighted code as text, never as HTML.
-const props = defineProps<{ code: string, lang: CodeLang }>()
+const props = defineProps<{
+  code: string
+  lang: CodeLang
+  // Long lines break instead of scrolling: for JSON inside YAML.
+  isWrapped?: boolean
+}>()
 const pieces = computed(() => codePieces(props.code, props.lang))
 
 // A sample wider than its box scrolls with the keyboard too.
@@ -12,7 +17,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 </script>
 
 <template>
-  <pre ref="box" class="code-sample" :tabindex="isScrollable ? 0 : undefined"><span v-for="(piece, i) in pieces" :key="i" :class="piece.kind && `code-sample__${piece.kind}`">{{ piece.text }}</span></pre>
+  <pre ref="box" class="code-sample" :class="{ 'code-sample--wrapped': isWrapped }" :tabindex="isScrollable ? 0 : undefined"><span v-for="(piece, i) in pieces" :key="i" :class="piece.kind && `code-sample__${piece.kind}`">{{ piece.text }}</span></pre>
 </template>
 
 <style scoped>
@@ -25,6 +30,11 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   font-variant-ligatures: none;
   line-height: 1.7;
   color: theme('colors.code.text');
+}
+
+.code-sample--wrapped {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .code-sample__comment { color: theme('colors.code.comment'); }
