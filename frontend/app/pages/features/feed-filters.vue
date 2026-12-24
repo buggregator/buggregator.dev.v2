@@ -42,7 +42,7 @@ const steps: FeatureStep[] = [
     text: 'The DSN is the same for all. The machine’s name tells you apart.',
     code: { id: 'env', label: '.env', lang: 'env', code: 'SENTRY_LARAVEL_DSN=http://sentry@buggregator.team:8000/1' },
   },
-  { title: 'Pick your machine', text: 'Press Shift F, choose your host with Enter, and bookmark the page. Shift Enter hides a machine instead.' },
+  { title: 'Pick your machine', text: 'Click Host, choose your machine with Enter, and bookmark the page. Shift Enter hides a machine instead.' },
 ]
 </script>
 
@@ -55,7 +55,7 @@ const steps: FeatureStep[] = [
         A filter can only find what an event carries. A mail names no machine, so <code>host = ada-laptop</code> leaves it out. <code>host ≠ ci-runner-3</code> hides what is from the CI and keeps the rest.
       </template>
       <FieldTable />
-      <p class="ff-page__note">Dumps from the command line have no host. A Sentry logger counts as the channel. Mail has a trace id when your app adds the header. A tag whose name contains “:” cannot be filtered.</p>
+      <p class="ff-page__note">HTTP dumps and VarDumper dumps carry the host of the request, not the machine. Dumps from the command line have no host. A Sentry logger counts as the channel. Mail has a trace id when your app adds the header; the trace is a filter of the API and MCP only. A tag whose name contains “:” cannot be filtered.</p>
     </FeatureSection>
 
     <FeatureSection
@@ -104,7 +104,7 @@ const steps: FeatureStep[] = [
         { feature: 'logs', text: 'The same filter line, for every log source' },
         { feature: 'sentry', text: 'Errors in groups, with their releases' },
         { feature: 'mcp', text: '“Show the last errors from my laptop”' },
-        { feature: 'requestTimeline', text: 'Everything one request did, by its trace id' },
+        { feature: 'testing', text: 'A test that waits only for its own events' },
       ]"
     />
   </div>

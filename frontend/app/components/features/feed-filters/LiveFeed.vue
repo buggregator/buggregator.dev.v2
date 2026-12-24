@@ -13,11 +13,13 @@ const isFocused = ref(false)
 const isHeld = computed(() => isHovered.value || isFocused.value)
 const { feed, message, pause, clearFeed, favorite, keepOnTop } = useLiveFeed(root, isHeld)
 
-// The row moves to the other list: the focus goes with it.
+// The row moves to the other list and the focus goes with it; a released one
+// may be below the rows in sight: then to the first button.
 async function moveRow(id: number) {
   keepOnTop(id)
   await nextTick()
-  root.value?.querySelector<HTMLElement>(`[data-keep="${id}"]`)?.focus({ preventScroll: true })
+  const button = root.value?.querySelector<HTMLElement>(`[data-keep="${id}"]`) ?? root.value?.querySelector('button')
+  button?.focus({ preventScroll: true })
 }
 </script>
 
@@ -39,12 +41,13 @@ async function moveRow(id: number) {
         </EventRow>
       </ul>
     </div>
+    <!-- A click leaves the focus on its button: only a focus one sees holds the feed. -->
     <!-- The rows are keyed by place: new events change their texts, nothing jumps. -->
     <ul
       class="ff-feed live-feed__list"
       @pointerenter="isHovered = $event.pointerType === 'mouse'"
       @pointerleave="isHovered = false"
-      @focusin="isFocused = true"
+      @focusin="isFocused = ($event.target as HTMLElement).matches(':focus-visible')"
       @focusout="isFocused = false"
     >
       <EventRow v-for="(event, place) in feed.events.slice(0, ROWS)" :key="place" :event="event" is-compact>

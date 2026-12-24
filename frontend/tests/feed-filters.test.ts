@@ -138,7 +138,7 @@ test('Clear leaves favorites only', () => {
   togglePause(feed)
   receive(feed, event({ id: 10 }))
   assert.equal(clear(feed), 'Cleared. Favorites that stayed: 0.')
-  assert.deepEqual([feed.events, feed.onTop, feed.waiting], [[], [], []])
+  assert.deepEqual([feed.events, feed.onTop, feed.waiting, feed.isPaused], [[], [], [], false])
 })
 
 test('P pauses, but not while typing and not with a modifier', () => {

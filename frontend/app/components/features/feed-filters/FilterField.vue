@@ -209,14 +209,10 @@ function onFocusOut({ relatedTarget }: FocusEvent) {
   background: #3b1d2a;
 }
 
-/* On a phone the list takes the width of the line, whatever its button. */
-@media (max-width: 767px) {
+/* A narrower line wraps its fields: the list takes the line's width, whatever its button. */
+@media (max-width: 1099px) {
   .filter-field {
     position: static;
-  }
-
-  .filter-field__button {
-    height: 44px;
   }
 
   .filter-field__list {
@@ -225,6 +221,12 @@ function onFocusOut({ relatedTarget }: FocusEvent) {
     left: 12px;
     width: auto;
     margin-top: 6px;
+  }
+}
+
+@media (max-width: 767px) {
+  .filter-field__button {
+    height: 44px;
   }
 
   .filter-field__value button {

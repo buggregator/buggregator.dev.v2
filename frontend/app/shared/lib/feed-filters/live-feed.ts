@@ -60,12 +60,14 @@ export function toggleOnTop(feed: LiveFeed, id: number): string {
   return 'Kept on top, and in favorites.'
 }
 
+/** Clear takes all but the favorites, and ends a pause. */
 export function clear(feed: LiveFeed): string {
   const isFavorite = (e: TeamEvent) => feed.favorites.includes(e.id)
   feed.events = feed.events.filter(isFavorite)
   feed.onTop = feed.onTop.filter(isFavorite)
   // They were stored too, only not shown yet.
   feed.waiting = []
+  feed.isPaused = false
   return `Cleared. Favorites that stayed: ${feed.events.length + feed.onTop.length}.`
 }
 

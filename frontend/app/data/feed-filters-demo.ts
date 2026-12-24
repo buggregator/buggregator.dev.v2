@@ -55,7 +55,7 @@ export const LINK_EXAMPLES = [
 export type FieldKey = Exclude<FilterKey, 'type'> | 'trace'
 
 export const FIELD_COLUMNS: { key: FieldKey, label: string, name: string }[] = [
-  { key: 'host', label: 'Host', name: 'machine name' },
+  { key: 'host', label: 'Host', name: 'host' },
   { key: 'env', label: 'Env', name: 'environment' },
   { key: 'user', label: 'User', name: 'user' },
   { key: 'channel', label: 'Channel', name: 'channel' },
