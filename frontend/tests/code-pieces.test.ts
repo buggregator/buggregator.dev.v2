@@ -25,6 +25,11 @@ test('env, yaml, php, js', () => {
   assert.deepEqual(marked('const constant = \'c\'', 'js'), [['keyword', 'const'], ['string', '\'c\'']])
 })
 
+test('python, ruby', () => {
+  assert.deepEqual(marked('with a(\'b\') as c: # d', 'python'), [['keyword', 'with'], ['string', '\'b\''], ['keyword', 'as'], ['comment', '# d']])
+  assert.deepEqual(marked('# a\nb: \'c\'', 'ruby'), [['comment', '# a'], ['string', '\'c\'']])
+})
+
 test('plain code is one piece, empty code none; copying drops the prompts', () => {
   assert.deepEqual(codePieces('a b', 'js'), [{ text: 'a b' }])
   assert.deepEqual(codePieces('', 'sh'), [])
