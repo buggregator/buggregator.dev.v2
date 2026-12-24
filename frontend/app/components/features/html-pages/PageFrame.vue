@@ -38,8 +38,7 @@ const doc = computed(() => frameDocument(isOpen.value || !props.html ? props.htm
   pointer-events: none;
 }
 
-/* Not :focus-visible: the browser does not match it while the focus is inside the page. */
-.page-frame:focus {
+.page-frame:focus-visible {
   outline: 2px solid theme('colors.accent.strong');
   outline-offset: -2px;
 }
