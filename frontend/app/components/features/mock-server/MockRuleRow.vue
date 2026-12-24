@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { MOCK_ICONS } from '~/components/features/mock-server/mock-icons'
+import FeatureSwitch from '~/components/features/page/FeatureSwitch.vue'
 import StatusCode from '~/components/features/page/StatusCode.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { RULE_NOTES } from '~/data/mock-demo'
@@ -43,7 +44,7 @@ defineExpose({ focusArrow })
       <button ref="down" type="button" :disabled="isLast" :aria-label="`Move ${title}, down`" @click="emit('move', 1)">
         <FeatureIcon :svg="MOCK_ICONS['arrow-down']" />
       </button>
-      <button type="button" class="rule__switch" role="switch" :aria-checked="rule.enabled" :aria-label="`Turn on ${title}`" @click="emit('switch')" />
+      <FeatureSwitch class="rule__switch" :model-value="rule.enabled" :aria-label="`Turn on ${title}`" @update:model-value="emit('switch')" />
     </div>
   </li>
 </template>
@@ -204,40 +205,14 @@ defineExpose({ focusArrow })
 
 .rule__controls .rule__switch,
 .rule__controls .rule__switch:hover:not(:disabled) {
-  position: relative;
-  width: 40px;
-  height: 24px;
+  display: inline-flex;
+  width: 42px;
   margin-left: 6px;
   background: none;
 }
 
-.rule__switch::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  background: var(--line-strong);
-}
-
-.rule__switch::after {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--text);
-  transition: transform 150ms ease;
-}
-
-.rule__switch[aria-checked="true"]::before {
-  background: theme('colors.accent.strong');
-}
-
-.rule__switch[aria-checked="true"]::after {
-  background: #fff;
-  transform: translateX(16px);
+.rule__controls .rule__switch:focus-visible {
+  outline: none;
 }
 
 @media (max-width: 1239px) {
@@ -266,27 +241,6 @@ defineExpose({ focusArrow })
   .rule__controls button {
     width: 44px;
     height: 44px;
-  }
-
-  .rule__controls .rule__switch,
-  .rule__controls .rule__switch:hover:not(:disabled) {
-    width: 46px;
-    height: 44px;
-  }
-
-  .rule__switch::before {
-    inset: 11px 3px;
-  }
-
-  .rule__switch::after {
-    top: 15px;
-    left: 8px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rule__switch::after {
-    transition: none;
   }
 }
 </style>
