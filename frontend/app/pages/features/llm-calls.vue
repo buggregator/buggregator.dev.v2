@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -46,7 +47,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="llm-page">
+  <FeaturePage page="llm" class="llm-page">
     <LlmHero :chat="demo.chat" />
 
     <FeatureSection
@@ -72,7 +73,7 @@ const steps: FeatureStep[] = [
       <ChatList :chats="demo.chats" />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same chat in Buggregator" :width="1100">
+    <FeatureSection id="screen" tone="blue" title="The same chat in Buggregator">
       <FeatureVideoBlock feature="llm" />
       <h3 class="llm-page__shot-title" :class="{ 'llm-page__shot-title--under-video': hasVideo }">Click a call to read all it sent: messages, tools and settings</h3>
       <AppShot
@@ -98,7 +99,7 @@ const steps: FeatureStep[] = [
         { feature: 'mock', text: 'Stand in for the APIs your tools call' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <!-- Not an import in the script: that one is missing from the server's HTML. -->

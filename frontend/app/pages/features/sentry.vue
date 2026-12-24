@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -36,7 +37,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="sentry-page">
+  <FeaturePage page="sentry" class="sentry-page">
     <SentryHero />
 
     <FeatureSection title="The error says failed. The customer says paid" lead="Both tell the truth. Four signals of the same request, in the order they arrived.">
@@ -62,7 +63,7 @@ const steps: FeatureStep[] = [
       <SentryInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same error in Buggregator">
+    <FeatureSection id="screen" tone="blue" title="The same error in Buggregator">
       <SentryShots />
       <div v-if="hasVideo" class="sentry-page__video">
         <h3>Sentry in one minute</h3>
@@ -85,7 +86,7 @@ const steps: FeatureStep[] = [
         { feature: 'mcp', text: 'Your assistant reads the error and its trace' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

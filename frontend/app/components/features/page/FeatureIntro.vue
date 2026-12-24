@@ -12,7 +12,7 @@ const props = defineProps<{
   title: string
   // Plain text; the slot `text` takes one with code in it.
   text?: string
-  // `row`: the buttons stand on the right of the text.
+  // `row`: one wide block over the demo, `stack`: a column beside it.
   layout?: 'stack' | 'row'
 }>()
 
@@ -38,70 +38,69 @@ const hasVideo = featureVideosFor(page.to).length > 0
 </template>
 
 <style scoped>
-.feature-intro--row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px 48px;
-  align-items: end;
+/* Beside the words the pointer reaches the picture of the page. */
+.feature-intro {
+  pointer-events: none;
+}
+
+.feature-intro > * > * {
+  pointer-events: auto;
 }
 
 .feature-intro__name {
-  --icon-size: 20px;
+  --icon-size: 24px;
 
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 16px;
+  gap: 10px;
+  width: fit-content;
+  font-size: 17px;
   font-weight: 500;
-  color: theme('colors.on-dark.secondary');
+  color: var(--text-2);
 }
 
 .feature-intro__title {
   max-width: var(--title-width, 15em);
-  margin: 16px 0 var(--intro-title-gap, 14px);
-  font-size: 48px;
+  margin: 20px 0 var(--intro-title-gap, 20px);
+  font-size: 50px;
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
 }
 
 .feature-intro__text {
-  max-width: 42em;
-  font-size: 19px;
-  line-height: 1.5;
-  color: theme('colors.on-dark.secondary');
+  max-width: 40em;
+  font-size: 18.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--text-2);
 }
 
 .feature-intro__text :slotted(code) {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.92em;
   font-variant-ligatures: none;
-  color: theme('colors.code.text');
+  color: var(--code-text);
 }
 
 .feature-intro__actions {
   display: flex;
-  gap: 14px;
-  margin-top: 28px;
+  gap: 12px;
+  margin-top: 26px;
 }
 
-.feature-intro--row .feature-intro__actions {
-  margin-top: 0;
-}
-
-@media (max-width: 899px) {
-  .feature-intro--row {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.feature-intro--row .feature-intro__text {
+  max-width: 34em;
 }
 
 @media (max-width: 767px) {
   .feature-intro__title {
-    font-size: 38px;
+    font-size: 40px;
   }
 
   .feature-intro__actions .site-button {
     flex: 1;
-    padding: 0 14px;
+    padding: 0 10px;
   }
 }
 </style>

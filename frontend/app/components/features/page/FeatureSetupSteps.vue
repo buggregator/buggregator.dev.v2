@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BinaryInstall from '~/components/ui/BinaryInstall.vue'
-import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 import CodeTabs, { type CodeTab } from '~/components/features/page/CodeTabs.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 
@@ -55,25 +55,24 @@ const allSteps = computed(() => [
 </script>
 
 <template>
-  <FeatureSection id="setup" :title="title ?? 'Setup in 60 seconds'" :lead="lead ?? 'No registration. No account. Start it and point your app at it.'" :width="900">
+  <FeatureSection id="setup" :title="title ?? 'Setup in 60 seconds'" :lead="lead ?? 'No registration. No account. Start it and point your app at it.'" drawing="connect">
     <ol class="feature-steps">
       <li v-for="(step, i) in allSteps" :key="step.title" class="feature-steps__step">
-        <span class="feature-steps__number" aria-hidden="true">{{ i + 1 }}</span>
+        <h3><span class="feature-steps__number" aria-hidden="true">{{ i + 1 }}</span>{{ step.title }}</h3>
         <div class="feature-steps__content">
-          <h3>{{ step.title }}</h3>
           <p>{{ step.text }}</p>
           <ul v-if="step.path" class="feature-steps__path" aria-label="Where to click">
-            <li v-for="(place, n) in step.path" :key="place"><FeatureIcon v-if="n" name="chevron-right" /><span>{{ place }}</span></li>
+            <li v-for="place in step.path" :key="place">{{ place }}</li>
           </ul>
           <CodeTabs v-if="step.tabs.length" :tabs="step.tabs" :label="step.isStart ? 'How to run' : step.title" :cta-location="step.isStart ? 'feature_setup' : undefined">
             <template v-if="step.isStart && step.tabs.some(tab => tab.id === 'binary' && !tab.code)" #binary>
               <div class="feature-steps__binary"><BinaryInstall bare :env="binaryEnv" :args="binaryArgs" cta-location="feature_setup" /></div>
             </template>
           </CodeTabs>
+          <SiteLink v-if="i === allSteps.length - 1" :href="docs.href" class="feature-steps__docs">{{ docs.label }}</SiteLink>
         </div>
       </li>
     </ol>
-    <a :href="docs.href" target="_blank" rel="noopener" class="feature-steps__docs">{{ docs.label }} ↗</a>
   </FeatureSection>
 </template>
 
@@ -86,110 +85,91 @@ const allSteps = computed(() => [
 
 .feature-steps__step {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 24px;
-  padding-bottom: 36px;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
 }
 
+.feature-steps h3 {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* The back of the beetle. */
 .feature-steps__number {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 5px 5px 17px 17px;
-  background: theme('colors.accent.strong');
-  font-weight: 700;
+  width: 42px;
+  height: 44px;
+  border-radius: 5px 5px 18px 18px;
+  font-size: 20px;
+  letter-spacing: 0;
   color: var(--on-action);
+  background: var(--action);
 }
 
-.feature-steps__content h3 {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.35;
+.feature-steps__content {
+  min-width: 0;
 }
 
-.feature-steps__content p {
-  margin: 4px 0 14px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: theme('colors.on-dark.secondary');
+.feature-steps__content > p {
+  margin-bottom: 14px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-2);
 }
 
-.feature-steps__step:last-child .feature-steps__content p:last-child {
-  margin-bottom: 0;
-}
-
+/* Where to click, menu after menu. */
 .feature-steps__path {
-  --icon-size: 15px;
-
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 6px 10px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 15px;
 }
 
 .feature-steps__path + .code-tabs {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
-.feature-steps__path li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  color: theme('colors.on-dark.secondary');
-}
-
-.feature-steps__path li span:last-child {
-  padding: 6px 11px;
-  border: 1px solid theme('colors.landing-border-hover');
-  border-radius: 8px;
-  background: theme('colors.landing-surface');
-  font-weight: 500;
-  color: theme('colors.on-dark.primary');
+.feature-steps__path li:not(:last-child)::after {
+  content: "/";
+  margin-left: 10px;
+  color: var(--text-3);
 }
 
 .feature-steps__binary {
-  padding: 16px;
+  padding: 16px 18px;
 }
 
 .feature-steps__docs {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-left: 64px;
-  border-radius: 4px;
-  font-size: 15px;
-  color: theme('colors.accent.DEFAULT');
-  text-decoration: none;
+  margin-top: 6px;
 }
 
-.feature-steps__docs:hover {
-  color: theme('colors.accent.hover');
-}
-
-.feature-steps__docs:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+@media (max-width: 1239px) {
+  .feature-steps__step {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 767px) {
   .feature-steps__step {
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 30px 0;
   }
 
-  .feature-steps__number {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
-  }
-
-  .feature-steps__docs {
-    margin-left: 46px;
+  .feature-steps h3 {
+    font-size: 24px;
   }
 }
 </style>

@@ -8,7 +8,7 @@ import yii3Logo from '~/assets/img/yii3.svg'
 import CodeRows from '~/components/ui/CodeRows.vue'
 import CopyButton from '~/components/home/CopyButton.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
-import HomeLink from '~/components/home/HomeLink.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 import HomeWindow from '~/components/home/HomeWindow.vue'
 import HeroCommand from '~/components/sections/HeroSection/HeroCommand.vue'
 import { PORTS, portsOf, STACKS, stackRows } from '~/data/home-start'
@@ -44,7 +44,7 @@ const lit = computed(() => portsOf(stack.value))
         <h3 class="step"><span class="num">1</span>{{ t('home.start.run') }}</h3>
         <HeroCommand cta-location="home_start" has-compose />
         <p class="small-note">{{ t('home.start.file') }}</p>
-        <div class="links"><HomeLink v-for="l in LINKS" :key="l.href" :href="l.href">{{ t(l.text) }}</HomeLink></div>
+        <div class="links"><SiteLink v-for="l in LINKS" :key="l.href" :href="l.href">{{ t(l.text) }}</SiteLink></div>
       </li>
       <li id="stack" class="start__stack">
         <h3 class="step"><span class="num">2</span>{{ t('home.start.pick') }}</h3>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import CodeSample from '~/components/features/page/CodeSample.vue'
-import HomeLink from '~/components/home/HomeLink.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 import { FEATURE_PAGES } from '~/data/features'
 
 // What to change in the code once the story is clear.
@@ -18,7 +18,7 @@ CheckCharge::dispatch($order)->delay(30);`
     <div>
       <h3>{{ t('home.story.fix.title') }}</h3>
       <p>{{ t('home.story.fix.text') }}</p>
-      <HomeLink :to="FEATURE_PAGES.mcp.to">{{ t('home.story.fix.mcp') }}</HomeLink>
+      <SiteLink :to="FEATURE_PAGES.mcp.to">{{ t('home.story.fix.mcp') }}</SiteLink>
     </div>
     <div class="cmd"><CodeSample :code="CODE" lang="php" /></div>
   </div>

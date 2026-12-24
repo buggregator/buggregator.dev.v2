@@ -78,11 +78,10 @@ watch(index, async () => {
   --title-width: 26em;
 
   padding: var(--feature-hero-top) 0 40px;
-  background: theme('colors.landing-deepest');
 }
 
 .teams-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

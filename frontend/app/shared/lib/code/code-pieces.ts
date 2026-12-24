@@ -12,7 +12,7 @@ const HASH = String.raw`(?<![^\s])#[^\n]*`
 const CALL: [CodeKind, string] = ['name', String.raw`\b[A-Za-z_]\w*(?=\()`]
 const NUMBER: [CodeKind, string] = ['number', String.raw`\b\d[\d_]*(?:\.\d+)?\b`]
 const LINE_START = String.raw`(?<=(?:^|\n)\s*)`
-const YAML_KEY: [CodeKind, string] = ['keyword', String.raw`(?<=(?:^|\n)\s*(?:- )?)[\w.-]+(?=:(?:\s|$))`]
+const YAML_KEY: [CodeKind, string] = ['keyword', String.raw`(?<=(?:^|\n)\s*(?:- )?)[\w./-]+(?=:(?:\s|$))`]
 // 500, 6s, 1.0, true: a value that is no text.
 const YAML_VALUE: [CodeKind, string] = ['number', String.raw`(?<=: )(?:true|false|null|\d[\w.]*)(?=\s|$)`]
 
@@ -58,17 +58,19 @@ export function codePieces(code: string, lang: CodeLang): CodePiece[] {
   return pieces
 }
 
-/** The same, a list for each line of the code; an empty line is an empty list. */
-export function codeRows(code: string, lang: CodeLang): CodePiece[][] {
+/** The pieces cut into the lines of the code; an empty line is an empty list. */
+export function pieceRows(pieces: CodePiece[]): CodePiece[][] {
   const rows: CodePiece[][] = [[]]
-  for (const { text, kind } of codePieces(code, lang)) {
+  for (const { text, ...look } of pieces) {
     text.split('\n').forEach((part, i) => {
       if (i) rows.push([])
-      if (part) rows.at(-1)!.push(kind ? { text: part, kind } : { text: part })
+      if (part) rows.at(-1)!.push({ text: part, ...look })
     })
   }
   return rows
 }
+
+export const codeRows = (code: string, lang: CodeLang) => pieceRows(codePieces(code, lang))
 
 /** The first `mark` in the code becomes a piece of its own: the words to look at. */
 export function markPieces(pieces: CodePiece[], mark: string): CodePiece[] {

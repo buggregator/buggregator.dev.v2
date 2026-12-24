@@ -70,11 +70,10 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
   --title-width: 24em;
 
   padding: var(--feature-hero-top) 0 40px;
-  background: theme('colors.landing-deepest');
 }
 
 .jetbrains-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

@@ -84,11 +84,10 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
 <style scoped>
 .xdebug-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 60% 50% at 40% 0, rgba(251, 191, 36, 0.06), transparent 70%) theme('colors.landing-deepest');
 }
 
 .xdebug-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

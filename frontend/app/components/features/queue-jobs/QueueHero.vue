@@ -84,13 +84,12 @@ const button = computed(() => {
   --intro-title-gap: 10px;
 
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 60% 50% at 40% 0, rgba(251, 191, 36, 0.055), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
 }
 
 .queue-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

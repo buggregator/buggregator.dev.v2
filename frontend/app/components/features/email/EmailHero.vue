@@ -34,7 +34,6 @@ const mail = computed(() => props.mails.find(m => m.id === selected.value)!)
 <style scoped>
 .email-hero {
   padding: var(--feature-hero-top) 0 60px;
-  background: radial-gradient(ellipse 46% 60% at 74% 24%, rgba(245, 158, 11, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
 .email-hero__grid {
@@ -42,7 +41,7 @@ const mail = computed(() => props.mails.find(m => m.id === selected.value)!)
   grid-template-columns: minmax(0, 372px) minmax(0, 1fr);
   gap: 48px;
   align-items: start;
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

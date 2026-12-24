@@ -2,7 +2,7 @@
 import BrandPattern from '~/components/brand/BrandPattern.vue'
 import CopyButton from '~/components/home/CopyButton.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
-import HomeLink from '~/components/home/HomeLink.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 import CodeRows from '~/components/ui/CodeRows.vue'
 import { FEATURE_PAGES } from '~/data/features'
 import { HELM_COMMAND, TEAM_CONFIG, TEAM_NEEDS, type TeamNeed } from '~/data/home-config'
@@ -41,8 +41,8 @@ const rowsOf = (id: TeamNeed) => (id === 'k8s' ? codeRows(HELM_COMMAND, 'sh') : 
           <pre class="rows yaml" tabindex="0" aria-label="buggregator.yaml"><CodeRows v-for="c in TEAM_CONFIG" :key="c.id" :rows="rowsOf(c.id)" :class="{ lit: need === c.id }" /></pre>
         </div>
         <div class="links">
-          <HomeLink :to="FEATURE_PAGES.teams.to">{{ t('home.team.page') }}</HomeLink>
-          <HomeLink href="https://docs.buggregator.dev/">{{ t('home.team.all') }}</HomeLink>
+          <SiteLink :to="FEATURE_PAGES.teams.to">{{ t('home.team.page') }}</SiteLink>
+          <SiteLink href="https://docs.buggregator.dev/">{{ t('home.team.all') }}</SiteLink>
         </div>
       </div>
     </div>

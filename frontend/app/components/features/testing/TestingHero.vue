@@ -57,13 +57,12 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 <style scoped>
 .testing-hero {
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 50% 50% at 70% 45%, rgba(251, 113, 133, 0.06), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
 }
 
 .testing-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

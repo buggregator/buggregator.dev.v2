@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import HomeHead from '~/components/home/HomeHead.vue'
-import HomeLink from '~/components/home/HomeLink.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 import StoryError from '~/components/home/story/StoryError.vue'
 import StoryFix from '~/components/home/story/StoryFix.vue'
 import StoryLlm from '~/components/home/story/StoryLlm.vue'
@@ -109,7 +109,7 @@ onMounted(() => {
           </div>
         </div>
         <div class="links story__next">
-          <HomeLink :to="page">{{ t('home.story.open') }}</HomeLink>
+          <SiteLink :to="page">{{ t('home.story.open') }}</SiteLink>
           <button type="button" class="btn second" @click="goOn">{{ nextText }}<FeatureIcon v-if="nextId" name="arrow-right" /></button>
         </div>
       </div>

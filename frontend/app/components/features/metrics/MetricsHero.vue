@@ -70,11 +70,10 @@ async function choose(step: number) {
 <style scoped>
 .metrics-hero {
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
 .metrics-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

@@ -55,11 +55,10 @@ async function show(id: EvidenceId) {
   --mcp-on-mark: #1a1300;
 
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 50% 50% at 75% 40%, rgba(74, 222, 128, 0.05), transparent 70%) theme('colors.landing-deepest');
 }
 
 .mcp-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

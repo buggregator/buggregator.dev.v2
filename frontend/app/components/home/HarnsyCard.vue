@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import HomeLink from '~/components/home/HomeLink.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 
 const { t } = useI18n()
 const { trackEvent } = useGtag()
@@ -17,7 +17,7 @@ const track = (text: string) => trackEvent('cta_click', { cta_location: 'harnsy'
     </a>
     <h3 id="harnsy-title">{{ t('home.harnsy.title') }}</h3>
     <p>{{ t('home.harnsy.text') }}</p>
-    <HomeLink :href="siteUrl('section-cta')" @click="track('harnsy_site')">{{ t('home.harnsy.cta') }}</HomeLink>
-    <HomeLink :href="OPERATOR_URL" @click="track('hire_operator')">{{ t('home.harnsy.operator') }}</HomeLink>
+    <SiteLink :href="siteUrl('section-cta')" @click="track('harnsy_site')">{{ t('home.harnsy.cta') }}</SiteLink>
+    <SiteLink :href="OPERATOR_URL" @click="track('hire_operator')">{{ t('home.harnsy.operator') }}</SiteLink>
   </aside>
 </template>

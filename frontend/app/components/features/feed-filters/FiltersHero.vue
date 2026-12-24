@@ -83,11 +83,10 @@ onUnmounted(stopIntro)
   --title-width: 17em;
 
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(96, 165, 250, 0.06), transparent 70%) theme('colors.landing-deepest');
 }
 
 .filters-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

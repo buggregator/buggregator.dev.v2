@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -38,7 +39,7 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
 </script>
 
 <template>
-  <div>
+  <FeaturePage page="sms">
     <SmsHero />
 
     <FeatureSection
@@ -62,7 +63,7 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
       <SmsInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same SMS in Buggregator" :width="1100">
+    <FeatureSection id="screen" tone="blue" title="The same SMS in Buggregator">
       <FeatureVideoBlock feature="sms">
         <AppShot
           :wide="{ src: '/features/sms-phones.webp', width: 1500, height: 880 }"
@@ -101,7 +102,7 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
         { feature: 'httpDumps', text: 'The whole request your app sent' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <!-- Not an import in the script: that one is missing from the server's HTML. -->

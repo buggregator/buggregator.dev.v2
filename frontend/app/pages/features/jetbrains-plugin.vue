@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import { useFeatureHead } from '~/components/features/page/useFeatureHead'
@@ -41,7 +42,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="jetbrains-page">
+  <FeaturePage page="jetbrains" class="jetbrains-page">
     <JetbrainsHero />
 
     <FeatureSection
@@ -56,7 +57,7 @@ const steps: FeatureStep[] = [
     </FeatureSection>
 
     <FeatureSection
-      id="screen"
+      id="screen" tone="blue"
       title="The whole UI fits into 430 pixels"
       lead="The panel shows the real pages of Buggregator, not a cut-down list. These are shots of 2.23.0 at the width of a panel."
     >
@@ -85,7 +86,7 @@ const steps: FeatureStep[] = [
         { feature: 'mcp', text: 'Your AI assistant reads the same events' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

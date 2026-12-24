@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { CodeTab } from '~/components/features/page/CodeTabs.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -52,7 +53,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="hooks-page">
+  <FeaturePage page="webhooks" class="hooks-page">
     <WebhooksHero />
 
     <WebhookQueue />
@@ -78,14 +79,14 @@ const steps: FeatureStep[] = [
     </FeatureSection>
 
     <FeatureSection
-      id="screen"
+      id="screen" tone="blue"
       title="Try it without a second service"
       lead="Point the webhook at Buggregator itself. The call comes back as an HTTP dump, with every header and the whole body to open."
     >
       <WebhookScreens />
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="From an error to your chat, in one minute" :width="1100">
+    <FeatureSection v-if="hasVideo" title="From an error to your chat, in one minute">
       <FeatureVideoBlock feature="webhooks" />
     </FeatureSection>
 
@@ -109,7 +110,7 @@ const steps: FeatureStep[] = [
         { feature: 'testing', text: 'A test asks for the event and needs no webhook' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

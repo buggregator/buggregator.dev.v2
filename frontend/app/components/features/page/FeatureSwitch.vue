@@ -11,20 +11,13 @@ const model = defineModel<boolean>({ required: true })
 
 <style scoped>
 .switch {
-  display: flex;
+  display: inline-flex;
   gap: 10px;
   align-items: center;
   min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid theme('colors.landing-border-hover');
-  border-radius: 10px;
-  background: theme('colors.landing-base');
-  font-size: 14.5px;
-  font-weight: 500;
-}
-
-.switch:hover {
-  background: theme('colors.landing-elevated');
+  border-radius: 6px;
+  font-size: 16px;
+  text-align: left;
 }
 
 .switch:focus-visible {
@@ -35,41 +28,37 @@ const model = defineModel<boolean>({ required: true })
 .switch__track {
   position: relative;
   flex: none;
-  width: 34px;
-  height: 20px;
-  border-radius: 10px;
-  background: theme('colors.landing-elevated');
-  box-shadow: inset 0 0 0 1px theme('colors.landing-border-hover');
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
 }
 
+.switch:hover .switch__track {
+  box-shadow: inset 0 0 0 1.5px var(--link);
+}
+
+/* The knob is the back of the beetle. */
 .switch__track::after {
   content: "";
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 14px;
-  height: 14px;
-  border-radius: 4px 4px 7px 7px;
-  background: #fff;
-  transition: left 150ms ease;
-}
-
-.switch[aria-checked="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 17px;
+  border-radius: 4px 4px 8px 8px;
+  background: var(--text-2);
+  transition: translate 150ms ease;
 }
 
 .switch[aria-checked="true"] .switch__track {
-  background: theme('colors.accent.strong');
+  background: var(--action);
+  box-shadow: inset 0 0 0 1.5px var(--action);
 }
 
 .switch[aria-checked="true"] .switch__track::after {
-  left: 17px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .switch__track::after {
-    transition: none;
-  }
+  background: #fff;
+  translate: 18px 0;
 }
 </style>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -43,7 +44,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="dumps-page">
+  <FeaturePage page="dumps" class="dumps-page">
     <DumpsHero />
 
     <FeatureSection
@@ -72,7 +73,7 @@ const steps: FeatureStep[] = [
       <p class="dumps-page__laravel">With <code>spatie/laravel-ray</code> you also see SQL queries, Eloquent models, jobs, events, views and mailables.</p>
     </FeatureSection>
 
-    <FeatureSection id="screen" title="Dumps in Buggregator" :width="1100">
+    <FeatureSection id="screen" tone="blue" title="Dumps in Buggregator">
       <FeatureVideoBlock feature="dumps">
         <AppShot
           :wide="{ src: '/features/dumps-feed.webp', width: 1500, height: 896 }"
@@ -105,7 +106,7 @@ const steps: FeatureStep[] = [
         { feature: 'feedFilters', text: 'See only your own dumps' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

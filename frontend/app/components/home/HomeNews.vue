@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import HomeHead from '~/components/home/HomeHead.vue'
-import HomeLink from '~/components/home/HomeLink.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 import ProxyRuleDemo from '~/components/home/ProxyRuleDemo.vue'
 import { FEATURE_RELEASE } from '~/data/features'
 import { homeFeature, type HomeFeatureId } from '~/data/home-features'
@@ -36,6 +36,6 @@ const news = NEWS.map(n => ({ ...n, feature: homeFeature(n.id) }))
         </div>
       </NuxtLink>
     </div>
-    <div class="links"><HomeLink :href="FEATURE_RELEASE.url">{{ t('home.news.more') }}</HomeLink></div>
+    <div class="links"><SiteLink :href="FEATURE_RELEASE.url">{{ t('home.news.more') }}</SiteLink></div>
   </section>
 </template>

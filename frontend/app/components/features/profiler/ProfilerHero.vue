@@ -56,11 +56,10 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
   --title-width: 20em;
 
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(255, 95, 95, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
 .profiler-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

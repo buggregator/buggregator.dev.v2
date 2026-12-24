@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -37,7 +38,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="timeline-page">
+  <FeaturePage page="requestTimeline" class="timeline-page">
     <TimelineHero />
 
     <FeatureSection
@@ -61,7 +62,7 @@ const steps: FeatureStep[] = [
       <InspectorStairs />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same requests in Buggregator">
+    <FeatureSection id="screen" tone="blue" title="The same requests in Buggregator">
       <TimelineShots />
       <div v-if="hasVideo" class="timeline-page__video">
         <h3>Request timeline in one minute</h3>
@@ -84,7 +85,7 @@ const steps: FeatureStep[] = [
         { feature: 'sentry', text: 'The error on the red lane' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

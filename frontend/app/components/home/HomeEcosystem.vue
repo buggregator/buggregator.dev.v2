@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import CodeSample from '~/components/features/page/CodeSample.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
-import HomeLink from '~/components/home/HomeLink.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 
 const { t } = useI18n()
 const { trackEvent } = useGtag()
@@ -44,7 +44,7 @@ const projects = [
         <h3>{{ p.name }}<span v-if="p.isPartner" class="tag">{{ t('home.ecosystem.partner') }}</span></h3>
         <p>{{ t(`home.ecosystem.${p.id}`) }}</p>
         <div class="links">
-          <HomeLink v-for="l in p.links" :key="l.id" :href="l.href" @click="trackEvent('cta_click', { cta_location: 'ecosystem', cta_text: l.id })">{{ l.text }}</HomeLink>
+          <SiteLink v-for="l in p.links" :key="l.id" :href="l.href" @click="trackEvent('cta_click', { cta_location: 'ecosystem', cta_text: l.id })">{{ l.text }}</SiteLink>
         </div>
       </div>
     </div>

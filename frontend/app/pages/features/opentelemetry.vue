@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -40,7 +41,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="otel-page">
+  <FeaturePage page="opentelemetry" class="otel-page">
     <OtelHero />
 
     <FeatureSection title="Who writes the path, you or the SDK?">
@@ -67,7 +68,7 @@ const steps: FeatureStep[] = [
       <OtelInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="Three screens, one filter: OpenTelemetry">
+    <FeatureSection id="screen" tone="blue" title="Three screens, one filter: OpenTelemetry">
       <OtelShots />
       <div v-if="hasVideo" class="otel-page__video">
         <h3>OpenTelemetry in one minute</h3>
@@ -90,7 +91,7 @@ const steps: FeatureStep[] = [
         { feature: 'llm', text: 'Spans with gen_ai attributes become chats with tokens and cost' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

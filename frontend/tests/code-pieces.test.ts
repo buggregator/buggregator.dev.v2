@@ -51,6 +51,7 @@ test('calls, numbers and values that are words', () => {
   assert.deepEqual(marked('f(rate=1.0)', 'python'), [['name', 'f'], ['number', '1.0']])
   assert.deepEqual(marked('defer sentry.Flush(2 * time.Second)', 'go'), [['keyword', 'defer'], ['name', 'Flush'], ['number', '2']])
   assert.deepEqual(marked('a: 6s\nb: [x.example]\nc: true\nd: v2', 'config'), [['keyword', 'a'], ['number', '6s'], ['keyword', 'b'], ['keyword', 'c'], ['number', 'true'], ['keyword', 'd']])
+  assert.deepEqual(marked('  otlp_http/buggregator:', 'config'), [['keyword', 'otlp_http/buggregator']])
   assert.deepEqual(marked('spring.mail.port=1025', 'env'), [['keyword', 'spring.mail.port'], ['string', '1025']])
 })
 

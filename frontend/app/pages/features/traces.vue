@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -44,7 +45,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="traces-page">
+  <FeaturePage page="traces" class="traces-page">
     <TracesHero :traces="traces" :logs="logs" />
 
     <FeatureSection
@@ -68,7 +69,7 @@ const steps: FeatureStep[] = [
       <TracesInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same request in Buggregator">
+    <FeatureSection id="screen" tone="blue" title="The same request in Buggregator">
       <TracesShots />
       <div v-if="hasVideo" class="traces-page__video">
         <h3>Traces in one minute</h3>
@@ -91,7 +92,7 @@ const steps: FeatureStep[] = [
         { feature: 'metrics', text: 'See the minute when requests became slow' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

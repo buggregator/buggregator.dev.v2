@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -35,7 +36,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="proxy-page">
+  <FeaturePage page="proxy" class="proxy-page">
     <ProxyHero />
 
     <FeatureSection
@@ -73,7 +74,7 @@ const steps: FeatureStep[] = [
       <ProxyInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The rules, and the calls they changed" :width="1160">
+    <FeatureSection id="screen" tone="blue" title="The rules, and the calls they changed">
       <div class="proxy-shots">
         <FeatureVideoBlock feature="proxy" />
         <div>
@@ -112,7 +113,7 @@ const steps: FeatureStep[] = [
         { feature: 'testing', text: 'Wait for a call in a test and check it' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

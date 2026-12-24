@@ -65,13 +65,12 @@ function choose(id: ExampleId | null) {
 <style scoped>
 .html-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 45% 60% at 75% 45%, rgba(251, 191, 36, 0.05), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
 }
 
 .html-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

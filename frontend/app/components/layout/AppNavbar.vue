@@ -49,7 +49,7 @@ onUnmounted(() => {
       ? 'site-nav site-nav--scrolled'
       : 'site-nav'"
   >
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-[var(--page-width)] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Logo -->
         <NuxtLink to="/" class="flex items-center shrink-0">

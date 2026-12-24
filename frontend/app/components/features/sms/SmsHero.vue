@@ -53,14 +53,13 @@ const rows = computed(() => factRows(facts.value, cuts.value, SMS_SENDER))
 <style scoped>
 .sms-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 50% 60% at 72% 20%, rgba(192, 132, 252, 0.07), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
   color: #fff;
 }
 
 .sms-hero__wrap {
   position: relative;
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

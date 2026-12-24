@@ -92,7 +92,7 @@ function linkProps(link: FooterLinkData) {
 
 .ft__inner {
   position: relative;
-  max-width: 1200px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

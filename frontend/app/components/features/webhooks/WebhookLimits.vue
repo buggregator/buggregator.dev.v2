@@ -10,36 +10,7 @@ const LIMITS = [
 </script>
 
 <template>
-  <dl class="hook-limits">
+  <dl class="site-limits">
     <div v-for="limit in LIMITS" :key="limit.title"><dt>{{ limit.title }}</dt><dd><CodeWords :text="limit.text" /></dd></div>
   </dl>
 </template>
-
-<style scoped>
-.hook-limits {
-  border-top: 1px solid theme('colors.landing-border');
-}
-
-.hook-limits div {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 8px 40px;
-  padding: 18px 0;
-  border-bottom: 1px solid theme('colors.landing-border');
-  line-height: 1.6;
-}
-
-.hook-limits dt {
-  font-weight: 600;
-}
-
-.hook-limits dd {
-  color: theme('colors.on-dark.secondary');
-}
-
-@media (max-width: 767px) {
-  .hook-limits div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-</style>

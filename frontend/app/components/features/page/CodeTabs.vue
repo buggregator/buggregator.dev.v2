@@ -5,8 +5,9 @@ import { copyableCode, type CodeLang } from '~/shared/lib/code/code-pieces'
 
 // A code box of a feature page; several samples are tabs (←/→, Home, End).
 // All samples are in the server's HTML. A tab without `code` takes its
-// panel from the slot of the same name.
-export type CodeTab = { id: string, label: string, code?: string, lang?: CodeLang }
+// panel from the slot of the same name. `hit`: the line the sample is for, by
+// a few words of it.
+export type CodeTab = { id: string, label: string, code?: string, lang?: CodeLang, hit?: string }
 
 const props = defineProps<{
   tabs: CodeTab[]
@@ -54,7 +55,7 @@ async function copyCode() {
           :ref="el => setTabRef(tab.id, el)"
           type="button"
           role="tab"
-          class="code-tabs__tab marked"
+          class="code-tabs__tab"
           :aria-selected="active === tab.id"
           :aria-controls="`${uid}-panel-${tab.id}`"
           :tabindex="tabindex(tab.id)"
@@ -65,7 +66,7 @@ async function copyCode() {
       </div>
       <p v-else-if="title" class="code-tabs__title">{{ title }}<span v-if="note">{{ note }}</span></p>
       <button v-if="code" type="button" class="code-tabs__copy" :aria-label="copied ? 'Copied' : 'Copy the code'" @click="copyCode">
-        <FeatureIcon :name="copied ? 'check' : 'copy'" />
+        <FeatureIcon :name="copied ? 'check' : 'copy'" /><span aria-hidden="true">{{ copied ? 'Copied!' : 'Copy' }}</span>
       </button>
     </div>
     <div
@@ -76,7 +77,7 @@ async function copyCode() {
       :role="isTabbed ? 'tabpanel' : undefined"
       :aria-labelledby="isTabbed ? `${uid}-tab-${tab.id}` : undefined"
     >
-      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" :is-wrapped="isWrapped" />
+      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" :hit="tab.hit" :is-wrapped="isWrapped" />
       <slot v-else :name="tab.id" />
     </div>
   </div>
@@ -87,41 +88,53 @@ async function copyCode() {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid theme('colors.code.border');
   border-radius: 12px;
-  background: theme('colors.code.bg');
+  background: var(--code-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .code-tabs__bar {
   display: flex;
+  gap: 10px;
+  align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid theme('colors.code.border');
+  min-height: 52px;
+  padding: 8px 8px 8px 10px;
+  border-bottom: 1px solid var(--line);
 }
 
+/* The tabs look like the other short choices (SegmentedButtons). */
 .code-tabs__list {
   display: flex;
+  gap: 2px;
   min-width: 0;
-  gap: 34px;
-  padding: 0 24px;
+  padding: 3px;
   overflow-x: auto;
+  border-radius: 9px;
   scrollbar-width: none;
+  background: var(--bg-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .code-tabs__tab {
-  min-height: 44px;
   flex: none;
-  font-size: 15px;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  color: theme('colors.code.comment');
+  color: var(--text-2);
 }
 
 .code-tabs__tab:hover {
-  color: theme('colors.on-dark.primary');
+  color: var(--text);
 }
 
 .code-tabs__tab[aria-selected="true"] {
-  color: theme('colors.accent.DEFAULT');
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .code-tabs__tab:focus-visible,
@@ -136,40 +149,62 @@ async function copyCode() {
   gap: 14px;
   align-items: center;
   justify-content: space-between;
-  min-height: 44px;
-  padding-left: 18px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  font-weight: 500;
+  padding-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-3);
 }
 
 .code-tabs__title span {
-  font-family: "DM Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-  color: theme('colors.code.comment');
+  font-family: var(--font-ui);
 }
 
 .code-tabs__copy {
-  display: grid;
+  display: inline-flex;
   flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  color: theme('colors.code.comment');
+  gap: 7px;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
 }
 
 .code-tabs__copy:hover {
-  color: theme('colors.on-dark.primary');
+  color: var(--text);
+  background: var(--surface-2);
 }
 
 /* One sample has no bar: its button lies over the corner of the box. */
 .code-tabs--single .code-tabs__bar {
   position: absolute;
-  top: 2px;
-  right: 2px;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  min-height: 0;
+  padding: 0;
   border: 0;
-  background: theme('colors.code.bg');
+  border-radius: 7px;
+  background: var(--code-bg);
+}
+
+@media (max-width: 767px) {
+  .code-tabs__tab,
+  .code-tabs__copy {
+    min-height: 44px;
+  }
+
+  /* Beside tabs there is room for the sign only. */
+  .code-tabs__list + .code-tabs__copy > span:last-child,
+  .code-tabs--single .code-tabs__copy > span:last-child {
+    display: none;
+  }
+
+  .code-tabs__copy {
+    min-width: 44px;
+    justify-content: center;
+  }
 }
 </style>

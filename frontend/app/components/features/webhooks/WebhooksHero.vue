@@ -93,11 +93,10 @@ const hasArrived = computed(() => !flight.value)
   --title-width: 30em;
 
   padding: var(--feature-hero-top) 0 40px;
-  background: theme('colors.landing-deepest');
 }
 
 .hooks-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

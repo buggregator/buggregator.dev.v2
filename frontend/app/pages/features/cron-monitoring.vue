@@ -5,6 +5,7 @@ import CronInCode from '~/components/features/cron-monitoring/CronInCode.vue'
 import CronLimits from '~/components/features/cron-monitoring/CronLimits.vue'
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -48,7 +49,7 @@ const LIMITS = [
 </script>
 
 <template>
-  <div class="cron-page">
+  <FeaturePage page="cron" class="cron-page">
     <CronHero />
 
     <FeatureSection
@@ -72,7 +73,7 @@ const LIMITS = [
       <CronInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="What needs you comes first" :width="1140">
+    <FeatureSection id="screen" tone="blue" title="What needs you comes first">
       <FeatureVideoBlock feature="cron">
         <AppShot
           :wide="{ src: '/features/cron-list.webp', width: 1500, height: 750 }"
@@ -115,7 +116,7 @@ const LIMITS = [
         { feature: 'email', text: 'The invoices it sent, before anybody gets them' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

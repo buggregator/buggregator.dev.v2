@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HarnsyCard from '~/components/home/HarnsyCard.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
-import HomeLink from '~/components/home/HomeLink.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 import SponsorCard from '~/components/sections/SponsorsSection/SponsorCard.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { sponsors } from '~/data/sponsors'
@@ -42,7 +42,7 @@ const track = (text: string) => trackEvent('cta_click', { cta_location: 'communi
         <a href="https://github.com/buggregator/server" target="_blank" rel="noopener" class="btn large" @click="track('star_github')">
           <FeatureIcon name="star" class="ui" />{{ t('home.community.star') }}<span v-if="exact" class="cnt">{{ exact }}</span>
         </a>
-        <div class="links"><HomeLink v-for="l in LINKS" :key="l.id" :href="l.href" @click="track(l.event)">{{ t(`home.community.${l.id}`) }}</HomeLink></div>
+        <div class="links"><SiteLink v-for="l in LINKS" :key="l.id" :href="l.href" @click="track(l.event)">{{ t(`home.community.${l.id}`) }}</SiteLink></div>
         <dl class="facts">
           <div v-for="n in numbers" :key="n.id"><dt>{{ t(`home.community.${n.id}`) }}</dt><dd>{{ n.value }}</dd></div>
         </dl>
@@ -54,8 +54,8 @@ const track = (text: string) => trackEvent('cta_click', { cta_location: 'communi
         <div class="links community__sponsors">
           <span>{{ t('home.community.sponsors') }}</span>
           <SponsorCard v-for="s in sponsors" :key="s.id" :sponsor="s" :tier="s.tier" />
-          <HomeLink :href="patreonUrl as string" @click="track('patreon')">{{ t('home.community.patreon') }}</HomeLink>
-          <HomeLink :to="localePath('/sponsors')">{{ t('home.community.ways') }}</HomeLink>
+          <SiteLink :href="patreonUrl as string" @click="track('patreon')">{{ t('home.community.patreon') }}</SiteLink>
+          <SiteLink :to="localePath('/sponsors')">{{ t('home.community.ways') }}</SiteLink>
         </div>
       </div>
       <HarnsyCard />

@@ -8,41 +8,10 @@ const FACTS = [
 </script>
 
 <template>
-  <dl class="facts">
+  <dl class="site-limits">
     <div v-for="fact in FACTS" :key="fact.name">
       <dt>{{ fact.name }}</dt>
       <dd>{{ fact.text }}</dd>
     </div>
   </dl>
 </template>
-
-<style scoped>
-.facts {
-  margin: 0;
-  border-top: 1px solid theme('colors.landing-border');
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 8px 40px;
-  padding: 18px 0;
-  border-bottom: 1px solid theme('colors.landing-border');
-  line-height: 1.6;
-}
-
-.facts dt {
-  font-weight: 600;
-}
-
-.facts dd {
-  margin: 0;
-  color: theme('colors.on-dark.secondary');
-}
-
-@media (max-width: 767px) {
-  .facts > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-</style>

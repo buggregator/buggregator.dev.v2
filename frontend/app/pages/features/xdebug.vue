@@ -2,6 +2,7 @@
 import AppShot from '~/components/features/page/AppShot.vue'
 import CodeTabs, { type CodeTab } from '~/components/features/page/CodeTabs.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -55,7 +56,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="xdebug-page">
+  <FeaturePage page="xdebug" class="xdebug-page">
     <XdebugHero :session="session" />
 
     <FeatureSection title="The loop is over. The reference is not">
@@ -91,7 +92,7 @@ const steps: FeatureStep[] = [
       <p class="xdebug-page__foot">A second tab lists the slowest calls. Your agent can read the recording too. Buggregator keeps the last 20.</p>
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same pause in Buggregator" :width="1164">
+    <FeatureSection id="screen" tone="blue" title="The same pause in Buggregator">
       <AppShot
         :wide="{ src: '/features/xdebug-pause.webp', width: 1500, height: 896 }"
         :phone="{ src: '/features/xdebug-pause-390.webp', width: 780, height: 1688 }"
@@ -129,7 +130,7 @@ const steps: FeatureStep[] = [
         { feature: 'sentry', text: 'The error that made you look' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

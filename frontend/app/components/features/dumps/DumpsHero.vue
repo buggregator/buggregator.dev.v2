@@ -58,11 +58,10 @@ async function onRelease(lock: Lock) {
 <style scoped>
 .dump-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 60% 50% at 60% 0, rgba(34, 211, 238, 0.06), transparent 70%) theme('colors.landing-deepest');
 }
 
 .dump-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

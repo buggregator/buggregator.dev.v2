@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import { useFeatureHead } from '~/components/features/page/useFeatureHead'
@@ -30,7 +31,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="teams-page">
+  <FeaturePage page="teams" class="teams-page">
     <TeamsHero />
 
     <FeatureSection title="Sign-in is not a lock. The list is" lead="The provider says who somebody is. Who may come in is up to you. Five people try the door; change the rules and watch where they end up.">
@@ -50,7 +51,7 @@ const steps: FeatureStep[] = [
       <ClusterBuilder />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="Two questions every shared server gets">
+    <FeatureSection id="screen" tone="blue" title="Two questions every shared server gets">
       <SharedAnswers />
     </FeatureSection>
 
@@ -77,7 +78,7 @@ const steps: FeatureStep[] = [
         { feature: 'mcp', text: 'Your assistant reads the same events' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

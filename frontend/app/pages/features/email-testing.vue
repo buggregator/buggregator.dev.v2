@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -47,7 +48,7 @@ MAIL_PORT=1025`,
 </script>
 
 <template>
-  <div class="email-page">
+  <FeaturePage page="email" class="email-page">
     <EmailHero :mails="mails" />
 
     <FeatureSection
@@ -78,7 +79,7 @@ MAIL_PORT=1025`,
       <EmailInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same mail in Buggregator" :width="1140">
+    <FeatureSection id="screen" tone="blue" title="The same mail in Buggregator">
       <FeatureVideoBlock feature="email">
         <AppShot
           :wide="{ src: '/features/email/mail.webp', width: 1440, height: 900 }"
@@ -105,7 +106,7 @@ MAIL_PORT=1025`,
         { feature: 'mock', text: 'Answers of an API that is not ready' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

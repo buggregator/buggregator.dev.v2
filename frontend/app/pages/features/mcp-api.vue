@@ -2,6 +2,7 @@
 import AppShot from '~/components/features/page/AppShot.vue'
 import type { CodeTab } from '~/components/features/page/CodeTabs.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -69,7 +70,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div>
+  <FeaturePage page="mcp">
     <McpHero />
 
     <FeatureSection title="Give it one error, and it gets everything around it">
@@ -106,7 +107,7 @@ const steps: FeatureStep[] = [
       </template>
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="An assistant at work" :width="1100">
+    <FeatureSection v-if="hasVideo" tone="blue" title="An assistant at work">
       <FeatureVideoBlock feature="mcp" />
     </FeatureSection>
 
@@ -127,7 +128,7 @@ const steps: FeatureStep[] = [
         { feature: 'xdebug', text: 'Let the assistant step through your code' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -38,7 +39,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="logs-page">
+  <FeaturePage page="logs" class="logs-page">
     <LogsHero :lines="lines" />
 
     <FeatureSection title="Three terminals hide the order of things" lead="Seven lines about one payment, as the services print them.">
@@ -56,7 +57,7 @@ const steps: FeatureStep[] = [
       <LogsInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same stream in Buggregator">
+    <FeatureSection id="screen" tone="blue" title="The same stream in Buggregator">
       <LogsShots />
       <div v-if="hasVideo" class="logs-page__video">
         <h3>Logs in one minute</h3>
@@ -79,7 +80,7 @@ const steps: FeatureStep[] = [
         { feature: 'metrics', text: 'The same minutes as charts' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

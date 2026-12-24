@@ -7,6 +7,7 @@ import MockOpenApi from '~/components/features/mock-server/MockOpenApi.vue'
 import MockTemplate from '~/components/features/mock-server/MockTemplate.vue'
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -45,7 +46,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="mock-page">
+  <FeaturePage page="mock" class="mock-page">
     <MockHero />
 
     <FeatureSection
@@ -83,7 +84,7 @@ const steps: FeatureStep[] = [
       <MockInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="Rules on the left, every call on the right" :width="1160">
+    <FeatureSection id="screen" tone="blue" title="Rules on the left, every call on the right">
       <div class="mock-screens">
         <FeatureVideoBlock feature="mock" />
         <div>
@@ -122,7 +123,7 @@ const steps: FeatureStep[] = [
         { feature: 'mcp', text: 'Your assistant writes the rules' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

@@ -137,7 +137,9 @@
 
 /* ── Where the hero of a feature page starts, under the fixed navbar ── */
 .landing {
-  --feature-hero-top: 108px;
+  --feature-hero-top: 122px;
+  /* The content of a page with 32 px at each side: 1248 px, as on the home page. */
+  --page-width: 1312px;
 }
 
 @media (max-width: 767px) {
