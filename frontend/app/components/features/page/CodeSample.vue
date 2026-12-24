@@ -29,6 +29,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 1.7;
+  tab-size: 4;
   color: theme('colors.code.text');
 }
 

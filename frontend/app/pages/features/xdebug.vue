@@ -116,7 +116,7 @@ const steps: FeatureStep[] = [
       start-title="Start Buggregator with the Xdebug proxy"
       start-text="It is off by default. Port 9003 is where Xdebug connects. The proxy has no login: keep the port on 127.0.0.1 or inside your Docker network."
       :start-tabs="turnOn"
-      start-command="XDEBUG_PROXY_ENABLED=true buggregator"
+      :binary-env="{ XDEBUG_PROXY_ENABLED: 'true' }"
       :ports="[8000, 9003]"
       :steps="steps"
       :docs="{ href: 'https://docs.buggregator.dev/config/xdebug.html', label: 'Xdebug in the documentation' }"
