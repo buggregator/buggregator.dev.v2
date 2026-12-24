@@ -20,7 +20,7 @@ defineI18nRoute(false)
 
 useFeatureHead('htmlPages', {
   title: 'Send HTML Reports and Previews — Buggregator',
-  description: 'Send an HTML report or preview to Buggregator. See its CSS and JavaScript in a sandbox alongside your errors and logs.',
+  description: 'Send an HTML report or preview to Buggregator. It opens as a real page, with its own CSS and JavaScript, in a sandbox next to your errors and logs.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium', 'JetBrainsMono-SemiBold'],
 })
 

@@ -22,7 +22,7 @@ defineI18nRoute(false)
 
 useFeatureHead('email', {
   title: 'Local SMTP Server for Email Testing — Buggregator',
-  description: 'Catch test emails locally. Preview messages on desktop and mobile, simulate SMTP failures and read codes in tests.',
+  description: 'Catch test emails locally. Preview messages on desktop and mobile, simulate SMTP failures, read codes in tests. Replaces Mailhog, Mailtrap and MailCatcher.',
 })
 
 const mails = demoMails(mailSource)

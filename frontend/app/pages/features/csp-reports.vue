@@ -18,7 +18,7 @@ defineI18nRoute(false)
 
 useFeatureHead('csp', {
   title: 'Inspect CSP Violation Reports Locally — Buggregator',
-  description: 'Inspect Content Security Policy reports locally. See the blocked resource, policy rule and source reported by the browser.',
+  description: 'Catch report-uri and report-to reports of your Content Security Policy locally. See the page, the rule and what was blocked.',
 })
 
 const steps: FeatureStep[] = [

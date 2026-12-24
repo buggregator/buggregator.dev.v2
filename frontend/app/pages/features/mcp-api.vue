@@ -23,7 +23,7 @@ defineI18nRoute(false)
 
 useFeatureHead('mcp', {
   title: 'MCP server for errors, logs, traces and mail — Buggregator',
-  description: 'Let MCP clients read local errors, logs, traces, mail and HTTP calls. Choose read-only access or use the HTTP API.',
+  description: 'Let MCP clients read local errors, logs, traces, mail and HTTP calls. Read-only if you want. The same data over HTTP.',
 })
 
 const toolCount = countTools(shownAreas(MCP_TOOL_AREAS, { isReadOnly: false, hasXdebugProxy: false }))

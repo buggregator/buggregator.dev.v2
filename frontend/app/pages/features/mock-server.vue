@@ -19,8 +19,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('mock', {
-  title: 'Mock API Responses for Local Development — Buggregator',
-  description: 'Create local API responses with rules for methods, paths, headers and bodies. Inspect calls and define rules for CI.',
+  title: 'Mock Server: Fake API Responses Locally — Buggregator',
+  description: 'A local mock server for any API. Match on method, path, headers and body, see every call, and keep the rules in a file for CI.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })
 

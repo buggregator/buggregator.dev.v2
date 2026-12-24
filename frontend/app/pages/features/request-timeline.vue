@@ -20,7 +20,7 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('requestTimeline', {
-  title: 'Request Timeline and N+1 Queries — Buggregator',
+  title: 'Request Timeline and N+1 Queries for Laravel — Buggregator',
   description: 'Inspect queries, logs, mail and other events on one request timeline. Find N+1 queries and their source when available.',
 })
 

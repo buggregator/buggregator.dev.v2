@@ -374,8 +374,8 @@
    "unknownTokens": 0
   },
   {
-   "prompt": "A text for the titanium mug, 450 ml, 78 g.",
-   "answer": "A mug you forget you are carrying: 78 grams of titanium, 450 ml of coffee.",
+   "prompt": "A text for the stoneware mug, 350 ml, 320 g.",
+   "answer": "A mug that stays where you put it: 320 grams of stoneware, 350 ml of coffee.",
    "calls": 1,
    "errors": 0,
    "provider": "anthropic",

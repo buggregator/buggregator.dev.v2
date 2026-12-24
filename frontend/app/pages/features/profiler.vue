@@ -22,7 +22,7 @@ defineI18nRoute(false)
 
 useFeatureHead('profiler', {
   title: 'PHP Performance Profiler with Flame Graphs — Buggregator',
-  description: 'Profile PHP locally with XHProf or the Sentry SDK. Inspect flame charts, call graphs and function times; compare two runs.',
+  description: 'Profile PHP locally with XHProf or the Sentry SDK. Flame chart, call graph, two runs compared. An open-source Blackfire alternative.',
   fonts: ['JetBrainsMono-Medium'],
 })
 
