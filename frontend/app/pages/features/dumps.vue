@@ -72,7 +72,7 @@ const steps: FeatureStep[] = [
       <p class="dumps-page__laravel">With <code>spatie/laravel-ray</code> you also see SQL queries, Eloquent models, jobs, events, views and mailables.</p>
     </FeatureSection>
 
-    <FeatureSection id="screen" title="Dumps in Buggregator" tone="mid" :width="1100">
+    <FeatureSection id="screen" title="Dumps in Buggregator" :width="1100">
       <FeatureVideoBlock feature="dumps">
         <AppShot
           :wide="{ src: '/features/dumps-feed.webp', width: 1500, height: 896 }"

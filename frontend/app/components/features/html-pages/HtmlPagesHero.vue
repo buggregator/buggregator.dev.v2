@@ -29,7 +29,6 @@ function choose(id: ExampleId | null) {
         title="Send your own HTML, see it as a page"
         text="A night report, a test run, the result of an import: one POST, and it stands next to your errors and logs, with its own style and its own script. Change the page and look."
         layout="row"
-        app-href="#screen"
       />
       <div class="html-hero__box">
         <div class="html-hero__side">

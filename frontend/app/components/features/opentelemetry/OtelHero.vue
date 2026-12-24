@@ -32,7 +32,6 @@ function fix(change: Partial<Address>) {
         layout="row"
         title="Keep OpenTelemetry, change the address"
         text="Traces, logs and metrics from the SDK or Collector you already run. Your code stays as it is. Set the address here and see what arrives."
-        app-href="#screens"
       />
       <div class="otel-hero__app">
         <ExampleChips ref="chips" :examples="EXAMPLES" :current="current" label="Try" is-app @pick="setAddress(EXAMPLES[$event]!.address)" />

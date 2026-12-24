@@ -108,15 +108,15 @@ watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port
   min-height: 44px;
   margin-top: 8px;
   padding: 0 20px;
+  border: 1px solid #a8596c;
   border-radius: 12px;
-  background: theme('colors.accent.strong');
   font-size: 14px;
   font-weight: 500;
   color: #fff;
 }
 
 .arrivals__why button:hover {
-  background: theme('colors.accent.strong-hover');
+  background: #3a1f2a;
 }
 
 .arrivals__why button:focus-visible {

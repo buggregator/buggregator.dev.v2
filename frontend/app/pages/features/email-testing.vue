@@ -78,7 +78,7 @@ MAIL_PORT=1025`,
       <EmailInCode />
     </FeatureSection>
 
-    <FeatureSection title="The same mail in Buggregator" tone="mid" :width="1140">
+    <FeatureSection id="screen" title="The same mail in Buggregator" :width="1140">
       <FeatureVideoBlock feature="email">
         <AppShot
           :wide="{ src: '/features/email/mail.webp', width: 1440, height: 900 }"

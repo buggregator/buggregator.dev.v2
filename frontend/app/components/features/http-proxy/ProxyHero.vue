@@ -38,7 +38,6 @@ const story = computed(() => {
         class="proxy-hero__intro"
         feature="proxy"
         layout="row"
-        app-href="#screen"
         title="See every API call your app makes, and break it on purpose"
         text="Buggregator stands between your app and a real API. It keeps each call with its answer. One rule, and that API is busy, slow or silent. Your app changes nothing."
       />

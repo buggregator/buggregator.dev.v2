@@ -152,13 +152,12 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
   align-items: center;
   justify-content: center;
   min-width: 144px;
-  border-color: transparent;
-  background: theme('colors.accent.strong');
+  background: transparent;
   color: #fff;
 }
 
 .cron-hero__story .cron-hero__play:hover {
-  background: theme('colors.accent.strong-hover');
+  background: theme('colors.landing-elevated');
 }
 
 .cron-hero__summary {

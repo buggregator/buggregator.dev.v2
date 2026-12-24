@@ -68,7 +68,7 @@ const steps: FeatureStep[] = [
       <SentryLooks :looks="looks" />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same report in Buggregator" tone="mid" :width="1164">
+    <FeatureSection id="screen" title="The same report in Buggregator" :width="1164">
       <div class="profiler-shots">
         <FeatureVideoBlock feature="profiler">
           <AppShot

@@ -19,7 +19,6 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
         layout="row"
         title="Fake the API you’re waiting for"
         text="Write down what an API should answer, and your app can call it now. The call goes down your rules, and the first one that fits answers. Try it."
-        app-href="#screen"
       />
       <div class="mock-hero__window">
         <div class="mock-hero__side">

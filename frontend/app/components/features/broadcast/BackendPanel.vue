@@ -97,8 +97,8 @@ OrderStatusUpdated::
   width: 100%;
   min-height: 44px;
   margin-top: auto;
+  border: 1px solid theme('colors.landing-border-hover');
   border-radius: 12px;
-  background: theme('colors.accent.strong');
   font-size: 14px;
   font-weight: 500;
   color: #fff;
@@ -106,7 +106,7 @@ OrderStatusUpdated::
 }
 
 .backend__ship:hover {
-  background: theme('colors.accent.strong-hover');
+  background: theme('colors.landing-elevated');
 }
 
 .backend__ship:focus-visible {

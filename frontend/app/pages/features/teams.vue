@@ -50,7 +50,7 @@ const steps: FeatureStep[] = [
       <ClusterBuilder />
     </FeatureSection>
 
-    <FeatureSection title="Two questions every shared server gets" tone="mid">
+    <FeatureSection id="screen" title="Two questions every shared server gets">
       <SharedAnswers />
     </FeatureSection>
 

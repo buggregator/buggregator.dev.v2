@@ -18,7 +18,6 @@ const { log } = replay
         feature="httpDumps"
         title="Catch a webhook once. Send it again until it works"
         text="Your handler crashed on a webhook. Buggregator has the whole request, byte for byte. Fix the code and send the same one again, as it came or changed."
-        app-href="#screen"
       />
       <ReplayWindow class="dumps-hero__window" :replay="replay" />
       <ReplayLog class="dumps-hero__log" :log="log" />

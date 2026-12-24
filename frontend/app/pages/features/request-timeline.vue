@@ -61,7 +61,7 @@ const steps: FeatureStep[] = [
       <InspectorStairs />
     </FeatureSection>
 
-    <FeatureSection title="The same requests in Buggregator">
+    <FeatureSection id="screen" title="The same requests in Buggregator">
       <TimelineShots />
       <div v-if="hasVideo" class="timeline-page__video">
         <h3>Request timeline in one minute</h3>

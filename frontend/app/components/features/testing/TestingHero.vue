@@ -126,8 +126,8 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
   min-width: 146px;
   min-height: 40px;
   padding: 0 20px;
+  border: 1px solid theme('colors.landing-border-hover');
   border-radius: 12px;
-  background: theme('colors.accent.strong');
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
@@ -135,7 +135,7 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 }
 
 .lab__run:hover {
-  background: theme('colors.accent.strong-hover');
+  background: theme('colors.landing-elevated');
 }
 
 .lab__scenario:focus-visible,

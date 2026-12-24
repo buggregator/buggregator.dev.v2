@@ -62,7 +62,7 @@ const steps: FeatureStep[] = [
       <SentryInCode />
     </FeatureSection>
 
-    <FeatureSection id="in-the-app" title="The same error in Buggregator">
+    <FeatureSection id="screen" title="The same error in Buggregator">
       <SentryShots />
       <div v-if="hasVideo" class="sentry-page__video">
         <h3>Sentry in one minute</h3>

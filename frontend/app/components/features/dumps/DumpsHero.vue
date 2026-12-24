@@ -32,7 +32,7 @@ async function onRelease(lock: Lock) {
 <template>
   <section class="dump-hero">
     <div class="dump-hero__wrap">
-      <FeatureIntro class="dump-hero__intro" feature="dumps" layout="row" app-href="#screen" title="One dump() breaks the answer. Send it somewhere else">
+      <FeatureIntro class="dump-hero__intro" feature="dumps" layout="row" title="One dump() breaks the answer. Send it somewhere else">
         <template #text>Buggregator catches <code>dump()</code>, <code>dd()</code> and <code>ray()</code>. Your page and your JSON stay as they were.</template>
       </FeatureIntro>
 

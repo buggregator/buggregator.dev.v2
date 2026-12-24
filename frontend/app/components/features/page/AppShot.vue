@@ -28,6 +28,7 @@ defineProps<{
 <style scoped>
 .app-shot {
   overflow: hidden;
+  scroll-margin-top: 88px;
   border: 1px solid theme('colors.landing-border');
   border-radius: 12px;
   background: #161b22;

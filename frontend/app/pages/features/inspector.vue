@@ -85,7 +85,7 @@ const steps: FeatureStep[] = [
       </div>
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same runs in Buggregator" tone="mid">
+    <FeatureSection id="screen" title="The same runs in Buggregator">
       <InspectorShots />
       <div v-if="hasVideo" class="inspector-video">
         <h3>Inspector in one minute</h3>

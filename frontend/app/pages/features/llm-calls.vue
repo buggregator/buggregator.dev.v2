@@ -72,7 +72,7 @@ const steps: FeatureStep[] = [
       <ChatList :chats="demo.chats" />
     </FeatureSection>
 
-    <FeatureSection title="The same chat in Buggregator" :width="1100">
+    <FeatureSection id="screen" title="The same chat in Buggregator" :width="1100">
       <FeatureVideoBlock feature="llm" />
       <h3 class="llm-page__shot-title" :class="{ 'llm-page__shot-title--under-video': hasVideo }">Click a call to read all it sent: messages, tools and settings</h3>
       <AppShot

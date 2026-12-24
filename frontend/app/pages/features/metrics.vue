@@ -72,6 +72,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
         <MetricSplit :metric="openedMetric" :set="set" />
       </div>
       <AppShot
+        id="screen"
         :wide="{ src: '/features/metrics-panel.webp', width: 1500, height: 938 }"
         :phone="{ src: '/features/metrics-panel-390.webp', width: 780, height: 1560 }"
         alt="A metric opened in Buggregator: a large chart with percentiles, split by payment method, and the values below"

@@ -50,7 +50,7 @@ const ARRIVALS: Array<{ icon: SiteIconName, text: string, feature: FeatureId }> 
   { icon: 'clock', text: 'Check-ins of scheduled tasks', feature: 'cron' },
   { icon: 'profiler', text: 'Profiles of the PHP SDK', feature: 'profiler' },
 ]
-const target = (feature: FeatureId) => feature === 'sentry' ? '#in-the-app' : FEATURE_PAGES[feature].to
+const target = (feature: FeatureId) => feature === 'sentry' ? '#screen' : FEATURE_PAGES[feature].to
 </script>
 
 <template>

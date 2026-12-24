@@ -56,7 +56,7 @@ const steps: FeatureStep[] = [
       <LogsInCode />
     </FeatureSection>
 
-    <FeatureSection title="The same stream in Buggregator">
+    <FeatureSection id="screen" title="The same stream in Buggregator">
       <LogsShots />
       <div v-if="hasVideo" class="logs-page__video">
         <h3>Logs in one minute</h3>

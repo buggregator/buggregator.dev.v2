@@ -58,7 +58,7 @@ const steps: FeatureStep[] = [
       <EnvHosts />
     </FeatureSection>
 
-    <FeatureSection title="The lost value in Buggregator" :width="1140">
+    <FeatureSection id="screen" title="The lost value in Buggregator" :width="1140">
       <AppShot
         :wide="{ src: '/features/broadcast-lost-value.webp', width: 1500, height: 797 }"
         :phone="{ src: '/features/broadcast-lost-value-390.webp', width: 780, height: 1560 }"

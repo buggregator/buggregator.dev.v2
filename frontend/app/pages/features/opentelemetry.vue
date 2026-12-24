@@ -67,7 +67,7 @@ const steps: FeatureStep[] = [
       <OtelInCode />
     </FeatureSection>
 
-    <FeatureSection id="screens" title="Three screens, one filter: OpenTelemetry">
+    <FeatureSection id="screen" title="Three screens, one filter: OpenTelemetry">
       <OtelShots />
       <div v-if="hasVideo" class="otel-page__video">
         <h3>OpenTelemetry in one minute</h3>

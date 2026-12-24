@@ -27,7 +27,6 @@ const ordersId = useId()
         layout="row"
         title="The time and the memory of every run"
         text="One export of a shop, written three ways, each run for real in Laravel at 128 MB. Change the way and the number of orders. The orders are the same, the memory is not."
-        app-href="#screen"
       />
 
       <div class="export">

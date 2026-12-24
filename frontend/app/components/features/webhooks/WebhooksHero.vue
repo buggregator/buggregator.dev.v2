@@ -52,7 +52,6 @@ const hasArrived = computed(() => !flight.value)
         layout="row"
         title="Nobody watches a debugger all night. Let it call you"
         text="Buggregator can send every new event on to an address of yours: an n8n workflow, a script, your own service. You name the type and the address."
-        app-href="#screen"
       />
 
       <div class="hooks-hero__stage">

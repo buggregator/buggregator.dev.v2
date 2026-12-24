@@ -62,7 +62,7 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
       <SmsInCode />
     </FeatureSection>
 
-    <FeatureSection title="The same SMS in Buggregator" :width="1100">
+    <FeatureSection id="screen" title="The same SMS in Buggregator" :width="1100">
       <FeatureVideoBlock feature="sms">
         <AppShot
           :wide="{ src: '/features/sms-phones.webp', width: 1500, height: 880 }"

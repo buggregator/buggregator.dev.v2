@@ -91,7 +91,7 @@ const steps: FeatureStep[] = [
       <p class="xdebug-page__foot">A second tab lists the slowest calls. Your agent can read the recording too. Buggregator keeps the last 20.</p>
     </FeatureSection>
 
-    <FeatureSection title="The same pause in Buggregator" tone="mid" :width="1164">
+    <FeatureSection id="screen" title="The same pause in Buggregator" :width="1164">
       <AppShot
         :wide="{ src: '/features/xdebug-pause.webp', width: 1500, height: 896 }"
         :phone="{ src: '/features/xdebug-pause-390.webp', width: 780, height: 1688 }"

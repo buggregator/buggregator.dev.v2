@@ -26,8 +26,6 @@ watch(index, async () => {
         layout="row"
         title="One server, and the whole team sees the same error"
         text="Run Buggregator once, on a machine everyone can reach. Each app has its project, people sign in with their work account, and a link opens the very event you mean."
-        app-href="#cluster"
-        app-label="On Kubernetes"
       />
 
       <div class="story" @pointerdown="stop" @focusin="stop">

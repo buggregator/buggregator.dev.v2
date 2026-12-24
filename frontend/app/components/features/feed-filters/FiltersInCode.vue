@@ -35,7 +35,7 @@ curl http://127.0.0.1:8000/api/events/facets` }]
       <CodeTabs :tabs="HTTP" label="HTTP" />
     </div>
   </div>
-  <h3 class="filters-code__shot">Every value shows how many events have it</h3>
+  <h3 id="screen" class="filters-code__shot">Every value shows how many events have it</h3>
   <AppShot
     :wide="{ src: '/features/feed-filters-list.webp', width: 1440, height: 900 }"
     :phone="{ src: '/features/feed-filters-390.webp', width: 780, height: 1560 }"
@@ -61,6 +61,7 @@ h3 {
 
 .filters-code__shot {
   margin: 40px 0 14px;
+  scroll-margin-top: 88px;
 }
 
 @media (max-width: 899px) {

@@ -3,9 +3,10 @@ import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { FEATURE_PAGES, type FeatureId } from '~/data/features'
 import { featureVideosFor } from '~/data/feature-videos'
 
-// The words of a feature page's hero: menu icon and name, h1, one paragraph,
-// the way to Setup and, once the page has a video, to the guide. A longer h1:
-// the parent sets `--title-width` (15em by default).
+// The words of a feature page's hero: menu icon and name, h1, one paragraph
+// and two buttons, the same on every page: Setup, then the video guide or,
+// until the page has one, the real screens (its block has the id `screen`).
+// A longer h1: the parent sets `--title-width` (15em by default).
 const props = defineProps<{
   feature: FeatureId
   title: string
@@ -13,10 +14,6 @@ const props = defineProps<{
   text?: string
   // `row`: the buttons stand on the right of the text.
   layout?: 'stack' | 'row'
-  // No video yet: the second button leads to the real screens at this anchor.
-  appHref?: string
-  // Its words, when «See it in the app» is not what is there.
-  appLabel?: string
 }>()
 
 const page = FEATURE_PAGES[props.feature]
@@ -35,7 +32,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
       <a v-if="hasVideo" href="#video" class="feature-intro__button feature-intro__button--ghost">
         <FeatureIcon name="play" />Watch the guide
       </a>
-      <a v-else-if="appHref" :href="appHref" class="feature-intro__button feature-intro__button--ghost">{{ appLabel ?? 'See it in the app' }}</a>
+      <a v-else href="#screen" class="feature-intro__button feature-intro__button--ghost">See it in the app</a>
     </div>
   </div>
 </template>

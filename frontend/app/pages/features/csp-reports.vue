@@ -61,7 +61,7 @@ const steps: FeatureStep[] = [
       <CspInCode />
     </FeatureSection>
 
-    <FeatureSection title="One page view, seven reports" :width="1140">
+    <FeatureSection id="screen" title="One page view, seven reports" :width="1140">
       <FeatureVideoBlock feature="csp">
         <AppShot
           :wide="{ src: '/features/csp-list.webp', width: 1500, height: 1008 }"

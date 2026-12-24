@@ -69,7 +69,7 @@ const steps: FeatureStep[] = [
       <ErrorSources />
     </FeatureSection>
 
-    <FeatureSection title="Every step of the test is in the feed" tone="mid" :width="1100">
+    <FeatureSection id="screen" title="Every step of the test is in the feed" :width="1100">
       <FeatureVideoBlock feature="testing">
         <AppShot
           :wide="{ src: '/features/testing-feed.webp', width: 1400, height: 875 }"

@@ -26,8 +26,6 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
         layout="row"
         title="Change a line, run it, look right"
         text="The plugin puts Buggregator into a panel of PhpStorm, IntelliJ IDEA, WebStorm and the other JetBrains IDEs. Dumps, errors, mails and logs arrive next to the code that made them."
-        app-href="#screen"
-        app-label="See the real panel"
       />
 
       <div ref="ide" class="ide" role="group" aria-label="A drawn IDE with the Buggregator panel" :style="width ? { '--panel-width': `${width}px` } : undefined">

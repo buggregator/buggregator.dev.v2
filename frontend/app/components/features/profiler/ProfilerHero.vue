@@ -28,7 +28,6 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
         layout="row"
         title="Find the slow function. Fix it. Prove it"
         text="Buggregator draws what every PHP function of a request cost: time, CPU, memory, calls."
-        app-href="#screen"
       />
 
       <div class="report">
