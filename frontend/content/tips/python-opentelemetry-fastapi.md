@@ -4,7 +4,7 @@ title: FastAPI traces with OpenTelemetry, shown as a waterfall
 description: Run FastAPI under opentelemetry-instrument and point the standard OTEL_ env vars at Buggregator. Each request's spans show up as a local waterfall.
 query: opentelemetry python
 feature: OpenTelemetry
-feature_page: /features/sentry
+feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
 related: [otel-collector-one-more-exporter, django-errors-and-traces, sentry-traces-as-waterfall, python-requests-through-debug-proxy]

@@ -4,7 +4,7 @@ title: Go service traces with OpenTelemetry, no Jaeger to run
 description: Send OTLP/HTTP from your Go service to Buggregator on port 8000. Traces show as a span waterfall and logs link to their trace, on your machine.
 query: opentelemetry go
 feature: OpenTelemetry
-feature_page: /features/sentry
+feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
 related: [go-errors-on-your-machine, otel-collector-one-more-exporter, node-opentelemetry-traces, python-opentelemetry-fastapi]

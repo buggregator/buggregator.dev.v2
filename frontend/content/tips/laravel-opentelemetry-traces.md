@@ -4,7 +4,7 @@ title: Laravel OpenTelemetry traces on your machine
 description: Add OpenTelemetry auto-instrumentation to Laravel and send OTLP to Buggregator on port 8000. Each request shows as a span waterfall, no Jaeger needed.
 query: opentelemetry laravel
 feature: OpenTelemetry
-feature_page: /features/sentry
+feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
 related: [sentry-traces-as-waterfall, php-opentelemetry-traces, otel-collector-one-more-exporter, laravel-profiler-in-two-commands]

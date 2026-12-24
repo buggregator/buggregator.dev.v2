@@ -117,10 +117,13 @@ test('the samples show the keywords of a PHP class and an async test', () => {
   assert.deepEqual(keywords('async () => await f()', 'js'), ['async', 'await'])
 })
 
-test('the customer is Anna, and the clients come from GitHub at the tag', () => {
+test('the customer is Anna; TypeScript comes from npm, PHP from GitHub at the tag', () => {
   const folder = new URL('../app/components/features/testing/', import.meta.url)
   const files = [new URL('../app/pages/features/testing-api.vue', import.meta.url), new URL('../app/data/testing-demo.ts', import.meta.url), new URL('../app/data/testing-code.ts', import.meta.url), ...readdirSync(folder).map(f => new URL(f, folder))]
-  for (const file of files) assert.doesNotMatch(readFileSync(file, 'utf8'), /\bAda\b|ada@|npm (?:i|install)|composer require/, file.pathname)
+  for (const file of files) assert.doesNotMatch(readFileSync(file, 'utf8'), /\bAda\b|ada@|composer require/, file.pathname)
   const code = readFileSync(new URL('../app/data/testing-code.ts', import.meta.url), 'utf8')
   assert.match(code, /CLIENT_TAG = 'v2\.23\.0'/)
+  assert.match(code, /npm i -D @buggregator\/testing'/)
+  assert.match(code, /from '@buggregator\/testing'/)
+  assert.doesNotMatch(code, /sdk\/js|\.\/buggregator\/index/)
 })

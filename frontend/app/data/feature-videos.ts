@@ -85,9 +85,16 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   'sms': {
     name: 'sms',
     title: 'SMS in Buggregator',
-    description: 'A short guide to the SMS page: texts sent to Twilio or Vonage land here instead, each card, missing fields and validation warnings, details and the message, checked before a gateway charges for it.',
-    seconds: 61,
-    published: '2026-12-11',
+    description: 'A short guide to the SMS page: every text your app sends, shown as an iPhone or Android phone shows it, with its one-time code, link check, paid parts and missing fields. No real phone gets it.',
+    seconds: 55,
+    published: '2026-12-24',
+  },
+  'metrics': {
+    name: 'metrics',
+    title: 'Metrics in Buggregator',
+    description: 'A short guide to metric charts: the numbers your services send on one wall, a chart opened and split by route, the slow traces behind a spike, from Sentry SDKs and OpenTelemetry.',
+    seconds: 64,
+    published: '2026-12-24',
   },
   'xdebug': {
     name: 'xdebug',
@@ -121,9 +128,8 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 
 // Page path → its videos; the first one shows first, the others are a click
 // away. One line per page; a page without a line shows no video block.
-// SMS, Metrics and Email wait for their 2.23.0 videos (#12090): the `sms` and `mail`
-// videos above show the old screen. Then: '/features/sms': ['sms'],
-// '/features/metrics': ['metrics'], '/features/email-testing': ['mail'].
+// Email waits for its 2.23.0 video (#12090): the `mail` video above shows the
+// old screen. Then: '/features/email-testing': ['mail'].
 // HTTP proxy too: its page had the `http-dumps` video, which says nothing of rules.
 // Profiler too, the `profiler` video is of the old screen: '/features/profiler': ['profiler'].
 // LLM calls too: '/features/llm-calls': ['llm-calls'].
@@ -134,6 +140,8 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // Request timeline too: its `traces` and `inspector` videos show the old screens.
 // Inspector too, the `inspector` video is of the old screen: '/features/inspector': ['inspector'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
+  '/features/sms': ['sms'],
+  '/features/metrics': ['metrics'],
   '/features/logs': ['logs'],
   '/features/xdebug': ['xdebug'],
   '/features/mcp-api': ['ai-agents'],

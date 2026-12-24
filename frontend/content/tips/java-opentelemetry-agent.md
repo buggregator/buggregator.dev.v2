@@ -4,7 +4,7 @@ title: Spring Boot traces from the OpenTelemetry Java agent
 description: Attach the OpenTelemetry Java agent and point its OTLP endpoint at Buggregator. Each Spring Boot request shows as a span waterfall. No code changes.
 query: opentelemetry java agent
 feature: OpenTelemetry
-feature_page: /features/sentry
+feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
 related: [spring-boot-errors-sentry, otel-collector-one-more-exporter, sentry-traces-as-waterfall, spring-boot-mail-local]
