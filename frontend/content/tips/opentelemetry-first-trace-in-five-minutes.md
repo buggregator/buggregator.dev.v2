@@ -4,7 +4,7 @@ title: Your first OpenTelemetry trace in five minutes
 description: Start Buggregator, send one span with curl, and open it as a waterfall. Then point any OTel SDK at port 8000 with three environment variables.
 query: opentelemetry tutorial
 feature: OpenTelemetry
-feature_page: /features/sentry
+feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#try-it-with-curl
 requires: "v2.12.0"
 related: [node-opentelemetry-traces, python-opentelemetry-fastapi, php-opentelemetry-traces, otel-collector-one-more-exporter]

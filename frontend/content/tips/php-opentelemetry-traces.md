@@ -4,7 +4,7 @@ title: PHP OpenTelemetry traces locally
 description: Send OpenTelemetry PHP SDK traces to Buggregator with the standard OTEL_ variables. Each request shows as a waterfall of spans on your machine.
 query: opentelemetry php
 feature: OpenTelemetry
-feature_page: /features/sentry
+feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
 related: [sentry-traces-as-waterfall, laravel-opentelemetry-traces, otel-collector-one-more-exporter, node-opentelemetry-traces]
