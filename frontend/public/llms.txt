@@ -30,3 +30,4 @@
 - [MCP server and REST API](https://buggregator.dev/features/mcp-api): AI assistants (Claude Code, Codex, Cursor) read errors, logs, traces, mail, HTTP calls, dumps, profiles and Xdebug sessions, read-only if you want; REST API for tests and scripts
 - [Webhooks](https://buggregator.dev/features/webhooks): every new event as JSON to an n8n workflow, a script or your own service, chosen by event type; three tries on a 5xx or no answer, a queue and a certificate rule per address
 - [Testing API](https://buggregator.dev/features/testing-api): end-to-end tests wait for an SMS, a mail or a webhook and check that the app reported no errors; clients for TypeScript, PHP and Go from the server repository, or plain curl
+- [JetBrains plugin](https://buggregator.dev/features/jetbrains-plugin): the Buggregator UI in a panel of PhpStorm, IntelliJ IDEA, WebStorm and other JetBrains IDEs, from your server or from Trap

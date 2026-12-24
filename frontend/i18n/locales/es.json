@@ -330,7 +330,8 @@
         "mcp": "55 herramientas para tu asistente de IA",
         "testing": "Un test que espera el SMS",
         "feedFilters": "Solo tus eventos en un servidor compartido",
-        "webhooks": "Cada error llega a tu n8n o a tu script"
+        "webhooks": "Cada error llega a tu n8n o a tu script",
+        "jetbrains": "Los eventos en un panel de tu IDE"
       }
     },
     "screens": {

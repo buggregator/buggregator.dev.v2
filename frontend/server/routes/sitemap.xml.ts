@@ -26,6 +26,7 @@ export const SITEMAP_PAGES = [
   '/features/webhooks',
   '/features/html-pages',
   '/features/csp-reports',
+  '/features/jetbrains-plugin',
   '/tips',
   '/sponsors',
   '/ru',
