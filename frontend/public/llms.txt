@@ -25,4 +25,4 @@
 - [Queue jobs](https://buggregator.dev/features/queue-jobs)
 - [Cron monitoring](https://buggregator.dev/features/cron-monitoring)
 - [Feed filters](https://buggregator.dev/features/feed-filters)
-- [MCP server and REST API](https://buggregator.dev/features/mcp-api): AI assistants (Claude Code, Codex, Cursor) read errors, dumps, profiles and Xdebug sessions; REST API for tests and scripts
+- [MCP server and REST API](https://buggregator.dev/features/mcp-api): AI assistants (Claude Code, Codex, Cursor) read errors, logs, traces, mail, HTTP calls, dumps, profiles and Xdebug sessions, read-only if you want; REST API for tests and scripts

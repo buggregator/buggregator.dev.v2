@@ -122,14 +122,14 @@ export const STORY_LOGS: StoryLog[] = [
   { time: '12:32:10.263', level: 'Info', service: 'payments', text: 'Payment captured for NW-20418: 84.50 EUR, provider answered in 6.17 s', isAnswer: true },
 ]
 
-// `payments.failed` by reason, every 2 minutes from 11:52: a copy of the two
+// `payments.failed` by reason, every 2 minutes from 11:54: a copy of the two
 // rows of mocks/metrics-feature.json (tests/home.test.ts compares them), so
 // the page does not load all twelve metrics.
 export const FAILED_PAYMENTS = {
-  startMinute: 712,
+  startMinute: 714,
   stepMinutes: 2,
-  declined: [1, 7, 6, 1, 5, 2, 2, 4, 1, 4, 5, 6, 4, 6, 2, 3, 4, 2, 4, 4, 5, 0, 5, 2, 7, 4, 6, 2],
-  timeout: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 19, 13, 18, 10, 0, 0, 0, 0, 0, 0],
+  declined: [7, 6, 1, 5, 2, 2, 4, 1, 4, 5, 6, 4, 6, 2, 3, 4, 2, 4, 4, 5, 0, 5, 2, 7, 4, 6, 2],
+  timeout: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 19, 13, 18, 10, 0, 0, 0, 0, 0, 0],
 }
 
 export const TIMEOUTS = FAILED_PAYMENTS.timeout.reduce((sum, n) => sum + n, 0)
