@@ -3,7 +3,7 @@ import TraceSort from './TraceSort.vue'
 import SourceTag from './SourceTag.vue'
 import TraceStatus from './TraceStatus.vue'
 import { formatDuration, type Trace, type TraceFilters } from './trace'
-import { focusSibling } from './row-keys'
+import { focusSibling } from '~/components/features/page/row-keys'
 
 // The list of traces: a row opens its trace, ↑ and ↓ go from row to row.
 const props = defineProps<{ traces: Trace[], openId: string, longestMs: number, sort: TraceFilters['sort'] }>()
