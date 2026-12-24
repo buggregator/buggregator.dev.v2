@@ -256,7 +256,7 @@ ${taken.value.curl}`,
   border-radius: 5px;
   background: #1f3d36;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .email-code__picked {

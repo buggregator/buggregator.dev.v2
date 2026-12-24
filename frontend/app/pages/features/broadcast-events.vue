@@ -95,12 +95,12 @@ const steps: FeatureStep[] = [
 <!-- Colours of the channel kinds, always with the word beside. -->
 <style scoped>
 .broadcast-page {
-  --kind-private: #c4b5fd;
-  --kind-public: #7dd3fc;
-  --kind-presence: #6ee7b7;
+  --kind-private: var(--code-num);
+  --kind-public: var(--link);
+  --kind-presence: var(--ok);
 
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .broadcast-page :deep(.channel-kind--private) { color: var(--kind-private); }

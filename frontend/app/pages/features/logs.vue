@@ -86,7 +86,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .logs-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .logs-page__video {

@@ -113,8 +113,8 @@ function pick(id: string, event: MouseEvent) {
 }
 
 .inbox__mail[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  box-shadow: inset 3px 0 0 var(--link);
+  background: var(--surface-2);
 }
 
 .inbox__mail[aria-pressed="true"] b {
@@ -127,7 +127,7 @@ function pick(id: string, event: MouseEvent) {
 
 .inbox__mail[aria-pressed="true"] small,
 .inbox__mail[aria-pressed="true"] time {
-  color: #b8bec8;
+  color: var(--text-3);
 }
 
 .inbox__mail small.inbox__warning,

@@ -42,21 +42,22 @@ const termsOf = (key: string) => isValueSearched(props.line, key) ? props.terms 
   width: 100%;
   min-height: 33px;
   padding: 0 16px;
-  border-bottom: 1px solid #202b3b;
+  border-bottom: 1px solid var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 1.5;
   text-align: left;
-  color: #e5e7eb;
+  color: var(--code-text);
 }
 
 .log-row:hover {
-  background: #1f2937;
+  background: var(--surface);
 }
 
 .log-row[aria-expanded="true"] {
-  background: #1c3354;
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
 }
 
 .log-row:focus-visible {
@@ -66,19 +67,19 @@ const termsOf = (key: string) => isValueSearched(props.line, key) ? props.terms 
 
 .log-row__quiet {
   white-space: nowrap;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .log-row__source {
   display: inline-block;
   padding: 0 5px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
   line-height: 17px;
   white-space: nowrap;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .log-row__body {
@@ -93,11 +94,11 @@ const termsOf = (key: string) => isValueSearched(props.line, key) ? props.terms 
   font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .log-row[aria-expanded="true"] :is(.log-row__quiet, .log-row__beside) {
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .log-row__data {
@@ -105,22 +106,22 @@ const termsOf = (key: string) => isValueSearched(props.line, key) ? props.terms 
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 12px 24px;
   padding: 12px 16px 14px;
-  border-bottom: 1px solid #374151;
-  background: #0d1420;
+  border-bottom: 1px solid var(--line);
+  background: var(--code-bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 1.65;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .log-row__data p > span:first-child {
-  color: #c4b5fd;
+  color: var(--code-key);
 }
 
 .log-row__value {
   overflow-wrap: anywhere;
-  color: #86efac;
+  color: var(--code-str);
 }
 
 .log-row__request {
@@ -139,7 +140,7 @@ const termsOf = (key: string) => isValueSearched(props.line, key) ? props.terms 
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  color: #fff;
+  color: var(--text);
 }
 
 .log-row__request:hover {

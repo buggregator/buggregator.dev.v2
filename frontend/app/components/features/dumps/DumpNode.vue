@@ -50,16 +50,16 @@ const brackets = computed(() => (props.value.type === 'array' ? ['[', ']'] : ['{
   display: none;
 }
 
-.dump-node__type { color: #93c5fd; }
-.dump-node__ref { color: #aab2bf; }
-.dump-node__string { color: #86efac; }
-.dump-node__number { color: #fcd34d; }
+.dump-node__type { color: var(--link); }
+.dump-node__ref { color: var(--text-3); }
+.dump-node__string { color: var(--code-str); }
+.dump-node__number { color: var(--code-num); }
 .dump-node__const,
 .dump-node__index,
-.dump-node__meta { color: #c4b5fd; }
-.dump-node__public { color: #f3f4f6; }
-.dump-node__protected { color: #fcd34d; }
-.dump-node__private { color: #fda4af; }
+.dump-node__meta { color: var(--code-dim); }
+.dump-node__public { color: var(--text); }
+.dump-node__protected { color: var(--warn); }
+.dump-node__private { color: var(--err); }
 
 .dump-node__toggle {
   --icon-size: 13px;
@@ -70,14 +70,14 @@ const brackets = computed(() => (props.value.type === 'array' ? ['[', ']'] : ['{
   height: 20px;
   margin: 0 1px;
   border-radius: 4px;
-  background: #2b3646;
+  background: var(--surface-2);
   vertical-align: -5px;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .dump-node__toggle:hover {
-  background: #3b4a5f;
-  color: #fff;
+  background: var(--line);
+  color: var(--text);
 }
 
 .dump-node__toggle:focus-visible {
@@ -108,7 +108,7 @@ const brackets = computed(() => (props.value.type === 'array' ? ['[', ']'] : ['{
     position: absolute;
     inset: 11px 0;
     border-radius: 4px;
-    background: #2b3646;
+    background: var(--surface-2);
   }
 
   .dump-node__toggle::after {

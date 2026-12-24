@@ -166,7 +166,7 @@ const steps: FeatureStep[] = [
   font-family: "JetBrains Mono", monospace;
   font-size: 0.92em;
   font-variant-ligatures: none;
-  color: #dbe4ee;
+  color: var(--text-2);
 }
 
 /* The envelope stands first, on the left; the heading is read first. */

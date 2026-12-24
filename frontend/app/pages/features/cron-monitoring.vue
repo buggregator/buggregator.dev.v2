@@ -103,9 +103,9 @@ const LIMITS = [
     />
 
     <FeatureSection title="What it does not do">
-      <ul class="cron-page__limits">
-        <li v-for="limit in LIMITS" :key="limit.title"><b>{{ limit.title }}</b>{{ limit.text }}</li>
-      </ul>
+      <dl class="site-limits">
+        <div v-for="limit in LIMITS" :key="limit.title"><dt>{{ limit.title }}</dt><dd>{{ limit.text }}</dd></div>
+      </dl>
     </FeatureSection>
 
     <FeatureRelated
@@ -123,10 +123,10 @@ const LIMITS = [
 /* The colours of the app (its _cron-tokens.scss, dark). */
 .cron-page {
   --cron-ok: theme('colors.ok.DEFAULT');
-  --cron-err: #f87171;
+  --cron-err: var(--err);
   --cron-miss: theme('colors.warn.DEFAULT');
-  --cron-run: #60a5fa;
-  --cron-wait: #aab0ba;
+  --cron-run: var(--link);
+  --cron-wait: var(--text-3);
 }
 
 .cron-page__shot-title {
@@ -134,39 +134,5 @@ const LIMITS = [
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
-}
-
-/* Setup and this are one ground: no double gap between them. */
-.cron-page :deep(#setup) {
-  padding-bottom: 0;
-}
-
-.cron-page__limits {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px 36px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cron-page__limits li {
-  padding-top: 16px;
-  border-top: 1px solid theme('colors.landing-border-hover');
-  font-size: 15px;
-  line-height: 1.55;
-  color: theme('colors.on-dark.secondary');
-}
-
-.cron-page__limits b {
-  display: block;
-  font-weight: 600;
-  color: #fff;
-}
-
-@media (max-width: 899px) {
-  .cron-page__limits {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 </style>

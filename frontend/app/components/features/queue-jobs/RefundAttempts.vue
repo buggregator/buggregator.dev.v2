@@ -89,7 +89,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
   position: absolute;
   inset: 27px 0 auto;
   height: 2px;
-  background: repeating-linear-gradient(90deg, #526079 0 6px, transparent 6px 12px);
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px);
 }
 
 .refund__pause {
@@ -107,7 +107,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
   background: theme('colors.landing-base');
   font: 500 26px/1 "JetBrains Mono", monospace;
   letter-spacing: -0.02em;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .refund__knot {
@@ -117,7 +117,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
   height: var(--knot);
   border: 2px solid theme('colors.err.DEFAULT');
   border-radius: 50%;
-  background: #33161f;
+  background: var(--err-bg);
   font-size: 18px;
 }
 
@@ -127,7 +127,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 
 .refund__knot--good {
   border-color: theme('colors.ok.DEFAULT');
-  background: #12301f;
+  background: var(--ok-bg);
 }
 
 .refund__knot:hover {
@@ -135,7 +135,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 }
 
 .refund__knot[aria-pressed="true"] {
-  box-shadow: 0 0 0 4px theme('colors.landing-base'), 0 0 0 6px #fff;
+  box-shadow: 0 0 0 4px theme('colors.landing-base'), 0 0 0 6px var(--link);
 }
 
 .refund__knot:focus-visible {
@@ -182,7 +182,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #0d1320;
+  background: var(--code-bg);
 }
 
 .refund__job > p {
@@ -194,16 +194,16 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 
 .refund__file {
   padding: 0 16px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 38px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .refund__file b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .refund__attempt {
@@ -225,7 +225,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 .refund__facts b {
   font-size: 17px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .refund__tag {
@@ -251,7 +251,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
   font-size: 14px;
   font-variant-ligatures: none;
   line-height: 1.6;
-  color: #fecdd3;
+  color: var(--err);
 }
 
 .refund__error b {
@@ -261,7 +261,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 }
 
 .refund__error--none {
-  color: #d1fae5;
+  color: var(--text);
 }
 
 .refund__error--none b {
@@ -270,9 +270,9 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 
 .refund__code {
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 9px;
-  background: #0d1320;
+  background: var(--code-bg);
 }
 
 /* The error takes two lines here, the good end one: one height for both. */

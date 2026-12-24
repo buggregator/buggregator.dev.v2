@@ -34,12 +34,12 @@ const icon = computed(() => {
   height: 52px;
   padding: 0 11px;
   border-radius: 7px;
-  background: #2a3548;
-  color: #e5e7eb;
+  background: var(--surface-2);
+  color: var(--code-text);
 }
 
 .ticket .feature-icon {
-  color: #aab6c8;
+  color: var(--text-3);
 }
 
 .ticket__text {
@@ -64,7 +64,7 @@ const icon = computed(() => {
   font-family: "JetBrains Mono", monospace;
   font-size: 11.5px;
   line-height: 1.4;
-  color: #b6c0cf;
+  color: var(--text-3);
 }
 
 .ticket__bar {
@@ -73,27 +73,27 @@ const icon = computed(() => {
   height: 4px;
   overflow: hidden;
   border-radius: 0 0 7px 7px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--line);
 }
 
 .ticket__bar i {
   display: block;
   height: 100%;
-  background: #60a5fa;
+  background: var(--link);
 }
 
 .ticket--anna {
-  background: theme('colors.warn.DEFAULT');
-  color: #1c1500;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .ticket--anna .feature-icon,
 .ticket--anna small {
-  color: #3d2f00;
+  color: var(--on-accent);
 }
 
 .ticket--anna .ticket__bar i {
-  background: #7a5a00;
+  background: var(--on-accent);
 }
 
 @media (max-width: 767px) {

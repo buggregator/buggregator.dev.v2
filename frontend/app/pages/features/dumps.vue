@@ -112,7 +112,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .dumps-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .dumps-page :deep(.feature-section__title) {
@@ -129,7 +129,7 @@ const steps: FeatureStep[] = [
 .dumps-page__laravel code {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.92em;
-  color: #dbe4ee;
+  color: var(--text-2);
 }
 
 .dumps-page__shot {

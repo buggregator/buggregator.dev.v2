@@ -30,15 +30,15 @@ defineProps<{ job: QueueJob, isDone: boolean }>()
 .job-report {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid #374151;
-  background: #1f2937;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .job-report__head {
   display: flex;
   justify-content: space-between;
   padding: 0 16px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
   font-size: 13.5px;
   line-height: 40px;
 }
@@ -48,7 +48,7 @@ defineProps<{ job: QueueJob, isDone: boolean }>()
 }
 
 .job-report__head span {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .job-report__body {
@@ -63,12 +63,12 @@ defineProps<{ job: QueueJob, isDone: boolean }>()
   place-items: center;
   height: 100%;
   padding: 20px;
-  border: 1.5px dashed #4b5563;
+  border: 1.5px dashed var(--line-strong);
   border-radius: 10px;
   font-size: 14px;
   line-height: 1.6;
   text-align: center;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .job-report__name {
@@ -103,7 +103,7 @@ defineProps<{ job: QueueJob, isDone: boolean }>()
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 1.6;
-  color: #b6c0cf;
+  color: var(--text-3);
 }
 
 .job-report dl {
@@ -118,15 +118,15 @@ defineProps<{ job: QueueJob, isDone: boolean }>()
   flex-direction: column-reverse;
   justify-content: flex-end;
   padding: 10px 12px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #111827;
+  background: var(--bg);
 }
 
 .job-report dt {
   font-size: 12.5px;
   line-height: 1.6;
-  color: #b6c0cf;
+  color: var(--text-3);
 }
 
 .job-report dd {
@@ -139,30 +139,30 @@ defineProps<{ job: QueueJob, isDone: boolean }>()
 
 .job-report dl .job-report__waited {
   grid-column: 1 / -1;
-  border-color: theme('colors.warn.DEFAULT');
+  border-color: theme('colors.hot.DEFAULT');
 }
 
 .job-report__waited dd {
   font-size: 34px;
   letter-spacing: -0.03em;
-  color: theme('colors.warn.DEFAULT');
+  color: theme('colors.hot.DEFAULT');
 }
 
 .job-report__from {
   font-size: 13px;
   line-height: 1.6;
-  color: #b6c0cf;
+  color: var(--text-3);
 }
 
 .job-report__from code {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.92em;
-  color: #dbe4ee;
+  color: var(--text-2);
 }
 
 @media (max-width: 1199px) {
   .job-report {
-    border-top: 1px solid #374151;
+    border-top: 1px solid var(--line);
     border-left: 0;
   }
 

@@ -71,14 +71,14 @@ function onLineClick(event: MouseEvent, job: CronJob) {
 .timeline__sky {
   position: absolute;
   inset: 0 var(--status) 0 var(--job);
-  background: linear-gradient(90deg, #141a33 0, #0b0e1c 22%, #090b16 45%, #0e1530 66%, #273467 80%, #5a4a78 90%, #a8636a 97%, #cf8a5e 100%);
+  background: linear-gradient(90deg, var(--blue-950) 0, var(--code-bg) 24%, var(--code-bg) 46%, var(--blue-950) 66%, var(--blue-800) 84%, var(--blue-600) 100%);
 }
 
 .timeline__sky::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 0, rgba(9, 11, 18, 0.72) 62px);
+  background: linear-gradient(180deg, transparent 0, rgb(9 11 16 / 0.72) 62px);
 }
 
 .timeline__hours {
@@ -95,7 +95,7 @@ function onLineClick(event: MouseEvent, job: CronJob) {
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 1.6;
-  color: #c4cad6;
+  color: var(--text-2);
 }
 
 .timeline__hours span:first-child {
@@ -113,7 +113,7 @@ function onLineClick(event: MouseEvent, job: CronJob) {
   min-width: 0;
   min-height: 54px;
   padding: 9px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--line);
   background: theme('colors.landing-surface');
 }
 
@@ -126,7 +126,7 @@ function onLineClick(event: MouseEvent, job: CronJob) {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  color: #fff;
+  color: var(--text);
 }
 
 /* The whole cell is the target. */
@@ -160,19 +160,19 @@ function onLineClick(event: MouseEvent, job: CronJob) {
   font-size: 14px;
 }
 
-.timeline__status--missed { background: #2a2318; }
+.timeline__status--missed { background: var(--warn-bg); }
 .timeline__status--failed,
-.timeline__status--timeout { background: #2b1c22; }
+.timeline__status--timeout { background: var(--err-bg); }
 
 .timeline__status:is(.timeline__status--missed, .timeline__status--failed, .timeline__status--timeout) span:not(.feature-icon) {
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .timeline__line {
   position: relative;
   grid-row: calc(var(--row) + 2);
   grid-column: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--line);
   touch-action: pan-y;
   cursor: pointer;
 }
@@ -230,7 +230,7 @@ function onLineClick(event: MouseEvent, job: CronJob) {
 }
 
 .timeline__drag:focus-visible + .timeline__now::before {
-  box-shadow: 0 0 0 3px #0b0e18, 0 0 0 6px theme('colors.accent.DEFAULT');
+  box-shadow: 0 0 0 3px var(--code-bg), 0 0 0 6px theme('colors.accent.DEFAULT');
 }
 
 .timeline__clock {
@@ -246,7 +246,7 @@ function onLineClick(event: MouseEvent, job: CronJob) {
   font-size: 14px;
   font-weight: 600;
   line-height: 26px;
-  color: #0b0e18;
+  color: var(--ink-950);
   pointer-events: none;
 }
 
@@ -274,7 +274,7 @@ function onLineClick(event: MouseEvent, job: CronJob) {
   }
 
   .timeline__sky::after {
-    background: linear-gradient(180deg, transparent 0, rgba(9, 11, 18, 0.8) 62px);
+    background: linear-gradient(180deg, transparent 0, rgb(9 11 16 / 0.8) 62px);
   }
 
   .timeline__job,
@@ -288,7 +288,7 @@ function onLineClick(event: MouseEvent, job: CronJob) {
 
   .timeline__job {
     padding: 9px 12px 0;
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--line);
   }
 
   .timeline__job:hover {
@@ -312,7 +312,7 @@ function onLineClick(event: MouseEvent, job: CronJob) {
   .timeline__status :deep(.cron-status) {
     padding: 0 5px;
     border-radius: 4px;
-    background: #0f1322;
+    background: var(--code-bg);
     font-size: 13.5px;
     line-height: 20px;
   }

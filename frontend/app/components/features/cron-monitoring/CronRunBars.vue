@@ -70,7 +70,7 @@ const marks = computed(() => props.runs.map((run) => {
 .run-bars__run--ok { background: var(--cron-ok); }
 .run-bars__run--failed { background: var(--cron-err); }
 .run-bars__run--running { background: var(--cron-run); }
-.run-bars__run--timeout { background: repeating-linear-gradient(135deg, var(--cron-err) 0 5px, #8f3540 5px 10px); }
+.run-bars__run--timeout { background: repeating-linear-gradient(135deg, var(--cron-err) 0 5px, var(--err-line) 5px 10px); }
 
 .run-bars__missed {
   width: 22px;
@@ -78,7 +78,7 @@ const marks = computed(() => props.runs.map((run) => {
   margin: -12px 0 0 -3px;
   border: 2px dashed var(--cron-miss);
   border-radius: 4px;
-  background: rgba(251, 191, 36, 0.12);
+  background: var(--warn-bg);
 }
 
 .run-bars__slot {
@@ -86,12 +86,12 @@ const marks = computed(() => props.runs.map((run) => {
   height: 12px;
   margin-top: -6px;
   border-radius: 1px;
-  background: #aab2c5;
+  background: var(--text-3);
   opacity: 0.75;
 }
 
 .run-bars--chosen {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--text);
   outline-offset: 3px;
 }
 
@@ -102,14 +102,14 @@ const marks = computed(() => props.runs.map((run) => {
   margin-top: -10px;
   padding: 0 6px;
   border-radius: 4px;
-  background: rgba(9, 11, 18, 0.86);
+  background: rgb(9 11 16 / 0.86);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-style: normal;
   font-weight: 500;
   line-height: 20px;
   white-space: nowrap;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 767px) {

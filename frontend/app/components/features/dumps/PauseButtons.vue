@@ -35,8 +35,8 @@ defineExpose({ focus: () => first.value?.focus({ preventScroll: true }) })
   align-items: center;
   min-height: 42px;
   padding: 0 18px;
-  border: 1px solid #6b7280;
-  background: #111827;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
@@ -52,7 +52,7 @@ defineExpose({ focus: () => first.value?.focus({ preventScroll: true }) })
 }
 
 .pause-buttons button:hover:not(:disabled) {
-  background: #374151;
+  background: var(--line);
 }
 
 .pause-buttons button:disabled {
@@ -73,17 +73,17 @@ defineExpose({ focus: () => first.value?.focus({ preventScroll: true }) })
 .pause-buttons i {
   width: 12px;
   height: 12px;
-  background: #f43f5e;
+  background: var(--err);
 }
 
 .pause-buttons__state {
   margin-top: 9px;
   font-size: 13px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .pause-buttons__state--continued { color: theme('colors.ok.DEFAULT'); }
-.pause-buttons__state--stopped { color: #fda4af; }
+.pause-buttons__state--stopped { color: var(--err); }
 
 @media (max-width: 767px) {
   .pause-buttons button {

@@ -95,12 +95,12 @@ const nights = computed(() => clockNights(CLOCK_ZONES.find(z => z.id === zone.va
   height: 74px;
   padding: 8px 10px;
   border-radius: 8px;
-  background: #222836;
+  background: var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.6;
-  color: #c3c8d0;
+  color: var(--text-2);
 }
 
 .clocks__hours > div::after {
@@ -111,9 +111,9 @@ const nights = computed(() => clockNights(CLOCK_ZONES.find(z => z.id === zone.va
 }
 
 .clocks__hours > .clocks__hour--gone {
-  border: 2px dashed #6b7280;
+  border: 2px dashed var(--line-strong);
   background: none;
-  color: #aab0ba;
+  color: var(--text-3);
 }
 
 .clocks__hour--gone::after {
@@ -123,8 +123,8 @@ const nights = computed(() => clockNights(CLOCK_ZONES.find(z => z.id === zone.va
 }
 
 .clocks__hours > .clocks__hour--again {
-  background: #3a3157;
-  color: #e2d9ff;
+  background: var(--action-press);
+  color: var(--text);
 }
 
 .clocks__hour--again::after {
@@ -147,7 +147,7 @@ const nights = computed(() => clockNights(CLOCK_ZONES.find(z => z.id === zone.va
 .clocks__hours .clocks__none {
   bottom: 24px;
   height: 17px;
-  border: 2px dashed #aab0ba;
+  border: 2px dashed var(--text-3);
   background: none;
 }
 

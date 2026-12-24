@@ -29,13 +29,13 @@ defineProps<{
 .event-card {
   min-width: 0;
   padding: 12px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #1a2331;
+  background: var(--surface-2);
 }
 
 .event-card--hot {
-  border-color: theme('colors.warn.DEFAULT');
+  border-color: theme('colors.hot.DEFAULT');
 }
 
 .event-card__head {
@@ -54,14 +54,14 @@ defineProps<{
   align-items: center;
   padding: 2px 8px;
   border-radius: 4px;
-  background: rgba(34, 211, 238, 0.14);
+  background: color-mix(in srgb, var(--event-ray) 16%, transparent);
   font-weight: 600;
-  color: #67e8f9;
+  color: color-mix(in srgb, var(--event-ray) 60%, var(--text));
 }
 
 .event-card__source--dump {
-  background: rgba(96, 165, 250, 0.16);
-  color: #93c5fd;
+  background: var(--info-bg);
+  color: var(--link);
 }
 
 .event-card__kind,
@@ -73,8 +73,8 @@ defineProps<{
 
 .event-card__kind {
   padding: 2px 7px;
-  background: #374151;
-  color: #c3cad5;
+  background: var(--line);
+  color: var(--text-2);
 }
 
 .event-card__place {
@@ -86,9 +86,9 @@ defineProps<{
 
 .event-card__place span {
   padding: 1px 7px;
-  background: #2b3646;
+  background: var(--surface-2);
   font-size: 11.5px;
   line-height: 18px;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 </style>

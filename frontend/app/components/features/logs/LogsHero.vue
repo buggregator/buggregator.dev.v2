@@ -52,7 +52,7 @@ async function openRequest(traceId: string) {
         text="Monolog, Sentry and OpenTelemetry in one list, by time. Search it, filter it, and open all lines of one request."
       />
 
-      <div class="stream">
+      <div class="stream" data-theme="dark">
         <LogFilters
           ref="bar"
           :filters="filters"
@@ -106,12 +106,13 @@ async function openRequest(traceId: string) {
 }
 
 .stream {
+  color: var(--text);
   margin-top: 24px;
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--bg);
+  box-shadow: var(--shadow-window);
 }
 
 .stream__told {
@@ -122,16 +123,16 @@ async function openRequest(traceId: string) {
   justify-content: space-between;
   min-height: 44px;
   padding: 9px 16px;
-  border-bottom: 1px solid #374151;
-  background: #141c2b;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
   font-size: 15px;
   line-height: 1.6;
-  color: #e5e7eb;
+  color: var(--code-text);
 }
 
 .stream__told strong {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .stream__told button {
@@ -140,11 +141,11 @@ async function openRequest(traceId: string) {
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
-  color: #93c5fd;
+  color: var(--link);
 }
 
 .stream__told button:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .stream__rows,
@@ -164,7 +165,7 @@ async function openRequest(traceId: string) {
   padding: 70px 20px;
   font-size: 15px;
   text-align: center;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .stream__none button {
@@ -175,7 +176,7 @@ async function openRequest(traceId: string) {
   border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .stream__none button:hover {

@@ -30,8 +30,8 @@ const words = computed(() => {
       <g v-for="bar in drawn" :key="bar.minute">
         <title>{{ bar.minute }}: {{ bar.total }} lines, {{ bar.errors }} errors</title>
         <rect :x="bar.x" y="0" :width="width" :height="HEIGHT" fill="transparent" />
-        <rect :x="bar.x + GAP" :y="HEIGHT - bar.height" :width="width - GAP * 2" :height="bar.height - bar.errorHeight" fill="#64748b" />
-        <rect :x="bar.x + GAP" :y="HEIGHT - bar.errorHeight" :width="width - GAP * 2" :height="bar.errorHeight" fill="#fb7185" />
+        <rect :x="bar.x + GAP" :y="HEIGHT - bar.height" :width="width - GAP * 2" :height="bar.height - bar.errorHeight" fill="var(--line-strong)" />
+        <rect :x="bar.x + GAP" :y="HEIGHT - bar.errorHeight" :width="width - GAP * 2" :height="bar.errorHeight" fill="var(--err)" />
       </g>
     </svg>
     <p aria-hidden="true"><span>{{ first }}</span><span>lines per minute, errors in red</span><span>{{ last }}</span></p>
@@ -41,7 +41,7 @@ const words = computed(() => {
 <style scoped>
 .log-chart {
   padding: 12px 16px 6px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
 }
 
 .log-chart svg {
@@ -56,6 +56,6 @@ const words = computed(() => {
   margin-top: 3px;
   font-size: 12px;
   line-height: 1.6;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 </style>

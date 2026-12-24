@@ -47,7 +47,7 @@ const panels = computed(() => VIEWS.map(id => ({ id, isOpen: view.value === id }
       </div>
       <p>To anna@example.com, not delivered</p>
     </div>
-    <div class="viewer__stage">
+    <div class="viewer__stage" data-theme="dark">
       <div
         v-for="{ id, isOpen } in panels"
         v-show="isOpen"
@@ -132,20 +132,24 @@ const panels = computed(() => VIEWS.map(id => ({ id, isOpen: view.value === id }
 
 .viewer__tabs button:hover {
   background: theme('colors.landing-surface');
-  color: #fff;
+  color: var(--text);
 }
 
 .viewer__tabs button[aria-selected="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--line-strong);
+  background: var(--surface);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .viewer__tabs button:focus-visible,
 .viewer__pane:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+.viewer__stage {
+  color: var(--text);
 }
 
 .viewer__stage,
@@ -166,7 +170,7 @@ const panels = computed(() => VIEWS.map(id => ({ id, isOpen: view.value === id }
   border: 1px solid theme('colors.landing-border-hover');
   border-radius: 12px;
   background: #f5f0e6;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-window);
 }
 
 .viewer__bar {
@@ -175,10 +179,10 @@ const panels = computed(() => VIEWS.map(id => ({ id, isOpen: view.value === id }
   align-items: center;
   height: 34px;
   padding: 0 12px;
-  background: #20242c;
+  background: var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
-  color: #aab0ba;
+  color: var(--text-3);
 }
 
 .viewer__bar i {
@@ -186,7 +190,7 @@ const panels = computed(() => VIEWS.map(id => ({ id, isOpen: view.value === id }
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #4b5260;
+  background: var(--line-strong);
 }
 
 .viewer__bar span {
@@ -203,8 +207,8 @@ const panels = computed(() => VIEWS.map(id => ({ id, isOpen: view.value === id }
 .viewer__phone {
   padding: 9px;
   border-radius: 44px;
-  background: #0b0d12;
-  box-shadow: 0 0 0 1px #4b5563, 0 24px 60px rgba(0, 0, 0, 0.5);
+  background: var(--code-bg);
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-window);
 }
 
 .viewer__phone > div {

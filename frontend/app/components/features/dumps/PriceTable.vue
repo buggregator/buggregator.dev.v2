@@ -20,14 +20,14 @@ import { ORDER, PRICES } from '~/data/dumps-demo'
 .price-table__label {
   margin-bottom: 6px;
   font-size: 13px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .price-table {
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 7px;
-  background: #111827;
+  background: var(--bg);
 }
 
 .price-table table {
@@ -43,14 +43,14 @@ import { ORDER, PRICES } from '~/data/dumps-demo'
 }
 
 .price-table th {
-  background: #0f1624;
+  background: var(--code-bg);
   font-size: 12px;
   font-weight: 500;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .price-table td {
-  border-top: 1px solid #2b3646;
+  border-top: 1px solid var(--surface-2);
 }
 
 .price-table td:last-child {

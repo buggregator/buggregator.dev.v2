@@ -41,6 +41,6 @@ defineProps<{ row: ChannelRow }>()
   align-self: center;
   font-size: 12px;
   font-weight: 500;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 </style>

@@ -67,7 +67,7 @@ defineProps<{ talk: TalkLine[], said: number }>()
   grid-template-columns: 24px minmax(0, 1fr) auto;
   gap: 8px;
   padding: 0 18px;
-  color: #aeb6c0;
+  color: var(--text-3);
   overflow-wrap: anywhere;
   transition: opacity 280ms ease-out, transform 280ms ease-out;
 }
@@ -86,9 +86,9 @@ defineProps<{ talk: TalkLine[], said: number }>()
 }
 
 .talk li.talk__line--refused {
-  background: rgba(251, 113, 133, 0.16);
+  background: var(--err-bg);
   font-weight: 500;
-  color: #fecdd3;
+  color: var(--err);
 }
 
 .talk li.talk__line--refused i {
@@ -96,8 +96,8 @@ defineProps<{ talk: TalkLine[], said: number }>()
 }
 
 .talk li.talk__line--slow {
-  background: rgba(251, 191, 36, 0.14);
-  color: #fde68a;
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 
 .talk li.talk__line--waiting {

@@ -14,7 +14,7 @@ const counts = computed(() => [
 </script>
 
 <template>
-  <dl class="email-facts" aria-live="polite">
+  <dl class="email-facts" data-theme="dark" aria-live="polite">
     <div v-for="{ name, value } in counts" :key="name"><dt>{{ name }}</dt><dd>{{ value }}</dd></div>
     <div>
       <dt>Insights</dt>
@@ -27,6 +27,7 @@ const counts = computed(() => [
 
 <style scoped>
 .email-facts {
+  color: var(--text);
   display: grid;
   grid-template-columns: repeat(4, auto) minmax(0, 1.6fr);
   margin: 26px 0 0;

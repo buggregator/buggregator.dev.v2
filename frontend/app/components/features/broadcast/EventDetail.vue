@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import { codePieces } from '~/shared/lib/code/code-pieces'
 import { BROADCAST_ICONS } from './broadcast-icons'
 import { changesOf, PUBLIC_CHANNEL, shortChannel, sizeOf, type Broadcast } from './broadcast-story'
 
@@ -16,7 +17,7 @@ const changes = computed(() => props.before ? changesOf(JSON.parse(props.before.
 const lost = computed(() => changes.value.find(c => c.after === 'null'))
 // The lost value is marked in the payload.
 const LOST = '"status": null'
-const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null, 2).split(LOST))
+const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null, 2).split(LOST).map(part => codePieces(part, 'json')))
 </script>
 
 <template>
@@ -32,7 +33,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
       <p v-else-if="isNew" class="detail__note detail__note--ok"><FeatureIcon name="check" /><span>Sent by pusher-http-php 7.3.0.</span></p>
       <template v-if="hasPayload">
         <h3>Payload <span>{{ sizeOf(event.data) }} B</span></h3>
-        <pre class="detail__payload"><template v-for="(part, i) in payload" :key="i"><mark v-if="i > 0">{{ LOST }}</mark>{{ part }}</template></pre>
+        <pre class="detail__payload"><template v-for="(part, i) in payload" :key="i"><mark v-if="i > 0">{{ LOST }}</mark><span v-for="(piece, j) in part" :key="j" :class="piece.kind && `detail__${piece.kind}`">{{ piece.text }}</span></template></pre>
       </template>
     </template>
     <template v-else>
@@ -67,7 +68,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
 .detail h3 span {
   font-size: 12.5px;
   font-weight: 400;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .detail ul,
@@ -75,7 +76,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
   margin: 0;
   padding: 7px 12px;
   border-radius: 8px;
-  background: #0d1420;
+  background: var(--code-bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   font-variant-ligatures: none;
@@ -97,12 +98,12 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
 }
 
 .detail s {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .detail .detail__null {
   font-weight: 600;
-  color: #fda4af;
+  color: var(--err);
 }
 
 .detail__note {
@@ -111,7 +112,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
   display: flex;
   gap: 9px;
   padding: 8px 12px;
-  border: 1px solid rgba(251, 191, 36, 0.55);
+  border: 1px solid var(--warn-line);
   border-radius: 8px;
   line-height: 1.5;
 }
@@ -122,7 +123,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
 }
 
 .detail__note--ok {
-  border-color: rgba(74, 222, 128, 0.5);
+  border-color: var(--ok-line);
 }
 
 .detail__note--ok .feature-icon {
@@ -141,11 +142,14 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
   color: theme('colors.code.text');
 }
 
+.detail__string { color: theme('colors.code.string'); }
+.detail__number { color: theme('colors.code.number'); }
+
 .detail__payload mark {
   margin: 0 -4px;
   padding: 1px 4px;
   border-radius: 3px;
-  background: rgba(251, 113, 133, 0.24);
-  color: #fecdd3;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 </style>

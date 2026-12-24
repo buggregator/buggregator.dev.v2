@@ -13,7 +13,7 @@ const pieces = computed(() => hitPieces(props.text, props.words))
 <style scoped>
 mark {
   border-radius: 2px;
-  background: #fde047;
-  color: #1c2430;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 </style>

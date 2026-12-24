@@ -112,6 +112,6 @@ MAIL_PORT=1025`,
 <style scoped>
 .email-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 </style>

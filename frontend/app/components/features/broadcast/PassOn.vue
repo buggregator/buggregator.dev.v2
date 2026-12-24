@@ -107,7 +107,7 @@ const ORDER_STEPS = 4
 
 .node--idle h3,
 .node--idle h3 .feature-icon {
-  color: #9aa1ac;
+  color: var(--text-3);
 }
 
 .node--dead {
@@ -130,7 +130,7 @@ const ORDER_STEPS = 4
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .node__value small {

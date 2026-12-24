@@ -71,7 +71,7 @@ async function restart() {
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #0d1320;
+  background: var(--code-bg);
 }
 
 .worker__source {
@@ -88,9 +88,9 @@ async function restart() {
 .worker__next {
   margin-bottom: 12px;
   padding: 10px 14px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  background: #111827;
+  background: var(--bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
 }
@@ -162,7 +162,7 @@ async function restart() {
 
 .worker__outbox b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .worker__outbox li > span:last-child {

@@ -53,8 +53,8 @@ const shown = ref<RayKindId>('exception')
 }
 
 .ray-kinds__list button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  box-shadow: inset 3px 0 0 var(--link);
+  background: var(--surface-2);
 }
 
 .ray-kinds__list button:focus-visible {

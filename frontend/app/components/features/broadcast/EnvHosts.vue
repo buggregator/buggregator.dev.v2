@@ -59,12 +59,12 @@ import { BROWSER_ENV, EVENT_SAMPLES, REVERB_ENV } from './samples'
 }
 
 .env-hosts__part--backend {
-  background: rgba(96, 165, 250, 0.1);
+  background: var(--info-bg);
 }
 
 .env-hosts__part--browser {
   border-top: 1px solid theme('colors.code.border');
-  background: rgba(251, 191, 36, 0.09);
+  background: var(--accent-soft);
 }
 
 .env-hosts h4 {

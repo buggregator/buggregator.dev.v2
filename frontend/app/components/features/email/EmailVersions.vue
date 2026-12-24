@@ -129,7 +129,7 @@ const GUESTS = [{ name: 'Anna', hasAccepted: true }, { name: 'Leo', hasAccepted:
   height: 212px;
   padding: 13px;
   border-radius: 46px;
-  background: #0b0d12;
+  background: var(--code-bg);
   box-shadow: 0 0 0 2px #5a606b, 0 0 0 5px #23272f;
 }
 
@@ -179,7 +179,7 @@ const GUESTS = [{ name: 'Anna', hasAccepted: true }, { name: 'Leo', hasAccepted:
   margin-bottom: 9px;
   font-size: 13px;
   text-align: right;
-  color: #d5d8de;
+  color: var(--text-2);
 }
 
 .invite {
@@ -214,7 +214,7 @@ const GUESTS = [{ name: 'Anna', hasAccepted: true }, { name: 'Leo', hasAccepted:
   font-size: 11px;
   font-weight: 600;
   line-height: 18px;
-  color: #fff;
+  color: var(--text);
 }
 
 .invite dl {

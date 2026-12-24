@@ -15,7 +15,7 @@ const pieces = computed(() => codePieces(props.code, 'phpFull'))
   font-family: "JetBrains Mono", monospace;
   font-variant-ligatures: none;
   white-space: pre;
-  color: #e5e7eb;
+  color: var(--code-text);
 }
 
 .php-text__keyword { color: theme('colors.code.keyword'); }

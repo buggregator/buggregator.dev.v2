@@ -10,11 +10,11 @@ defineProps<{ level: LogLevel }>()
 
 <style scoped>
 .log-level {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .log-level--info {
-  color: #93c5fd;
+  color: var(--link);
 }
 
 .log-level--warn {
@@ -23,7 +23,7 @@ defineProps<{ level: LogLevel }>()
 
 .log-level--error,
 .log-level--fatal {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .log-level--fatal {

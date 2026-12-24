@@ -61,7 +61,7 @@ watch([openChannel, rows], () => {
 
 <style scoped>
 .console {
-  background: #111827;
+  background: var(--bg);
 }
 
 .console__title span {
@@ -75,7 +75,7 @@ watch([openChannel, rows], () => {
   flex: 1;
   grid-template-columns: 212px minmax(0, 1fr);
   min-height: 0;
-  border-top: 1px solid #374151;
+  border-top: 1px solid var(--line);
 }
 
 .console__channels {
@@ -85,7 +85,7 @@ watch([openChannel, rows], () => {
   margin: 0;
   padding: 8px;
   overflow: auto;
-  border-right: 1px solid #374151;
+  border-right: 1px solid var(--line);
   list-style: none;
 }
 
@@ -99,12 +99,12 @@ watch([openChannel, rows], () => {
 }
 
 .console__channel:hover {
-  background: #1f2937;
+  background: var(--surface);
 }
 
 .console__channel[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: #1e2f4d;
+  box-shadow: inset 3px 0 0 var(--link);
+  background: var(--surface-2);
 }
 
 .console__channel--stray {
@@ -130,17 +130,17 @@ watch([openChannel, rows], () => {
   grid-template-columns: 44px 100px 44px minmax(0, 1fr);
   gap: 10px;
   padding: 7px 14px;
-  border-bottom: 1px solid #263244;
+  border-bottom: 1px solid var(--line);
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   line-height: 1.5;
   white-space: nowrap;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .console__event b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .console__data {
@@ -149,7 +149,7 @@ watch([openChannel, rows], () => {
 }
 
 .console__event--open {
-  background: #1e2f4d;
+  background: var(--line);
 }
 
 .console__event--in {
@@ -166,11 +166,11 @@ watch([openChannel, rows], () => {
 .console__gap {
   margin: 10px 12px;
   padding: 7px 14px;
-  border: 1.5px dashed #6b7280;
+  border: 1.5px dashed var(--line-strong);
   border-radius: 8px;
   font-size: 13.5px;
   line-height: 1.5;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 @media (max-width: 1279px) {
@@ -196,7 +196,7 @@ watch([openChannel, rows], () => {
     display: flex;
     overflow-x: auto;
     border-right: 0;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid var(--line);
     scrollbar-width: none;
   }
 

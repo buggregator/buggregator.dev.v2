@@ -101,7 +101,7 @@ OrderStatusUpdated::
   border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
   transition: background-color 150ms ease;
 }
 
