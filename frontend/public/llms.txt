@@ -25,4 +25,5 @@
 - [Queue jobs](https://buggregator.dev/features/queue-jobs)
 - [Cron monitoring](https://buggregator.dev/features/cron-monitoring)
 - [Feed filters](https://buggregator.dev/features/feed-filters)
+- [LLM calls](https://buggregator.dev/features/llm-calls): every call to OpenAI, Anthropic, Gemini or Ollama, the calls of one chat together, with prompts, tools, errors, tokens and an estimated cost
 - [MCP server and REST API](https://buggregator.dev/features/mcp-api): AI assistants (Claude Code, Codex, Cursor) read errors, dumps, profiles and Xdebug sessions; REST API for tests and scripts
