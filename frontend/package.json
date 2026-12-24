@@ -19,6 +19,7 @@
     "test:metrics": "node --test tests/metrics.test.ts",
     "test:llm-calls": "node --test tests/llm-calls.test.ts",
     "test:traces": "node --test tests/traces.test.ts",
+    "test:xdebug": "node --test tests/xdebug.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },

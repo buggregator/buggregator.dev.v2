@@ -108,7 +108,8 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 | Prop | Type | |
 |---|---|---|
 | `startText` | `string` | required; under «Start Buggregator» |
-| `startTitle`, `startTabs` | `string`, `CodeTab[]` | another first step instead of Binary and Docker, for example Compose |
+| `startTitle`, `startTabs` | `string`, `CodeTab[]` | another first step instead of Binary and Docker, for example Compose; a tab `binary` without `code` is the install command |
+| `startCommand` | `string` | shown under the install command: how to run the binary, for example with a variable |
 | `ports` | `number[]` | required; published by the Docker command on 127.0.0.1 |
 | `env` | `Record<string, string>` | variables of the Docker command; the Binary tab does not show them, so name them in `startText` |
 | `steps` | `FeatureStep[]` | required; `{ title, text, code? }`, `code` is one `CodeTab` or a list (tabs) |
@@ -130,6 +131,10 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 ```vue
 <FeatureRelated :links="[{ feature: 'email', text: 'Every email your app sends' }, …]" />
 ```
+
+## RichLine
+
+A line of text with `**bold**` and `` `code` `` in it, drawn as text, never as HTML: `<RichLine :text="line" />`.
 
 ## Icons
 

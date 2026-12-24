@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BinaryInstall from '~/components/ui/BinaryInstall.vue'
+import CodeSample from '~/components/features/page/CodeSample.vue'
 import CodeTabs, { type CodeTab } from '~/components/features/page/CodeTabs.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 
@@ -13,7 +14,10 @@ const props = defineProps<{
   // the page has a title and samples of its own.
   startTitle?: string
   startText: string
+  // A tab `binary` without `code` is the install command.
   startTabs?: CodeTab[]
+  // How to run the installed binary, when the feature needs more than its name.
+  startCommand?: string
   // Ports to publish from Docker.
   ports: number[]
   // Variables the feature needs in the container, for example MCP_ENABLED.
@@ -42,8 +46,9 @@ const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
           <h3>{{ startTitle ?? 'Start Buggregator' }}</h3>
           <p>{{ startText }}</p>
           <CodeTabs :tabs="firstTabs" label="How to run" cta-location="feature_setup">
-            <template v-if="!startTabs" #binary>
+            <template v-if="firstTabs.some(tab => tab.id === 'binary' && !tab.code)" #binary>
               <div class="feature-steps__binary"><BinaryInstall bare cta-location="feature_setup" /></div>
+              <CodeSample v-if="startCommand" class="feature-steps__command" :code="startCommand" lang="sh" />
             </template>
           </CodeTabs>
         </div>
@@ -104,6 +109,10 @@ const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
 
 .feature-steps__binary {
   padding: 16px;
+}
+
+.feature-steps__command {
+  border-top: 1px solid theme('colors.code.border');
 }
 
 .feature-steps__docs {
