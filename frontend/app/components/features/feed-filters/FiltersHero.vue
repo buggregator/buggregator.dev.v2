@@ -3,7 +3,6 @@ import FeatureIntro from '~/components/features/page/FeatureIntro.vue'
 import EventRow from '~/components/features/feed-filters/EventRow.vue'
 import FilterLine from '~/components/features/feed-filters/FilterLine.vue'
 import MachineLines from '~/components/features/feed-filters/MachineLines.vue'
-import { useCountTo } from '~/components/features/feed-filters/useCountTo'
 import { PRESETS, SERVER_ADDRESS, TEAM_EVENTS } from '~/data/feed-filters-demo'
 import { matches, parseQuery, search, toQuery, type FeedFilter } from '~/shared/lib/feed-filters/filters'
 
