@@ -23,7 +23,7 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('queues', {
-  title: 'Queue jobs: how long they waited, ran and why they failed — Buggregator',
+  title: 'Queue Jobs: Wait Time, Attempts and Failures — Buggregator',
   description: 'See every job of your Laravel queue: how long it waited, how long it ran, each attempt with its error, and the request that sent it.',
   fonts: ['JetBrainsMono-Medium'],
 })
