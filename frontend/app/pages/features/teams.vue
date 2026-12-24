@@ -20,7 +20,7 @@ defineI18nRoute(false)
 
 useFeatureHead('teams', {
   title: 'Buggregator for a team: projects, single sign-on, Kubernetes',
-  description: 'One Buggregator for everyone: a project per app, sign-in with Google, GitHub, Keycloak or any OIDC, a list of who may enter, Helm chart, events that survive a restart.',
+  description: 'Share Buggregator with your team. Organize events by project, control access with single sign-on and deploy with Helm.',
 })
 
 const steps: FeatureStep[] = [

@@ -23,7 +23,7 @@ defineI18nRoute(false)
 
 useFeatureHead('traces', {
   title: 'OpenTelemetry and Sentry traces on your machine — Buggregator',
-  description: 'Send traces from OpenTelemetry or the Sentry SDK to a local server. Find the slow request, then the slow span: waterfall, call graph, sequence and flame graph across services. Free and open source.',
+  description: 'Inspect OpenTelemetry and Sentry traces locally. Find slow requests and spans in waterfall, call graph, sequence and flame views.',
 })
 
 const { traces, logs } = traceSet as { traces: Trace[], logs: SpanLog[] }

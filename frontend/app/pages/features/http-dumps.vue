@@ -22,8 +22,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('httpDumps', {
-  title: 'Inspect and Replay Webhooks and HTTP Requests Locally — Buggregator',
-  description: 'Capture any HTTP request: method, URL, headers, cookies, form data and files. Send a webhook again, as it came or changed, or export it as cURL, .http or HAR. A local webhook.site for development. Free and open source.',
+  title: 'Capture and Replay Webhooks and HTTP Requests — Buggregator',
+  description: 'Capture webhooks and HTTP requests locally, inspect headers, cookies and files, then replay them or export as cURL, .http or HAR.',
 })
 
 const hasVideo = featureVideosFor(FEATURE_PAGES.httpDumps.to).length > 0

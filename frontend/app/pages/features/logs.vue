@@ -22,8 +22,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('logs', {
-  title: 'Log viewer for local development: Monolog, Sentry, OpenTelemetry — Buggregator',
-  description: 'Logs of every service in one live stream: Monolog, Laravel, Symfony, Sentry SDKs and OpenTelemetry. Search messages and data, filter by level, open all lines of one request. No logging stack. Free and open source.',
+  title: 'Local Log Viewer: Monolog, Sentry, OpenTelemetry — Buggregator',
+  description: 'See Monolog, Sentry and OpenTelemetry logs in one local stream. Search, filter and open lines from a single request.',
 })
 
 const PAYMENT_TRACE = '7c1e4b9a2f6d4e0c8a35b1d2f0e79a64'

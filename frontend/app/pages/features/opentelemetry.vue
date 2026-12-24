@@ -22,8 +22,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('opentelemetry', {
-  title: 'OpenTelemetry: traces, logs and metrics on your machine — Buggregator',
-  description: 'Point your OpenTelemetry SDK or Collector at Buggregator and see traces, logs and metrics locally. gRPC on 4317, HTTP on 4318, no code to change.',
+  title: 'OpenTelemetry Traces, Logs and Metrics — Buggregator',
+  description: 'Send OpenTelemetry traces, logs and metrics to your machine using an SDK or Collector over gRPC or HTTP.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })
 

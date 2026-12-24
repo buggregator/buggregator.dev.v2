@@ -19,8 +19,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('htmlPages', {
-  title: 'Send Your Own HTML Page as a Debug Event: Reports, Previews — Buggregator',
-  description: 'Send a test report, a nightly job summary or a markup preview to Buggregator with one POST. It shows the page as it is, with its own CSS and JavaScript, in a sandbox, next to your errors and logs. Free and open source.',
+  title: 'Send HTML Reports and Previews — Buggregator',
+  description: 'Send an HTML report or preview to Buggregator. It opens as a real page, with its own CSS and JavaScript, in a sandbox next to your errors and logs.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium', 'JetBrainsMono-SemiBold'],
 })
 

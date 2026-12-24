@@ -18,7 +18,7 @@ defineI18nRoute(false)
 
 useFeatureHead('sms', {
   title: 'Test SMS on an iPhone and Android screen — Buggregator',
-  description: `See the SMS your app sends on a phone before a customer does: notification, parts, one-time code. A local gateway for ${SMS_PROVIDERS.length} providers, no real messages. Free and open source.`,
+  description: 'Preview test SMS on phone screens, inspect message parts and retrieve one-time codes. Run a local gateway without sending messages.',
 })
 
 const steps: FeatureStep[] = [

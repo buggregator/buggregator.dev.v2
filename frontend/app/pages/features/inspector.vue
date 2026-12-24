@@ -23,8 +23,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('inspector', {
-  title: 'Inspector: time and memory of every PHP run | Buggregator',
-  description: 'See how long a request, command or job took and how much memory it needed. Works with the Inspector SDK for Laravel and PHP, on your machine, without an account.',
+  title: 'Inspector: Time and Memory of Every PHP Run — Buggregator',
+  description: 'Inspect the time and memory of PHP requests, commands and jobs locally with the Inspector SDK for Laravel and PHP.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })
 
@@ -54,7 +54,7 @@ const steps: FeatureStep[] = [
     >
       <UnnamedStretch :invoice="invoice" />
       <p class="inspector-note">
-        Many equal steps in a row are often an N+1 query. <NuxtLink :to="FEATURE_PAGES.requestTimeline.to">Request timeline</NuxtLink> shows how it looks and which line causes it.
+        Many equal steps in a row are often an N+1 query. <NuxtLink :to="FEATURE_PAGES.requestTimeline.to">Request timeline</NuxtLink> shows how it looks and, when available, the source line.
       </p>
     </FeatureSection>
 

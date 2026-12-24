@@ -351,7 +351,7 @@
       "closeAll": "Close them all",
       "reopen": "Open them again",
       "close": "Close {name}",
-      "done": "All of this. One command. Zero cost.",
+      "done": "All of this. One command. Free.",
       "next": "Works next to Laravel Telescope and Debugbar.",
       "before": {
         "email": "Mailpit · MailHog · Mailtrap’s email sandbox",

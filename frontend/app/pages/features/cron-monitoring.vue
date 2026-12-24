@@ -16,8 +16,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('cron', {
-  title: 'Local Cron Monitoring for Scheduled Jobs: Sentry Crons and Ping URLs — Buggregator',
-  description: 'See which scheduled jobs ran, failed, never started or never finished. Jobs report through Sentry Crons check-ins or a plain ping URL with curl. Missed and hung runs are marked. Locally, without a Sentry account. Free and open source.',
+  title: 'Cron Monitoring for Scheduled Jobs — Buggregator',
+  description: 'Track scheduled jobs locally with Sentry check-ins or ping URLs. See runs that failed, missed their start or did not finish.',
 })
 
 const steps: FeatureStep[] = [
@@ -43,7 +43,7 @@ fi`,
 const LIMITS = [
   { title: 'No alerts', text: 'You see a missed run when you look. Nobody gets a message.' },
   { title: 'No runs of its own', text: 'It watches your scheduler and does not start jobs.' },
-  { title: 'No guess while it was off', text: 'A run due while Buggregator was down shows as «Missed?».' },
+  { title: 'No guess while it was off', text: 'A run due while Buggregator was down shows as “Missed?”.' },
 ]
 </script>
 

@@ -20,7 +20,7 @@ defineI18nRoute(false)
 
 useFeatureHead('dumps', {
   title: 'ray(), dump() and dd() in One Local Window — Buggregator',
-  description: 'Send ray(), dump() and dd() output to Buggregator instead of your HTML or JSON response. See each dump with the file and line it came from, next to your errors and logs. Free, open source, runs locally.',
+  description: 'See ray(), dump() and dd() output locally, with its source file and line, alongside your errors and logs.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })
 

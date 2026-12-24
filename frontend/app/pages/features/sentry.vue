@@ -19,8 +19,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('sentry', {
-  title: 'Local Sentry for development: errors, code, user feedback — Buggregator',
-  description: 'Keep your Sentry SDK and change one address: errors with their code, breadcrumbs, user feedback and trace on a local server, for PHP, Laravel, JavaScript, Python and Go. Free and open source.',
+  title: 'Local Sentry: Errors and User Feedback — Buggregator',
+  description: 'Send Sentry SDK errors, breadcrumbs, feedback and traces to a local server. Keep your SDK and change its address.',
 })
 
 const hasVideo = featureVideosFor('/features/sentry').length > 0

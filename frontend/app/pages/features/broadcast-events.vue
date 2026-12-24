@@ -19,7 +19,7 @@ defineI18nRoute(false)
 
 useFeatureHead('broadcast', {
   title: 'Debug Laravel Reverb and Pusher Broadcasts Locally — Buggregator',
-  description: 'See every event your backend broadcasts through Laravel Reverb, Pusher or soketi: channel, payload and what changed since the last one. Events go on to your real server, so the browser keeps working. Free and open source.',
+  description: 'Inspect Laravel Reverb, Pusher or soketi broadcasts locally. See channels and payloads while events continue to your server.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })
 

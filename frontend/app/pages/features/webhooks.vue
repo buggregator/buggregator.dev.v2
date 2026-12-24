@@ -23,8 +23,8 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('webhooks', {
-  title: 'Webhooks: send errors, mails and SMS on to n8n or your script | Buggregator',
-  description: 'Buggregator sends each new event as JSON to an address of yours. Choose by event type, add a secret header, three tries, a queue per address.',
+  title: 'Send Events to Webhooks — Buggregator',
+  description: 'Send new Buggregator events as JSON to your endpoint. Filter by type, add a secret header and retry failed deliveries.',
   // The event and the webhooks of the board.
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })
