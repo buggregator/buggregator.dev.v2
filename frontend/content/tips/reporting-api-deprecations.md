@@ -8,9 +8,10 @@ feature_page: /features/csp-reports
 docs: https://docs.buggregator.dev/config/csp.html#report-to-reporting-api
 requires: "v2.13.0"
 related: [csp-report-uri-any-site, laravel-csp-violations, symfony-csp-violations]
-checked: { date: 2026-11-22, version: v2.13.0 }
+published: 2026-11-22
+checked: { date: 2026-12-24, version: v2.23.0 }
 ---
-Send a `Reporting-Endpoints` header that names Buggregator as the endpoint called `default`. The browser then sends its deprecation reports there: a warning that your page uses a feature that is going away. Intervention reports come too. They show in Buggregator next to your CSP violations, with the message, the file, line and column.
+Put Buggregator behind https and send a `Reporting-Endpoints` header that names it as the endpoint called `default`. The browser then sends its deprecation reports there: a warning that your page uses a feature that is going away. Intervention reports come too. They show in Buggregator next to your CSP violations, with the message, the file, line and column.
 
 ## Steps
 
@@ -22,25 +23,27 @@ docker run --pull always \
   ghcr.io/buggregator/server:latest
 ```
 
-### 2. Name the default endpoint
+### 2. Give Buggregator an https address
+The browser sends these reports only over https, from an https page to an https address. Over plain http, `http://localhost` included, Chrome drops them without an error. Put a proxy with TLS in front of port 8000, as in the [nginx and Traefik guide](https://docs.buggregator.dev/guides/reverse-proxy.html). The browser must trust its certificate, or the reports are dropped too. The steps below use `https://buggregator.localhost`.
+
+### 3. Name the default endpoint
 Browsers send deprecation and intervention reports only to the endpoint named `default`. `shop` is the project; leave out `/shop` for the default project.
 
 ```http
-Reporting-Endpoints: default="http://localhost:8000/csp/shop"
+Reporting-Endpoints: default="https://buggregator.localhost/csp/shop"
 ```
 
 To get CSP violations through the same header, add a second endpoint and point your policy at it:
 
 ```http
-Reporting-Endpoints: buggregator="http://localhost:8000/csp/shop", default="http://localhost:8000/csp/shop"
+Reporting-Endpoints: buggregator="https://buggregator.localhost/csp/shop", default="https://buggregator.localhost/csp/shop"
 Content-Security-Policy: default-src 'self'; report-to buggregator
 ```
 
-### 3. Serve the page from https or localhost
-The Reporting API works only when both your app and the Buggregator address are https or `localhost`. Over plain http, for example `http://buggregator:8000` from Docker, the browser drops the reports without an error.
+No https at hand? For CSP violations use `report-uri` alone, it works over plain http: see [the report-uri tip](/tips/csp-report-uri-any-site). Do not put both in one policy: Chrome then ignores `report-uri`.
 
 ### 4. Check it with curl
-Send one deprecation report by hand to see how it looks.
+Send one deprecation report by hand to see how it looks. curl does not need https, so port 8000 is enough.
 
 ```bash
 curl -X POST http://localhost:8000/csp/shop \
