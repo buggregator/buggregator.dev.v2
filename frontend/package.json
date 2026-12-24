@@ -15,8 +15,10 @@
     "test:videos": "node --test tests/feature-videos.test.ts tests/byte-range.test.ts",
     "test:features": "node --test tests/features.test.ts tests/code-pieces.test.ts",
     "test:sms": "node --test tests/sms.test.ts",
+    "test:sentry": "node --test tests/sentry.test.ts",
     "test:metrics": "node --test tests/metrics.test.ts",
     "test:email": "node --test tests/email.test.ts",
+    "test:traces": "node --test tests/traces.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },

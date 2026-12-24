@@ -13,7 +13,7 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   sh: [['comment', HASH], ['prompt', String.raw`(?<![^\n])\$ `], ['string', QUOTED]],
   env: [['comment', HASH], ['string', String.raw`(?<==)[^\s#]+`]],
   yaml: [['comment', HASH], ['string', String.raw`${QUOTED}|https?://\S+`]],
-  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn)\b`]],
+  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|public)\b`]],
   js: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:const|let|import|from|await|new|return)\b`]],
   json: [['string', QUOTED]],
   ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`]],

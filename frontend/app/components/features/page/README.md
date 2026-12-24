@@ -45,6 +45,8 @@ It draws no background and no width: the page's own hero component does.
 | `width` | `number` | max width in px, 1280 by default |
 | `split` | `boolean` | heading on the left, content on the right; the slot `below` takes the whole width under them |
 
+A longer title: set `--title-width` on it (22em by default).
+
 ```vue
 <FeatureSection title="The chart fits the metric" lead="…" tone="mid"><MetricKinds /></FeatureSection>
 ```

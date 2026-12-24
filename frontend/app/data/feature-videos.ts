@@ -124,8 +124,8 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // SMS, Metrics and Email wait for their 2.23.0 videos (#12090): the `sms` and `mail`
 // videos above show the old screen. Then: '/features/sms': ['sms'],
 // '/features/metrics': ['metrics'], '/features/email-testing': ['mail'].
+// Sentry too, the `errors` video is of the old screen: '/features/sentry': ['errors'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
-  '/features/sentry': ['errors'],
   '/features/request-timeline': ['traces', 'inspector'],
   '/features/logs': ['logs'],
   '/features/http-dumps': ['http-dumps'],
