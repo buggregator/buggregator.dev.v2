@@ -190,7 +190,8 @@
       "http": "HTTP",
       "mail": "Mail & messaging",
       "logs": "Logs & jobs",
-      "agents": "Team & AI agents"
+      "agents": "AI agents & tests",
+      "team": "Your team"
     },
     "new": "NEW",
     "current": "you are here",
@@ -455,7 +456,7 @@
           "text": "Events of one do not mix with the other"
         },
         "hook": {
-          "name": "Errors go to your chat",
+          "name": "Errors go to n8n or your script",
           "text": "A webhook for one event type or for all"
         },
         "prom": {

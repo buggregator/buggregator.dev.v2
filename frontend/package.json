@@ -27,6 +27,7 @@
     "test:traces": "node --test tests/traces.test.ts",
     "test:logs": "node --test tests/logs.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
+    "test:feed-filters": "node --test tests/feed-filters.test.ts",
     "test:http-dumps": "node --test tests/http-dumps.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },

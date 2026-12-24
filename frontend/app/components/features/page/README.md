@@ -27,9 +27,9 @@ The words of the hero: icon and name, `h1`, text, «Get started» (to `#setup`),
 | Prop | Type | |
 |---|---|---|
 | `feature` | `FeatureId` | required |
-| `title`, `text` | `string` | required; `title` is the only `h1` of the page |
+| `title` | `string` | required; the only `h1` of the page |
+| `text` | `string` | the paragraph; the slot `text` takes one with `<code>` in it |
 | `layout` | `'stack' \| 'row'` | `row`: buttons on the right of the text |
-| `appHref` | `string` | no video yet: «See it in the app» leads to this anchor |
 | `appHref` | `string` | «See it in the app» to this anchor while the page has no video |
 
 ```vue
@@ -93,7 +93,7 @@ A code box with a copy button; several samples are tabs with arrow keys. All sam
 | `isWrapped` | `boolean` | long lines break instead of scrolling |
 | `@pick` | `id` | the tab now shown, for a page with something beside it |
 
-`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `config` (YAML with coloured keys, comments and strings), `php`, `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
+`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `config` (YAML with coloured keys, comments and strings), `php`, `phpFull` (variables and names of functions too), `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
 In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 
 ```vue
