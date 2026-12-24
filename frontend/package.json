@@ -35,6 +35,8 @@
     "test:feed-filters": "node --test tests/feed-filters.test.ts",
     "test:http-dumps": "node --test tests/http-dumps.test.ts",
     "test:teams": "node --test tests/teams.test.ts",
+    "test:html-pages": "node --test tests/html-pages.test.ts",
+    "test:dumps": "node --test tests/dumps.test.ts",
     "test:webhooks": "node --test tests/webhooks.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },

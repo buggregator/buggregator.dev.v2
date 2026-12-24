@@ -51,7 +51,8 @@ export function reason(visitor: Visitor, provider: SignInProvider, list: AllowLi
   if (allowed(visitor, provider, list)) return about
   if (!visitor.isVerified) return `${about}. That does not count`
   const hasListedAddress = list.domains.some(domain => visitor.email.endsWith(`@${domain}`))
-  return provider === 'google' && hasListedAddress ? `${about}. Google counts the Workspace, not the address` : `${about}. Not on the list`
+  // Refused with a listed address: that happens at Google only.
+  return hasListedAddress ? `${about}. Google counts the Workspace, not the address` : `${about}. Not on the list`
 }
 
 const OPEN_DOOR: Record<SignInProvider, string> = {

@@ -132,7 +132,8 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 | `env` | `Record<string, string>` | variables of the Docker command; the Binary tab does not show them: give `binaryEnv` or name them in `startText`. `host.docker.internal` in one adds the `--add-host` line for Linux |
 | `binaryEnv` | `Record<string, string>` | variables of the binary's run command; one of its own addresses, for example `PROXY_ADDR`, is replaced |
 | `volume`, `binaryArgs` | `string` | a folder of the Docker command (`./data:/data`) and flags of the binary (`-db buggregator.db`), for a page that needs a database file |
-| `steps` | `FeatureStep[]` | required; `{ title, text, code? }`, `code` is one `CodeTab` or a list (tabs) |
+| `steps` | `FeatureStep[]` | required; `{ title, text, path?, code? }`, `path` is where to click (`['Settings', 'Plugins']`), `code` is one `CodeTab` or a list (tabs) |
+| `before` | `FeatureStep[]` | steps before «Start Buggregator», for example a plugin to install |
 | `docs` | `{ href, label }` | required; link under the steps |
 | `title`, `lead` | `string` | another heading than «Setup in 60 seconds» and the line under it |
 
