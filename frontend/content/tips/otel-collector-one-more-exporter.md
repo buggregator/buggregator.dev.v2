@@ -45,8 +45,8 @@ service:
 
 It works with any Collector version. Newer versions also call this exporter `otlp_http` and log a warning about the old name; both work.
 
-### 3. Keep it to traces and logs
-Buggregator accepts traces and logs over OTLP/HTTP, as protobuf or JSON. It does not accept metrics or OTLP over gRPC (port 4317), so leave `otlphttp` out of a metrics pipeline.
+### 3. Add metrics if you want them
+Buggregator accepts OTLP/HTTP as protobuf or JSON. Metrics work since 2.23.0: list `otlphttp` in your metrics pipeline too. With an older version, leave it out there.
 
 ### 4. Send to a project
 By default the data goes to the `default` project. To use another existing project, add a header to the exporter:

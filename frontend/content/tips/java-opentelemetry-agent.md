@@ -10,7 +10,7 @@ requires: "v2.12.0"
 related: [spring-boot-errors-sentry, otel-collector-one-more-exporter, sentry-traces-as-waterfall, spring-boot-mail-local]
 checked: { date: 2026-11-22, version: v2.13.0 }
 ---
-Start your Spring Boot app with the OpenTelemetry Java agent and set `OTEL_SERVICE_NAME`, `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:8000` and `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`. Each request then shows up in Buggregator as a trace, with its spans on a timeline. You change no code. Turn the metrics exporter off, because Buggregator takes traces and logs only.
+Start your Spring Boot app with the OpenTelemetry Java agent and set `OTEL_SERVICE_NAME`, `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:8000` and `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`. Each request then shows up in Buggregator as a trace, with its spans on a timeline. You change no code. This tip is about traces, so the metrics exporter is off; Buggregator 2.23.0 and newer takes metrics too.
 
 ## Steps
 
@@ -39,7 +39,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 OTEL_METRICS_EXPORTER=none
 ```
 
-The protocol must be `http/protobuf` or `http/json`. Buggregator does not accept OTLP over gRPC.
+The protocol must be `http/protobuf` or `http/json`. Port 8000 does not take gRPC. Since 2.23.0, gRPC goes to port 4317.
 
 ### 4. Run the app with the agent
 

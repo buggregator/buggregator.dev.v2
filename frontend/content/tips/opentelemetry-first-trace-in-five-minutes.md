@@ -49,7 +49,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:8000
 OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 ```
 
-The protocol must be `http/protobuf` or `http/json`. Some SDKs default to `grpc`, which Buggregator does not accept. In Docker Compose, use the Buggregator service name in place of `127.0.0.1`.
+The protocol must be `http/protobuf` or `http/json`. Some SDKs default to `grpc`, which port 8000 does not take. In Docker Compose, use the Buggregator service name in place of `127.0.0.1`.
 
 ### 5. Send logs too
 When your SDK exports logs over OTLP, the same endpoint setting sends them to `/v1/logs`. They show in **Sentry → Logs** with their level and service. A log written inside a span links to its trace.

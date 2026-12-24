@@ -23,6 +23,7 @@ $ curl http://127.0.0.1:8000/2010-04-01/Accounts/AC123/Messages.json \\
     label: 'Laravel',
     lang: 'php',
     code: `use Illuminate\\Support\\Facades\\Http;
+use Illuminate\\Support\\Str;
 
 Http::post('http://127.0.0.1:8000/sms/twilio', [
     'MessageSid' => (string) Str::uuid(),

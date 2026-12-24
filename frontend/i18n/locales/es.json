@@ -17,7 +17,7 @@
     "headline": "Errores, dumps, emails y logs de tu app PHP.",
     "headlineSub": "En una sola ventana.",
     "subheadline": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, apunta tu app hacia él y mira llegar los eventos en directo.",
-    "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 ghcr.io/buggregator/server:latest",
+    "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
     "cta": {
       "copy": "Copiar comando",
       "copied": "¡Copiado!"
@@ -68,7 +68,7 @@
       "python": "Errores, trazas y logs de sentry-python (Django incluido: el SDK activa su integración con Django por sí mismo); emails de cualquier cliente SMTP.",
       "go": "Errores, trazas y logs de sentry-go; emails de cualquier cliente SMTP; llamadas HTTP salientes a través del proxy de depuración.",
       "java": "Errores, trazas y logs del Sentry SDK de Java (verificado io.sentry 8.64); emails de Spring Mail o de cualquier cliente SMTP; peticiones HTTP y webhooks como dumps; APIs simuladas bajo /mock/.",
-      "otel": "Trazas y logs de cualquier SDK de OpenTelemetry, o del OTel Collector con el exportador otlphttp. Se envían por OTLP/HTTP al puerto 8000 y aparecen en Traces y Logs de la página de Sentry con la etiqueta OTel. No se aceptan: gRPC (puerto 4317) ni métricas."
+      "otel": "Trazas, logs y métricas de cualquier SDK de OpenTelemetry o del OTel Collector. Se envían por OTLP/HTTP al puerto 8000 o 4318, o por gRPC al puerto 4317. Aparecen en la página de Sentry: Traces, Logs y Metrics."
     }
   },
   "realUi": {

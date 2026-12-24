@@ -85,7 +85,8 @@ test('facts: cut on one phone, http, several parts, foreign characters, empty', 
   assert.deepEqual([row(sample('quote'), 'encoding').tone, row('Привет', 'encoding').tone], ['warn', undefined])
   // The last digit is behind the cut on Android only.
   assert.equal(said(row('code 9921', 'code', { ios: 9, android: 8 })), 'Cut off in the notification on Android.')
-  assert.equal(said(row('Привет', 'encoding')), 'Because of «П» «р» «и».')
+  assert.equal(said(row('Привет', 'encoding')), 'Because of «П», «р», «и» and 3 more.')
+  assert.equal(said(row('Price 5€', 'length')), '8 characters, sent as 9. 160 fit in one part, 151 left.')
   assert.deepEqual(['length', 'encoding', 'code', 'link'].map(k => row('', k as FactRow['key']).value), ['Empty', 'None', 'No code', 'No link'])
 })
 

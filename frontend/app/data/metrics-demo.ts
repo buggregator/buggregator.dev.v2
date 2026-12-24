@@ -1,7 +1,7 @@
 import { activeRange, stepClock, type Metric, type MetricSet } from '../shared/lib/metrics/metric.ts'
 
-// The story of /features/metrics: one slow payment provider seen in five
-// services. Each step marks one chart; the shaded minutes are the same on all.
+// The story of /features/metrics: one slow payment provider seen on five
+// charts. Each step marks one chart; the shaded minutes are the same on all.
 
 export type StoryStep = { metric: string, label: string, text: string }
 
@@ -15,7 +15,7 @@ export const metricByName = (set: MetricSet, name: string): Metric => {
 export const troubleRange = (set: MetricSet) =>
   activeRange(metricByName(set, 'payments.failed').split!.find(s => s.label === 'timeout')!.values)!
 
-export const STORY_START = 'One slow provider, seen in five services. Go through it step by step.'
+export const STORY_START = 'One slow provider, seen on five charts. Go through it step by step.'
 
 export const storySteps = (set: MetricSet): StoryStep[] => [
   { metric: 'payments.failed', label: 'Timeouts', text: `At ${stepClock(set, troubleRange(set)[0])} payments start to time out.` },

@@ -57,7 +57,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"
 OTEL_EXPORTER_OTLP_ENDPOINT="http://127.0.0.1:8000"
 ```
 
-In Docker Compose, use the service name: `http://buggregator:8000`. Buggregator takes `http/protobuf` or `http/json`, not `grpc`. It does not take metrics, so metrics export is off here.
+In Docker Compose, use the service name: `http://buggregator:8000`. Port 8000 takes `http/protobuf` or `http/json`, not `grpc`. This tip is about traces, so metrics export is off here; Buggregator 2.23.0 and newer takes metrics too.
 
 ### 5. Open Sentry, then Traces
 Load a page of your app. In Buggregator, open the **Sentry** page and pick **Traces**. The row is labelled **OTel** and shows the service name. Open it to see the spans as a waterfall, with a **Service** column. Laravel logs sent through OpenTelemetry show up under **Logs** and link to their trace.
