@@ -14,9 +14,15 @@ const props = defineProps<{
   label: string
   // Set on install commands: where the copy happened, for the analytics.
   ctaLocation?: string
+  // Long lines break instead of scrolling.
+  isWrapped?: boolean
 }>()
 
+// `pick`: the tab now shown, for a page that has something beside it.
+const emit = defineEmits<{ pick: [id: string] }>()
+
 const active = ref(props.tabs[0]!.id)
+watch(active, id => emit('pick', id))
 const { setTabRef, tabindex, onKeydown } = useRovingTabs(props.tabs.map(t => t.id), active)
 const uid = useId()
 const isTabbed = computed(() => props.tabs.length > 1)
@@ -64,7 +70,7 @@ async function copyCode() {
       :role="isTabbed ? 'tabpanel' : undefined"
       :aria-labelledby="isTabbed ? `${uid}-tab-${tab.id}` : undefined"
     >
-      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" />
+      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" :is-wrapped="isWrapped" />
       <slot v-else :name="tab.id" />
     </div>
   </div>

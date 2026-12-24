@@ -22,6 +22,13 @@ test('env, yaml, php, js', () => {
   assert.deepEqual(marked('const constant = \'c\'', 'js'), [['keyword', 'const'], ['string', '\'c\'']])
 })
 
+test('a class of PHP, an async test of TypeScript, plain output', () => {
+  assert.deepEqual(marked('final class A extends B', 'php').map(([, text]) => text), ['final', 'class', 'extends'])
+  assert.deepEqual(marked('async () => await f()', 'js').map(([, text]) => text), ['async', 'await'])
+  assert.deepEqual(codePieces('# not "a" comment', 'text'), [{ text: '# not "a" comment' }])
+  assert.deepEqual(codePieces('', 'text'), [])
+})
+
 test('plain code is one piece, empty code none; copying drops the prompts', () => {
   assert.deepEqual(codePieces('a b', 'js'), [{ text: 'a b' }])
   assert.deepEqual(codePieces('', 'sh'), [])

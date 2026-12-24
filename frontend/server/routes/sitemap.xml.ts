@@ -15,6 +15,7 @@ export const SITEMAP_PAGES = [
   '/features/logs',
   '/features/http-dumps',
   '/features/mcp-api',
+  '/features/testing-api',
   '/features/broadcast-events',
   '/features/cron-monitoring',
   '/features/request-timeline',
