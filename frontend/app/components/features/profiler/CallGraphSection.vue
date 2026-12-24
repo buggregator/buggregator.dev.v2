@@ -24,7 +24,7 @@ function choose(id: number) {
   <FeatureSection
     class="graph-section"
     title="See who calls it, and how often"
-    lead="The darker the box, the more time went through it. «Hottest path» walks from the start of the request to the function that costs the most."
+    lead="The darker the box, the more time went through it. “Hottest path” walks from the start of the request to the function that costs the most."
     split
   >
     <template #aside>

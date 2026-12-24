@@ -23,7 +23,7 @@ definePageMeta({ layout: 'landing' })
 defineI18nRoute(false)
 
 useFeatureHead('inspector', {
-  title: 'Inspector: time and memory of every PHP run | Buggregator',
+  title: 'Inspector: Time and Memory of Every PHP Run — Buggregator',
   description: 'Inspect the time and memory of PHP requests, commands and jobs locally with the Inspector SDK for Laravel and PHP.',
   fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium'],
 })

@@ -43,7 +43,7 @@ fi`,
 const LIMITS = [
   { title: 'No alerts', text: 'You see a missed run when you look. Nobody gets a message.' },
   { title: 'No runs of its own', text: 'It watches your scheduler and does not start jobs.' },
-  { title: 'No guess while it was off', text: 'A run due while Buggregator was down shows as «Missed?».' },
+  { title: 'No guess while it was off', text: 'A run due while Buggregator was down shows as “Missed?”.' },
 ]
 </script>
 

@@ -57,7 +57,7 @@ const steps: FeatureStep[] = [
 
     <FeatureSection
       title="From the report to the line"
-      lead="«inline» alone does not help when a page has nine inline scripts. Add 'report-sample' to the policy, and the browser quotes the first 40 characters of the one it blocked."
+      lead="“inline” alone does not help when a page has nine inline scripts. Add 'report-sample' to the policy, and the browser quotes the first 40 characters of the one it blocked."
       tone="mid"
     >
       <CspInCode />
