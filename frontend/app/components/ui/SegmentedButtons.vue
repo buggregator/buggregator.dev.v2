@@ -2,7 +2,8 @@
 // Two or three buttons, one is on: iPhone / Android, Locked / Short / Full.
 // The picker of the install box (SegmentedPicker) is a row on code background.
 defineProps<{
-  options: ReadonlyArray<{ value: T, label: string }>
+  // `count`: a number after the label, quieter than it.
+  options: ReadonlyArray<{ value: T, label: string, count?: number }>
   // Accessible name of the group.
   label: string
   size?: 'small'
@@ -23,7 +24,7 @@ const model = defineModel<T>({ required: true })
       :aria-pressed="model === option.value"
       @click="model = option.value"
     >
-      {{ option.label }}
+      {{ option.label }}<span v-if="option.count !== undefined" class="segments__count">{{ ` ${option.count}` }}</span>
     </button>
   </div>
 </template>
@@ -75,6 +76,18 @@ const model = defineModel<T>({ required: true })
   background: theme('colors.accent.subtle');
   font-weight: 600;
   color: #fff;
+}
+
+.segments__count {
+  font-weight: 500;
+}
+
+.segments--app .segments__count {
+  color: #aab2bf;
+}
+
+.segments--app [aria-pressed="true"] .segments__count {
+  color: #dbeafe;
 }
 
 .segments--app {

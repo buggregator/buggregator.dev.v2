@@ -190,7 +190,8 @@
       "http": "HTTP",
       "mail": "Correo y mensajería",
       "logs": "Logs y tareas",
-      "agents": "Equipo y agentes de IA"
+      "agents": "Agentes de IA y tests",
+      "team": "Tu equipo"
     },
     "new": "NUEVO",
     "current": "estás aquí",
@@ -297,7 +298,7 @@
     },
     "features": {
       "title": "¿Qué necesitas averiguar?",
-      "lead": "22 herramientas en un servidor. Empieza por la pregunta.",
+      "lead": "{count} herramientas en un servidor. Empieza por la pregunta.",
       "groups": {
         "broke": "¿Qué se rompió?",
         "slow": "¿Por qué va lento?",
@@ -455,7 +456,7 @@
           "text": "Los eventos de uno no se mezclan con los del otro"
         },
         "hook": {
-          "name": "Los errores llegan a tu chat",
+          "name": "Los errores van a n8n o a tu script",
           "text": "Un webhook para un tipo de evento o para todos"
         },
         "prom": {

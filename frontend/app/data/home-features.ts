@@ -1,7 +1,7 @@
 import { FEATURE_PAGES, type FeatureId } from './features.ts'
 import type { FeatureIconName } from './feature-icons'
 
-// «What do you need to find out?» on the home page: all 22 features under six
+// «What do you need to find out?» on the home page: every feature under six
 // questions. The order differs from the menu on purpose.
 
 export type HomeFeatureId = FeatureId | 'traces' | 'llm' | 'testing'
