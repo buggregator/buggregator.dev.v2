@@ -17,7 +17,7 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   config: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`(?<=(?:^|\n)\s*(?:- )?)\w+(?=:)`]],
   // A proxy rule: the keys stand out, the JSON inside is plain.
   rule: [['keyword', String.raw`(?<=^\s*(?:- )?)\w+(?=:)`]],
-  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|final|class|extends|public)\b`]],
+  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|final|class|extends|implements|public|private)\b`]],
   // PHP as an editor shows it, for code that is a picture: variables and names too.
   phpFull: [
     ['comment', String.raw`//[^\n]*`],

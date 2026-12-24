@@ -1,0 +1,58 @@
+{
+ "0": {
+  "1": [
+   {"customer": "Brendon Warren", "city": "Tulsa", "prices": [15.13]},
+   {"customer": "Jamison Friesen", "city": "Irving", "prices": [40.41]},
+   {"customer": "Jaron Duncan", "city": "New Orleans", "prices": [51.34]},
+   {"customer": "Chad Hunt", "city": "Washington", "prices": [47.31]},
+   {"customer": "Dominic McDermott", "city": "Bakersfield", "prices": [23.96]},
+   {"customer": "Autumn Robinson", "city": "Fremont", "prices": [44.22]},
+   {"customer": "Johanna Wilcox", "city": "Atlanta", "prices": [20.88]},
+   {"customer": "Cristina Harper", "city": "Fresno", "prices": [40.02]}
+  ],
+  "2": [
+   {"customer": "Laila Roberts", "city": "San Diego", "prices": [36.72, 14.46]},
+   {"customer": "Claudia Thiel", "city": "St. Paul", "prices": [7.29, 34.79]},
+   {"customer": "Chase Burton", "city": "Colorado Springs", "prices": [33.89, 39.54]},
+   {"customer": "Audra Bennett", "city": "Miami", "prices": [17.56, 32.63]},
+   {"customer": "Cordell Gibson", "city": "Cleveland", "prices": [8.86, 12.65]},
+   {"customer": "Hattie Clay", "city": "Louisville/Jefferson", "prices": [13.19, 51.61]},
+   {"customer": "Henry Townsend", "city": "North Las Vegas", "prices": [16.73, 30.88]},
+   {"customer": "Arjun McLaughlin", "city": "Cincinnati", "prices": [54.93, 43.15]}
+  ],
+  "3": [
+   {"customer": "Kiley Fletcher", "city": "Tampa", "prices": [28.47, 5.49, 6.27]},
+   {"customer": "Callie Manning", "city": "Columbus", "prices": [58.31, 43.48, 31.96]},
+   {"customer": "Levi Campbell", "city": "Columbus", "prices": [42.56, 51.96, 51.29]},
+   {"customer": "Kattie Robinson", "city": "Boston", "prices": [48.74, 7.88, 19.47]},
+   {"customer": "Mohamed Rose", "city": "St. Paul", "prices": [25.97, 34.19, 10.67]},
+   {"customer": "Jess Graham", "city": "El Paso", "prices": [59.63, 51.74, 49.86]},
+   {"customer": "Everett Sharp", "city": "Pittsburgh", "prices": [44.97, 5.4, 9.4]},
+   {"customer": "Dawn Higgins", "city": "Garland", "prices": [59.23, 55.34, 52.19]}
+  ],
+  "4": [
+   {"customer": "Eduardo Ingram", "city": "Irvine", "prices": [10.75, 58.33, 38.95, 37.22]},
+   {"customer": "Richie Hayes", "city": "Houston", "prices": [44.3, 14.26, 29.21, 30.86]},
+   {"customer": "Lexi Terry", "city": "Sacramento", "prices": [6.27, 5.07, 38.33, 15.25]},
+   {"customer": "Alfred Hernandez", "city": "Boston", "prices": [9.61, 50.43, 47.52, 56.28]},
+   {"customer": "Elisa Peters", "city": "St. Paul", "prices": [24.14, 57.88, 35.28, 54.56]},
+   {"customer": "Brooklyn Rivera", "city": "Glendale", "prices": [35.83, 23.43, 44.26, 18.49]},
+   {"customer": "Lisa Banks", "city": "Jacksonville", "prices": [27.67, 11.83, 35.68, 34.41]},
+   {"customer": "Landen Hawkins", "city": "Kansas", "prices": [50.28, 46.55, 19.68, 16.49]}
+  ]
+ },
+ "42": {
+  "1": [
+   {"customer": "Jessica Hills", "city": "Stockton", "prices": [28.71]}
+  ],
+  "2": [
+   {"customer": "Jessica Hills", "city": "Stockton", "prices": [28.71, 19.67]}
+  ],
+  "3": [
+   {"customer": "Jessica Hills", "city": "Stockton", "prices": [28.71, 19.67, 8.19]}
+  ],
+  "4": [
+   {"customer": "Jessica Hills", "city": "Stockton", "prices": [28.71, 19.67, 8.19, 40.33]}
+  ]
+ }
+}

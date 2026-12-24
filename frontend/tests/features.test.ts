@@ -25,6 +25,31 @@ test('the menu shows every page once, and only pages that exist', () => {
   for (const { to } of pages) assert.ok(existsSync(new URL(`../app/pages${to}.vue`, import.meta.url)), to)
 })
 
+// The menu of all 27 pages, as agreed (#12159, #12160). A page that is not
+// built yet has no entry; when it comes, it takes its place in this order.
+const AGREED_MENU = [
+  [
+    ['errors', 'Sentry', 'OpenTelemetry', 'Traces', 'Request timeline', 'CSP reports'],
+    ['perf', 'Profiler', 'Inspector', 'Metrics', 'Xdebug'],
+  ],
+  [
+    ['http', 'HTTP dumps', 'HTTP proxy', 'Mock server'],
+    ['logs', 'Dumps (Ray, VarDumper)', 'HTML pages', 'Logs', 'Queue jobs', 'Cron monitoring'],
+  ],
+  [
+    ['mail', 'Email testing', 'SMS testing', 'Broadcast events'],
+    ['agents', 'LLM calls', 'MCP & API', 'Testing API'],
+    ['team', 'Feed filters', 'For a team', 'Webhooks', 'JetBrains plugin'],
+  ],
+]
+
+test('the menu has the agreed groups and order', () => {
+  const built = new Set(pages.map(p => p.label))
+  const agreed = AGREED_MENU.map(column => column.map(([id, ...labels]) => [id, ...labels.filter(l => built.has(l))]))
+  assert.deepEqual(FEATURE_MENU_COLUMNS.map(column => column.map(g => [g.id, ...g.features.map(f => FEATURE_PAGES[f].label)])), agreed)
+  assert.equal(AGREED_MENU.flat().flatMap(([, ...labels]) => labels).length, 27)
+})
+
 test('every feature page is in the menu, the sitemap and llms.txt', () => {
   const files = readdirSync(new URL('../app/pages/features', import.meta.url)).map(f => `/features/${f.replace('.vue', '')}`)
   assert.deepEqual(files.sort(), pages.map(p => p.to).sort())

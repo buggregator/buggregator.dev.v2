@@ -12,7 +12,6 @@ const props = defineProps<{
 const KNOWN_SIZES: Record<string, [number, number]> = {
   '/features/email-testing.png': [1317, 931],
   '/features/http-proxy.png': [1317, 989],
-  '/features/profiler.png': [1317, 931],
   '/features/sentry.png': [1317, 931],
   '/features/sms.png': [1317, 931],
   '/features/broadcast-events.png': [1600, 1000],
@@ -22,11 +21,9 @@ const KNOWN_SIZES: Record<string, [number, number]> = {
   '/features/request-timeline.png': [1600, 1000],
   '/features/queue-jobs.png': [1600, 1000],
   '/features/queue-jobs-list.png': [1600, 1000],
-  '/features/logs-screen.png': [1600, 1000],
   '/features/html-pages.png': [1600, 1000],
   '/features/html-pages-feed.png': [1600, 1000],
   '/features/email-calendar-invite.png': [1600, 1000],
-  '/features/mock-server-conditions.png': [1600, 1000],
 }
 
 const size = computed(() => {

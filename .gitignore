@@ -20,6 +20,7 @@ bin/*
 # Logs
 *.log
 logs/
+!frontend/app/components/features/logs/
 
 # IDE
 .idea/

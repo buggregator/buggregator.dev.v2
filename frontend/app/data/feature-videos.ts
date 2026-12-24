@@ -125,14 +125,14 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // videos above show the old screen. Then: '/features/sms': ['sms'],
 // '/features/metrics': ['metrics'], '/features/email-testing': ['mail'].
 // HTTP proxy too: its page had the `http-dumps` video, which says nothing of rules.
+// Profiler too, the `profiler` video is of the old screen: '/features/profiler': ['profiler'].
 // LLM calls too: '/features/llm-calls': ['llm-calls'].
 // Sentry too, the `errors` video is of the old screen: '/features/sentry': ['errors'].
 // HTTP dumps too, the `http-dumps` video has no Replay: '/features/http-dumps': ['http-dumps'].
+// Mock server too, its video shows the old screen: '/features/mock-server': ['mock-server'].
 // Request timeline too: its `traces` and `inspector` videos show the old screens.
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/logs': ['logs'],
-  '/features/mock-server': ['mock-server'],
-  '/features/profiler': ['profiler'],
   '/features/dumps': ['var-dumps', 'ray'],
   '/features/xdebug': ['xdebug'],
   '/features/mcp-api': ['ai-agents'],

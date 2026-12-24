@@ -19,7 +19,7 @@
 - [Broadcast events (Pusher, Reverb)](https://buggregator.dev/features/broadcast-events)
 - [Mock server](https://buggregator.dev/features/mock-server)
 - [Xdebug proxy](https://buggregator.dev/features/xdebug)
-- [Logs (Monolog)](https://buggregator.dev/features/logs)
+- [Logs](https://buggregator.dev/features/logs): Monolog, Sentry and OpenTelemetry logs in one stream; search in messages and data, six levels for all senders, lines per minute, all lines of one request
 - [HTTP dumps](https://buggregator.dev/features/http-dumps)
 - [Dumps (Ray, VarDumper)](https://buggregator.dev/features/dumps)
 - [HTML pages](https://buggregator.dev/features/html-pages)
@@ -28,4 +28,5 @@
 - [Feed filters](https://buggregator.dev/features/feed-filters)
 - [LLM calls](https://buggregator.dev/features/llm-calls): every call to OpenAI, Anthropic, Gemini or Ollama, the calls of one chat together, with prompts, tools, errors, tokens and an estimated cost
 - [MCP server and REST API](https://buggregator.dev/features/mcp-api): AI assistants (Claude Code, Codex, Cursor) read errors, logs, traces, mail, HTTP calls, dumps, profiles and Xdebug sessions, read-only if you want; REST API for tests and scripts
+- [Webhooks](https://buggregator.dev/features/webhooks): every new event as JSON to an n8n workflow, a script or your own service, chosen by event type; three tries on a 5xx or no answer, a queue and a certificate rule per address
 - [Testing API](https://buggregator.dev/features/testing-api): end-to-end tests wait for an SMS, a mail or a webhook and check that the app reported no errors; clients for TypeScript, PHP and Go from the server repository, or plain curl
