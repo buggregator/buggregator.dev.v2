@@ -17,7 +17,7 @@ const shown = ref(SHOTS[0]!.value)
 <template>
   <div class="shots">
     <SegmentedButtons v-model="shown" :options="SHOTS" label="View" />
-    <figure v-for="shot in SHOTS" v-show="shown === shot.value" :key="shot.value">
+    <figure v-for="shot in SHOTS" :key="shot.value" :hidden="shown !== shot.value">
       <AppShot
         :wide="{ src: `/features/traces-${shot.value}.webp`, width: 1500, height: 938 }"
         :phone="{ src: `/features/traces-${shot.value}-390.webp`, width: 780, height: 1560 }"
