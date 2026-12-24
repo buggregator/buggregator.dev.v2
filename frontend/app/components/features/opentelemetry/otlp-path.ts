@@ -29,7 +29,6 @@ export type Route = {
 }
 
 const error = (text: string): Verdict => ({ tone: 'error', text })
-const NOT_STORED = 'Not stored as OpenTelemetry.'
 
 function parse(address: string): URL | null {
   try {
@@ -64,7 +63,7 @@ export function verdictOf(address: string, signal: Signal): Verdict {
       return verdictOnPath(signal, /^\/v1\/(traces|logs|metrics)$/.exec(path)?.[1]) ?? error('Lost: 404 page not found.')
     case '8000':
       return verdictOnPath(signal, signalOfPath(path))
-        ?? (path.startsWith('/api/') ? { tone: 'warn', text: NOT_STORED } : { tone: 'warn', text: `${NOT_STORED} It shows up in HTTP dumps.`, dumpPath: path })
+        ?? { tone: 'warn', text: 'Not stored as OpenTelemetry. It shows up in HTTP dumps.', dumpPath: path }
     default:
       return { tone: 'warn', text: `Buggregator does not listen on ${url.port || '80'} unless you moved it there.` }
   }

@@ -13,22 +13,23 @@ export const FIRST_COLLECTOR: CollectorSetup = { traces: true, logs: true, metri
 
 /** The lines of the config; the ones to add are marked. */
 export function collectorConfig(setup: CollectorSetup): ConfigLine[] {
-  const name = `${setup.isOld ? 'otlphttp' : 'otlp_http'}/buggregator`
+  const type = setup.isOld ? 'otlphttp' : 'otlp_http'
+  const name = `${type}/buggregator`
   const added = [
     `  ${name}:`,
     '    endpoint: http://buggregator:8000',
     ...(setup.hasProject ? ['    headers:', '      X-Buggregator-Project: shop'] : []),
   ]
   return [
-    ...['exporters:', '  otlp_http/backend:', '    endpoint: https://otel.northwind.example'].map(text => ({ text })),
+    ...['exporters:', `  ${type}/backend:`, '    endpoint: https://otel.northwind.example'].map(text => ({ text })),
     ...added.map(text => ({ text, isAdded: true })),
     ...['', 'service:', '  pipelines:'].map(text => ({ text })),
     ...SIGNALS.flatMap(signal => [
       { text: `    ${signal}:` },
       { text: '      receivers: [otlp]' },
       setup[signal]
-        ? { text: `      exporters: [otlp_http/backend, ${name}]`, isAdded: true }
-        : { text: '      exporters: [otlp_http/backend]' },
+        ? { text: `      exporters: [${type}/backend, ${name}]`, isAdded: true }
+        : { text: `      exporters: [${type}/backend]` },
     ]),
   ]
 }

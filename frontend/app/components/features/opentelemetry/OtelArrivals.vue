@@ -15,7 +15,7 @@ const told = computed(() => failure.value ? `Nothing arrived. ${failure.value.re
 
 // Every change slides in; the first picture stands still.
 const changes = ref(0)
-watch(() => [props.setup.app, props.setup.protocol, props.setup.port, props.setup.isTls], () => { changes.value++ })
+watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port, () => props.setup.isTls], () => { changes.value++ })
 </script>
 
 <template>
