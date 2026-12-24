@@ -309,6 +309,7 @@
       },
       "items": {
         "sentry": "The line, the request and the steps before it",
+        "opentelemetry": "Your SDK or Collector, one new address",
         "traces": "Where the time went, across services",
         "requestTimeline": "All that one request did, in order",
         "csp": "What the browser blocked, and why",

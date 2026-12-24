@@ -33,6 +33,7 @@
     "test:timeline": "node --test tests/request-timeline.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
     "test:feed-filters": "node --test tests/feed-filters.test.ts",
+    "test:opentelemetry": "node --test tests/opentelemetry.test.ts",
     "test:http-dumps": "node --test tests/http-dumps.test.ts",
     "test:teams": "node --test tests/teams.test.ts",
     "test:html-pages": "node --test tests/html-pages.test.ts",
