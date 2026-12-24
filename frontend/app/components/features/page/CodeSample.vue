@@ -46,6 +46,8 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 .code-sample__comment { color: theme('colors.code.comment'); }
 .code-sample__string { color: theme('colors.code.string'); }
 .code-sample__keyword { color: theme('colors.code.keyword'); }
+.code-sample__variable { color: #79c0ff; }
+.code-sample__name { color: #d2a8ff; }
 .code-sample__prompt { color: theme('colors.code.prompt'); user-select: none; }
 
 .code-sample mark {

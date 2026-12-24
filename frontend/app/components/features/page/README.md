@@ -27,9 +27,9 @@ The words of the hero: icon and name, `h1`, text, «Get started» (to `#setup`),
 | Prop | Type | |
 |---|---|---|
 | `feature` | `FeatureId` | required |
-| `title`, `text` | `string` | required; `title` is the only `h1` of the page |
+| `title` | `string` | required; the only `h1` of the page |
+| `text` | `string` | the paragraph; the slot `text` takes one with `<code>` in it |
 | `layout` | `'stack' \| 'row'` | `row`: buttons on the right of the text |
-| `appHref` | `string` | no video yet: «See it in the app» leads to this anchor |
 | `appHref` | `string` | «See it in the app» to this anchor while the page has no video |
 
 ```vue
@@ -93,7 +93,7 @@ A code box with a copy button; several samples are tabs with arrow keys. All sam
 | `isWrapped` | `boolean` | long lines break instead of scrolling |
 | `@pick` | `id` | the tab now shown, for a page with something beside it |
 
-`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `config` (YAML with coloured keys, comments and strings), `php`, `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
+`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `config` (YAML with coloured keys, comments and strings), `php`, `phpFull` (variables and names of functions too), `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
 In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 
 ```vue
@@ -102,6 +102,8 @@ In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
   { id: 'symfony', label: 'Symfony', lang: 'env', code: 'MAILER_DSN=smtp://127.0.0.1:1025' },
 ]" />
 ```
+
+A page may open a tab itself: `codeTabs.value?.open('mail')` on the component's ref.
 
 `CodeSample` (`code`, `lang`, `isWrapped`, `mark`) is the highlighted text alone, without box and button. `mark`: the words to look at, coloured with `--mark-color` and `--mark-bg`.
 
@@ -150,6 +152,10 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 `<FeatureIcon name="copy" />` (`components/ui/`) draws a shared icon from `app/data/feature-icons.ts`; size: `--icon-size`.
 The menu loads that file on every page. An icon only your page has stays in your folder, made with `outlineIcon(...paths)`:
 `<FeatureIcon :svg="PHONE_ICONS.bell" />` (`components/features/sms/phone-icons.ts`).
+
+## focusSibling(event, rowSelector)
+
+↑ and ↓ in a list of buttons (`page/row-keys.ts`): `const row = focusSibling(event, '.my-list__row')` on the list's `keydown`.
 
 ## Rules that are easy to miss
 
