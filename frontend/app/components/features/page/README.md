@@ -116,6 +116,10 @@ On or off, `v-model` of a `boolean`; the slot says what is switched.
 <FeatureSwitch v-model="hasCursor">Pass <code>since</code></FeatureSwitch>
 ```
 
+## StatusCode
+
+`<StatusCode :status="402" />`: an HTTP status in the colour of its class; size and line height come from the parent.
+
 ## FeatureSetupSteps
 
 The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your steps, three at most.
@@ -148,6 +152,10 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 ```vue
 <FeatureRelated :links="[{ feature: 'email', text: 'Every email your app sends' }, …]" />
 ```
+
+## RichLine
+
+A line of text with `**bold**` and `` `code` `` in it, drawn as text, never as HTML: `<RichLine :text="line" />`.
 
 ## Icons
 

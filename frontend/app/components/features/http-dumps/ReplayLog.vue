@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { CAPTURED_AT } from '~/data/http-dumps-demo'
-import StatusCode from './StatusCode.vue'
+import StatusCode from '~/components/features/page/StatusCode.vue'
 import type { SentReplay } from './useReplay'
 
 // What was sent, newest first, down to the webhook itself.

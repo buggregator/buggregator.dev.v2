@@ -24,6 +24,7 @@ export const SITEMAP_PAGES = [
   '/features/queue-jobs',
   '/features/feed-filters',
   '/features/teams',
+  '/features/webhooks',
   '/features/html-pages',
   '/features/csp-reports',
   '/tips',

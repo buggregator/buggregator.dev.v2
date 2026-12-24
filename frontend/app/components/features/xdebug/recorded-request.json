@@ -1,0 +1,526 @@
+{
+"duration": "3.6 ms",
+"count": 38,
+"peakMemory": "397 KB",
+"calls": [
+ {
+  "id": 0,
+  "name": "{main}",
+  "at": "index.php:0",
+  "inclusiveUs": 3309,
+  "selfUs": 145,
+  "memory": 15592,
+  "isUser": true,
+  "calls": [
+   {
+    "id": 1,
+    "name": "spl_autoload_register",
+    "at": "index.php:5",
+    "inclusiveUs": 43,
+    "selfUs": 43,
+    "memory": 448,
+    "isUser": false,
+    "args": [
+     "class Closure { public $name = '{closure:/app/public/index.php:5}'; public $file = '/app/public/index.php'; public $line = 5; public $parameter = ['$class' => '<required>'] }"
+    ],
+    "result": "TRUE"
+   },
+   {
+    "id": 2,
+    "name": "PDO->__construct",
+    "at": "index.php:7",
+    "inclusiveUs": 164,
+    "selfUs": 164,
+    "memory": 96,
+    "isUser": false,
+    "args": [
+     "'sqlite:/app/shop.db'"
+    ],
+    "result": "NULL"
+   },
+   {
+    "id": 3,
+    "name": "{closure:/app/public/index.php:5-5}",
+    "at": "index.php:8",
+    "inclusiveUs": 115,
+    "selfUs": 93,
+    "memory": 5000,
+    "isUser": true,
+    "args": [
+     "'App\\\\CheckoutController'"
+    ],
+    "result": "1",
+    "calls": [
+     {
+      "id": 4,
+      "name": "substr",
+      "at": "index.php:5",
+      "inclusiveUs": 10,
+      "selfUs": 10,
+      "memory": 120,
+      "isUser": false,
+      "args": [
+       "'App\\\\CheckoutController'",
+       "4"
+      ],
+      "result": "'CheckoutController'"
+     },
+     {
+      "id": 5,
+      "name": "require",
+      "at": "index.php:5",
+      "inclusiveUs": 12,
+      "selfUs": 12,
+      "memory": 0,
+      "isUser": true,
+      "result": "1",
+      "included": "CheckoutController.php"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "{closure:/app/public/index.php:5-5}",
+    "at": "index.php:8",
+    "inclusiveUs": 69,
+    "selfUs": 53,
+    "memory": 2280,
+    "isUser": true,
+    "args": [
+     "'App\\\\Carts'"
+    ],
+    "result": "1",
+    "calls": [
+     {
+      "id": 7,
+      "name": "substr",
+      "at": "index.php:5",
+      "inclusiveUs": 8,
+      "selfUs": 8,
+      "memory": 104,
+      "isUser": false,
+      "args": [
+       "'App\\\\Carts'",
+       "4"
+      ],
+      "result": "'Carts'"
+     },
+     {
+      "id": 8,
+      "name": "require",
+      "at": "index.php:5",
+      "inclusiveUs": 8,
+      "selfUs": 8,
+      "memory": 0,
+      "isUser": true,
+      "result": "1",
+      "included": "Carts.php"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "name": "App\\Carts->__construct",
+    "at": "index.php:8",
+    "inclusiveUs": 12,
+    "selfUs": 12,
+    "memory": 0,
+    "isUser": true,
+    "args": [
+     "class PDO {  }"
+    ]
+   },
+   {
+    "id": 10,
+    "name": "{closure:/app/public/index.php:5-5}",
+    "at": "index.php:8",
+    "inclusiveUs": 71,
+    "selfUs": 56,
+    "memory": 2696,
+    "isUser": true,
+    "args": [
+     "'App\\\\Cart'"
+    ],
+    "result": "1",
+    "calls": [
+     {
+      "id": 11,
+      "name": "substr",
+      "at": "index.php:5",
+      "inclusiveUs": 7,
+      "selfUs": 7,
+      "memory": 104,
+      "isUser": false,
+      "args": [
+       "'App\\\\Cart'",
+       "4"
+      ],
+      "result": "'Cart'"
+     },
+     {
+      "id": 12,
+      "name": "require",
+      "at": "index.php:5",
+      "inclusiveUs": 8,
+      "selfUs": 8,
+      "memory": 0,
+      "isUser": true,
+      "result": "1",
+      "included": "Cart.php"
+     }
+    ]
+   },
+   {
+    "id": 13,
+    "name": "{closure:/app/public/index.php:5-5}",
+    "at": "index.php:8",
+    "inclusiveUs": 63,
+    "selfUs": 47,
+    "memory": 1848,
+    "isUser": true,
+    "args": [
+     "'App\\\\Payments'"
+    ],
+    "result": "1",
+    "calls": [
+     {
+      "id": 14,
+      "name": "substr",
+      "at": "index.php:5",
+      "inclusiveUs": 8,
+      "selfUs": 8,
+      "memory": 104,
+      "isUser": false,
+      "args": [
+       "'App\\\\Payments'",
+       "4"
+      ],
+      "result": "'Payments'"
+     },
+     {
+      "id": 15,
+      "name": "require",
+      "at": "index.php:5",
+      "inclusiveUs": 8,
+      "selfUs": 8,
+      "memory": 0,
+      "isUser": true,
+      "result": "1",
+      "included": "Payments.php"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "{closure:/app/public/index.php:5-5}",
+    "at": "index.php:8",
+    "inclusiveUs": 55,
+    "selfUs": 39,
+    "memory": 1632,
+    "isUser": true,
+    "args": [
+     "'App\\\\Mailer'"
+    ],
+    "result": "1",
+    "calls": [
+     {
+      "id": 17,
+      "name": "substr",
+      "at": "index.php:5",
+      "inclusiveUs": 8,
+      "selfUs": 8,
+      "memory": 104,
+      "isUser": false,
+      "args": [
+       "'App\\\\Mailer'",
+       "4"
+      ],
+      "result": "'Mailer'"
+     },
+     {
+      "id": 18,
+      "name": "require",
+      "at": "index.php:5",
+      "inclusiveUs": 8,
+      "selfUs": 8,
+      "memory": 0,
+      "isUser": true,
+      "result": "1",
+      "included": "Mailer.php"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "App\\CheckoutController->__construct",
+    "at": "index.php:8",
+    "inclusiveUs": 21,
+    "selfUs": 21,
+    "memory": 544,
+    "isUser": true,
+    "args": [
+     "class App\\Carts { private PDO $db = class PDO {  } }",
+     "class App\\Cart {  }",
+     "class App\\Payments {  }",
+     "class App\\Mailer {  }"
+    ]
+   },
+   {
+    "id": 20,
+    "name": "header",
+    "at": "index.php:10",
+    "inclusiveUs": 14,
+    "selfUs": 14,
+    "memory": 56,
+    "isUser": false,
+    "args": [
+     "'Content-Type: application/json'"
+    ],
+    "result": "NULL"
+   },
+   {
+    "id": 21,
+    "name": "App\\CheckoutController->pay",
+    "at": "index.php:11",
+    "inclusiveUs": 2522,
+    "selfUs": 54,
+    "memory": 1176,
+    "isUser": true,
+    "args": [
+     "'NW-20418'"
+    ],
+    "result": "['order' => 'NW-20418', 'charged' => 11650, 'payment' => 'pay_NW-20418']",
+    "calls": [
+     {
+      "id": 22,
+      "name": "App\\Carts->pricesOf",
+      "at": "CheckoutController.php:17",
+      "inclusiveUs": 257,
+      "selfUs": 55,
+      "memory": 1992,
+      "isUser": true,
+      "args": [
+       "'NW-20418'"
+      ],
+      "result": "['Stoneware mugs' => '28.00', 'Brass table lamp' => '42.00', 'Beeswax candle' => '10.00']",
+      "calls": [
+       {
+        "id": 23,
+        "name": "PDO->prepare",
+        "at": "Carts.php:13",
+        "inclusiveUs": 168,
+        "selfUs": 168,
+        "memory": 440,
+        "isUser": false,
+        "args": [
+         "'SELECT name, price FROM order_lines WHERE order_id = ?'"
+        ],
+        "result": "class PDOStatement { public string $queryString = 'SELECT name, price FROM order_lines WHERE order_id = ?' }"
+       },
+       {
+        "id": 24,
+        "name": "PDOStatement->execute",
+        "at": "Carts.php:14",
+        "inclusiveUs": 20,
+        "selfUs": 20,
+        "memory": 600,
+        "isUser": false,
+        "args": [
+         "[0 => 'NW-20418']"
+        ],
+        "result": "TRUE"
+       },
+       {
+        "id": 25,
+        "name": "PDOStatement->fetchAll",
+        "at": "Carts.php:16",
+        "inclusiveUs": 14,
+        "selfUs": 14,
+        "memory": 704,
+        "isUser": false,
+        "args": [
+         "12"
+        ],
+        "result": "['Stoneware mugs' => '28.00', 'Brass table lamp' => '42.00', 'Beeswax candle' => '10.00']"
+       }
+      ]
+     },
+     {
+      "id": 26,
+      "name": "App\\Cart->total",
+      "at": "CheckoutController.php:18",
+      "inclusiveUs": 141,
+      "selfUs": 43,
+      "memory": 504,
+      "isUser": true,
+      "args": [
+       "['Stoneware mugs' => '28.00', 'Brass table lamp' => '42.00', 'Beeswax candle' => '10.00']"
+      ],
+      "result": "11650",
+      "calls": [
+       {
+        "id": 27,
+        "name": "App\\Cart->cents",
+        "at": "Cart.php:12",
+        "inclusiveUs": 54,
+        "selfUs": 38,
+        "memory": 0,
+        "isUser": true,
+        "args": [
+         "'28.00'"
+        ],
+        "result": "2800",
+        "calls": [
+         {
+          "id": 28,
+          "name": "round",
+          "at": "Cart.php:25",
+          "inclusiveUs": 16,
+          "selfUs": 16,
+          "memory": 32,
+          "isUser": false,
+          "args": [
+           "2800"
+          ],
+          "result": "2800"
+         }
+        ]
+       },
+       {
+        "id": 29,
+        "name": "App\\Cart->cents",
+        "at": "Cart.php:12",
+        "inclusiveUs": 22,
+        "selfUs": 15,
+        "memory": 0,
+        "isUser": true,
+        "args": [
+         "'42.00'"
+        ],
+        "result": "4200",
+        "calls": [
+         {
+          "id": 30,
+          "name": "round",
+          "at": "Cart.php:25",
+          "inclusiveUs": 7,
+          "selfUs": 7,
+          "memory": 32,
+          "isUser": false,
+          "args": [
+           "4200"
+          ],
+          "result": "4200"
+         }
+        ]
+       },
+       {
+        "id": 31,
+        "name": "App\\Cart->cents",
+        "at": "Cart.php:12",
+        "inclusiveUs": 22,
+        "selfUs": 14,
+        "memory": 0,
+        "isUser": true,
+        "args": [
+         "'10.00'"
+        ],
+        "result": "1000",
+        "calls": [
+         {
+          "id": 32,
+          "name": "round",
+          "at": "Cart.php:25",
+          "inclusiveUs": 8,
+          "selfUs": 8,
+          "memory": 32,
+          "isUser": false,
+          "args": [
+           "1000"
+          ],
+          "result": "1000"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": 33,
+      "name": "App\\Payments->charge",
+      "at": "CheckoutController.php:20",
+      "inclusiveUs": 2028,
+      "selfUs": 28,
+      "memory": 160,
+      "isUser": true,
+      "args": [
+       "'NW-20418'",
+       "11650"
+      ],
+      "result": "'pay_NW-20418'",
+      "calls": [
+       {
+        "id": 34,
+        "name": "file_put_contents",
+        "at": "Payments.php:9",
+        "inclusiveUs": 2000,
+        "selfUs": 2000,
+        "memory": 224,
+        "isUser": false,
+        "args": [
+         "'/tmp/shop.log'",
+         "'charged 11650 for NW-20418\\n'",
+         "8"
+        ],
+        "result": "27"
+       }
+      ]
+     },
+     {
+      "id": 35,
+      "name": "App\\Mailer->sendReceipt",
+      "at": "CheckoutController.php:21",
+      "inclusiveUs": 42,
+      "selfUs": 24,
+      "memory": 0,
+      "isUser": true,
+      "args": [
+       "'NW-20418'",
+       "11650"
+      ],
+      "calls": [
+       {
+        "id": 36,
+        "name": "file_put_contents",
+        "at": "Mailer.php:9",
+        "inclusiveUs": 18,
+        "selfUs": 18,
+        "memory": 104,
+        "isUser": false,
+        "args": [
+         "'/tmp/shop.log'",
+         "'receipt for NW-20418: 11650\\n'",
+         "8"
+        ],
+        "result": "28"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 37,
+    "name": "json_encode",
+    "at": "index.php:11",
+    "inclusiveUs": 15,
+    "selfUs": 15,
+    "memory": 128,
+    "isUser": false,
+    "args": [
+     "['order' => 'NW-20418', 'charged' => 11650, 'payment' => 'pay_NW-20418']"
+    ],
+    "result": "'{\"order\":\"NW-20418\",\"charged\":11650,\"payment\":\"pay_NW-20418\"}'"
+   }
+  ]
+ }
+]
+}
