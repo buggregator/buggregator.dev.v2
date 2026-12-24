@@ -130,6 +130,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 // Sentry too, the `errors` video is of the old screen: '/features/sentry': ['errors'].
 // HTTP dumps too, the `http-dumps` video has no Replay: '/features/http-dumps': ['http-dumps'].
 // Request timeline too: its `traces` and `inspector` videos show the old screens.
+// Inspector too, the `inspector` video is of the old screen: '/features/inspector': ['inspector'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/logs': ['logs'],
   '/features/mock-server': ['mock-server'],

@@ -22,7 +22,7 @@ export function homeFeature(id: HomeFeatureId): HomeFeature {
 // Titles: home.features.groups.<id>.
 export const HOME_FEATURE_GROUPS: { id: string, features: HomeFeatureId[] }[] = [
   { id: 'broke', features: ['sentry', 'traces', 'requestTimeline', 'csp'] },
-  { id: 'slow', features: ['profiler', 'metrics', 'xdebug'] },
+  { id: 'slow', features: ['profiler', 'inspector', 'metrics', 'xdebug'] },
   { id: 'talk', features: ['httpDumps', 'proxy', 'mock'] },
   { id: 'send', features: ['email', 'sms', 'broadcast'] },
   { id: 'back', features: ['dumps', 'htmlPages', 'logs', 'queues', 'cron'] },

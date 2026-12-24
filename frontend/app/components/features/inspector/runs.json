@@ -1,0 +1,26 @@
+{
+  "exports": {
+    "get": [
+      {"ms":60.27,"peak":28.6,"result":"success","segments":[[29.2,2.64,"db.shop"]]},
+      {"ms":416.01,"peak":52.16,"result":"success","segments":[[22.1,17.13,"db.shop"]]},
+      {"ms":1153.62,"peak":78.33,"result":"success","segments":[[38.6,76.75,"db.shop"]]},
+      {"ms":1855.34,"peak":125.22,"result":"error","segments":[[73.9,132.54,"db.shop"],[1849.6,0.61,"exception"]]}
+    ],
+    "chunk": [
+      {"ms":67.65,"peak":28.61,"result":"success","segments":[[26.2,3.12,"db.shop"],[65.0,0.22,"db.shop"]]},
+      {"ms":366.11,"peak":28.63,"result":"success","segments":[[45.2,4.07,"db.shop"],[79.4,2.47,"db.shop"],[110.7,2.8,"db.shop"],[139.9,2.58,"db.shop"],[170.7,2.33,"db.shop"],[200.6,2.36,"db.shop"],[235.2,2.32,"db.shop"],[266.6,2.61,"db.shop"],[299.0,2.11,"db.shop"],[329.4,2.17,"db.shop"],[360.8,0.22,"db.shop"]]},
+      {"ms":1091.74,"peak":28.66,"result":"success","segments":[[88.7,5.4,"db.shop"],[138.1,3.79,"db.shop"],[180.6,3.5,"db.shop"],[220.7,3.52,"db.shop"],[263.8,3.37,"db.shop"],[310.0,3.55,"db.shop"],[353.5,3.42,"db.shop"],[396.1,3.47,"db.shop"],[436.4,3.31,"db.shop"],[483.6,4.22,"db.shop"],[534.9,2.08,"db.shop"],[585.5,2.7,"db.shop"],[630.1,2.99,"db.shop"],[678.9,2.85,"db.shop"],[729.1,2.54,"db.shop"],[776.2,2.79,"db.shop"],[854.5,6.06,"db.shop"],[922.4,2.62,"db.shop"],[971.2,2.52,"db.shop"],[1033.1,2.75,"db.shop"],[1080.0,0.28,"db.shop"]]},
+      {"ms":2442.21,"peak":28.74,"result":"success","segments":[[32.8,3.41,"db.shop"],[73.5,2.56,"db.shop"],[127.5,11.52,"db.shop"],[205.0,6.26,"db.shop"],[255.6,2.5,"db.shop"],[301.4,3.68,"db.shop"],[350.4,2.76,"db.shop"],[386.4,2.97,"db.shop"],[424.5,2.65,"db.shop"],[459.4,2.39,"db.shop"],[491.3,3.47,"db.shop"],[531.5,2.3,"db.shop"],[566.7,2.45,"db.shop"],[600.1,2.36,"db.shop"],[630.1,2.05,"db.shop"],[661.9,2.49,"db.shop"],[694.4,2.27,"db.shop"],[733.9,16.64,"db.shop"],[858.8,6.62,"db.shop"],[905.1,2.33,"db.shop"],[939.6,2.27,"db.shop"],[1002.4,3.83,"db.shop"],[1046.0,2.46,"db.shop"],[1088.1,2.34,"db.shop"],[1122.0,2.29,"db.shop"],[1181.8,7.85,"db.shop"],[1271.3,2.71,"db.shop"],[1308.8,7.81,"db.shop"],[1386.5,2.53,"db.shop"],[1444.3,3.09,"db.shop"],[1497.1,2.79,"db.shop"],[1549.8,2.8,"db.shop"],[1600.6,3.1,"db.shop"],[1646.5,2.6,"db.shop"],[1686.9,2.45,"db.shop"],[1724.7,2.39,"db.shop"],[1763.2,2.41,"db.shop"],[1799.0,2.41,"db.shop"],[1837.4,2.49,"db.shop"],[1880.0,1.85,"db.shop"],[1910.1,2.2,"db.shop"],[1949.5,2.65,"db.shop"],[1998.1,2.6,"db.shop"],[2040.6,2.48,"db.shop"],[2087.0,3.18,"db.shop"],[2132.5,2.74,"db.shop"],[2181.9,3.91,"db.shop"],[2243.3,4.06,"db.shop"],[2318.2,2.57,"db.shop"],[2373.1,2.8,"db.shop"],[2422.2,0.21,"db.shop"]]}
+    ],
+    "cursor": [
+      {"ms":116.42,"peak":26.26,"result":"success","segments":[[44.0,1.74,"db.shop"]]},
+      {"ms":493.7,"peak":26.26,"result":"success","segments":[[28.1,1.7,"db.shop"]]},
+      {"ms":1380.08,"peak":26.26,"result":"success","segments":[[47.7,4.47,"db.shop"]]},
+      {"ms":2280.76,"peak":26.26,"result":"success","segments":[[29.7,1.22,"db.shop"]]}
+    ]
+  },
+  "invoice": {
+    "unnamed": {"ms":279.11,"peak":1.1,"result":"200","segments":[[1.19,3.83,"db.shop"],[6.6,40.72,"http"],[277.96,0.11,"view"]]},
+    "named": {"ms":280.44,"peak":1.1,"result":"200","segments":[[1.6,2.96,"db.shop"],[5.93,41.15,"http"],[47.3,230.02,"pdf"],[278.41,0.19,"view"]]}
+  }
+}

@@ -7,6 +7,7 @@ export const SITEMAP_PAGES = [
   '/features/traces',
   '/features/email-testing',
   '/features/profiler',
+  '/features/inspector',
   '/features/metrics',
   '/features/http-proxy',
   '/features/sms',

@@ -1,6 +1,6 @@
 import packed from './mocks/feed-filters-feature.json' with { type: 'json' }
 import type { FilterKey, TeamEvent } from '../shared/lib/feed-filters/filters.ts'
-import { FEATURE_ICONS, outlineIcon, type FeatureIconName } from './feature-icons.ts'
+import { FEATURE_ICONS, type FeatureIconName } from './feature-icons.ts'
 
 // The story of /features/feed-filters: one hour of a team's shared server,
 // 412 made-up events (#12110). The same list sent to a clean 2.23.0 gives the
@@ -65,9 +65,6 @@ export const FIELD_COLUMNS: { key: FieldKey, label: string, name: string }[] = [
   { key: 'trace', label: 'Trace', name: 'trace id' },
 ]
 
-// The app's Inspector icon; the site has no page about it.
-const INSPECTOR_ICON = outlineIcon('M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6', 'M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10', 'M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14', 'M4 20h14')
-
 export const EVENT_KINDS: { label: string, svg: string, fields: FieldKey[] }[] = [
   { label: 'Sentry errors', svg: FEATURE_ICONS.sentry, fields: ['host', 'env', 'user', 'channel', 'level', 'release', 'tag'] },
   { label: 'Monolog logs', svg: FEATURE_ICONS.logs, fields: ['host', 'channel', 'level', 'trace'] },
@@ -75,7 +72,7 @@ export const EVENT_KINDS: { label: string, svg: string, fields: FieldKey[] }[] =
   { label: 'VarDumper dumps', svg: FEATURE_ICONS['var-dump'], fields: ['host'] },
   { label: 'HTTP dumps', svg: FEATURE_ICONS['http-dump'], fields: ['host', 'trace'] },
   { label: 'Profiles', svg: FEATURE_ICONS.profiler, fields: ['host', 'tag'] },
-  { label: 'Inspector', svg: INSPECTOR_ICON, fields: ['host', 'user'] },
+  { label: 'Inspector', svg: FEATURE_ICONS.inspector, fields: ['host', 'user'] },
   { label: 'Mail', svg: FEATURE_ICONS.smtp, fields: ['trace'] },
   { label: 'SMS', svg: FEATURE_ICONS.sms, fields: [] },
   { label: 'Broadcast events', svg: FEATURE_ICONS.broadcast, fields: [] },

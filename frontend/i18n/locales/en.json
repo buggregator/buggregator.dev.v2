@@ -313,6 +313,7 @@
         "requestTimeline": "All that one request did, in order",
         "csp": "What the browser blocked, and why",
         "profiler": "The slowest functions of a request",
+        "inspector": "Time and memory of every run",
         "metrics": "A chart for every metric you send",
         "xdebug": "Step through PHP in the browser",
         "httpDumps": "The webhook as it really came",

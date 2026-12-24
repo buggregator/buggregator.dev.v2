@@ -89,6 +89,12 @@ export const PICTURE_BARS: Partial<Record<HomeFeatureId, { label?: string, bars:
     { bars: [bar(20, 58, ORANGE), bar(80, 18, BLUE)] },
     { bars: [bar(20, 46, RED)] },
   ],
+  // Memory of the export, three ways: the first one fails.
+  inspector: [
+    { label: 'get', bars: [bar(0, 93, RED)] },
+    { label: 'part', bars: [bar(0, 21, BLUE)] },
+    { label: 'one', bars: [bar(0, 20, GREEN)] },
+  ],
 }
 
 /** Columns of the Metrics card, in percent of its height; the high ones are the trouble. */
