@@ -17,6 +17,8 @@ const props = defineProps<{
   // A name for the box of one sample (its file), and a few words beside it.
   title?: string
   note?: string
+  // Long lines break instead of scrolling.
+  isWrapped?: boolean
 }>()
 
 const active = ref(props.tabs[0]!.id)
@@ -68,7 +70,7 @@ async function copyCode() {
       :role="isTabbed ? 'tabpanel' : undefined"
       :aria-labelledby="isTabbed ? `${uid}-tab-${tab.id}` : undefined"
     >
-      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" />
+      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" :is-wrapped="isWrapped" />
       <slot v-else :name="tab.id" />
     </div>
   </div>

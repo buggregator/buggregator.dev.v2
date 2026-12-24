@@ -15,9 +15,10 @@ useFeatureHead('sms', { title: '… — Buggregator', description: '…' })
 
 `feature` everywhere is a key of `FEATURE_PAGES` (`app/data/features.ts`): it gives the label, the path and the icon.
 
-## useFeatureHead(feature, { title, description })
+## useFeatureHead(feature, { title, description, fonts? })
 
 Title, description, social cards, font preload, schema.org article and breadcrumbs. Do not call `useSeoMeta` next to it.
+`fonts`: more files of `public/fonts` to load early, for a hero with JetBrains Mono in it.
 
 ## FeatureIntro
 
@@ -86,8 +87,9 @@ A code box with a copy button; several samples are tabs with arrow keys. All sam
 | `tabs` | `CodeTab[]` | required; `{ id, label, code?, lang? }`, `lang` is `sh` by default |
 | `label` | `string` | required; accessible name of the tab list |
 | `ctaLocation` | `string` | only for install commands: counts the copy |
+| `isWrapped` | `boolean` | long lines break instead of scrolling |
 
-`lang`: `sh`, `env`, `yaml`, `php`, `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
+`lang`: `sh`, `env`, `yaml`, `rule` (a proxy rule: YAML with coloured keys), `php`, `js`, `json`, `ini`, `python`, `go`. A tab without `code` takes the slot named by its `id`.
 In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 
 ```vue
@@ -97,7 +99,7 @@ In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 ]" />
 ```
 
-`CodeSample` (`code`, `lang`) is the highlighted text alone, without box and button.
+`CodeSample` (`code`, `lang`, `isWrapped`) is the highlighted text alone, without box and button.
 
 ## FeatureSetupSteps
 
