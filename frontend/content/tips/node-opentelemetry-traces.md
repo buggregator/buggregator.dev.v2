@@ -15,7 +15,7 @@ Install `@opentelemetry/auto-instrumentations-node`, start your app with `--requ
 ## Steps
 
 ### 1. Start Buggregator
-OTLP over HTTP uses the main port, 8000. There is no gRPC port.
+OTLP over HTTP uses the main port, 8000. Since 2.23.0 there is a gRPC port too, 4317.
 
 ```bash
 docker run --pull always \
@@ -31,7 +31,7 @@ npm install --save @opentelemetry/auto-instrumentations-node
 ```
 
 ### 3. Set the OTel variables
-The service name is what the UI shows in the **Service** column. Set the protocol to `http/protobuf` or `http/json`: Buggregator does not accept `grpc`. In Docker Compose, replace `127.0.0.1` with the Buggregator service name, for example `buggregator`.
+The service name is what the UI shows in the **Service** column. Set the protocol to `http/protobuf` or `http/json`: port 8000 does not take `grpc`. In Docker Compose, replace `127.0.0.1` with the Buggregator service name, for example `buggregator`.
 
 ```dotenv
 OTEL_SERVICE_NAME=checkout

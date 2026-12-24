@@ -21,6 +21,8 @@ const ports = [
   { port: '1025:1025', hint: 'SMTP — email capture' },
   { port: '9912:9912', hint: 'VarDumper — dump() output' },
   { port: '9913:9913', hint: 'Monolog — application logs' },
+  { port: '4317:4317', hint: 'OpenTelemetry — over gRPC' },
+  { port: '4318:4318', hint: 'OpenTelemetry — over HTTP' },
   { port: '8080:8080', hint: 'HTTP Proxy — outgoing request capture' },
 ]
 

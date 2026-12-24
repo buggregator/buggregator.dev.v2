@@ -2,7 +2,7 @@
 // strings, keywords and the shell prompt. It needs no library, so the page
 // stays light, and the server renders the same pieces as the browser.
 
-export type CodeLang = 'sh' | 'env' | 'yaml' | 'php' | 'js' | 'py' | 'rb'
+export type CodeLang = 'sh' | 'env' | 'yaml' | 'php' | 'js' | 'json' | 'ini' | 'python' | 'ruby' | 'go'
 export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt'
 export type CodePiece = { text: string, kind?: CodeKind }
 
@@ -15,8 +15,11 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   yaml: [['comment', HASH], ['string', String.raw`${QUOTED}|https?://\S+`]],
   php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn)\b`]],
   js: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:const|let|import|from|await|new|return)\b`]],
-  py: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`\b(?:import|from|with|as|if|for|in|def|return)\b`]],
-  rb: [['comment', HASH], ['string', QUOTED]],
+  json: [['string', QUOTED]],
+  ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`]],
+  python: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`\b(?:from|import|def|return|with|as|for|in|if|None|True|False)\b`]],
+  ruby: [['comment', HASH], ['string', QUOTED]],
+  go: [['comment', String.raw`//[^\n]*`], ['string', `${QUOTED}|` + '`[^`]*`'], ['keyword', String.raw`\b(?:package|import|func|return|if|nil|defer|var|const)\b`]],
 }
 
 /** The code in pieces, in order; joined they are the code itself. */

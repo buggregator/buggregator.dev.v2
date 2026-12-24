@@ -41,7 +41,8 @@ export const noteVerdict = (text: string, facts: SmsFacts, os: PhoneOs, state: N
 const lengthRow = ({ count }: SmsFacts): FactRow => {
   const row = { key: 'length', title: 'Length' } as const
   if (!count.parts) return { ...row, value: 'Empty', text: ['Type a text to count its parts.'] }
-  const size = plural(count.characters, 'character')
+  // «€» and a few others take two places each, so the sum needs both numbers.
+  const size = plural(count.characters, 'character') + (count.units === count.characters ? '' : `, sent as ${count.units}`)
   return count.parts > 1
     ? { ...row, value: plural(count.parts, 'part'), tone: 'warn', text: [`${size}, ${count.perPart} fit in one part.`] }
     : { ...row, value: '1 part', text: [`${size}. ${count.perPart} fit in one part, ${count.left} left.`] }
@@ -54,10 +55,11 @@ const encodingRow = (facts: SmsFacts): FactRow => {
   if (!count.unicode) return { ...row, value: 'GSM-7', text: ['Every character is in the basic SMS alphabet.'] }
   const named = count.foreign.slice(0, 3).flatMap((c, i): Words => {
     const name = invisibleName(c)
-    return [...(i ? [' '] : []), name ?? { code: c }]
+    return [...(i ? [', '] : []), name ?? { code: c }]
   })
+  const more = count.foreign.length > 3 ? ` and ${count.foreign.length - 3} more` : ''
   const saved = savesParts(facts) ? ` With plain ones: ${plural(plain!.parts, 'part')}.` : ''
-  return { ...row, value: 'Unicode', tone: saved ? 'warn' : undefined, text: ['Because of ', ...named, `.${saved}`] }
+  return { ...row, value: 'Unicode', tone: saved ? 'warn' : undefined, text: ['Because of ', ...named, `${more}.${saved}`] }
 }
 
 const codeRow = ({ code }: SmsFacts, cuts: NoteCuts): FactRow => {

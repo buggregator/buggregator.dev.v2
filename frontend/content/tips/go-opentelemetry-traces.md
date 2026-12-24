@@ -15,7 +15,7 @@ Use the OTLP/HTTP exporter in your Go service and set `OTEL_EXPORTER_OTLP_ENDPOI
 ## Steps
 
 ### 1. Start Buggregator
-OpenTelemetry needs Buggregator 2.12.0 or newer. It takes OTLP over HTTP on the main port 8000, not gRPC.
+OpenTelemetry needs Buggregator 2.12.0 or newer. It takes OTLP over HTTP on the main port 8000. gRPC works too since 2.23.0, on port 4317.
 
 ```bash
 docker run --pull always \

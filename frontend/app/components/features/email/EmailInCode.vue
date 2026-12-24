@@ -35,7 +35,7 @@ MAILER_DSN=smtp://127.0.0.1:1025`,
   {
     id: 'python',
     label: 'Python',
-    lang: 'py',
+    lang: 'python',
     code: `with smtplib.SMTP('127.0.0.1', 1025) as smtp:
     refused = smtp.send_message(message)
 
@@ -46,7 +46,7 @@ if refused:
   {
     id: 'rails',
     label: 'Rails',
-    lang: 'rb',
+    lang: 'ruby',
     code: `# config/environments/development.rb
 config.action_mailer.smtp_settings = {
   address: '127.0.0.1',

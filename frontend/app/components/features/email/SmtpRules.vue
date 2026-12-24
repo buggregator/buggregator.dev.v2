@@ -24,7 +24,7 @@ const yaml = computed<CodeTab[]>(() => [{ id: 'yaml', label: 'buggregator.yaml',
       <div class="rules__outcome" aria-live="polite">
         <div>
           <h3>Your app gets</h3>
-          <CodeSample class="rules__result" :code="finished.result" lang="py" />
+          <CodeSample class="rules__result" :code="finished.result" lang="python" />
           <p><b v-if="finished.meaning.strong">{{ `${finished.meaning.strong} ` }}</b>{{ finished.meaning.text }}</p>
         </div>
         <div>

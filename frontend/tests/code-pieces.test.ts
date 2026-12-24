@@ -23,8 +23,8 @@ test('env, yaml, php, js', () => {
 })
 
 test('python, ruby', () => {
-  assert.deepEqual(marked('with a(\'b\') as c: # d', 'py'), [['keyword', 'with'], ['string', '\'b\''], ['keyword', 'as'], ['comment', '# d']])
-  assert.deepEqual(marked('# a\nb: \'c\'', 'rb'), [['comment', '# a'], ['string', '\'c\'']])
+  assert.deepEqual(marked('with a(\'b\') as c: # d', 'python'), [['keyword', 'with'], ['string', '\'b\''], ['keyword', 'as'], ['comment', '# d']])
+  assert.deepEqual(marked('# a\nb: \'c\'', 'ruby'), [['comment', '# a'], ['string', '\'c\'']])
 })
 
 test('plain code is one piece, empty code none; copying drops the prompts', () => {

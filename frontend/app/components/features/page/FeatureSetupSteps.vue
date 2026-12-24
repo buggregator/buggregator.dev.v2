@@ -5,22 +5,28 @@ import FeatureSection from '~/components/features/page/FeatureSection.vue'
 
 // Setup of a feature page: start Buggregator (binary or Docker), then what
 // this feature needs, three steps at most.
-export type FeatureStep = { title: string, text: string, code?: CodeTab }
+// `code`: one sample, or several as tabs (one per framework).
+export type FeatureStep = { title: string, text: string, code?: CodeTab | CodeTab[] }
 
 const props = defineProps<{
   // Under «Start Buggregator».
   startText: string
   // Ports to publish from Docker.
   ports: number[]
+  // Variables the feature needs in the container, for example MCP_ENABLED.
+  env?: Record<string, string>
   steps: FeatureStep[]
   docs: { href: string, label: string }
 }>()
 
 const imageTag = useServerImageTag()
-const publish = props.ports.map(port => `-p 127.0.0.1:${port}:${port}`).join(' ')
+const options = [
+  ...props.ports.map(port => `-p 127.0.0.1:${port}:${port}`),
+  ...Object.entries(props.env ?? {}).map(([name, value]) => `-e ${name}=${value}`),
+].join(' ')
 const startTabs = computed<CodeTab[]>(() => [
   { id: 'binary', label: 'Binary' },
-  { id: 'docker', label: 'Docker', code: `$ docker run ${publish} ghcr.io/buggregator/server:${imageTag.value}` },
+  { id: 'docker', label: 'Docker', code: `$ docker run ${options} ghcr.io/buggregator/server:${imageTag.value}` },
 ])
 </script>
 
@@ -44,7 +50,7 @@ const startTabs = computed<CodeTab[]>(() => [
         <div class="feature-steps__content">
           <h3>{{ step.title }}</h3>
           <p>{{ step.text }}</p>
-          <CodeTabs v-if="step.code" :tabs="[step.code]" :label="step.title" />
+          <CodeTabs v-if="step.code" :tabs="[step.code].flat()" :label="step.title" />
         </div>
       </li>
     </ol>

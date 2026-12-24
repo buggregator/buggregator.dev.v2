@@ -8,7 +8,7 @@ const props = defineProps<{ set: MetricSet }>()
 
 const KINDS = [
   { title: 'Counter', text: 'Bars: how much was added in each step. Running totals are turned into steps for you.', metric: metricByName(props.set, 'orders.placed') },
-  { title: 'Gauge', text: 'A line: the value right now. Here the memory of a worker that grows until it restarts.', metric: metricByName(props.set, 'process.memory.usage') },
+  { title: 'Gauge', text: 'A line: the value right now. Here the memory of a process that grows until it restarts.', metric: metricByName(props.set, 'process.memory.usage') },
   { title: 'Distribution', text: 'Three lines: p50, p95, p99. Most requests are fast; p99 shows the ones that are not.', metric: metricByName(props.set, 'checkout.duration') },
 ]
 </script>
