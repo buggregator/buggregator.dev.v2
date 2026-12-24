@@ -54,7 +54,15 @@ test('conditions compare by the type in the body, header names in any case', () 
   assert.ok(holds({ name: 'a.*.id', value: '2' }, { a: [{ id: 1 }, { id: 2 }] }) && holds({ name: 'a.1.id', value: '2' }, { a: [{ id: 1 }, { id: 2 }] }))
   assert.ok(!holds({ name: 'a.5.id', op: 'exists' }, { a: [] }) && holds({ op: 'not_equals', value: 'x' }, {}))
   assert.ok(!holds({ op: 'not_equals', value: 'x' }, { a: 'x' }))
+  assert.ok(!holds({ op: 'exists' }, { b: 1 }) && holds({ op: 'not_exists' }, { b: 1 }) && holds({ op: 'exists' }, { a: null }))
   assert.ok(holds({ in: 'header', name: 'x-key', value: '1' }, {}, { 'X-Key': '1' }))
+})
+
+test('a star needs the segments before it; an answered call has no close rules', () => {
+  const rule = (path: string): MockRule => ({ ...MOCK_RULES[4]!, path })
+  const call = callOf({ method: 'GET', path: 'a', hasLogin: false, body: '' })
+  assert.equal(matchCall([rule('/a/{id}/*')], call).hit, -1)
+  assert.deepEqual(matchCall([rule('/a/*'), { ...rule('/a'), enabled: false }], call), { hit: 0, outcomes: ['hit', 'later'], close: [] })
 })
 
 test('the first view passes two rules before the third answers', () => {
@@ -84,6 +92,7 @@ test('why a rule did not answer, in words', () => {
   assert.equal(outcomeText('path', paid, call('')), 'another path')
   assert.equal(outcomeText('method', declined, call('')), 'wants POST, got PUT')
   assert.equal(outcomeText(token, paid, call('{"card": {"token": 5}}')), 'card.token is 5')
+  assert.equal(outcomeText(token, paid, call('{"card": {"token": {"a": 1}}}')), 'card.token is {"a":1}')
   assert.equal(outcomeText(token, paid, call('{"card": null}')), 'no card.token')
   assert.equal(outcomeText(token, paid, call('not json')), 'no card.token')
   assert.equal(outcomeText(login, paid, call('')), 'no Authorization')
@@ -101,6 +110,7 @@ test('the id of the path comes back as the server writes it', () => {
 test('a 404 names the call without its query', () => {
   const call = callOf({ method: 'GET', path: 'nothing?a=1', hasLogin: false, body: '' })
   assert.equal(answerOf(MOCK_RULES, call, matchCall(MOCK_RULES, call)).body, '{"error":"no mock rule matched GET /nothing"}')
+  assert.equal(callOf({ method: 'GET', path: '/nothing', hasLogin: false, body: '' }).path, '/nothing')
 })
 
 test('a rule moves one place and stays in the list at its ends', () => {

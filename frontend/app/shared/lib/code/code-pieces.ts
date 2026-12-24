@@ -17,8 +17,8 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   config: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`(?<=(?:^|\n)\s*(?:- )?)\w+(?=:)`]],
   // A proxy rule: the keys stand out, the JSON inside is plain.
   rule: [['keyword', String.raw`(?<=^\s*(?:- )?)\w+(?=:)`]],
-  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|public)\b`]],
-  js: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:const|let|import|from|await|new|return)\b`]],
+  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|final|class|extends|public)\b`]],
+  js: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:const|let|import|from|async|await|new|return)\b`]],
   json: [['string', QUOTED]],
   ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`]],
   python: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`\b(?:from|import|def|return|with|as|for|in|if|None|True|False)\b`]],

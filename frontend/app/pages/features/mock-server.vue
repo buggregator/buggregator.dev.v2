@@ -121,7 +121,7 @@ const steps: FeatureStep[] = [
       :links="[
         { feature: 'proxy', text: 'Make a real API slow, busy or silent' },
         { feature: 'httpDumps', text: 'Every call to a mock, to look at and send again' },
-        { feature: 'sentry', text: 'What your app threw when the answer was a 402' },
+        { feature: 'testing', text: 'Wait for a call in a test and check it' },
         { feature: 'mcp', text: 'Your assistant writes the rules' },
       ]"
     />
