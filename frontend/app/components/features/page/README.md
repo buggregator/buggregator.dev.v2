@@ -153,6 +153,10 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 <FeatureRelated :links="[{ feature: 'email', text: 'Every email your app sends' }, …]" />
 ```
 
+## RichLine
+
+A line of text with `**bold**` and `` `code` `` in it, drawn as text, never as HTML: `<RichLine :text="line" />`.
+
 ## Icons
 
 `<FeatureIcon name="copy" />` (`components/ui/`) draws a shared icon from `app/data/feature-icons.ts`; size: `--icon-size`.
