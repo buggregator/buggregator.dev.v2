@@ -25,70 +25,81 @@ defineProps<{ rows: FactRow[] }>()
 .facts {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  margin: 30px 0 0;
-  border: 1px solid theme('colors.landing-border');
-  border-radius: 12px;
-  background: theme('colors.landing-surface');
+  margin: 40px 0 0;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .facts__item {
   min-width: 0;
-  padding: 16px 18px;
+  padding: 18px 20px 20px;
 }
 
 .facts__item + .facts__item {
-  border-left: 1px solid theme('colors.landing-border');
+  border-left: 1px solid var(--line);
 }
 
 .facts dt {
-  font-size: 13px;
-  color: theme('colors.on-dark.secondary');
+  font-size: 14.5px;
+  color: var(--text-3);
 }
 
 .facts__value {
-  --icon-size: 18px;
+  --icon-size: 20px;
 
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin: 2px 0 0;
-  font-size: 17px;
-  font-weight: 600;
+  gap: 8px;
+  margin: 3px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-.facts__icon--ok { color: theme('colors.ok.DEFAULT'); }
-.facts__icon--warn { color: theme('colors.warn.DEFAULT'); }
+.facts__icon--ok { color: var(--ok); }
+.facts__icon--warn { color: var(--warn); }
 
 /* Two lines are kept, so another text does not move the page. */
 .facts__text {
-  min-height: 39px;
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: theme('colors.on-dark.secondary');
+  min-height: 42px;
+  margin: 3px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-2);
 }
 
 .facts__text b {
-  color: #fff;
+  color: var(--text);
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1239px) {
   .facts {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .facts__item + .facts__item {
     border-left: 0;
   }
+}
 
-  .facts__item:nth-child(n + 3) {
-    border-top: 1px solid theme('colors.landing-border');
+@media (max-width: 767px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .facts__item:nth-child(even) {
-    border-left: 1px solid theme('colors.landing-border');
+  .facts__item {
+    padding: 14px 18px;
+  }
+
+  .facts__item + .facts__item {
+    border-top: 1px solid var(--line);
+  }
+
+  .facts__text {
+    min-height: 0;
   }
 }
 </style>

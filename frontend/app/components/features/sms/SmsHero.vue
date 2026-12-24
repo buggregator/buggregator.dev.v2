@@ -66,7 +66,7 @@ const rows = computed(() => factRows(facts.value, cuts.value, SMS_SENDER))
 
 .sms-hero__grid {
   display: grid;
-  grid-template: "intro phones" auto "try phones" 1fr / minmax(0, 380px) minmax(0, 1fr);
+  grid-template: "intro phones" auto "try phones" 1fr / minmax(0, 376px) minmax(0, 1fr);
   column-gap: 56px;
 }
 
@@ -78,7 +78,7 @@ const rows = computed(() => factRows(facts.value, cuts.value, SMS_SENDER))
   align-self: start;
   margin-top: 26px;
   padding-top: 20px;
-  border-top: 1px solid theme('colors.landing-border');
+  border-top: 1px solid var(--line);
 }
 
 .sms-hero__problem {
@@ -89,14 +89,14 @@ const rows = computed(() => factRows(facts.value, cuts.value, SMS_SENDER))
   align-items: center;
   margin-top: 16px;
   padding: 12px 16px;
-  border: 1px solid rgba(251, 113, 133, 0.45);
-  border-radius: 10px;
-  background: rgba(251, 113, 133, 0.08);
-  font-size: 14.5px;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  box-shadow: inset 0 0 0 1px var(--warn-line);
+  font-size: 16px;
 }
 
 .sms-hero__problem > :first-child {
-  color: theme('colors.err.DEFAULT');
+  color: var(--warn);
 }
 
 .sms-hero__problem code {

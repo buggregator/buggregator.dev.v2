@@ -41,9 +41,9 @@ const CASES = [
 
 .compare__card {
   overflow: hidden;
-  border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: theme('colors.landing-surface');
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .compare__card header {
@@ -53,29 +53,29 @@ const CASES = [
   gap: 12px;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 22px;
-  font-size: 15px;
+  padding: 20px 24px;
+  font-size: 16px;
 }
 
 .compare__card h3 {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .compare__wall {
   display: grid;
   gap: 14px;
   justify-items: center;
-  padding: 22px;
+  padding: 24px 24px 34px;
   background: linear-gradient(168deg, #0b1526, #14304a 50%, #24505a);
 }
 
 .compare__wall small {
   justify-self: start;
   margin-bottom: -6px;
-  font-size: 13px;
-  color: #d5dbe5;
+  font-size: 14.5px;
+  color: #fff;
 }
 
 @media (max-width: 899px) {

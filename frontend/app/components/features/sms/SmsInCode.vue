@@ -10,6 +10,7 @@ const SEND: CodeTab[] = [
     id: 'twilio',
     label: 'Twilio API',
     lang: 'sh',
+    hit: '/2010-04-01/',
     code: `# The request Twilio takes, sent to Buggregator
 $ curl http://127.0.0.1:8000/2010-04-01/Accounts/AC123/Messages.json \\
   --data-urlencode 'From=Northwind' \\
@@ -22,6 +23,7 @@ $ curl http://127.0.0.1:8000/2010-04-01/Accounts/AC123/Messages.json \\
     id: 'laravel',
     label: 'Laravel',
     lang: 'php',
+    hit: '/sms/twilio',
     code: `use Illuminate\\Support\\Facades\\Http;
 use Illuminate\\Support\\Str;
 
@@ -36,6 +38,7 @@ Http::post('http://127.0.0.1:8000/sms/twilio', [
     id: 'other',
     label: 'Other providers',
     lang: 'sh',
+    hit: '127.0.0.1:8000/sms',
     code: `# Any provider: send its own payload, the provider is recognised
 $ curl http://127.0.0.1:8000/sms \\
   -H 'Content-Type: application/json' \\
@@ -48,6 +51,7 @@ const TEST: CodeTab[] = [{
   id: 'test',
   label: 'Test',
   lang: 'sh',
+  hit: '/codes',
   code: `# Wait until the SMS is here, then read the code from it
 UUID=$(curl -s -G http://127.0.0.1:8000/api/sms/messages/wait \\
   --data-urlencode "to=+15550142207" | jq -r .uuid)
@@ -83,27 +87,27 @@ curl -s http://127.0.0.1:8000/api/sms/message/$UUID/codes
 <style scoped>
 .in-code {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 40px;
   align-items: start;
 }
 
 .in-code h3 {
-  margin-bottom: 12px;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .in-code__card + h3 {
-  margin-top: 26px;
+  margin-top: 38px;
 }
 
 .in-code__card {
-  padding: 16px;
-  border: 1px solid theme('colors.landing-border');
-  border-radius: 12px;
-  background: #1f2937;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .in-code__tags {
@@ -112,52 +116,49 @@ curl -s http://127.0.0.1:8000/api/sms/message/$UUID/codes
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 12px;
 }
 
 .in-code__tags > span {
   display: inline-flex;
-  gap: 5px;
+  gap: 6px;
   align-items: center;
-  padding: 2px 7px;
-  border: 1px solid theme('colors.landing-border-hover');
-  border-radius: 4px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13.5px;
   font-weight: 500;
-  line-height: 18px;
-  color: theme('colors.code.text');
+  color: var(--text-2);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .in-code__bubble {
   display: flex;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: #374151;
-  font-size: 14.5px;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 6px 18px 18px 18px;
+  background: var(--surface-2);
+  font-size: 18px;
   line-height: 1.45;
 }
 
-.in-code__bubble b {
-  font-weight: 600;
-}
-
 .in-code__to {
-  font-size: 13px;
-  color: #c3cad5;
+  font-size: 14.5px;
+  color: var(--text-2);
 }
 
+/* The back of the beetle. */
 .in-code__avatar {
   display: grid;
   flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #667085;
-  font-size: 17px;
-  font-weight: 600;
+  width: 42px;
+  height: 44px;
+  border-radius: 5px 5px 18px 18px;
+  font-weight: 700;
+  color: var(--on-action);
+  background: var(--action);
 }
 
 @media (max-width: 899px) {

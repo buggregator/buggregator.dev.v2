@@ -88,7 +88,7 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
       :docs="{ href: 'https://docs.buggregator.dev/config/sms.html', label: 'SMS in the documentation' }"
     />
 
-    <FeatureSection :title="`${SMS_PROVIDERS.length} providers, recognised by their payload`" class="sms-providers-section">
+    <FeatureSection :title="`${SMS_PROVIDERS.length} providers, recognised by their payload`">
       <ul class="sms-providers">
         <li v-for="provider in SMS_PROVIDERS" :key="provider">{{ provider }}</li>
       </ul>
@@ -110,30 +110,67 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
 
 <style scoped>
 .sms-feed-title {
-  margin: 42px 0 14px;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
+  max-width: 26em;
+  margin: 68px 0 26px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-/* The same ground as Setup above: one gap between them, not two. */
-.sms-providers-section {
-  padding-top: 0;
-}
-
+/* The names stand between a pair of braces. */
 .sms-providers {
+  position: relative;
   margin: 0;
-  padding: 0;
-  columns: 4;
-  font-size: 15px;
+  padding: 26px 108px;
+  columns: 5;
+  column-gap: 24px;
+  font-size: 19px;
+  font-weight: 500;
   line-height: 2.1;
   list-style: none;
-  color: theme('colors.code.text');
 }
 
-@media (max-width: 899px) {
+.sms-providers::before,
+.sms-providers::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62px;
+  height: 100%;
+  background: var(--action);
+  mask: var(--brace) center / 100% 100% no-repeat;
+}
+
+.sms-providers::before {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 1239px) {
   .sms-providers {
+    columns: 4;
+  }
+}
+
+@media (max-width: 767px) {
+  .sms-feed-title {
+    margin-top: 48px;
+    font-size: 23px;
+  }
+
+  .sms-providers {
+    padding: 10px 40px;
     columns: 2;
+    column-gap: 12px;
+    font-size: 16.5px;
+    line-height: 1.95;
+  }
+
+  .sms-providers::before,
+  .sms-providers::after {
+    width: 26px;
   }
 }
 </style>

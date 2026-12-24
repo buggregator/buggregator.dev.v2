@@ -18,6 +18,7 @@ defineProps<{ tone: Tone }>()
   font-weight: 600;
 }
 
-.verdict--ok { color: theme('colors.ok.DEFAULT'); }
-.verdict--warn { color: theme('colors.warn.DEFAULT'); }
+.verdict--ok { color: var(--ok); }
+/* Cut off is the answer of the demo: orange. */
+.verdict--warn { color: var(--accent-text); }
 </style>
