@@ -12,8 +12,16 @@ const box = ref<HTMLElement | null>(null)
 const drawing = ref('')
 let stop: (() => void) | undefined
 let phone: MediaQueryList | undefined
+let turn = 0
+
+// The picture of a first screen is its largest part: asked for in the head.
+if (props.isEager) {
+  const preload = (file: string, media: string) => ({ rel: 'preload', as: 'image', type: 'image/svg+xml', href: `/brand/${file}.svg`, media, fetchpriority: 'high' } as const)
+  useHead({ link: props.isWideOnly ? [preload(props.name, '(min-width: 761px)')] : [preload(props.name, '(min-width: 761px)'), preload(`${props.name}-phone`, PHONE)] })
+}
 
 async function wake() {
+  const mine = ++turn
   stop?.()
   stop = undefined
   const isPhone = phone!.matches
@@ -25,8 +33,11 @@ async function wake() {
     $fetch<string>(`/brand/${props.name}${isPhone ? '-phone' : ''}.svg`, { responseType: 'text' }),
     import('~/shared/lib/brand/beetles.js'),
   ])
+  // The width has crossed the line meanwhile, or the page is gone: a newer call draws.
+  if (mine !== turn) return
   drawing.value = svg
   await nextTick()
+  if (mine !== turn) return
   const el = box.value?.querySelector('svg')
   if (el) stop = beetles(el, { away: isPhone ? 'bottom' : props.away ?? 'left' })
 }
@@ -41,6 +52,7 @@ onMounted(() => {
   onNuxtReady(start)
 })
 onBeforeUnmount(() => {
+  turn++
   phone?.removeEventListener('change', wake)
   stop?.()
 })
@@ -55,7 +67,7 @@ onBeforeUnmount(() => {
       <source v-if="!isWideOnly" :media="`${PHONE} and (prefers-reduced-motion: reduce)`" :srcset="`/brand/${name}-phone.svg#still`">
       <source v-if="!isWideOnly" :media="PHONE" :srcset="`/brand/${name}-phone.svg`">
       <source media="(prefers-reduced-motion: reduce)" :srcset="`/brand/${name}.svg#still`">
-      <img :src="`/brand/${name}.svg`" alt="" :loading="isEager ? 'eager' : 'lazy'" decoding="async" fetchpriority="low">
+      <img :src="`/brand/${name}.svg`" alt="" :loading="isEager ? 'eager' : 'lazy'" :decoding="isEager ? 'auto' : 'async'" :fetchpriority="isEager ? 'high' : 'low'">
     </picture>
   </div>
 </template>

@@ -8,7 +8,7 @@ defineProps<{ rows: CodeRow[], current?: number }>()
 
 <template>
   <div v-for="row in rows" :key="row.no" class="code-row" :class="{ 'code-row--current': row.no === current }">
-    <span class="code-row__no">{{ row.no }}</span><PhpText :code="row.text" />
+    <span class="code-row__no">{{ row.no }}</span><PhpText :code="row.text" />{{ '\n' }}
   </div>
 </template>
 

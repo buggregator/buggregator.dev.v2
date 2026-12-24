@@ -18,11 +18,6 @@
 /* Braces hold the thing that is chosen: hover, current, active. */
 .b .hold { position: relative }
 
-
-
-
-
-
 /* Button */
 .b .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--r); font-weight: 600; font-size: 16px; line-height: 1; white-space: nowrap; background: var(--action); color: var(--on-action); transition: background .15s, box-shadow .15s, color .15s }
 .b .btn:is(:hover, .is-hover) { background: var(--action-hover) }
@@ -46,8 +41,8 @@
 /* Link */
 .b .link { color: var(--link); font-weight: 500; display: inline-flex; align-items: center; gap: 7px; text-underline-offset: 5px; text-decoration: none }
 .b .link:is(:hover, .is-hover) { text-decoration: underline; text-decoration-thickness: 2px }
-.b .prose a, .b .inline { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px }
-.b .prose a:hover, .b .inline:is(:hover, .is-hover) { text-decoration-thickness: 2px }
+.b .inline { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px }
+.b .inline:is(:hover, .is-hover) { text-decoration-thickness: 2px }
 .b .inline.is-seen { color: var(--text-2) }
 
 /* Shell: the icon sits in the shape of the beetle's back. */
@@ -67,8 +62,6 @@
 .b a.card:is(:hover, .is-hover) .ico .a { stroke: var(--accent-text) }
 .b .card .art { background: var(--bg); border-bottom: 1px solid var(--line) }
 .b .card .art svg { width: 100%; height: auto }
-.b .card .crop { height: 190px; overflow: hidden; border-bottom: 1px solid var(--line) }
-.b .card .crop img { width: 190%; max-width: none }
 
 /* Tabs */
 .b .tabs { display: flex; gap: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); overflow: hidden }
@@ -132,7 +125,6 @@
 
 /* Menu */
 .b .nav { display: flex; align-items: center; gap: 38px; height: 76px; padding: 0 var(--side, 32px); border-bottom: 1px solid var(--line); font-weight: 500; font-size: 16px }
-.b .nav .sp { flex: 1 }
 .b .nav a.hold { color: var(--text-2) } .b .nav a.hold:is(:hover, .is-hover, [aria-current]) { color: var(--text) }
 .b .nav .burger { display: none }
 .b .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 20px; padding: 20px; background: var(--surface); border-radius: 0 0 14px 14px; box-shadow: inset 0 0 0 1px var(--line) }
@@ -187,8 +179,6 @@
 .b .tip { display: inline-block; position: relative; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 8px } .b .tip::after { content: ""; position: absolute; left: 22px; bottom: -5px; width: 11px; height: 11px; background: inherit; rotate: 45deg; border-radius: 2px }
 
 /* App window */
-.b .win { background: #151C2A; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 26px 60px rgb(6 14 35 / .28) }
-.b .win img { width: 100%; max-width: none }
 
 /* Heroes: the same markup, three grounds. Phone layout from 700 px of the container. */
 .b.page { container-type: inline-size; --side: 96px }
@@ -201,14 +191,6 @@
 .b .hero .cmd { margin-top: 26px }
 .b .hero .trust { margin-top: 16px; font-size: 15px; color: var(--text-3) }
 .b .hero .tag { margin-bottom: 24px }
-.b .h-code { height: 840px } .b .h-code .copyside { position: absolute; left: var(--side); top: 92px; width: 590px }
-.b .h-code .win { position: absolute; left: 790px; top: 316px; width: 900px } .b .h-code .win img { width: 1240px }
-.b .h-many { height: 1010px } .b .h-many .copyside { position: absolute; left: var(--side); top: 84px; width: 640px }
-.b .h-many .win { position: absolute; left: var(--side); right: var(--side); top: 690px } 
-.b .h-echo { height: 1010px; text-align: center } .b .h-echo .copyside { width: 800px; margin: 0 auto; padding-top: 208px } .b .h-echo .lead { margin-inline: auto } .b .h-echo .go { justify-content: center } .b .h-echo h1 { font-size: 72px; max-width: 610px; margin-inline: auto }
-.b .h-echo .cmd { max-width: 660px; margin-inline: auto }
-.b .h-echo .win { position: absolute; left: 210px; right: 210px; top: 784px }
-.b .h-page { padding: 34px var(--side) 0; height: 440px } .b .h-page h1 { font-size: 60px; margin-top: 44px } .b .h-page .lead { width: 520px } .b .h-page .pic { position: absolute; right: 90px; top: 50px; width: 500px }
 .b .band { position: relative; overflow: hidden; isolation: isolate; background: #174BB8; color: #fff; padding: 70px var(--side); display: grid; gap: 28px; justify-items: start; --focus: #fff }
 .b .band .ground { position: absolute; inset: 0; z-index: -1 } .b .band .ground svg { width: 100%; height: 100% } .b .band h2 { font-size: 48px } .b .band p { color: #DCE7FF; margin-top: 12px; font-size: 19px }
 .b .band .btn { background: #fff; color: #174BB8 } .b .band .btn:hover { background: #DCE7FF }
@@ -217,15 +199,7 @@
   .b .hero > .ground { display: none } .b .hero > .ground.phone { display: block }
   .b .hero h1 { font-size: 43px } .b .hero .lead { font-size: 17.5px; margin-top: 16px } .b .hero .cmd pre { font-size: 13px; padding: 13px 14px } .b .hero .go { gap: 10px; margin-top: 22px } .b .hero .go .btn { flex: 1; padding: 0 14px } .b .hero .cmd .seg button { padding: 6px 9px; font-size: 13px } .b .hero .trust { font-size: 14px } .b .hero .tag { margin-bottom: 16px }
   .b .hero .copy span { display: none }
-  .b .hero .copyside { position: static !important; width: auto !important; padding: 0 20px !important }
-  .b .hero .win { position: absolute !important; left: 20px !important; right: auto !important; width: 640px !important; top: auto !important }
-  .b .hero .win img { width: 100% !important }
-  .b .h-code { height: 1010px } .b .h-code .copyside { padding-top: 210px !important } .b .h-code .win { top: 752px !important }
-  .b .h-many { height: 1080px } .b .h-many .copyside { padding-top: 28px !important } .b .h-many .win { top: 860px !important }
-  .b .h-echo h1 { margin-inline: 0 }
-  .b .h-echo { height: 1000px; text-align: left } .b .h-echo .copyside { padding-top: 214px !important } .b .h-echo h1 { font-size: 43px } .b .h-echo .win { top: 762px !important }
 }
 @media (prefers-reduced-motion: reduce) { .b *, .b *::before, .b *::after { animation: none !important; transition: none !important } }
-.b .shotart { aspect-ratio: 320 / 220; overflow: hidden; background: #151C2A } .b .shotart img { width: 230%; max-width: none }
 /* a narrow place: the tabs scroll, the copy button stays in view */
 .b .cmd .bar > .seg { min-width: 0; overflow-x: auto; scrollbar-width: none } .b .cmd .bar > .copy { flex: none }

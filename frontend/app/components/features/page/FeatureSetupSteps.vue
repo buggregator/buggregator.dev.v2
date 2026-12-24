@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BinaryInstall from '~/components/ui/BinaryInstall.vue'
+import InstallPlatformsNote from '~/components/ui/InstallPlatformsNote.vue'
 import SiteLink from '~/components/ui/SiteLink.vue'
 import CodeTabs, { type CodeTab } from '~/components/features/page/CodeTabs.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
@@ -33,6 +34,8 @@ const props = defineProps<{
   // Another heading than «Setup in 60 seconds», with its own line under it.
   title?: string
   lead?: string
+  // Under the start: the platforms and the link to the setup by an AI agent.
+  hasPlatforms?: boolean
 }>()
 
 const imageTag = useServerImageTag()
@@ -69,6 +72,7 @@ const allSteps = computed(() => [
               <div class="feature-steps__binary"><BinaryInstall bare :env="binaryEnv" :args="binaryArgs" cta-location="feature_setup" /></div>
             </template>
           </CodeTabs>
+          <InstallPlatformsNote v-if="hasPlatforms && step.isStart" />
           <SiteLink v-if="i === allSteps.length - 1" :href="docs.href" class="feature-steps__docs">{{ docs.label }}</SiteLink>
         </div>
       </li>

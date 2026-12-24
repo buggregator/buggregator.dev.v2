@@ -78,7 +78,7 @@ const REPORT = [
     <div>
       <h3>Your app sends one header</h3>
       <CodeTabs :tabs="SEND" label="Ways to set the header" />
-      <pre class="csp-code__source"><span v-for="row in SOURCE" :key="row.line" :class="{ 'csp-code__blocked': row.isBlocked }"><i>{{ row.line }}</i><CodeText :code="row.code" lang="js" /></span></pre>
+      <pre class="csp-code__source"><span v-for="row in SOURCE" :key="row.line" :class="{ 'csp-code__blocked': row.isBlocked }"><i>{{ row.line }}</i><CodeText :code="row.code" lang="js" />{{ '\n' }}</span></pre>
     </div>
     <div>
       <h3>Buggregator shows</h3>

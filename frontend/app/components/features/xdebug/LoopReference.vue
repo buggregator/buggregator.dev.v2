@@ -25,7 +25,7 @@ const versions = [
         <h3>{{ version.title }}</h3>
         <b :class="{ 'loops__total--right': version.isFixed }"><FeatureIcon :name="version.isFixed ? 'check' : 'alert'" />{{ version.total }}</b>
       </header>
-      <pre class="loops__code"><span v-for="(line, i) in version.code" :key="i" :class="{ 'loops__new-line': line && line === version.line }"><PhpLine :text="line" /></span></pre>
+      <pre class="loops__code"><span v-for="(line, i) in version.code" :key="i" :class="{ 'loops__new-line': line && line === version.line }"><PhpLine :text="line" />{{ '\n' }}</span></pre>
       <ol class="loops__passes">
         <li v-for="(pass, i) in version.passes" :key="i">
           <p><b>Row {{ i + 1 }}</b> adds {{ euros(pass.added) }}{{ pass.added === cents[i] ? '' : `, not ${euros(cents[i]!)}` }}</p>

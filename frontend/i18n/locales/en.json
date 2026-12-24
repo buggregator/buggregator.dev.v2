@@ -9,8 +9,7 @@
   },
   "hero": {
     "badge": {
-      "release": "v{version}: model conversations, metrics and API testing",
-      "new": "NEW"
+      "release": "v{version}: model conversations, metrics and API testing"
     },
     "headline": "Errors, dumps, emails and logs from your app.",
     "headlineSub": "In one window.",

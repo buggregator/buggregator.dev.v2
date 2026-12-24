@@ -5,18 +5,19 @@
 export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'config' | 'php' | 'phpFull' | 'js' | 'json' | 'ini' | 'python' | 'ruby' | 'go'
 export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt' | 'variable' | 'name' | 'number'
 export type CodePiece = { text: string, kind?: CodeKind, isMarked?: boolean }
+type Rule = [CodeKind, string]
 
 const QUOTED = String.raw`'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"`
 const HASH = String.raw`(?<![^\s])#[^\n]*`
 
-const CALL: [CodeKind, string] = ['name', String.raw`\b[A-Za-z_]\w*(?=\()`]
-const NUMBER: [CodeKind, string] = ['number', String.raw`\b\d[\d_]*(?:\.\d+)?\b`]
+const CALL: Rule = ['name', String.raw`\b[A-Za-z_]\w*(?=\()`]
+const NUMBER: Rule = ['number', String.raw`\b\d[\d_]*(?:\.\d+)?\b`]
 const LINE_START = String.raw`(?<=(?:^|\n)\s*)`
-const YAML_KEY: [CodeKind, string] = ['keyword', String.raw`(?<=(?:^|\n)\s*(?:- )?)[\w./-]+(?=:(?:\s|$))`]
+const YAML_KEY: Rule = ['keyword', String.raw`(?<=(?:^|\n)\s*(?:- )?)[\w./-]+(?=:(?:\s|$))`]
 // 500, 6s, 1.0, true: a value that is no text.
-const YAML_VALUE: [CodeKind, string] = ['number', String.raw`(?<=: )(?:true|false|null|\d[\w.]*)(?=\s|$)`]
+const YAML_VALUE: Rule = ['number', String.raw`(?<=: )(?:true|false|null|\d[\w.]*)(?=\s|$)`]
 
-const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
+const RULES: Record<CodeLang, Rule[]> = {
   // Flags, and settings in front of a command: `HTTP_ADDR=…`, `$env:HTTP_ADDR=…`.
   sh: [['comment', HASH], ['prompt', String.raw`(?<![^\n])\$ `], ['string', QUOTED], ['keyword', String.raw`(?<=\s)--?[A-Za-z][\w-]*|(?<![\w.])[A-Z][A-Z0-9_]+(?==)`]],
   env: [['comment', HASH], ['string', String.raw`(?<==)[^\s#]+`], ['keyword', String.raw`${LINE_START}[\w.-]+(?==)`]],
@@ -42,10 +43,21 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   go: [['comment', String.raw`//[^\n]*`], ['string', `${QUOTED}|` + '`[^`]*`'], ['keyword', String.raw`\b(?:package|import|func|return|if|nil|defer|var|const|true|false)\b`], CALL, NUMBER],
 }
 
+/** Safari before 16.4 has no lookbehind and throws: the code is then of one colour. */
+function patternOf(rules: Rule[]): RegExp | null {
+  try {
+    return new RegExp(rules.map(([kind, source]) => `(?<${kind}>${source})`).join('|'), 'gm')
+  }
+  catch {
+    return null
+  }
+}
+
 /** The code in pieces, in order; joined they are the code itself. */
 export function codePieces(code: string, lang: CodeLang): CodePiece[] {
   const rules = RULES[lang]
-  const pattern = new RegExp(rules.map(([kind, source]) => `(?<${kind}>${source})`).join('|'), 'gm')
+  const pattern = patternOf(rules)
+  if (!pattern) return [{ text: code }]
   const pieces: CodePiece[] = []
   let at = 0
   for (const match of code.matchAll(pattern)) {

@@ -4,7 +4,6 @@
 [hidden] { display: none !important }
 .b img { height: auto }
 .b.page { --side: 96px } .b.page > *, .b.page main > * { --side: max(96px, calc(50cqi - 624px)) }
-.b .sp { flex: 1 } .b .phone-only { display: none }
 
 .b :is(ul, ol).bare, .b .bare { list-style: none }
 .b .link .ui { width: 1.05em; height: 1.05em }
@@ -12,12 +11,8 @@
 .b .small-note { font-size: 15px; color: var(--text-3); line-height: 1.55 }
 .b .fresh { font: 500 11.5px/18px var(--mono); padding: 0 6px; border-radius: 4px; color: var(--info); background: var(--info-bg); margin-left: 7px }
 
-
 /* The chosen one: a line at the edge. Under a word in a row (menu, tabs, page numbers), at the left of a soft ground in a list.
    Braces stay with the logo, the pattern and the drawings. These rules replace `.hold` of site.css. */
-
-
-
 
 .b .hold:is(:hover, .is-hover) { color: var(--text) }
 
@@ -54,7 +49,7 @@
 .b .picks .hold { transition: background .15s } .b .picks .hold:hover { background: var(--surface) } .b .picks .hold[aria-selected="true"] { background: var(--surface-2) } 
 
 /* First screen: the words, the command, then the whole window with the tour */
-.b .first { padding: 64px var(--side) 96px } .b .first h1 { font-size: 78px; max-width: 11.500em; text-wrap: balance } .b .first h1 em { display: inline; color: #BFD6FE } .b .first .tag.ver { background: #133680; color: #fff; box-shadow: none } .b .first .lead { margin: 0; color: #fff; font-size: 22px } .b .first .langs, .b .first .trust { color: #DCE7FF } .b .first .two-up { display: grid; grid-template-columns: 1fr 610px; gap: 60px; margin: 44px 0 52px } .b .first .cmd { margin: 0; --code-bg: #0E2B6B; --code-text: #fff; --code-dim: #BFD6FE; --bg-soft: #174BB8; --surface: #2A5FD0; --action: #fff; --action-hover: #DCE7FF; --on-action: #174BB8 } .b .first .more { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 20px } .b .first .head, .b .first > div:not(.screen, .ground) { pointer-events: none } .b .first > div:not(.screen, .ground) :is(a, button, pre, h1, p) { pointer-events: auto }
+.b .first { padding: 64px var(--side) 96px } .b .first h1 { font-size: 78px; max-width: 11.500em; text-wrap: balance } .b .first h1 em { display: inline; color: #BFD6FE } .b .first .tag.ver { background: #133680; color: #fff; box-shadow: none } .b .first .lead { margin: 0; color: #fff; font-size: 22px } .b .first .langs, .b .first .trust { color: #DCE7FF } .b .first .cmd { margin: 0; --code-bg: #0E2B6B; --code-text: #fff; --code-dim: #BFD6FE; --bg-soft: #174BB8; --surface: #2A5FD0; --action: #fff; --action-hover: #DCE7FF; --on-action: #174BB8 } .b .first .more { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 20px } .b .first .head, .b .first > div:not(.screen, .ground) { pointer-events: none } .b .first > div:not(.screen, .ground) :is(a, button, pre, h1, p) { pointer-events: auto }
 
 .b .hero .langs { margin-top: 10px; color: var(--text-3); font-size: 16px; max-width: 34em }
 
@@ -123,10 +118,8 @@
 /* The last line */
 .b .last { text-align: center; padding: 330px var(--side) 120px } .b .last h2 { font-size: 60px; max-width: 13em; margin: 0 auto } .b .last > p { font-size: 20px; color: var(--text-2); margin: 18px auto 34px; max-width: 34em } .b .last .cmd { max-width: 720px; margin: 0 auto 22px }
 
-
-
 @container (max-width: 1239px) {
-  .b .first h1 { font-size: 60px } .b .first .two-up { grid-template-columns: minmax(0, 1fr); gap: 28px } 
+  .b .first h1 { font-size: 60px } 
   .b.page > *, .b.page main > * { --side: 36px }
   .b .top .find span, .b .top .find kbd, .b .top .stars span { display: none }
   
@@ -134,10 +127,10 @@
   .b .asks { grid-template-columns: repeat(2, minmax(0, 1fr)) } .b .asks > div { display: contents } .b .five { grid-template-columns: repeat(3, 1fr) } .b .nine { grid-template-columns: 1fr 1fr } .b .nine li { border-right: 1px solid var(--line) !important } .b .strip { overflow-x: auto; scrollbar-width: none } .b .three { grid-template-columns: minmax(0, 1fr) } .b .wire { grid-template-columns: 150px 1fr 170px 1fr 150px } .b .foot .cols { grid-template-columns: 1fr 1fr 1fr 1fr } .b .foot .who { grid-column: 1 / -1; max-width: 460px } .b .steps { gap: 48px 30px }
 }
 @container (max-width: 760px) {
-  .b .first { padding: 164px 20px 64px } .b .first h1 { font-size: 42px } .b .first .lead { font-size: 18px } .b .first .two-up { margin: 26px 0 34px } .b .first .screen { margin-inline: -8px }
+  .b .first { padding: 164px 20px 64px } .b .first h1 { font-size: 42px } .b .first .lead { font-size: 18px } .b .first .screen { margin-inline: -8px }
   .b .hero > .ground { display: block !important } .b .tag.ver { height: auto; white-space: normal; padding: 6px 10px; line-height: 1.4 } .b .sec.on-blue { padding-top: 150px }
   .b.page > *, .b.page main > * { --side: 20px }
-  .b .wide { display: none !important } .b .phone-only { display: block } .b .top .nav { height: 62px; gap: 4px } .b .top .nav .logo { width: 144px } .b .top .menu { top: 62px; left: 0; width: 100%; grid-template-columns: 1fr; border-radius: 0; padding: 8px 12px 0; max-height: calc(100dvh - 62px) } .b .menu a { min-height: 46px; font-size: 16.500px }
+  .b .wide { display: none !important } .b .top .nav { height: 62px; gap: 4px } .b .top .nav .logo { width: 144px } .b .top .menu { top: 62px; left: 0; width: 100%; grid-template-columns: 1fr; border-radius: 0; padding: 8px 12px 0; max-height: calc(100dvh - 62px) } .b .menu a { min-height: 46px; font-size: 16.500px }
   .b .menu summary, .b .foot summary { pointer-events: auto; display: flex !important; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 10px; margin: 0; color: var(--text); font-size: 17px; font-weight: 600; cursor: pointer } .b .menu summary .ui, .b .foot summary .ui { display: block !important; color: var(--link); transition: rotate .18s } .b details[open] summary .ui { rotate: 180deg } .b .menu details, .b .foot details { margin: 0; border-bottom: 1px solid var(--line) } .b .foot summary { padding: 0 } .b .foot li { margin: 0 } .b .foot li a { display: inline-block; padding: 9px 0; font-size: 16.500px }
   .b .sec { padding-block: 72px } .b .head { margin-bottom: 28px; gap: 0 } .b .head h2 { font-size: 36px } .b .head p { font-size: 18px } .b .head .pic { display: none }
   
@@ -149,5 +142,5 @@
   .b .asks { grid-template-columns: minmax(0, 1fr); gap: 18px } .b .on-blue .tabs { gap: 28px } .b .play .shell { width: 78px; height: 81px; border-radius: 9px 9px 33px 33px } .b .play .shell .ui { width: 34px; height: 34px } .b .play span.name { left: 16px; right: 16px; bottom: 14px; font-size: 16px; text-align: left } .b .screen .play img { min-height: 220px; object-fit: cover }
   .b .nine { grid-template-columns: minmax(0, 1fr) } .b .nine li { border-right: 0 !important; padding: 18px } .b .strip > * { height: 46px } .b .nine-end { display: grid; padding: 18px } .b .steps { grid-template-columns: minmax(0, 1fr); gap: 52px } .b .step { font-size: 24px !important } .b .stacks { gap: 18px 28px }
   .b .break { padding: 20px 18px } .b .break > .chips p { flex-basis: 100% } .b .wire { grid-template-columns: 1fr; margin: 28px 0; justify-items: stretch } .b .wire > i { border: 0; border-left: 2px dashed var(--line-strong); height: 46px; margin-left: 50% } .b .walker svg { rotate: 180deg } .b .outcome { grid-template-columns: minmax(0, 1fr); gap: 22px } .b .outcome > p { font-size: 21px } .b .five { grid-template-columns: minmax(0, 1fr); gap: 14px } .b .facts { grid-template-columns: 1fr 1fr; gap: 28px } .b .facts dd { font-size: 50px } .b .faces img { width: 44px; height: 46px }
-  .b .last { padding-top: 220px; padding-bottom: 80px } .b .last h2 { font-size: 38px } .b .last .cmd { text-align: left } .b.page .foot { padding-top: 48px } .b .foot .cols { grid-template-columns: minmax(0, 1fr); gap: 0 } .b .foot .who { margin-bottom: 28px } .b .foot .end { gap: 18px 24px; padding-bottom: 20px } .b .foot .end .sp { display: none }
+  .b .last { padding-top: 220px; padding-bottom: 80px } .b .last h2 { font-size: 38px } .b .last .cmd { text-align: left } .b.page .foot { padding-top: 48px } .b .foot .cols { grid-template-columns: minmax(0, 1fr); gap: 0 } .b .foot .who { margin-bottom: 28px } .b .foot .end { gap: 18px 24px; padding-bottom: 20px }
 }

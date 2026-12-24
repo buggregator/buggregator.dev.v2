@@ -71,7 +71,7 @@ async function onCopy() {
       v-for="(line, i) in lines"
       :key="`${tab}-${i}`"
       class="ln"
-    ><span v-if="!isCompose" class="p" aria-hidden="true">{{ prompt }} </span><CodeText :code="line" :lang="isCompose ? 'config' : 'sh'" /></span></pre>
+    ><span v-if="!isCompose" class="p" aria-hidden="true">{{ prompt }} </span><CodeText :code="line" :lang="isCompose ? 'config' : 'sh'" />{{ '\n' }}</span></pre>
     <span class="sr-only" aria-live="polite">{{ copied ? t('hero.cta.copied') : '' }}</span>
   </div>
 </template>

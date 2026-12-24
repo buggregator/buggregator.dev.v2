@@ -3,7 +3,6 @@
 A new page (`app/pages/features/<slug>.vue`) is made of these blocks and of its own parts in
 `app/components/features/<slug>/`. Patterns to copy the order from: `pages/features/sms.vue` and `metrics.vue`.
 A block lacks something? Add an optional prop and its line here, do not copy the block.
-`FeatureSetup` one level up is for tips and cases, not for a feature page.
 
 Import the blocks by path (`~/components/features/page/<Block>.vue`). Every page starts with:
 
@@ -46,7 +45,7 @@ So every page has `id="screen"` on the block with its real screens. Buttons of t
 ```
 
 It draws no width: the page's own hero component does. The space above is the same everywhere: `padding: var(--feature-hero-top) 0 …`, one value for a phone and one for a desktop in `landing.css`.
-`--intro-title-gap` on the hero: the space between title and text (14px by default).
+`--intro-title-gap` on the hero: the space between title and text (20px by default).
 
 ## FeatureSection
 

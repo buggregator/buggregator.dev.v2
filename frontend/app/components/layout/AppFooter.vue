@@ -7,7 +7,7 @@ import { FEATURE_MENU_COLUMNS, FEATURE_PAGES } from '~/data/features'
 import { FOOTER_RESOURCES, footerCommunity } from '~/data/footer'
 import type { FooterLink as FooterLinkData } from '~/data/footer'
 
-// Site footer (#6758, design #6756 A): brand with the author, stars and
+// Site footer (#6758, design #6756 A): brand with the author and
 // the SeguriScan badge, the feature groups of the «Features» menu in three
 // columns (an accordion on phones), Resources and Community, then the sea with
 // the languages and the license.

@@ -81,3 +81,19 @@ test('the words to look at are a piece of their own', () => {
   assert.deepEqual(markPieces([{ text: 'x', kind: 'string' }], 'x'), [{ text: 'x', kind: 'string', isMarked: true }])
   assert.deepEqual(markPieces([{ text: 'x' }], 'y'), [{ text: 'x' }])
 })
+
+test('a browser without lookbehind shows the code in one colour, not an error', () => {
+  const Native = globalThis.RegExp
+  globalThis.RegExp = class extends Native {
+    constructor(source: string | RegExp, flags?: string) {
+      if (String(source).includes('(?<=') || String(source).includes('(?<!')) throw new SyntaxError('invalid group specifier name')
+      super(source, flags)
+    }
+  } as RegExpConstructor
+  try {
+    assert.deepEqual(codePieces('PORT=8000', 'env'), [{ text: 'PORT=8000' }])
+  }
+  finally {
+    globalThis.RegExp = Native
+  }
+})

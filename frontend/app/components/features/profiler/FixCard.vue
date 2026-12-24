@@ -25,7 +25,7 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
       <h2 :id="titleId">{{ fix.title }}</h2>
       <FeatureSwitch v-model="isOn" class="fix__switch" :aria-labelledby="titleId" />
     </header>
-    <pre ref="box" :tabindex="canScrollLeft || canScrollRight ? 0 : undefined"><code><span v-for="(line, i) in lines" :key="i" class="fix__line" :class="`fix__line--${line.kind}`"><i>{{ line.mark }}</i><span v-for="(piece, j) in line.pieces" :key="j" :class="piece.kind && `fix__${piece.kind}`">{{ piece.text }}</span></span></code></pre>
+    <pre ref="box" :tabindex="canScrollLeft || canScrollRight ? 0 : undefined"><code><span v-for="(line, i) in lines" :key="i" class="fix__line" :class="`fix__line--${line.kind}`"><i>{{ line.mark }}</i><span v-for="(piece, j) in line.pieces" :key="j" :class="piece.kind && `fix__${piece.kind}`">{{ piece.text }}</span>{{ '\n' }}</span></code></pre>
     <p class="fix__saved" :class="{ 'fix__saved--on': saved !== null }">
       <template v-if="saved === null">{{ fix.before }}</template>
       <template v-else><FeatureIcon name="check" />saves {{ formatMs(saved) }}</template>

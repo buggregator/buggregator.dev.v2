@@ -23,7 +23,7 @@ $ curl -s 127.0.0.1:8000/api/mocks/import/openapi \\
 <template>
   <div class="openapi">
     <!-- eslint-disable-next-line vuejs-accessibility/no-noninteractive-tabindex -->
-    <pre class="openapi__file" tabindex="0" role="region" aria-label="OpenAPI file"><span class="openapi__part"><span v-for="(piece, i) in HEAD" :key="i" :class="{ openapi__key: piece.isKey }">{{ piece.text }}</span></span><span v-for="part in PARTS" :key="part.id" class="openapi__part" :class="{ 'openapi__part--on': chosen === part.id }"><span v-for="(piece, i) in part.pieces" :key="i" :class="{ openapi__key: piece.isKey }">{{ piece.text }}</span></span></pre>
+    <pre class="openapi__file" tabindex="0" role="region" aria-label="OpenAPI file"><span class="openapi__part"><span v-for="(piece, i) in HEAD" :key="i" :class="{ openapi__key: piece.isKey }">{{ piece.text }}</span>{{ '\n' }}</span><span v-for="part in PARTS" :key="part.id" class="openapi__part" :class="{ 'openapi__part--on': chosen === part.id }"><span v-for="(piece, i) in part.pieces" :key="i" :class="{ openapi__key: piece.isKey }">{{ piece.text }}</span>{{ '\n' }}</span></pre>
     <div class="openapi__side">
       <div class="openapi__rules" role="group" aria-label="Rules from the file">
         <button v-for="rule in SPEC_OPERATIONS" :key="rule.id" type="button" :aria-pressed="chosen === rule.id" @click="chosen = rule.id">

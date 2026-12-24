@@ -114,6 +114,7 @@ useHead({
     </article>
 
     <FeatureSetupSteps
+      has-platforms
       start-text="One file, installed with one command. The web UI and the API open on port 8000, SMTP listens on 1025. Prefer containers? Use the Docker tab."
       :ports="[8000, 1025]"
       :steps="[]"

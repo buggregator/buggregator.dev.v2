@@ -34,7 +34,7 @@ const copied = computed(() => SIGNALS.filter(signal => setup.value[signal]))
         Create the project first: data for an unknown project goes to <code>default</code>.
       </p>
     </div>
-    <pre class="collector__config" tabindex="0" role="region" aria-label="Collector configuration"><span v-for="(line, i) in lines" :key="i" :class="{ 'is-added': line.isAdded }"><CodeText :code="line.text || ' '" lang="yaml" /></span></pre>
+    <pre class="collector__config" tabindex="0" role="region" aria-label="Collector configuration"><span v-for="(line, i) in lines" :key="i" :class="{ 'is-added': line.isAdded }"><CodeText :code="line.text" lang="yaml" />{{ '\n' }}</span></pre>
   </div>
 </template>
 
