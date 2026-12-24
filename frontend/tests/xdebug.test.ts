@@ -135,7 +135,7 @@ test('the search finds functions and files and opens their callers', () => {
 
 test('times and sizes as the app writes them', () => {
   assert.deepEqual([600, 547, 0].map(clockTime), ['10:00', '9:07', '0:00'])
-  assert.deepEqual([0, 54, 2522].map(callTime), ['0 ms', '54 µs', '2.5 ms'])
+  assert.deepEqual([0, 54, 257, 1000, 2522].map(callTime), ['0 ms', '54 µs', '257 µs', '1.0 ms', '2.5 ms'])
   assert.deepEqual([0, 504, 1992, -96].map(callMemory), ['0 B', '+504 B', '+1.9 KB', '−96 B'])
 })
 
