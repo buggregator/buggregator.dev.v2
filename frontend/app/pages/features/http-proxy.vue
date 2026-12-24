@@ -112,7 +112,7 @@ const steps: FeatureStep[] = [
         { feature: 'httpDumps', text: 'Send a captured call again, or save it as cURL or HAR' },
         { feature: 'mock', text: 'Answers for an API that does not exist yet' },
         { feature: 'llm', text: 'Prompts, tokens and cost of calls that pass the proxy' },
-        { feature: 'mcp', text: 'Your assistant sets the rules and reads the calls' },
+        { feature: 'testing', text: 'Wait for a call in a test and check it' },
       ]"
     />
   </div>
