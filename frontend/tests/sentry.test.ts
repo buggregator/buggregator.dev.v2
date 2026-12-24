@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { AS_IT_WAS, clampMugs, CRUMBS, crumbsUntil, FAILED_AT, FEEDBACK_LIMIT, FIXED, FRAMES, MAX_MUGS, money, orderTotal, suggestedFeedback } from '../app/components/features/sentry/checkout-story.ts'
-import { groupErrors, groupSummary, timeouts, TIMEOUTS_PER_MINUTE } from '../app/components/features/sentry/error-groups.ts'
+import { groupErrors, groupSummary, timeouts, TIMEOUTS_PER_MINUTE } from '../app/components/features/sentry/fingerprint.ts'
 
 test('the order of the story is 84.50 EUR with two mugs', () => {
   assert.equal(money(orderTotal(2)), '84.50 EUR')

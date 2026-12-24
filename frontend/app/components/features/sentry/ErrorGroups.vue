@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import CodeSample from '~/components/features/page/CodeSample.vue'
-import { groupErrors, groupSummary, timeouts, TIMEOUTS_PER_MINUTE } from './error-groups'
+import { groupErrors, groupSummary, timeouts, TIMEOUTS_PER_MINUTE } from './fingerprint'
 
 // The same 14 timeouts, grouped as the server does it: with the order number
 // in the message, or in a tag.
