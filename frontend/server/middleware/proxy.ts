@@ -1,4 +1,5 @@
 import { proxyRequest } from 'h3'
+import { isKeptByTheSite } from '../lib/github-answers'
 
 const PROXY_PATHS = ['/api/', '/mcp/']
 
@@ -14,6 +15,7 @@ export default defineEventHandler(async (event) => {
 
   // Skip local Nuxt server routes
   if (LOCAL_API_PATHS.some(p => path.startsWith(p))) return
+  if (isKeptByTheSite(event.method, path)) return
 
   if (!PROXY_PATHS.some(p => path.startsWith(p))) return
 

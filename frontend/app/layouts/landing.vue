@@ -8,7 +8,11 @@ import { useSiteHead } from '~/composables/useSiteHead'
 useSiteHead()
 
 const github = useGitHubStore()
-await Promise.all([github.load(), github.loadStats()])
+const loadGitHub = () => Promise.all([github.load(), github.loadStats()])
+// The server's answer comes with the page. What it could not load, the browser
+// asks for once more, after mount: the first render must match the server's HTML.
+onMounted(loadGitHub)
+if (import.meta.server) await loadGitHub()
 
 const { connect, disconnect, onMessage } = useRealtimeUpdates()
 

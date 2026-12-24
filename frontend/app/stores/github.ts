@@ -89,22 +89,22 @@ export const useGitHubStore = defineStore('github', () => {
   async function load() {
     if (loaded.value) return
 
-    try {
-      const [reposRes, contribRes] = await Promise.all([
-        $fetch<{ repos: RepoInfo[]; total_stars: number; downloads: DownloadsInfo | null }>('/api/public/github/repos'),
-        $fetch<{ contributors: Contributor[] }>('/api/public/github/contributors'),
-      ])
+    // One that fails does not take the other away; components do without it.
+    const [reposRes, contribRes] = await Promise.allSettled([
+      $fetch<{ repos: RepoInfo[]; total_stars: number; downloads: DownloadsInfo | null }>('/api/public/github/repos'),
+      $fetch<{ contributors: Contributor[] }>('/api/public/github/contributors'),
+    ])
 
-      repos.value = reposRes?.repos || []
-      contributors.value = (contribRes?.contributors || []).filter(isHumanContributor)
-      if (reposRes?.downloads) {
-        downloads.value = reposRes.downloads
-      }
-    } catch {
-      // Data will be empty — components handle this gracefully
+    if (reposRes.status === 'fulfilled') {
+      repos.value = reposRes.value?.repos || []
+      downloads.value = reposRes.value?.downloads || downloads.value
+    }
+    if (contribRes.status === 'fulfilled') {
+      contributors.value = (contribRes.value?.contributors || []).filter(isHumanContributor)
     }
 
-    loaded.value = true
+    // Not loaded after a failure: the next call asks again.
+    loaded.value = reposRes.status === 'fulfilled' && contribRes.status === 'fulfilled'
   }
 
   async function loadStats() {
@@ -121,11 +121,10 @@ export const useGitHubStore = defineStore('github', () => {
       if (res?.downloads) {
         downloads.value = res.downloads
       }
+      statsLoaded.value = true
     } catch {
-      // Stats history will be empty
+      // No history yet: the next call asks again
     }
-
-    statsLoaded.value = true
   }
 
   function updateStars(slug: string, stars: number) {
