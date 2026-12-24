@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import { codePieces, type CodeLang } from '~/shared/lib/code/code-pieces'
+import { codePieces, markPieces, type CodeLang } from '~/shared/lib/code/code-pieces'
 
 // Highlighted code as text, never as HTML.
-const props = defineProps<{ code: string, lang: CodeLang }>()
-const pieces = computed(() => codePieces(props.code, props.lang))
+const props = defineProps<{
+  code: string
+  lang: CodeLang
+  // The part to look at; its look is set with --mark-color and --mark-bg.
+  mark?: string
+}>()
+const pieces = computed(() => {
+  const all = codePieces(props.code, props.lang)
+  return props.mark ? markPieces(all, props.mark) : all
+})
 
 // A sample wider than its box scrolls with the keyboard too.
 const box = ref<HTMLElement | null>(null)
@@ -12,7 +20,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 </script>
 
 <template>
-  <pre ref="box" class="code-sample" :tabindex="isScrollable ? 0 : undefined"><span v-for="(piece, i) in pieces" :key="i" :class="piece.kind && `code-sample__${piece.kind}`">{{ piece.text }}</span></pre>
+  <pre ref="box" class="code-sample" :tabindex="isScrollable ? 0 : undefined"><component :is="piece.isMarked ? 'mark' : 'span'" v-for="(piece, i) in pieces" :key="i" :class="piece.kind && `code-sample__${piece.kind}`">{{ piece.text }}</component></pre>
 </template>
 
 <style scoped>
@@ -31,6 +39,12 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 .code-sample__string { color: theme('colors.code.string'); }
 .code-sample__keyword { color: theme('colors.code.keyword'); }
 .code-sample__prompt { color: theme('colors.code.prompt'); user-select: none; }
+
+.code-sample mark {
+  border-radius: 3px;
+  background: var(--mark-bg, transparent);
+  color: var(--mark-color, theme('colors.code.keyword'));
+}
 
 .code-sample:focus-visible {
   outline: 2px solid theme('colors.accent.DEFAULT');

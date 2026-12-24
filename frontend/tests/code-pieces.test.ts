@@ -1,7 +1,7 @@
 // Run: npm run test:features (node --test). Highlighting of the code samples (#12095).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { codePieces, copyableCode, type CodeLang } from '../app/shared/lib/code/code-pieces.ts'
+import { codePieces, copyableCode, markPieces, type CodeLang } from '../app/shared/lib/code/code-pieces.ts'
 
 const marked = (code: string, lang: CodeLang) => {
   const pieces = codePieces(code, lang)
@@ -26,4 +26,19 @@ test('plain code is one piece, empty code none; copying drops the prompts', () =
   assert.deepEqual(codePieces('a b', 'js'), [{ text: 'a b' }])
   assert.deepEqual(codePieces('', 'sh'), [])
   assert.equal(copyableCode('$ a $ b\n$ c'), 'a $ b\nc')
+})
+
+test('rule: its keys, not the ones inside a value', () => {
+  assert.deepEqual(marked('proxy_rules:\n  - host: "*.a"\n    headers: { Retry-After: "2" } # c', 'rule'), [
+    ['keyword', 'proxy_rules'], ['keyword', 'host'], ['string', '"*.a"'], ['keyword', 'headers'], ['string', '"2"'], ['comment', '# c'],
+  ])
+})
+
+test('the words to look at are a piece of their own', () => {
+  const code = 'return a(b, timeout=5)'
+  const pieces = markPieces(codePieces(code, 'python'), 'timeout')
+  assert.equal(pieces.map(p => p.text).join(''), code)
+  assert.deepEqual(pieces.filter(p => p.isMarked).map(p => p.text), ['timeout'])
+  assert.deepEqual(markPieces([{ text: 'x', kind: 'string' }], 'x'), [{ text: 'x', kind: 'string', isMarked: true }])
+  assert.deepEqual(markPieces([{ text: 'x' }], 'y'), [{ text: 'x' }])
 })

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // One section of a feature page: ground, width, heading and the short text
-// under it. Every second section is `mid`.
+// under it (the `lead` slot, when it needs more than text). Every second
+// section is `mid`.
 defineProps<{
   title: string
   lead?: string
@@ -16,7 +17,7 @@ const headingId = useId()
   <section class="feature-section" :class="{ 'feature-section--mid': tone === 'mid' }" :aria-labelledby="headingId">
     <div class="feature-section__wrap" :style="width ? { maxWidth: `${width}px` } : undefined">
       <h2 :id="headingId" class="feature-section__title">{{ title }}</h2>
-      <p v-if="lead" class="feature-section__lead">{{ lead }}</p>
+      <p v-if="lead || $slots.lead" class="feature-section__lead"><slot name="lead">{{ lead }}</slot></p>
       <div class="feature-section__body">
         <slot />
       </div>
