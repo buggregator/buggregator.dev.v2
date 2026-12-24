@@ -40,7 +40,7 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
         text="Buggregator drives the Xdebug session from its own page. No IDE to set up."
       />
 
-      <div class="stage">
+      <div data-theme="dark" class="stage">
         <div class="stage__story">
           <p aria-live="polite"><RichLine :text="story" /></p>
           <button type="button" class="stage__again" @click="start"><FeatureIcon :svg="XDEBUG_ICONS.again" />Start again</button>
@@ -99,6 +99,7 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
 }
 
 .stage {
+  color: var(--text);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 292px;
   gap: 0 24px;

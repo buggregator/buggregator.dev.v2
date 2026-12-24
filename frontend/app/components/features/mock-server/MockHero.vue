@@ -20,7 +20,7 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
         title="Fake the API you’re waiting for"
         text="Write down what an API should answer, and your app can call it now. The call goes down your rules, and the first one that fits answers. Try it."
       />
-      <div class="mock-hero__window">
+      <div data-theme="dark" class="mock-hero__window">
         <div class="mock-hero__side">
           <h2>Your app calls<small>change anything</small></h2>
           <MockCallForm :draft="draft" :example-id="exampleId" @pick="pickExample" @change="change" />
@@ -50,6 +50,7 @@ const delayMs = computed(() => rules.value[match.value.hit]?.delayMs ?? 0)
 }
 
 .mock-hero__window {
+  color: var(--text);
   display: grid;
   grid-template-columns: minmax(0, 452px) minmax(0, 1fr);
   margin-top: 40px;

@@ -38,7 +38,7 @@ async function choose(step: number) {
         text="Point OpenTelemetry or a Sentry SDK at Buggregator. Each metric gets its chart by itself, grouped by service. There are no dashboards to build."
       />
 
-      <div class="story">
+      <div data-theme="dark" class="story">
         <ol class="story__steps" aria-label="Find the cause">
           <li v-for="(step, i) in steps" :key="step.metric">
             <button type="button" class="story__step" :aria-pressed="current === i" @click="choose(i)">{{ i + 1 }}. {{ step.label }}</button>
@@ -47,7 +47,7 @@ async function choose(step: number) {
         <p class="story__text" aria-live="polite">{{ current === null ? STORY_START : steps[current]!.text }}</p>
       </div>
 
-      <div id="metrics-wall" ref="wall" class="wall" :class="{ 'wall--focus': marked }">
+      <div data-theme="dark" id="metrics-wall" ref="wall" class="wall" :class="{ 'wall--focus': marked }">
         <MetricCard
           v-for="(metric, i) in set.metrics"
           :key="metric.name"
@@ -79,6 +79,7 @@ async function choose(step: number) {
 }
 
 .story {
+  color: var(--text);
   display: flex;
   flex-wrap: wrap;
   gap: 14px 20px;
@@ -142,6 +143,7 @@ async function choose(step: number) {
 }
 
 .wall {
+  color: var(--text);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;

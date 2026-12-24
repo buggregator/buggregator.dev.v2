@@ -42,7 +42,7 @@ const story = computed(() => {
         text="Buggregator stands between your app and a real API. It keeps each call with its answer. One rule, and that API is busy, slow or silent. Your app changes nothing."
       />
 
-      <div ref="stage" class="stage">
+      <div data-theme="dark" ref="stage" class="stage">
         <div class="stage__line">
           <div class="stage__shop">
             <h2 class="stage__title">What the customer sees</h2>
@@ -88,6 +88,7 @@ const story = computed(() => {
 }
 
 .stage {
+  color: var(--text);
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;

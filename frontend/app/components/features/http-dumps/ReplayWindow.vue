@@ -16,7 +16,7 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 </script>
 
 <template>
-  <div class="replay">
+  <div data-theme="dark" class="replay">
     <div class="replay__head">
       <h2>Replay the request</h2>
       <span>from the payment provider, captured at {{ CAPTURED_AT }}</span>

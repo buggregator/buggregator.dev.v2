@@ -29,7 +29,7 @@ const ordersId = useId()
         text="One export of a shop, written three ways, each run for real in Laravel at 128 MB. Change the way and the number of orders. The orders are the same, the memory is not."
       />
 
-      <div class="export">
+      <div data-theme="dark" class="export">
         <div class="export__controls">
           <div class="export__control">
             <span aria-hidden="true">Load with</span>
@@ -75,6 +75,7 @@ const ordersId = useId()
 }
 
 .export {
+  color: var(--text);
   margin-top: 40px;
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
