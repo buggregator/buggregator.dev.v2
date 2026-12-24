@@ -21,6 +21,7 @@
     "test:metrics": "node --test tests/metrics.test.ts",
     "test:http-proxy": "node --test tests/http-proxy.test.ts",
     "test:cron": "node --test tests/cron.test.ts",
+    "test:profiler": "node --test tests/profiler.test.ts",
     "test:csp": "node --test tests/csp.test.ts",
     "test:email": "node --test tests/email.test.ts",
     "test:llm-calls": "node --test tests/llm-calls.test.ts",

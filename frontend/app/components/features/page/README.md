@@ -31,6 +31,7 @@ The words of the hero: icon and name, `h1`, text, «Get started» (to `#setup`),
 | `text` | `string` | the paragraph; the slot `text` takes one with `<code>` in it |
 | `layout` | `'stack' \| 'row'` | `row`: buttons on the right of the text |
 | `appHref` | `string` | «See it in the app» to this anchor while the page has no video |
+| `appLabel` | `string` | other words on that button |
 
 ```vue
 <FeatureIntro feature="sms" title="See the SMS as your customer will" text="…" layout="row" />
@@ -133,6 +134,7 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 | `volume`, `binaryArgs` | `string` | a folder of the Docker command (`./data:/data`) and flags of the binary (`-db buggregator.db`), for a page that needs a database file |
 | `steps` | `FeatureStep[]` | required; `{ title, text, code? }`, `code` is one `CodeTab` or a list (tabs) |
 | `docs` | `{ href, label }` | required; link under the steps |
+| `title`, `lead` | `string` | another heading than «Setup in 60 seconds» and the line under it |
 
 ```vue
 <FeatureSetupSteps
