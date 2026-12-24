@@ -48,6 +48,8 @@ const LOCAL_BINDS: ReadonlyArray<{ env: string; port: number; windows: boolean }
   { env: 'VAR_DUMPER_ADDR', port: 9912, windows: false },
   { env: 'MONOLOG_ADDR', port: 9913, windows: true },
   { env: 'PROXY_ADDR', port: 8080, windows: true },
+  { env: 'OTLP_GRPC_ADDR', port: 4317, windows: true },
+  { env: 'OTLP_HTTP_ADDR', port: 4318, windows: true },
 ]
 
 /** The one command that installs the binary (the hero shows only this). */

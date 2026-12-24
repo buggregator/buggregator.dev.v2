@@ -62,10 +62,8 @@ function toggle(id: string) {
   margin: 0;
   padding: 12px 0 6px;
   font-family: "DM Sans", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: theme('colors.on-dark.muted');
 }
 
@@ -93,7 +91,7 @@ function toggle(id: string) {
 
 .features-accordion__count {
   font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   color: theme('colors.on-dark.muted');
 }

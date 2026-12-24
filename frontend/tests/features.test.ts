@@ -1,0 +1,43 @@
+// Run: npm run test:features (node --test). The features menu, its icons and
+// the places a page must be listed in (#12095).
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { FEATURE_MENU_COLUMNS, FEATURE_PAGES, type FeatureId } from '../app/data/features.ts'
+import { FEATURE_ICONS } from '../app/data/feature-icons.ts'
+
+const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const pages = Object.values(FEATURE_PAGES)
+
+test('every page has an icon of its own', () => {
+  assert.equal(new Set(pages.map(p => p.icon)).size, pages.length)
+  assert.equal(new Set(pages.map(p => FEATURE_ICONS[p.icon])).size, pages.length)
+})
+
+test('the menu shows every page once, and only pages that exist', () => {
+  const ids = FEATURE_MENU_COLUMNS.flat().flatMap(g => g.features)
+  assert.deepEqual([...ids].sort(), (Object.keys(FEATURE_PAGES) as FeatureId[]).sort())
+  for (const { to } of pages) assert.ok(existsSync(new URL(`../app/pages${to}.vue`, import.meta.url)), to)
+})
+
+test('every feature page is in the menu, the sitemap and llms.txt', () => {
+  const files = readdirSync(new URL('../app/pages/features', import.meta.url)).map(f => `/features/${f.replace('.vue', '')}`)
+  assert.deepEqual(files.sort(), pages.map(p => p.to).sort())
+  const sitemap = read('server/routes/sitemap.xml.ts')
+  const llms = read('public/llms.txt')
+  for (const { to } of pages) {
+    assert.ok(sitemap.includes(`'${to}'`), `sitemap: ${to}`)
+    assert.ok(llms.includes(`https://buggregator.dev${to})`), `llms.txt: ${to}`)
+  }
+})
+
+test('group titles exist in every language', () => {
+  for (const locale of ['en', 'ru', 'es']) {
+    const { groups } = JSON.parse(read(`i18n/locales/${locale}.json`)).featureMenu
+    for (const { id } of FEATURE_MENU_COLUMNS.flat()) assert.ok(groups[id], `${locale}: ${id}`)
+  }
+})
+
+test('the SMS page has no example that does not work', () => {
+  assert.doesNotMatch(read('app/pages/features/sms.vue'), /(?:twilio|vonage):\/\/|_DSN/)
+})

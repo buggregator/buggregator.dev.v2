@@ -18,6 +18,7 @@ test('a page finds its video by path, with or without a locale prefix or trailin
   assert.deepEqual(names('/features/mcp-api'), ['ai-agents'])
   assert.deepEqual(names('/features/ide-integration'), [])
   assert.deepEqual(names('/features/sentry-old'), [])
+  assert.deepEqual(names('/features/metrics'), [])
 })
 
 test('a page may have several videos, the first shows first', () => {

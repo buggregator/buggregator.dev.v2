@@ -11,9 +11,18 @@
 - [Email testing (SMTP)](https://buggregator.dev/features/email-testing)
 - [Profiler (XHProf)](https://buggregator.dev/features/profiler)
 - [HTTP proxy](https://buggregator.dev/features/http-proxy)
-- [SMS testing](https://buggregator.dev/features/sms)
+- [SMS testing](https://buggregator.dev/features/sms): a local gateway for 42 providers; shows the text on an iPhone and Android screen, counts parts, finds the one-time code; tests can wait for an SMS
+- [Metrics (OpenTelemetry, Sentry)](https://buggregator.dev/features/metrics): a chart for every counter, gauge and distribution, split by any attribute
+- [Request timeline](https://buggregator.dev/features/request-timeline)
+- [CSP reports](https://buggregator.dev/features/csp-reports)
+- [Broadcast events (Pusher, Reverb)](https://buggregator.dev/features/broadcast-events)
 - [Mock server](https://buggregator.dev/features/mock-server)
 - [Xdebug proxy](https://buggregator.dev/features/xdebug)
 - [Logs (Monolog)](https://buggregator.dev/features/logs)
 - [HTTP dumps](https://buggregator.dev/features/http-dumps)
+- [Dumps (Ray, VarDumper)](https://buggregator.dev/features/dumps)
+- [HTML pages](https://buggregator.dev/features/html-pages)
+- [Queue jobs](https://buggregator.dev/features/queue-jobs)
+- [Cron monitoring](https://buggregator.dev/features/cron-monitoring)
+- [Feed filters](https://buggregator.dev/features/feed-filters)
 - [MCP server and REST API](https://buggregator.dev/features/mcp-api): AI assistants (Claude Code, Codex, Cursor) read errors, dumps, profiles and Xdebug sessions; REST API for tests and scripts

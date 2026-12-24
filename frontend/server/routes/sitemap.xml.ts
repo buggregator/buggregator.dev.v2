@@ -6,6 +6,7 @@ export const SITEMAP_PAGES = [
   '/features/sentry',
   '/features/email-testing',
   '/features/profiler',
+  '/features/metrics',
   '/features/http-proxy',
   '/features/sms',
   '/features/mock-server',

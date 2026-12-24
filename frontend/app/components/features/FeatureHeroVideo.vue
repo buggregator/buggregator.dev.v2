@@ -123,8 +123,9 @@ useHead({
 
 <style scoped>
 .feature-video {
-  margin: 2.5rem auto 0;
-  max-width: 800px;
+  /* A page of its own layout sets both (FeatureVideoBlock). */
+  margin: var(--video-margin, 2.5rem auto 0);
+  max-width: var(--video-width, 800px);
 }
 
 .feature-video__switch {

@@ -1,21 +1,22 @@
 <script setup lang="ts">
-import { FEATURE_ICONS, type FeatureIconName } from '~/data/feature-icons'
+import { SITE_ICONS, type SiteIconName } from '~/data/feature-icons'
 
-// One app icon, in the text colour: static markup, the same on server and client.
-defineProps<{ name: FeatureIconName }>()
+// One icon of the site, in the text colour: static markup, the same on server
+// and client. 16 px, or the `--icon-size` the parent sets.
+defineProps<{ name: SiteIconName }>()
 </script>
 
 <template>
   <!-- eslint-disable-next-line vue/no-v-html -->
-  <span class="feature-icon" aria-hidden="true" v-html="FEATURE_ICONS[name]" />
+  <span class="feature-icon" aria-hidden="true" v-html="SITE_ICONS[name]" />
 </template>
 
 <style scoped>
 .feature-icon {
   display: inline-flex;
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: var(--icon-size, 16px);
+  height: var(--icon-size, 16px);
   align-items: center;
   justify-content: center;
 }
@@ -26,7 +27,7 @@ defineProps<{ name: FeatureIconName }>()
   fill: currentColor;
 }
 
-/* Outline icons (bolt) stay outlined. */
+/* Outline icons stay outlined; only the Sentry mark is filled. */
 .feature-icon :deep(svg[fill="none"]) {
   fill: none;
   stroke: currentColor;

@@ -1,0 +1,37 @@
+// A small highlighter for the short samples of the feature pages: comments,
+// strings, keywords and the shell prompt. It needs no library, so the page
+// stays light, and the server renders the same pieces as the browser.
+
+export type CodeLang = 'sh' | 'env' | 'yaml' | 'php' | 'js'
+export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt'
+export type CodePiece = { text: string, kind?: CodeKind }
+
+const QUOTED = String.raw`'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"`
+const HASH = String.raw`(?<![^\s])#[^\n]*`
+
+const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
+  sh: [['comment', HASH], ['prompt', String.raw`(?<![^\n])\$ `], ['string', QUOTED]],
+  env: [['comment', HASH], ['string', String.raw`(?<==)[^\s#]+`]],
+  yaml: [['comment', HASH], ['string', String.raw`${QUOTED}|https?://\S+`]],
+  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn)\b`]],
+  js: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:const|let|import|from|await|new|return)\b`]],
+}
+
+/** The code in pieces, in order; joined they are the code itself. */
+export function codePieces(code: string, lang: CodeLang): CodePiece[] {
+  const rules = RULES[lang]
+  const pattern = new RegExp(rules.map(([kind, source]) => `(?<${kind}>${source})`).join('|'), 'g')
+  const pieces: CodePiece[] = []
+  let at = 0
+  for (const match of code.matchAll(pattern)) {
+    if (match.index > at) pieces.push({ text: code.slice(at, match.index) })
+    const kind = rules.find(([k]) => match.groups?.[k] !== undefined)?.[0]
+    pieces.push({ text: match[0], kind })
+    at = match.index + match[0].length
+  }
+  if (at < code.length) pieces.push({ text: code.slice(at) })
+  return pieces
+}
+
+/** What the copy button takes: without the prompts. */
+export const copyableCode = (code: string) => code.replace(/^\$ /gm, '')
