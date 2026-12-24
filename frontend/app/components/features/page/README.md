@@ -103,6 +103,8 @@ In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 ]" />
 ```
 
+A page may open a tab itself: `codeTabs.value?.open('mail')` on the component's ref.
+
 `CodeSample` (`code`, `lang`, `isWrapped`, `mark`) is the highlighted text alone, without box and button. `mark`: the words to look at, coloured with `--mark-color` and `--mark-bg`.
 
 ## FeatureSwitch
@@ -150,6 +152,10 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 `<FeatureIcon name="copy" />` (`components/ui/`) draws a shared icon from `app/data/feature-icons.ts`; size: `--icon-size`.
 The menu loads that file on every page. An icon only your page has stays in your folder, made with `outlineIcon(...paths)`:
 `<FeatureIcon :svg="PHONE_ICONS.bell" />` (`components/features/sms/phone-icons.ts`).
+
+## focusSibling(event, rowSelector)
+
+↑ and ↓ in a list of buttons (`page/row-keys.ts`): `const row = focusSibling(event, '.my-list__row')` on the list's `keydown`.
 
 ## Rules that are easy to miss
 
