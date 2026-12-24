@@ -121,13 +121,13 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 
 // Page path → its videos; the first one shows first, the others are a click
 // away. One line per page; a page without a line shows no video block.
-// SMS and Metrics wait for their 2.23.0 videos (#12090): the `sms` video above
-// shows the old screen. Then: '/features/sms': ['sms'], '/features/metrics': ['metrics'].
+// SMS, Metrics and Email wait for their 2.23.0 videos (#12090): the `sms` and `mail`
+// videos above show the old screen. Then: '/features/sms': ['sms'],
+// '/features/metrics': ['metrics'], '/features/email-testing': ['mail'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/sentry': ['errors'],
   '/features/request-timeline': ['traces', 'inspector'],
   '/features/logs': ['logs'],
-  '/features/email-testing': ['mail'],
   '/features/http-dumps': ['http-dumps'],
   '/features/http-proxy': ['http-dumps'],
   '/features/mock-server': ['mock-server'],
