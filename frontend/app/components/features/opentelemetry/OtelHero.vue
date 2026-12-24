@@ -33,7 +33,7 @@ function fix(change: Partial<Address>) {
         title="Keep OpenTelemetry, change the address"
         text="Traces, logs and metrics from the SDK or Collector you already run. Your code stays as it is. Set the address here and see what arrives."
       />
-      <div class="otel-hero__app">
+      <div class="otel-hero__app" data-theme="dark">
         <ExampleChips ref="chips" :examples="EXAMPLES" :current="current" label="Try" is-app @pick="setAddress(EXAMPLES[$event]!.address)" />
         <div class="otel-hero__parts">
           <OtelApp v-model="setup" :outcome="outcome" />
@@ -47,7 +47,7 @@ function fix(change: Partial<Address>) {
 
 <style scoped>
 .otel-hero {
-  --title-width: none;
+  --title-width: 11em;
 
   padding: var(--feature-hero-top) 0 72px;
 }
