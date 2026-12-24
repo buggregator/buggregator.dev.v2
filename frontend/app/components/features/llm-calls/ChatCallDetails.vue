@@ -75,7 +75,7 @@ const width = (tokens: number | null) => `${Math.max(3, ((tokens ?? 0) / biggest
 
 .call-details__role {
   flex: none;
-  width: 66px;
+  width: 72px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   line-height: 1.6;

@@ -11,6 +11,7 @@ import LlmHero from '~/components/features/llm-calls/LlmHero.vue'
 import LlmInCode from '~/components/features/llm-calls/LlmInCode.vue'
 import ProviderFails from '~/components/features/llm-calls/ProviderFails.vue'
 import demoData from '~/data/mocks/llm-calls-feature.json'
+import { featureVideosFor } from '~/data/feature-videos'
 import type { LlmDemo } from '~/data/llm-calls-demo'
 
 // Design #12110. The page's own ideas: an answer of a bot led back to its
@@ -24,6 +25,7 @@ useFeatureHead('llm', {
   description: 'Read what your app sent to OpenAI, Anthropic, Gemini or Ollama: whole chats with prompts, tool calls, errors, retries, tokens and cost. Through a local proxy or your traces. Free and open source.',
 })
 
+const hasVideo = featureVideosFor('/features/llm-calls').length > 0
 const demo = demoData as unknown as LlmDemo
 
 const steps: FeatureStep[] = [
@@ -71,8 +73,8 @@ const steps: FeatureStep[] = [
     </FeatureSection>
 
     <FeatureSection title="The same chat in Buggregator" :width="1100">
-      <FeatureVideoBlock feature="llm" class="llm-page__video" />
-      <h3 class="llm-page__shot-title">Click a call to read all it sent: messages, tools and settings</h3>
+      <FeatureVideoBlock feature="llm" />
+      <h3 class="llm-page__shot-title" :class="{ 'llm-page__shot-title--under-video': hasVideo }">Click a call to read all it sent: messages, tools and settings</h3>
       <AppShot
         :wide="{ src: '/features/llm-chat.webp', width: 1400, height: 875 }"
         :phone="{ src: '/features/llm-chat-390.webp', width: 780, height: 1560 }"
@@ -117,7 +119,7 @@ const steps: FeatureStep[] = [
 }
 
 .llm-page__list-title,
-.llm-page__video + .llm-page__shot-title {
+.llm-page__shot-title--under-video {
   margin-top: 36px;
 }
 </style>
