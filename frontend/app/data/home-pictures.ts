@@ -57,6 +57,11 @@ export const PICTURE_LINES: Partial<Record<HomeFeatureId, PictureLine[]>> = {
     { tone: 'ok', text: '0.8 s, code 482913', icon: 'check' },
     { tone: 'ok', text: '0 errors', icon: 'check' },
   ],
+  teams: [
+    { tone: 'ok', text: 'max@northwind.example', icon: 'check' },
+    { tone: 'ok', text: 'tom@studio.example', icon: 'check' },
+    { tone: 'error', text: 'eve@mail.example', icon: 'times' },
+  ],
 }
 
 const BLUE = '#338ced'

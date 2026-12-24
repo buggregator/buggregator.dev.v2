@@ -329,7 +329,8 @@
         "llm": "Whole chats with a model, with their cost",
         "mcp": "55 tools for your AI assistant",
         "testing": "A test that waits for the SMS",
-        "feedFilters": "Only your events on a shared server"
+        "feedFilters": "Only your events on a shared server",
+        "teams": "One server, a project per app, a list of who may enter"
       }
     },
     "screens": {
@@ -436,6 +437,7 @@
     "team": {
       "title": "One instance for your team",
       "lead": "One file next to the binary. Every line in it is optional.",
+      "page": "A server for the whole team",
       "all": "All configuration options",
       "label": "What the team needs",
       "items": {

@@ -329,7 +329,8 @@
         "llm": "Chats completos con un modelo, con su coste",
         "mcp": "55 herramientas para tu asistente de IA",
         "testing": "Un test que espera el SMS",
-        "feedFilters": "Solo tus eventos en un servidor compartido"
+        "feedFilters": "Solo tus eventos en un servidor compartido",
+        "teams": "Un servidor, un proyecto por aplicación y una lista de quién puede entrar"
       }
     },
     "screens": {
@@ -436,6 +437,7 @@
     "team": {
       "title": "Una instancia para todo tu equipo",
       "lead": "Un archivo junto al binario. Todas sus líneas son opcionales.",
+      "page": "Un servidor para todo el equipo",
       "all": "Todas las opciones de configuración",
       "label": "Qué necesita el equipo",
       "items": {

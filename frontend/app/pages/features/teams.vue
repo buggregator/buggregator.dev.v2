@@ -1,0 +1,88 @@
+<script setup lang="ts">
+import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeatureSection from '~/components/features/page/FeatureSection.vue'
+import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
+import { useFeatureHead } from '~/components/features/page/useFeatureHead'
+import ClusterBuilder from '~/components/features/teams/ClusterBuilder.vue'
+import ProjectWord from '~/components/features/teams/ProjectWord.vue'
+import RestartServer from '~/components/features/teams/RestartServer.vue'
+import SharedAnswers from '~/components/features/teams/SharedAnswers.vue'
+import TeamDoor from '~/components/features/teams/TeamDoor.vue'
+import TeamLimits from '~/components/features/teams/TeamLimits.vue'
+import TeamsHero from '~/components/features/teams/TeamsHero.vue'
+import { RUN_TABS, SENTRY_ENV, SIGN_IN_TABS } from '~/components/features/teams/samples'
+
+// Design #12160. The page's own ideas: two people at one server, side by side;
+// five people at a door that only a list can lock.
+definePageMeta({ layout: 'landing' })
+// English only: no /ru or /es copies of this page (they would be duplicates).
+defineI18nRoute(false)
+
+useFeatureHead('teams', {
+  title: 'Buggregator for a team: projects, single sign-on, Kubernetes',
+  description: 'One Buggregator for everyone: a project per app, sign-in with Google, GitHub, Keycloak or any OIDC, a list of who may enter, Helm chart, events that survive a restart.',
+})
+
+const steps: FeatureStep[] = [
+  { title: 'Turn sign-in on, with a list', text: 'Give the provider the callback address, copy the client id and secret.', code: SIGN_IN_TABS },
+  { title: 'Give each app its word', text: 'Then send one error. The project is in everyone’s menu.', code: { id: 'sentry', label: 'Sentry', lang: 'env', code: SENTRY_ENV } },
+]
+</script>
+
+<template>
+  <div class="teams-page">
+    <TeamsHero />
+
+    <FeatureSection title="Sign-in is not a lock. The list is" lead="The provider says who somebody is. Who may come in is up to you. Five people try the door; change the rules and watch where they end up." tone="mid">
+      <TeamDoor />
+    </FeatureSection>
+
+    <FeatureSection title="The project is a word in the address">
+      <template #lead>No keys to create, no form to fill in. Put the word where the client already takes a name. Here <code>bugs</code> is the server in your network.</template>
+      <ProjectWord />
+    </FeatureSection>
+
+    <FeatureSection title="Restart it. What is left?" lead="A shared server gets updated, moved, rebooted. Two settings decide what your team finds afterwards." tone="mid">
+      <RestartServer />
+    </FeatureSection>
+
+    <FeatureSection id="cluster" title="One command on Kubernetes" lead="No database to run next to it. Tick what you need and see what the chart puts into your cluster.">
+      <ClusterBuilder />
+    </FeatureSection>
+
+    <FeatureSection title="Two questions every shared server gets" tone="mid">
+      <SharedAnswers />
+    </FeatureSection>
+
+    <FeatureSection title="Good to know before you share it">
+      <TeamLimits />
+    </FeatureSection>
+
+    <FeatureSetupSteps
+      title="Setup for a team"
+      lead="One server, one list, one word per app."
+      start-title="Start it where everyone can reach it"
+      start-text="A small virtual machine will do. Browsers come through your HTTPS proxy, apps in your network use the ports directly."
+      :start-tabs="RUN_TABS"
+      :ports="[8000, 1025, 9912, 9913]"
+      :steps="steps"
+      :docs="{ href: 'https://docs.buggregator.dev/config/sso.html', label: 'Sign-in in the documentation' }"
+    />
+
+    <FeatureRelated
+      :links="[
+        { feature: 'feedFilters', text: 'In a shared feed, see only what is yours' },
+        { feature: 'mcp', text: 'Your assistant reads the same events' },
+        { feature: 'testing', text: 'Tests wait for a mail on the shared server' },
+        { feature: 'sentry', text: 'The error behind the link' },
+      ]"
+    />
+  </div>
+</template>
+
+<style scoped>
+.teams-page {
+  font-family: "DM Sans", sans-serif;
+  color: #fff;
+}
+</style>
