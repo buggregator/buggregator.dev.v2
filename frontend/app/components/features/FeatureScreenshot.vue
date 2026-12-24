@@ -12,7 +12,6 @@ const props = defineProps<{
 const KNOWN_SIZES: Record<string, [number, number]> = {
   '/features/email-testing.png': [1317, 931],
   '/features/http-proxy.png': [1317, 989],
-  '/features/profiler.png': [1317, 931],
   '/features/sentry.png': [1317, 931],
   '/features/sms.png': [1317, 931],
   '/features/broadcast-events.png': [1600, 1000],

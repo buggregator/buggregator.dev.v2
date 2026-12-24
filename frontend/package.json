@@ -24,6 +24,7 @@
     "test:traces": "node --test tests/traces.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
     "test:http-dumps": "node --test tests/http-dumps.test.ts",
+    "test:profiler": "node --test tests/profiler.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },
   "dependencies": {

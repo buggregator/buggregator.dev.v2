@@ -11,8 +11,9 @@ defineProps<{
   tone?: 'deep' | 'mid'
   // Max width of the content, 1280 by default.
   width?: number
-  // The heading on the left, the content on the right; the slot `below`
-  // takes the whole width under them.
+  // The heading on the left, the content on the right; the slot `aside` stands
+  // under the heading, the slot `below` takes the whole width under them.
+  // Other columns: set `--split-columns` on it.
   split?: boolean
 }>()
 
@@ -27,6 +28,7 @@ const headingId = useId()
           <p v-if="eyebrow" class="feature-section__eyebrow">{{ eyebrow }}</p>
           <h2 :id="headingId" class="feature-section__title">{{ title }}</h2>
           <p v-if="lead || $slots.lead" class="feature-section__lead"><slot name="lead">{{ lead }}</slot></p>
+          <slot name="aside" />
         </div>
         <div class="feature-section__body">
           <slot />
@@ -94,7 +96,7 @@ const headingId = useId()
 @media (min-width: 900px) {
   .feature-section__split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: var(--split-columns, minmax(0, 1fr) minmax(0, 1fr));
     gap: 40px;
     align-items: start;
   }
