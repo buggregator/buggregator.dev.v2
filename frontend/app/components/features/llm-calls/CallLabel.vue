@@ -34,8 +34,8 @@ defineProps<{ tone?: 'error' | 'warning' }>()
 }
 
 .call-label--warning {
-  border-color: #854d0e;
-  background: #3a2f1a;
-  color: #fcd34d;
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 </style>

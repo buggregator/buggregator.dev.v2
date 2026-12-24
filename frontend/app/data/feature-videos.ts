@@ -13,6 +13,8 @@ export type FeatureVideo = {
   seconds: number
   /** When the video went on the site, YYYY-MM-DD. */
   published: string
+  /** Made on the shop Northwind and server 2.23.0; the home page shows these only. */
+  isCurrent?: boolean
 }
 
 const PUBLISHED = '2026-12-11'
@@ -22,30 +24,42 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   'errors': {
     name: 'errors',
     title: 'Errors in Buggregator',
-    description: 'A short guide to the Errors page: the timeline, grouped view, stack trace, breadcrumbs, request context and the full trace.',
-    seconds: 84,
-    published: PUBLISHED,
+    description: 'A short guide to the Errors page: errors as they arrive, repeats in one group, what the customer wrote, the line that threw, the steps before it, tags, and the whole request across three services.',
+    seconds: 65,
+    published: '2026-12-24',
+    isCurrent: true,
   },
   'traces': {
     name: 'traces',
     title: 'Traces in Buggregator',
-    description: 'A short guide to traces: every request traced, slow requests, the waterfall, the flame graph, a failed request with its related errors, slowest first.',
-    seconds: 90,
-    published: PUBLISHED,
+    description: 'A short guide to traces: every request of your services in one list, the slowest first, what it did by time, the waterfall, the flame graph and the calls in order, from OpenTelemetry and the Sentry SDK.',
+    seconds: 74,
+    published: '2026-12-24',
+    isCurrent: true,
+  },
+  'llm-calls': {
+    name: 'llm-calls',
+    title: 'LLM calls in Buggregator',
+    description: 'A short guide to LLM calls: the calls of one chat together, with tokens and an estimated cost, a tool call and its answer, a failed call and its retry, all that a call sent, and its trace.',
+    seconds: 70,
+    published: '2026-12-24',
+    isCurrent: true,
   },
   'logs': {
     name: 'logs',
     title: 'Logs in Buggregator',
-    description: 'A short guide to the Logs page: one list for Monolog and OpenTelemetry logs, source tabs, levels, search, context and all lines of one request.',
-    seconds: 74,
-    published: PUBLISHED,
+    description: 'A short guide to the Logs page: Monolog, Sentry and OpenTelemetry in one list, the errors per minute, search by an order number, all lines of one request, and the way to its trace.',
+    seconds: 65,
+    published: '2026-12-24',
+    isCurrent: true,
   },
   'mail': {
     name: 'mail',
     title: 'Mail in Buggregator',
-    description: 'A short guide to catching email locally: one inbox, HTML preview, text and source, insights, attachments, mail rules and SMTP stages.',
-    seconds: 109,
-    published: PUBLISHED,
+    description: 'A short guide to catching email locally: every mail in one inbox, how it looks on a phone, a check of its links, the attached invoice, and a rule that makes the mail server refuse the next one.',
+    seconds: 65,
+    published: '2026-12-24',
+    isCurrent: true,
   },
   'http-dumps': {
     name: 'http-dumps',
@@ -88,6 +102,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to the SMS page: every text your app sends, shown as an iPhone or Android phone shows it, with its one-time code, link check, paid parts and missing fields. No real phone gets it.',
     seconds: 55,
     published: '2026-12-24',
+    isCurrent: true,
   },
   'metrics': {
     name: 'metrics',
@@ -95,6 +110,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to metric charts: the numbers your services send on one wall, a chart opened and split by route, the slow traces behind a spike, from Sentry SDKs and OpenTelemetry.',
     seconds: 64,
     published: '2026-12-24',
+    isCurrent: true,
   },
   'xdebug': {
     name: 'xdebug',
@@ -128,21 +144,21 @@ export const VIDEOS: Record<string, FeatureVideo> = {
 
 // Page path → its videos; the first one shows first, the others are a click
 // away. One line per page; a page without a line shows no video block.
-// Email waits for its 2.23.0 video (#12090): the `mail` video above shows the
-// old screen. Then: '/features/email-testing': ['mail'].
-// HTTP proxy too: its page had the `http-dumps` video, which says nothing of rules.
+// HTTP proxy has none: the `http-dumps` video says nothing of rules.
 // Profiler too, the `profiler` video is of the old screen: '/features/profiler': ['profiler'].
-// LLM calls too: '/features/llm-calls': ['llm-calls'].
-// Sentry too, the `errors` video is of the old screen: '/features/sentry': ['errors'].
 // HTTP dumps too, the `http-dumps` video has no Replay: '/features/http-dumps': ['http-dumps'].
 // Dumps too, `var-dumps` and `ray` are of the old screen and another shop: '/features/dumps': ['var-dumps', 'ray'].
 // Mock server too, its video shows the old screen: '/features/mock-server': ['mock-server'].
-// Request timeline too: its `traces` and `inspector` videos show the old screens.
+// Request timeline too: its `inspector` video shows the old screen.
 // Inspector too, the `inspector` video is of the old screen: '/features/inspector': ['inspector'].
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/sms': ['sms'],
   '/features/metrics': ['metrics'],
+  '/features/traces': ['traces'],
+  '/features/llm-calls': ['llm-calls'],
   '/features/logs': ['logs'],
+  '/features/sentry': ['errors'],
+  '/features/email-testing': ['mail'],
   '/features/xdebug': ['xdebug'],
   '/features/mcp-api': ['ai-agents'],
 }

@@ -9,8 +9,7 @@
   },
   "hero": {
     "badge": {
-      "release": "v{version}: conversaciones con modelos, métricas y pruebas de API",
-      "new": "NUEVO"
+      "release": "v{version}: conversaciones con modelos, métricas y pruebas de API"
     },
     "headline": "Errores, dumps, emails y logs de tu app.",
     "headlineSub": "En una sola ventana.",
@@ -32,7 +31,8 @@
     "aiAgent": "Deja que un agente de IA lo configure",
     "tour": "Ver el recorrido",
     "tourClose": "Cerrar el vídeo",
-    "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux"
+    "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux",
+    "shotAlt": "Traza de un pago en Buggregator"
   },
   "languages": {
     "docker": "En Docker, usa el nombre del servicio de Buggregator en lugar de {host}, por ejemplo {example}."
@@ -151,12 +151,11 @@
     "copy": "Copiar",
     "copyLabel": "Copiar el comando de instalación",
     "star": "Estrella en GitHub",
-    "starLabel": "Dale una estrella a Buggregator en GitHub, {count} estrellas",
     "newTab": "se abre en una pestaña nueva",
     "language": "Idioma",
     "license": "Licencia MIT",
     "builtWith": "Hecho con",
-    "creator": "Creador",
+    "creator": "Creador de Buggregator",
     "logo": "Buggregator. Prueba a hacer clic en el bicho",
     "egg": {
       "type": "bug",
@@ -174,7 +173,8 @@
       "description": "Depura todo en tu app PHP. Excepciones, dumps, emails, profiling, logs — todo en una sola interfaz. Un solo comando, Docker o un único binario. Funciona con Sentry, VarDumper, Monolog, XHProf. Gratis y de código abierto.",
       "ogTitle": "Buggregator — depura todo en tu app PHP",
       "ogDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Sin cuenta en la nube. Gratis para siempre.",
-      "twitterDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Gratis para siempre."
+      "twitterDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Gratis para siempre.",
+      "imageAlt": "Errores, dumps, emails y logs de tu app. En una sola ventana. Escarabajos entre llaves, uno de ellos naranja"
     },
     "sponsors": {
       "title": "Patrocina Buggregator — apoya la depuración PHP gratuita y abierta",
@@ -208,14 +208,11 @@
     "line": "Pero lo atraparemos. La página que abriste no está aquí.",
     "home": "Inicio",
     "docs": "Documentación",
+    "features": "Características",
+    "catch": "Atrapar al escarabajo",
+    "caught": "atrapados",
     "errorTitle": "Algo se rompió",
-    "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.",
-    "alt": "Brazos robóticos ensamblan escarabajos mecánicos en una línea de montaje luminosa"
-  },
-  "assemblyLine": {
-    "title": "Cada bug de tu app, atrapado en una sola línea",
-    "sub": "Ejecuta un comando y mira llegar excepciones, dumps, emails y logs en el momento en que ocurren.",
-    "alt": "Brazos robóticos ensamblan escarabajos mecánicos en una línea de montaje luminosa"
+    "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento."
   },
   "home": {
     "pay": {
@@ -341,8 +338,6 @@
       "title": "Míralo en acción",
       "lead": "El mismo pago en la interfaz real, versión 2.23.0.",
       "tabs": "Pantallas",
-      "tour": "Recorrido",
-      "play": "Buggregator en un minuto y medio",
       "alt": "{name} en Buggregator 2.23.0: el pago del pedido NW-20418"
     },
     "replaces": {
@@ -485,6 +480,13 @@
       "marketplace": "Instalar desde Marketplace",
       "site": "Ver Testo"
     },
+    "harnsy": {
+      "titleStart": "Tus pull requests",
+      "titleEnd": "van a un equipo de harnsy.",
+      "lead": "Cada issue y cada pull request de Buggregator pasa por nuestro equipo de agentes de IA en harnsy: revisa el código, te responde y crea las nuevas funciones.",
+      "same": "¿Quieres lo mismo para tu proyecto? Pruébalo tú mismo.",
+      "cta": "Probar harnsy"
+    },
     "community": {
       "title": "Código abierto. Construido con la comunidad.",
       "lead": "Gratis para siempre: sin planes de pago ni restricciones. Si Buggregator te ahorra tiempo, una estrella ayuda a otros a encontrarlo.",
@@ -500,12 +502,10 @@
       "sponsors": "Los sponsors hacen posible lo «gratis».",
       "patreon": "Apoyar en Patreon",
       "ways": "Todas las formas de ayudar"
-    },
-    "harnsy": {
-      "title": "Un equipo de IA desarrolla Buggregator. Las decisiones las tomamos nosotros.",
-      "text": "El servidor, la interfaz, la documentación y este sitio se hacen en harnsy, con Claude Code y Codex, en nuestra propia máquina.",
-      "cta": "Visitar harnsy.dev",
-      "operator": "Contrata al operador de Buggregator para tu proyecto"
     }
+  },
+  "closing": {
+    "title": "Cada bug de tu app, atrapado en una sola línea",
+    "sub": "Ejecuta un comando y mira llegar excepciones, dumps, emails y logs en el momento en que ocurren."
   }
 }

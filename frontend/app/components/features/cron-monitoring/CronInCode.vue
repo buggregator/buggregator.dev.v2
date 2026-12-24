@@ -134,7 +134,7 @@ const HISTORY: Array<{ at: string, state: CronState, took: string, note: string 
   font-family: "JetBrains Mono", monospace;
   font-size: 15px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .cron-code__history ul {

@@ -43,8 +43,8 @@ const model = defineModel<boolean>({ required: true })
 }
 
 .check-row:has(:focus-visible) {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .check-row__box {
@@ -55,7 +55,7 @@ const model = defineModel<boolean>({ required: true })
   place-items: center;
   width: 20px;
   height: 20px;
-  border: 2px solid #6b7280;
+  border: 2px solid var(--line-strong);
   border-radius: 5px;
 }
 

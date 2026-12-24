@@ -72,9 +72,9 @@ async function show(id: RequestPartId | undefined) {
 }
 
 .parts__bytes mark {
-  background: rgba(96, 165, 250, 0.28);
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.28);
-  color: #fff;
+  background: var(--info-bg);
+  box-shadow: 0 0 0 3px var(--info-bg);
+  color: var(--text);
 }
 
 .parts__groups {
@@ -117,13 +117,13 @@ async function show(id: RequestPartId | undefined) {
 }
 
 .parts__row[aria-pressed="true"] {
-  background: theme('colors.accent.subtle');
+  background: linear-gradient(var(--link), var(--link)) 0 50% / 3px calc(100% - 20px) no-repeat, var(--info-bg);
 }
 
 .parts__row:focus-visible,
 .parts__bytes:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .parts__name {
@@ -150,7 +150,7 @@ async function show(id: RequestPartId | undefined) {
 .parts__row--file .parts__name {
   align-self: end;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .parts__row--file .parts__value {
@@ -170,7 +170,7 @@ async function show(id: RequestPartId | undefined) {
     top: 76px;
     z-index: 2;
     max-height: 232px;
-    box-shadow: 0 14px 24px rgba(12, 14, 20, 0.8);
+    box-shadow: 0 14px 24px var(--bg);
   }
 }
 

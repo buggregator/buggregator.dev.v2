@@ -96,20 +96,20 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid theme('colors.landing-border');
   border-radius: 9px;
-  color: theme('colors.on-dark.secondary');
+  color: var(--text-2);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .phones__theme:hover {
-  background: theme('colors.landing-surface');
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .phones__theme:focus-visible,
 .phones__row:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .phones__row {
@@ -130,7 +130,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 }
 
 .phones__head h2 {
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -140,14 +140,14 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 
   /* As wide as the phone: a longer line never moves the next one. */
   width: calc(var(--phone-width) * 1px);
-  min-height: 40px;
-  margin-top: 12px;
-  font-size: 13.5px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-size: 15px;
   line-height: 1.45;
-  color: theme('colors.on-dark.secondary');
+  color: var(--text-2);
 }
 
-@media (min-width: 1280px) and (max-width: 1299px) {
+@media (min-width: 1280px) and (max-width: 1311px) {
   .phones {
     --phone-width: 240;
   }

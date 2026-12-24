@@ -46,10 +46,10 @@ onUnmounted(() => {
   <nav
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-100"
     :class="scrolled
-      ? 'bg-[#0c0e14]/95 backdrop-blur-md border-b border-landing-border-subtle'
-      : 'bg-[#0c0e14]/60 backdrop-blur-md border-b border-white/[0.06]'"
+      ? 'site-nav site-nav--scrolled'
+      : 'site-nav'"
   >
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-[var(--page-width)] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Logo -->
         <NuxtLink to="/" class="flex items-center shrink-0">
@@ -57,12 +57,12 @@ onUnmounted(() => {
         </NuxtLink>
 
         <!-- Desktop nav links -->
-        <div class="hidden md:flex items-center gap-6">
-          <a :href="howItWorksHref" class="text-sm font-medium text-on-dark-secondary hover:text-on-dark-primary transition-colors duration-150 no-underline font-sans">
+        <div class="hidden md:flex items-center gap-9">
+          <a :href="howItWorksHref" class="nav-link marked">
             {{ t('nav.howItWorks') }}
           </a>
           <FeaturesMenu />
-          <a :href="docsUrl" target="_blank" rel="noopener" class="text-sm font-medium text-on-dark-secondary hover:text-on-dark-primary transition-colors duration-150 no-underline font-sans">
+          <a :href="docsUrl" target="_blank" rel="noopener" class="nav-link marked">
             {{ t('nav.docs') }}
           </a>
         </div>
@@ -114,14 +114,14 @@ onUnmounted(() => {
       v-if="mobileOpen"
       id="nav-mobile-sheet"
       @keydown.esc="closeMobile"
-      class="md:hidden max-h-[calc(100dvh-64px)] overflow-y-auto bg-[#0c0e14] border-t border-landing-border-subtle px-4 py-6"
+      class="md:hidden max-h-[calc(100dvh-64px)] overflow-y-auto bg-section-dark border-t border-landing-border-subtle px-4 py-6"
     >
       <div class="flex flex-col gap-4">
         <div class="flex flex-col">
-          <a :href="howItWorksHref" class="text-base font-medium text-on-dark-primary hover:text-white transition-colors no-underline font-sans min-h-[48px] flex items-center border-b border-landing-border-subtle" @click="mobileOpen = false">
+          <a :href="howItWorksHref" class="text-base font-medium text-on-dark-primary hover:text-accent transition-colors no-underline font-sans min-h-[48px] flex items-center border-b border-landing-border-subtle" @click="mobileOpen = false">
             {{ t('nav.howItWorks') }}
           </a>
-          <a :href="docsUrl" target="_blank" rel="noopener" class="text-base font-medium text-on-dark-primary hover:text-white transition-colors no-underline font-sans min-h-[48px] flex items-center border-b border-landing-border-subtle" @click="mobileOpen = false">
+          <a :href="docsUrl" target="_blank" rel="noopener" class="text-base font-medium text-on-dark-primary hover:text-accent transition-colors no-underline font-sans min-h-[48px] flex items-center border-b border-landing-border-subtle" @click="mobileOpen = false">
             {{ t('nav.docs') }} ↗
           </a>
         </div>
@@ -150,3 +150,35 @@ onUnmounted(() => {
     </div>
   </nav>
 </template>
+
+<style scoped>
+.site-nav {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.site-nav--scrolled {
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+}
+
+/* Over a light first screen a see-through bar turns grey. */
+body:has(.feature-page--light) .site-nav {
+  background: var(--bg);
+}
+
+.nav-link {
+  --mark-bottom: -6px;
+
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+</style>

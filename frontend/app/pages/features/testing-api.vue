@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -38,7 +39,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div>
+  <FeaturePage page="testing">
     <TestingHero />
 
     <FeatureSection
@@ -69,7 +70,7 @@ const steps: FeatureStep[] = [
       <ErrorSources />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="Every step of the test is in the feed" :width="1100">
+    <FeatureSection id="screen" tone="blue" title="Every step of the test is in the feed">
       <FeatureVideoBlock feature="testing">
         <AppShot
           :wide="{ src: '/features/testing-feed.webp', width: 1400, height: 875 }"
@@ -95,5 +96,5 @@ const steps: FeatureStep[] = [
         { feature: 'mcp', text: 'Let an assistant write and run the check' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>

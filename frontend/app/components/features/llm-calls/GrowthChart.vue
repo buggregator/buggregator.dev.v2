@@ -40,7 +40,7 @@ const label = computed(() =>
 
 .growth-chart .growth-chart__value {
   font-weight: 600;
-  fill: #fff;
+  fill: var(--text);
 }
 
 .growth-chart__fresh { fill: var(--g-new); }

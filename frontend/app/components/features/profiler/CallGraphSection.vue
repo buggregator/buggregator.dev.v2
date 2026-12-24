@@ -61,7 +61,7 @@ function choose(id: number) {
 }
 
 .graph-section__hottest .feature-icon {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .graph-section__hottest:hover {
@@ -74,8 +74,8 @@ function choose(id: number) {
 }
 
 .graph-section__hottest:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 /* Narrow: the path is only marked in the graph. */
@@ -101,7 +101,7 @@ function choose(id: number) {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #ff7474;
+  background: var(--err);
 }
 
 .graph-section__path li:not(:last-child)::after {
@@ -111,7 +111,7 @@ function choose(id: number) {
   bottom: -4px;
   left: 7px;
   width: 1px;
-  background: #6b7280;
+  background: var(--ink-500);
 }
 
 .graph-section__path b {

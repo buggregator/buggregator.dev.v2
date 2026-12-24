@@ -32,6 +32,6 @@ defineProps<{ title: string, text: string }>()
 
 .email-nothing b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 </style>

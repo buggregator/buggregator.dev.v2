@@ -43,6 +43,12 @@ import { CLOSE_MISSES } from '~/data/mock-demo'
   border-left: 1px solid theme('colors.landing-border');
 }
 
+/* Orange is what the app got wrong; what the rule wants is blue. */
+.misses li > :nth-child(2) {
+  --mark-bg: var(--info-line);
+  --mark-color: var(--text);
+}
+
 .misses h3 {
   margin-bottom: 5px;
   font-size: 13.5px;
@@ -62,7 +68,7 @@ import { CLOSE_MISSES } from '~/data/mock-demo'
 }
 
 .misses p :deep(.feature-icon) {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .misses small {

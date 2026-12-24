@@ -28,7 +28,7 @@ watch(index, async () => {
         text="Run Buggregator once, on a machine everyone can reach. Each app has its project, people sign in with their work account, and a link opens the very event you mean."
       />
 
-      <div class="story" @pointerdown="stop" @focusin="stop">
+      <div class="story" data-theme="dark" @pointerdown="stop" @focusin="stop">
         <div ref="steps" class="story__steps" role="group" aria-label="The story, step by step">
           <button v-for="(s, i) in STORY" :key="s.label" type="button" :aria-pressed="i === index" @click="go(i)">
             <span aria-hidden="true">{{ i + 1 }}</span>{{ s.label }}
@@ -75,24 +75,24 @@ watch(index, async () => {
 
 <style scoped>
 .teams-hero {
-  --title-width: 26em;
+  --title-width: 13em;
 
   padding: var(--feature-hero-top) 0 40px;
-  background: theme('colors.landing-deepest');
 }
 
 .teams-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
 
 .story {
+  color: var(--text);
   overflow: hidden;
   margin-top: 22px;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: linear-gradient(180deg, #181c25, #10131a);
+  background: var(--surface);
 }
 
 .story__steps {
@@ -101,7 +101,7 @@ watch(index, async () => {
   padding: 12px;
   overflow-x: auto;
   border-bottom: 1px solid theme('colors.landing-border');
-  background: theme('colors.landing-surface');
+  background: theme('colors.landing-elevated');
 }
 
 .story__steps button {
@@ -133,14 +133,15 @@ watch(index, async () => {
 
 .story__steps button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .story__steps button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .story__steps button[aria-pressed="true"] span {
@@ -148,8 +149,8 @@ watch(index, async () => {
 }
 
 .story__steps button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .story__windows {
@@ -210,7 +211,7 @@ watch(index, async () => {
 .story__message u {
   overflow-wrap: anywhere;
   text-decoration-thickness: 1px;
-  color: #1d4ed8;
+  color: var(--blue-600);
 }
 
 .story__message.is-new {
@@ -221,21 +222,6 @@ watch(index, async () => {
   from {
     opacity: 0;
     transform: translateY(8px);
-  }
-}
-
-/* The heading runs over the buttons: on one line, as designed. */
-@media (min-width: 1200px) {
-  .teams-hero :deep(.feature-intro--row) {
-    row-gap: 0;
-  }
-
-  .teams-hero :deep(.feature-intro--row > div:first-child) {
-    display: contents;
-  }
-
-  .teams-hero :deep(:is(.feature-intro__name, .feature-intro__title)) {
-    grid-column: 1 / -1;
   }
 }
 

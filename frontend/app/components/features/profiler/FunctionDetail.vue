@@ -71,7 +71,7 @@ const share = computed(() => props.bar ? `${(props.bar.ms / props.total * 100).t
 .function small {
   font-size: 13px;
   font-weight: 400;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .function p {

@@ -63,8 +63,8 @@ defineExpose({ focus: () => input.value?.focus({ preventScroll: true }) })
   gap: 10px 14px;
   align-items: center;
   padding: 12px 16px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .log-filters__search {
@@ -77,24 +77,24 @@ defineExpose({ focus: () => input.value?.focus({ preventScroll: true }) })
   position: absolute;
   top: 12px;
   left: 12px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .log-filters__search input {
   width: 100%;
   height: 42px;
   padding: 0 44px 0 40px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 9px;
-  background: #0d1420;
+  background: var(--code-bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 15px;
   font-variant-ligatures: none;
-  color: #fff;
+  color: var(--text);
 }
 
 .log-filters__search input::placeholder {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .log-filters__search button {
@@ -106,11 +106,11 @@ defineExpose({ focus: () => input.value?.focus({ preventScroll: true }) })
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .log-filters__search button:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .log-filters__try {
@@ -119,24 +119,24 @@ defineExpose({ focus: () => input.value?.focus({ preventScroll: true }) })
   gap: 8px;
   align-items: center;
   font-size: 14px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .log-filters__try button {
   min-height: 32px;
   padding: 0 10px;
-  border: 1px dashed #6b7280;
+  border: 1px dashed var(--line-strong);
   border-radius: 7px;
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-weight: 500;
   font-variant-ligatures: none;
-  color: #fff;
+  color: var(--text);
 }
 
 .log-filters__try button:hover {
   border-style: solid;
-  background: #273244;
+  background: var(--surface-2);
 }
 
 .log-filters__levels {
@@ -148,36 +148,36 @@ defineExpose({ focus: () => input.value?.focus({ preventScroll: true }) })
 .log-filters__levels button {
   min-height: 32px;
   padding: 0 10px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 7px;
-  background: #111827;
+  background: var(--bg);
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--code-text);
 }
 
 .log-filters__levels span {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .log-filters__levels button:hover {
-  background: #273244;
+  background: var(--surface-2);
 }
 
 .log-filters__levels button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: #1c3354;
+  border-color: var(--action);
+  background: var(--info-bg);
   font-weight: 600;
 }
 
 .log-filters__levels button[aria-pressed="true"] span {
-  color: #dbeafe;
+  color: var(--text-2);
 }
 
 .log-filters :is(input, button):focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 1099px) {

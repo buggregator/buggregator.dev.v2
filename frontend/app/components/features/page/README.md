@@ -3,7 +3,6 @@
 A new page (`app/pages/features/<slug>.vue`) is made of these blocks and of its own parts in
 `app/components/features/<slug>/`. Patterns to copy the order from: `pages/features/sms.vue` and `metrics.vue`.
 A block lacks something? Add an optional prop and its line here, do not copy the block.
-`FeatureSetup` one level up is for tips and cases, not for a feature page.
 
 Import the blocks by path (`~/components/features/page/<Block>.vue`). Every page starts with:
 
@@ -14,6 +13,15 @@ useFeatureHead('sms', { title: '… — Buggregator', description: '…' })
 ```
 
 `feature` everywhere is a key of `FEATURE_PAGES` (`app/data/features.ts`): it gives the label, the path and the icon.
+
+## FeaturePage
+
+The root of a page: `<FeaturePage page="sms">` with the hero and the sections as its direct children. It draws the ground and, behind the first screen, the picture of the page, by one line in `app/data/page-pictures.ts` (files `public/brand/pages/<page>.svg` and `<page>-phone.svg`). `tone` there puts the first screen on blue or on a light ground: the root of the demo box in it gets `data-theme="dark"`, as in `OtelHero.vue`, or it takes the colours of the ground. A hero has no ground of its own; its width is `var(--page-width)` with 32 px at the sides (16 on a phone).
+
+## Colours and parts of the brand book
+
+Only role names (`app/assets/css/brand-tokens.css`): `--surface`, `--line`, `--text-2`, `--link`, `--action`, `--ok`, `--err`, `--warn`, `--accent` (orange: the one thing to look at). The app and its shots stay dark.
+In `site-parts.css`: `.site-button`, `.site-tag`, `.marked` (the line of a chosen thing), `.site-link` (`ui/SiteLink.vue`), `.site-limits`. A block that needs more of the book (`.cmd`, `.tag`, `.chips`, `.frame`) puts the class `b` on its own root, never on the page: its names are short (`.note`, `.code`, `.hit`, `.kind`, `.steps`) and would catch the demos.
 
 ## useFeatureHead(feature, { title, description, fonts? })
 
@@ -30,14 +38,14 @@ So every page has `id="screen"` on the block with its real screens. Buttons of t
 | `feature` | `FeatureId` | required |
 | `title` | `string` | required; the only `h1` of the page |
 | `text` | `string` | the paragraph; the slot `text` takes one with `<code>` in it |
-| `layout` | `'stack' \| 'row'` | `row`: buttons on the right of the text |
+| `layout` | `'stack' \| 'row'` | `row`: one wide block over the demo; the buttons are under the text in both |
 
 ```vue
 <FeatureIntro feature="sms" title="See the SMS as your customer will" text="…" layout="row" />
 ```
 
-It draws no background and no width: the page's own hero component does. The space above is the same everywhere: `padding: var(--feature-hero-top) 0 …`, one value for a phone and one for a desktop in `landing.css`.
-`--intro-title-gap` on the hero: the space between title and text (14px by default).
+It draws no width: the page's own hero component does. The space above is the same everywhere: `padding: var(--feature-hero-top) 0 …`, one value for a phone and one for a desktop in `landing.css`.
+`--intro-title-gap` on the hero: the space between title and text (20px by default).
 
 ## FeatureSection
 
@@ -46,11 +54,11 @@ It draws no background and no width: the page's own hero component does. The spa
 | `title` | `string` | required, `h2` |
 | `eyebrow` | `string` | a short line above the heading |
 | `lead` | `string` | text under the title; the slot `lead` takes one with `<code>` in it |
-| `tone` | `'deep' \| 'mid'` | not on a feature page: there the ground alternates by itself, by the place among the children of the page. Home has an order of its own and sets it |
-| `width` | `number` | max width in px, 1280 by default |
+| `tone` | `'blue'` | the block with the real screens, one on a page. The other grounds alternate by themselves, by the place among the children of the page |
+| `drawing` | `'connect' \| 'found'` | a drawing of the book next to the heading |
 | `split` | `boolean` | heading on the left, content on the right; the slot `aside` stands under the heading, `below` takes the whole width under both; other widths: `--split-columns` |
 
-A longer title: set `--title-width` on it (22em by default). `--section-ground`: the colour of the ground, for a part that needs a rim of it.
+A longer title: set `--title-width` on it (15em by default). `--section-ground`: the colour of the ground, for a part that needs a rim of it.
 The alternation needs the page flat: one root, the hero first, then the sections as its direct children.
 
 ```vue
@@ -89,7 +97,7 @@ A code box with a copy button; several samples are tabs with arrow keys. All sam
 
 | Prop | Type | |
 |---|---|---|
-| `tabs` | `CodeTab[]` | required; `{ id, label, code?, lang? }`, `lang` is `sh` by default |
+| `tabs` | `CodeTab[]` | required; `{ id, label, code?, lang?, hit? }`, `lang` is `sh` by default; `hit`: a few words of the one line to light up |
 | `label` | `string` | required; accessible name of the tab list |
 | `ctaLocation` | `string` | only for install commands: counts the copy |
 | `isWrapped` | `boolean` | long lines break instead of scrolling |

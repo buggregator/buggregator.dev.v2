@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -57,7 +58,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
 </script>
 
 <template>
-  <div class="metrics-page">
+  <FeaturePage page="metrics" class="metrics-page">
     <MetricsHero :set="set" @open="open" />
 
     <FeatureSection title="The chart fits the metric" lead="Your app says what it measures. Buggregator draws it the way it reads best.">
@@ -87,7 +88,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
       <MetricSources />
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="Metrics in one minute" :width="1100">
+    <FeatureSection v-if="hasVideo" tone="blue" title="Metrics in one minute">
       <FeatureVideoBlock feature="metrics" />
     </FeatureSection>
 
@@ -106,7 +107,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
         { feature: 'mcp', text: 'Your assistant reads the same data' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <!-- Not an import in the script: that one is missing from the server's HTML. -->
@@ -115,7 +116,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
 <style scoped>
 .metrics-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .metrics-page__split {

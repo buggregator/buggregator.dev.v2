@@ -21,13 +21,13 @@ const parts = computed(() => props.text.split(/(\*\*.+?\*\*|`.+?`|NW-\d+)/).filt
 
 b.rich-text {
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 code.rich-text {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.92em;
   font-variant-ligatures: none;
-  color: #dbe4ee;
+  color: var(--text-2);
 }
 </style>

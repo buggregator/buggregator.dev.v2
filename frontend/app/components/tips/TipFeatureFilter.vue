@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { tipFeatureColor, tipFeatureKey, type TipFeature } from '~/composables/useTips'
+import { tipFeatureKey, type TipFeature } from '~/composables/useTips'
 
 // Filter by feature as plain links (?feature=<key>): works without JS,
 // can be shared, and the server renders the filtered list.
@@ -11,12 +11,11 @@ defineProps<{
 
 <template>
   <nav aria-label="Filter tips by feature">
-    <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
+    <ul class="tip-chips">
       <li>
         <NuxtLink
           to="/tips"
           class="tip-chip"
-          :class="{ 'tip-chip-active': active === null }"
           :aria-current="active === null ? 'page' : undefined"
         >All</NuxtLink>
       </li>
@@ -24,44 +23,56 @@ defineProps<{
         <NuxtLink
           :to="{ path: '/tips', query: { feature: tipFeatureKey(f) } }"
           class="tip-chip"
-          :class="{ 'tip-chip-active': active === f }"
           :aria-current="active === f ? 'page' : undefined"
-        >
-          <span class="w-1.5 h-1.5 rounded-full shrink-0" :style="{ background: tipFeatureColor(f) }" />
-          {{ f }}
-        </NuxtLink>
+        >{{ f }}</NuxtLink>
       </li>
     </ul>
   </nav>
 </template>
 
 <style scoped>
+.tip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .tip-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0 0.875rem;
-  border-radius: 0.5rem;
-  border: 1px solid theme('colors.landing-border-subtle');
-  background: theme('colors.landing-surface');
-  color: theme('colors.on-dark.secondary');
-  font-family: theme('fontFamily.sans');
-  font-size: 0.875rem;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--r);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
   text-decoration: none;
-  transition: color 150ms, border-color 150ms;
 }
+
 .tip-chip:hover {
-  color: #fff;
-  border-color: theme('colors.landing-border');
+  color: var(--text);
+  background: var(--surface-2);
 }
+
+.tip-chip[aria-current] {
+  color: var(--text);
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+
 .tip-chip:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
-.tip-chip-active {
-  color: #fff;
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+
+@media (max-width: 767px) {
+  .tip-chip {
+    min-height: 44px;
+  }
 }
 </style>

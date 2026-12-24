@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FeatureSwitch from '~/components/features/page/FeatureSwitch.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { codePieces } from '~/shared/lib/code/code-pieces'
 import { formatMs } from './profile'
@@ -22,9 +23,9 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
   <article class="fix" :class="{ 'fix--on': isOn }">
     <header>
       <h2 :id="titleId">{{ fix.title }}</h2>
-      <button type="button" role="switch" class="fix__switch" :aria-checked="isOn" :aria-labelledby="titleId" @click="isOn = !isOn" />
+      <FeatureSwitch v-model="isOn" class="fix__switch" :aria-labelledby="titleId" />
     </header>
-    <pre ref="box" :tabindex="canScrollLeft || canScrollRight ? 0 : undefined"><code><span v-for="(line, i) in lines" :key="i" class="fix__line" :class="`fix__line--${line.kind}`"><i>{{ line.mark }}</i><span v-for="(piece, j) in line.pieces" :key="j" :class="piece.kind && `fix__${piece.kind}`">{{ piece.text }}</span></span></code></pre>
+    <pre ref="box" :tabindex="canScrollLeft || canScrollRight ? 0 : undefined"><code><span v-for="(line, i) in lines" :key="i" class="fix__line" :class="`fix__line--${line.kind}`"><i>{{ line.mark }}</i><span v-for="(piece, j) in line.pieces" :key="j" :class="piece.kind && `fix__${piece.kind}`">{{ piece.text }}</span>{{ '\n' }}</span></code></pre>
     <p class="fix__saved" :class="{ 'fix__saved--on': saved !== null }">
       <template v-if="saved === null">{{ fix.before }}</template>
       <template v-else><FeatureIcon name="check" />saves {{ formatMs(saved) }}</template>
@@ -51,53 +52,15 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
   line-height: 1.4;
 }
 
+/* The header keeps the height of its title. */
 .fix__switch {
-  position: relative;
   flex: none;
-  width: 50px;
-  height: 28px;
-  border: 1px solid #6b7280;
-  border-radius: 14px;
-  background: #374151;
-  transition: background-color 150ms ease;
+  margin: -8px 0;
 }
 
-.fix__switch::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #fff;
-  transition: left 150ms ease;
-}
-
-/* 46 px to hit. */
-.fix__switch::after {
-  content: "";
-  position: absolute;
-  inset: -9px;
-}
-
-.fix__switch:hover {
-  background: #4b5563;
-}
-
-.fix__switch[aria-checked="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.strong');
-}
-
-.fix__switch[aria-checked="true"]::before {
-  left: 25px;
-}
-
-.fix__switch:focus-visible,
 .fix pre:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .fix pre {
@@ -125,13 +88,13 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
   width: 18px;
   font-style: normal;
   text-align: center;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
-.fix__line--minus { background: rgba(251, 113, 133, 0.13); }
-.fix__line--plus { background: rgba(74, 222, 128, 0.07); }
-.fix--on .fix__line--minus { background: rgba(251, 113, 133, 0.07); }
-.fix--on .fix__line--plus { background: rgba(74, 222, 128, 0.16); }
+.fix__line--minus { background: var(--err-bg); }
+.fix__line--plus { background: var(--ok-bg); }
+.fix--on .fix__line--minus { background: var(--err-bg); }
+.fix--on .fix__line--plus { background: var(--ok-bg); }
 
 .fix:not(.fix--on) .fix__line--plus,
 .fix--on .fix__line--minus {
@@ -140,8 +103,8 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
 
 .fix__string { color: theme('colors.code.string'); }
 .fix__keyword { color: theme('colors.code.keyword'); }
-.fix__variable { color: #79c0ff; }
-.fix__name { color: #d2a8ff; }
+.fix__variable { color: theme('colors.code.number'); }
+.fix__name { color: theme('colors.code.number'); }
 
 .fix__saved {
   display: flex;
@@ -154,7 +117,7 @@ const { canScrollLeft, canScrollRight } = useScrollEdges(box)
 
 .fix__saved--on {
   font-weight: 600;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 @media (max-width: 767px) {

@@ -86,9 +86,11 @@ test('no text denies OTLP metrics or gRPC, accepted since 2.23.0', () => {
 })
 
 test('the Docker commands of the site publish the OTLP ports, as the docs do', () => {
-  for (const path of ['i18n/locales/en.json', 'i18n/locales/ru.json', 'i18n/locales/es.json', 'app/pages/tips/[slug].vue']) {
+  for (const path of ['i18n/locales/en.json', 'i18n/locales/ru.json', 'i18n/locales/es.json']) {
     assert.match(read(path), /-p 127\.0\.0\.1:4317:4317 -p 127\.0\.0\.1:4318:4318 ghcr\.io/, path)
   }
+  // FeatureSetupSteps makes the command of these ports.
+  assert.match(read('app/pages/tips/[slug].vue'), /:ports="\[[^\]]*4317, 4318\]"/)
 })
 
 test('every path of an icon is a path', () => {
@@ -110,10 +112,11 @@ test('no v-show in a v-for over a constant: Vue never updates it', () => {
 const partsOf = (dir: string) => readdirSync(new URL(`../${dir}`, import.meta.url), { recursive: true, encoding: 'utf8' })
   .filter(f => f.endsWith('.vue')).map(f => `${dir}/${f}`)
 
-test('the ground of a section comes from its place, no page sets it', () => {
-  const withTone = [...partsOf('app/pages/features'), ...partsOf('app/components/features')]
-    .filter(f => /<FeatureSection\b[^>]*\btone=/.test(read(f)))
-  assert.deepEqual(withTone, [])
+test('the ground of a section comes from its place; one on a page, with the screens, is blue', () => {
+  const tones = (f: string) => [...read(f).matchAll(/<FeatureSection\b[^>]*\btone="(\w+)"/g)].map(m => m[1])
+  // Blue is the block with the real screens: one on a page.
+  for (const f of partsOf('app/pages/features')) assert.deepEqual(tones(f), ['blue'], f)
+  assert.deepEqual(partsOf('app/components/features').filter(f => tones(f).length), [])
 })
 
 test('every hero starts at the same height', () => {

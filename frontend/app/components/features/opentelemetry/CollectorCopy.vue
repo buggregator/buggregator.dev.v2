@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import CollectorDrawing from './CollectorDrawing.vue'
 import PlainSwitch from './PlainSwitch.vue'
 import { collectorConfig, copyWords, FIRST_COLLECTOR, tallDrawing, wideDrawing, type CollectorSetup } from './collector'
@@ -33,7 +34,7 @@ const copied = computed(() => SIGNALS.filter(signal => setup.value[signal]))
         Create the project first: data for an unknown project goes to <code>default</code>.
       </p>
     </div>
-    <pre class="collector__config" tabindex="0" role="region" aria-label="Collector configuration"><span v-for="(line, i) in lines" :key="i" :class="{ 'is-added': line.isAdded }">{{ line.text || ' ' }}</span></pre>
+    <pre class="collector__config" tabindex="0" role="region" aria-label="Collector configuration"><span v-for="(line, i) in lines" :key="i" :class="{ 'is-added': line.isAdded }"><CodeText :code="line.text" lang="yaml" />{{ '\n' }}</span></pre>
   </div>
 </template>
 
@@ -65,7 +66,7 @@ const copied = computed(() => SIGNALS.filter(signal => setup.value[signal]))
   font-family: "JetBrains Mono", monospace;
   font-size: 0.88em;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .collector__config {
@@ -83,11 +84,11 @@ const copied = computed(() => SIGNALS.filter(signal => setup.value[signal]))
 }
 
 .collector__config:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
-.collector__config span {
+.collector__config > span {
   display: block;
   width: max-content;
   min-width: 100%;
@@ -95,8 +96,8 @@ const copied = computed(() => SIGNALS.filter(signal => setup.value[signal]))
 }
 
 .collector__config .is-added {
-  background: rgba(74, 222, 128, 0.1);
-  color: #d1fae5;
+  background: var(--ok-bg);
+  box-shadow: inset 3px 0 0 var(--ok);
 }
 
 .collector__tall {

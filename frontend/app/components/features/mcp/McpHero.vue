@@ -48,18 +48,17 @@ async function show(id: EvidenceId) {
 
 <style scoped>
 .mcp-hero {
-  /* The app's own dark surfaces, and the mark of a proof: the same on /features/llm-calls. */
-  --mcp-line: #374151;
-  --mcp-muted: #aab2bf;
-  --mcp-mark: #fbbf24;
-  --mcp-on-mark: #1a1300;
+  /* The app's own dark surfaces, and the mark of a proof: the one orange thing of the picture. */
+  --mcp-line: var(--line);
+  --mcp-muted: var(--text-3);
+  --mcp-mark: var(--accent);
+  --mcp-on-mark: var(--on-accent);
 
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 50% 50% at 75% 40%, rgba(74, 222, 128, 0.05), transparent 70%) theme('colors.landing-deepest');
 }
 
 .mcp-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

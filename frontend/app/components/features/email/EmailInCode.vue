@@ -202,8 +202,8 @@ ${taken.value.curl}`,
 }
 
 .email-code__note a:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .email-code__taken {
@@ -256,12 +256,12 @@ ${taken.value.curl}`,
   border-radius: 5px;
   background: #1f3d36;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .email-code__picked {
   outline: 3px solid theme('colors.accent.strong');
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .email-code__result {
@@ -281,7 +281,7 @@ ${taken.value.curl}`,
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
   overflow-wrap: anywhere;
 }
 

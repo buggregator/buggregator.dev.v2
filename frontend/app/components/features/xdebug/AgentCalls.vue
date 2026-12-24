@@ -66,7 +66,7 @@ const CALLS = [
 
 .agent li .feature-icon {
   margin-top: 3px;
-  color: #c4b5fd;
+  color: var(--code-num);
 }
 
 .agent li code,
@@ -75,12 +75,12 @@ const CALLS = [
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   font-variant-ligatures: none;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .agent li code {
   font-size: 13px;
-  color: #fff;
+  color: var(--text);
 }
 
 .agent li p {
@@ -90,7 +90,7 @@ const CALLS = [
 
 .agent__value b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 1199px) {

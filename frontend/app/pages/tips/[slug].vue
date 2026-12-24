@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import FeatureSetup from '~/components/features/FeatureSetup.vue'
+import FeatureSetupSteps from '~/components/features/page/FeatureSetupSteps.vue'
 import TipCard from '~/components/tips/TipCard.vue'
 import TipProse from '~/components/tips/TipProse.vue'
-import { formatTipDate, tipFeatureColor, tipFeatureKey, type TipPage } from '~/composables/useTips'
+import { formatTipDate, tipFeatureKey, type TipPage } from '~/composables/useTips'
 
 definePageMeta({ layout: 'landing' })
 // English only, like the feature pages.
@@ -62,78 +62,68 @@ useHead({
     }),
   }],
 })
-
-const installSteps = [
-  {
-    title: 'Start Buggregator',
-    description: 'One file, installed with one command. The web UI opens on port 8000. Prefer containers? Use the Docker tab.',
-    tabs: [
-      { id: 'binary', label: 'Binary', binary: true },
-      {
-        id: 'docker',
-        label: 'Docker',
-        code: '$ docker run -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:{imageTag}',
-      },
-    ],
-  },
-]
 </script>
 
 <template>
-  <div v-if="tip" class="bg-section-dark">
-    <article class="pt-24 lg:pt-32 pb-16 lg:pb-20">
-      <div class="max-w-[760px] mx-auto px-4 sm:px-6 lg:px-8 font-sans">
-        <nav aria-label="Breadcrumb" class="mb-6">
-          <ol class="flex flex-wrap items-center gap-2 list-none p-0 m-0 font-mono text-xs text-on-dark-muted">
-            <li><NuxtLink to="/tips" class="text-on-dark-muted hover:text-on-dark-secondary no-underline">Tips</NuxtLink></li>
-            <li aria-hidden="true">/</li>
+  <div v-if="tip" class="article">
+    <article class="article__page">
+      <div class="article__wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="article__crumbs">
+            <li><NuxtLink to="/tips">Tips</NuxtLink></li>
             <li>
               <NuxtLink
                 :to="{ path: '/tips', query: { feature: tipFeatureKey(tip.feature) } }"
-                class="inline-flex items-center gap-2 text-on-dark-muted hover:text-on-dark-secondary no-underline"
               >
-                <span class="w-1.5 h-1.5 rounded-full" :style="{ background: tipFeatureColor(tip.feature) }" />
                 {{ tip.feature }}
               </NuxtLink>
             </li>
           </ol>
         </nav>
 
-        <h1 class="text-[2rem] lg:text-[2.5rem] leading-tight font-bold text-white tracking-tight mb-6">{{ tip.title }}</h1>
+        <h1>{{ tip.title }}</h1>
 
         <TipProse :html="tip.answerHtml" lead />
 
-        <section v-for="section in tip.sections" :key="section.title" class="mt-12">
-          <h2 class="text-2xl font-bold text-white tracking-tight mb-5">{{ section.title }}</h2>
+        <section v-for="section in tip.sections" :key="section.title">
+          <h2>{{ section.title }}</h2>
           <TipProse :html="section.html" />
         </section>
 
-        <div class="mt-10 pt-6 border-t border-landing-border-subtle flex flex-col gap-2 text-sm text-on-dark-secondary">
+        <div class="article__more">
           <p>
             Docs:
-            <a :href="tip.docs" target="_blank" rel="noopener" class="text-accent no-underline hover:underline break-all">{{ tip.docs.replace(/^https?:\/\//, '') }}</a>
+            <a :href="tip.docs" target="_blank" rel="noopener">{{ tip.docs.replace(/^https?:\/\//, '') }}</a>
           </p>
           <p v-if="tip.requires">Requires Buggregator {{ tip.requires }}+</p>
           <p v-if="tip.featurePage">
-            <NuxtLink :to="tip.featurePage" class="text-accent no-underline hover:underline">More about {{ tip.feature }} in Buggregator</NuxtLink>
+            <NuxtLink :to="tip.featurePage">More about {{ tip.feature }} in Buggregator</NuxtLink>
           </p>
         </div>
 
-        <section v-if="tip.related.length" class="mt-12" aria-labelledby="related-tips">
-          <h2 id="related-tips" class="text-xl font-bold text-white mb-4">Related tips</h2>
-          <ul class="grid gap-4 sm:grid-cols-2 list-none p-0 m-0">
+        <section v-if="tip.related.length" aria-labelledby="related-tips">
+          <h2 id="related-tips">Related tips</h2>
+          <ul class="article__related">
             <li v-for="r in tip.related" :key="r.slug">
               <TipCard :tip="r" heading-level="h3" />
             </li>
           </ul>
         </section>
 
-        <p class="mt-10 font-mono text-xs text-on-dark-muted">
+        <p class="article__checked">
           Checked on <time :datetime="tip.checked.date">{{ formatTipDate(tip.checked.date) }}</time> with Buggregator {{ tip.checked.version }}
         </p>
       </div>
     </article>
 
-    <FeatureSetup :steps="installSteps" />
+    <FeatureSetupSteps
+      has-platforms
+      start-text="One file, installed with one command. The web UI opens on port 8000. Prefer containers? Use the Docker tab."
+      :ports="[8000, 1025, 9912, 9913, 4317, 4318]"
+      :steps="[]"
+      :docs="{ href: 'https://docs.buggregator.dev/getting-started.html', label: 'Full installation guide' }"
+    />
   </div>
 </template>
+
+<style src="~/components/tips/article.css"></style>

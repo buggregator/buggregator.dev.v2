@@ -67,19 +67,19 @@ const model = defineModel<RuleId>({ required: true })
 
 .rule__option:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .rule__option[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: linear-gradient(var(--link), var(--link)) 0 50% / 3px calc(100% - 20px) no-repeat, var(--info-bg);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .rule__option:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .rule__option code {

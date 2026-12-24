@@ -89,11 +89,11 @@ function pick(index: number) {
   font-size: 15px;
   font-weight: 500;
   font-variant-ligatures: none;
-  color: #fff;
+  color: var(--text);
 }
 
 .path-rules input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -113,14 +113,14 @@ function pick(index: number) {
   gap: 10px 16px;
   align-items: center;
   padding: 14px 18px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #111827;
+  background: var(--surface);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 1.6;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .path-rules__dump p {
@@ -133,29 +133,29 @@ function pick(index: number) {
   font-family: "DM Sans", sans-serif;
   font-size: 15px;
   line-height: 1.5;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .path-rules__dump b {
   margin-right: 8px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .path-rules__dump b + span {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .path-rules__kind {
   display: inline-block;
   padding: 0 5px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
   line-height: 17px;
   white-space: nowrap;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 @media (max-width: 899px) {

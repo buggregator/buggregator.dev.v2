@@ -2,6 +2,7 @@
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import type { CodeTab } from '~/components/features/page/CodeTabs.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -47,7 +48,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="ff-page">
+  <FeaturePage page="feedFilters" class="ff-page">
     <FiltersHero />
 
     <FeatureSection title="“Only my laptop” hides your mail. “All but the CI” keeps it">
@@ -85,7 +86,7 @@ const steps: FeatureStep[] = [
       <FiltersInCode />
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="From a noisy feed to yours, in one minute" :width="1100">
+    <FeatureSection v-if="hasVideo" tone="blue" title="From a noisy feed to yours, in one minute">
       <FeatureVideoBlock feature="feedFilters" />
     </FeatureSection>
 
@@ -106,7 +107,7 @@ const steps: FeatureStep[] = [
         { feature: 'testing', text: 'A test that waits only for its own events' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <!-- Not an import in the script: that one is missing from the server's HTML. -->
@@ -115,7 +116,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .ff-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .ff-page__note {

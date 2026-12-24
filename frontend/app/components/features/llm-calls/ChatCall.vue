@@ -71,27 +71,28 @@ const numbers = computed(() => {
 }
 
 .chat-call:hover {
-  background: #273244;
+  background: var(--surface-2);
 }
 
 .chat-call[aria-expanded="true"] {
-  background: #172554;
+  background: var(--info-bg);
+  box-shadow: inset 3px 0 0 var(--link);
 }
 
 .chat-call:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .chat-call__number {
   font-family: "JetBrains Mono", monospace;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .chat-call__model {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .chat-call__line {
@@ -131,7 +132,7 @@ const numbers = computed(() => {
 
 .chat-call__tool b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .chat-call__tool div {
@@ -142,16 +143,16 @@ const numbers = computed(() => {
   margin: 0 -4px;
   padding: 1px 4px;
   border-radius: 4px;
-  background: #fbbf24;
+  background: var(--accent);
   font-weight: 600;
-  color: #1a1300;
+  color: var(--on-accent);
 }
 
 .chat-call__error {
   border-color: var(--a-error-line);
   background: var(--a-error-bg);
   line-height: 1.6;
-  color: #fecdd3;
+  color: var(--err);
 }
 
 .chat-call__answer {

@@ -9,8 +9,7 @@
   },
   "hero": {
     "badge": {
-      "release": "v{version}: model conversations, metrics and API testing",
-      "new": "NEW"
+      "release": "v{version}: model conversations, metrics and API testing"
     },
     "headline": "Errors, dumps, emails and logs from your app.",
     "headlineSub": "In one window.",
@@ -32,7 +31,8 @@
     "aiAgent": "Let an AI agent set it up",
     "tour": "Watch the tour",
     "tourClose": "Close the video",
-    "trustLine": "Free and open source, MIT · No account · Windows, macOS, Linux"
+    "trustLine": "Free and open source, MIT · No account · Windows, macOS, Linux",
+    "shotAlt": "A trace of one payment in Buggregator"
   },
   "languages": {
     "docker": "In Docker, use the Buggregator service name instead of {host}, e.g. {example}."
@@ -151,12 +151,11 @@
     "copy": "Copy",
     "copyLabel": "Copy the install command",
     "star": "Star on GitHub",
-    "starLabel": "Star Buggregator on GitHub, {count} stars",
     "newTab": "opens in a new tab",
     "language": "Language",
     "license": "MIT license",
     "builtWith": "Built with",
-    "creator": "Creator",
+    "creator": "Creator of Buggregator",
     "logo": "Buggregator. Try clicking the bug",
     "egg": {
       "type": "bug",
@@ -174,7 +173,8 @@
       "description": "Debug everything in your PHP app. Exceptions, dumps, emails, profiling, logs — all in one UI. One command, Docker or a single binary. Works with Sentry, VarDumper, Monolog, XHProf. Free & open source.",
       "ogTitle": "Buggregator — Debug Everything in Your PHP App",
       "ogDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. No cloud account. Free forever.",
-      "twitterDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. Free forever."
+      "twitterDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. Free forever.",
+      "imageAlt": "Errors, dumps, emails and logs from your app. In one window. Beetles in braces, one of them orange"
     },
     "sponsors": {
       "title": "Sponsor Buggregator — Support Free Open Source PHP Debugging",
@@ -208,14 +208,11 @@
     "line": "But we will catch it. The page you opened is not here.",
     "home": "Home",
     "docs": "Documentation",
+    "features": "Features",
+    "catch": "Catch the beetle",
+    "caught": "caught",
     "errorTitle": "Something broke",
-    "errorLine": "Something went wrong on our side. Try again in a moment.",
-    "alt": "Robot arms build mechanical beetles on a glowing assembly line"
-  },
-  "assemblyLine": {
-    "title": "Every bug from your app, caught on one line",
-    "sub": "Run one command and watch exceptions, dumps, emails and logs arrive as they happen.",
-    "alt": "Robot arms build mechanical beetles on a glowing assembly line"
+    "errorLine": "Something went wrong on our side. Try again in a moment."
   },
   "home": {
     "pay": {
@@ -341,8 +338,6 @@
       "title": "See it in action",
       "lead": "The same payment in the real interface, version 2.23.0.",
       "tabs": "Screens",
-      "tour": "Tour",
-      "play": "Buggregator in a minute and a half",
       "alt": "{name} in Buggregator 2.23.0: the payment of order NW-20418"
     },
     "replaces": {
@@ -485,6 +480,13 @@
       "marketplace": "Install from Marketplace",
       "site": "Visit Testo"
     },
+    "harnsy": {
+      "titleStart": "Your pull requests",
+      "titleEnd": "go to a harnsy team.",
+      "lead": "Every issue and pull request in Buggregator goes through our team of AI agents in harnsy. It reviews the code, answers you and builds the new features.",
+      "same": "Want the same for your project? Try it yourself.",
+      "cta": "Try harnsy"
+    },
     "community": {
       "title": "Open source. Built with the community.",
       "lead": "Free forever: no paid plans, no feature gates. If Buggregator saves you time, a star helps others find it.",
@@ -500,12 +502,10 @@
       "sponsors": "Sponsors make “free” possible.",
       "patreon": "Support on Patreon",
       "ways": "All ways to help"
-    },
-    "harnsy": {
-      "title": "An AI team builds Buggregator. We make the decisions.",
-      "text": "The server, the UI, the docs and this site are made in harnsy, on Claude Code and Codex, on our own machine.",
-      "cta": "Visit harnsy.dev",
-      "operator": "Hire the Buggregator operator into your project"
     }
+  },
+  "closing": {
+    "title": "Every bug from your app, caught on one line",
+    "sub": "Run one command and watch exceptions, dumps, emails and logs arrive as they happen."
   }
 }

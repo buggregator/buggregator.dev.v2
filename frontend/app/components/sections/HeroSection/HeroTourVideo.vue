@@ -45,7 +45,7 @@ defineExpose({ open })
         <path d="M6 6l12 12M18 6 6 18" />
       </svg>
     </button>
-    <FeatureHeroVideo ref="player" class="hero-tour__video" :videos="[video]" lazy-poster accent-color="#60a5fa" />
+    <FeatureHeroVideo ref="player" class="hero-tour__video" :videos="[video]" lazy-poster />
   </dialog>
 </template>
 
@@ -89,7 +89,7 @@ defineExpose({ open })
 }
 
 .hero-tour__close:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 </style>

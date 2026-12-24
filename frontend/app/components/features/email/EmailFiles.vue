@@ -94,7 +94,7 @@ const INVOICE = [
   padding: 40px 36px;
   border-radius: 3px;
   background: #fff;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-window);
   font-family: Helvetica, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;

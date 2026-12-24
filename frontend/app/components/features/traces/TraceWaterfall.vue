@@ -68,20 +68,21 @@ function onKeydown(event: KeyboardEvent) {
   font-size: 12.5px;
   font-variant-ligatures: none;
   text-align: left;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .span-row:hover {
-  background: #1f2937;
+  background: var(--surface-2);
 }
 
 .span-row[aria-pressed="true"] {
-  background: #1c3354;
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
 }
 
 .span-row:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .span-row__name {
@@ -101,14 +102,14 @@ function onKeydown(event: KeyboardEvent) {
 
 .span-row--failed .span-row__name {
   font-weight: 500;
-  color: #fda4af;
+  color: var(--err);
 }
 
 .span-row__track {
   position: relative;
   height: 14px;
   border-radius: 3px;
-  background: #1f2937;
+  background: var(--surface-2);
 }
 
 .span-row__track i {
@@ -122,14 +123,14 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .span-row--failed .span-row__track i {
-  box-shadow: 0 0 0 1.5px #fb7185;
+  box-shadow: 0 0 0 1.5px theme('colors.err.DEFAULT');
 }
 
 .span-row__track u {
   position: absolute;
   top: -7px;
   bottom: -7px;
-  border-left: 1.5px dashed #e5e7eb;
+  border-left: 1.5px dashed var(--ink-200);
   opacity: 0.75;
 }
 
@@ -151,7 +152,7 @@ function onKeydown(event: KeyboardEvent) {
   padding: 4px 18px 0;
   font-size: 12.5px;
   line-height: 1.6;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .waterfall-note__text {
@@ -161,7 +162,7 @@ function onKeydown(event: KeyboardEvent) {
 .waterfall-note u {
   height: 14px;
   margin-right: -4px;
-  border-left: 1.5px dashed #e5e7eb;
+  border-left: 1.5px dashed var(--ink-200);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,7 +13,7 @@ const COUNTERS = [
   { project: 'storefront', type: 'sentry', count: 18 },
   { project: 'staging', type: 'smtp', count: 12 },
 ]
-const COLORS: Record<string, string> = { monolog: '#2dd4bf', sentry: '#fb7185', smtp: '#fbbf24' }
+const COLORS: Record<string, string> = { monolog: 'var(--event-monolog)', sentry: 'var(--event-sentry)', smtp: 'var(--event-smtp)' }
 const most = Math.max(...COUNTERS.map(c => c.count))
 </script>
 
@@ -29,7 +29,8 @@ const most = Math.max(...COUNTERS.map(c => c.count))
         address="bugs.northwind.example/audit"
       />
     </div>
-    <div>
+    <!-- The beetles of the blue ground never stand under text. -->
+    <div class="answers__panel" data-theme="dark">
       <h3>Which app is so loud?</h3>
       <p><CodeWords text="With `METRICS_ENABLED=true` Prometheus reads `/metrics`: events by project and type, HTTP requests, webhook calls. Counters only, no content." /></p>
       <p class="answers__name"><CodeWords text="`buggregator_events_received_total`" /></p>
@@ -51,17 +52,25 @@ const most = Math.max(...COUNTERS.map(c => c.count))
   align-items: start;
 }
 
+.answers__panel {
+  padding: 22px 24px 24px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-window);
+  color: var(--text);
+}
+
 .answers h3 {
   margin-bottom: 6px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
 }
 
 .answers p {
   margin-bottom: 16px;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
   color: theme('colors.on-dark.secondary');
 }
 
@@ -94,7 +103,7 @@ const most = Math.max(...COUNTERS.map(c => c.count))
 .answers li b {
   font-weight: 500;
   text-align: right;
-  color: #fff;
+  color: var(--text);
 }
 
 .answers li > i {
@@ -102,7 +111,7 @@ const most = Math.max(...COUNTERS.map(c => c.count))
   overflow: hidden;
   height: 6px;
   border-radius: 3px;
-  background: #1c222c;
+  background: var(--surface-2);
 }
 
 .answers li > i > i {

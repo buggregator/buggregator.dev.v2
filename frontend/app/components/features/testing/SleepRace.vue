@@ -60,7 +60,7 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
   font-size: 26px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--text);
 }
 
 .race__row {
@@ -87,8 +87,8 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
 }
 
 .race__row input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .race__row code {
@@ -114,15 +114,15 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
 
 .race__bar {
   left: 0;
-  background: #3b82f6;
+  background: var(--action);
 }
 
 .race__bar--failed {
-  background: #eb6263;
+  background: var(--err);
 }
 
 .race__waste {
-  background: repeating-linear-gradient(45deg, #3b4a63 0 6px, #2b374b 6px 12px);
+  background: repeating-linear-gradient(45deg, var(--line) 0 6px, var(--surface-2) 6px 12px);
 }
 
 /* The moment the SMS is there. */
@@ -131,7 +131,7 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
   top: -6px;
   width: 2px;
   height: 42px;
-  background: #fbbf24;
+  background: var(--accent);
 }
 
 .race__result {
@@ -144,9 +144,9 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
   line-height: 1.4;
 }
 
-.race__result--good .feature-icon { color: #4ade80; }
-.race__result--wasteful .feature-icon { color: #fbbf24; }
-.race__result--failed .feature-icon { color: #fb7185; }
+.race__result--good .feature-icon { color: theme('colors.ok.DEFAULT'); }
+.race__result--wasteful .feature-icon { color: theme('colors.warn.DEFAULT'); }
+.race__result--failed .feature-icon { color: theme('colors.err.DEFAULT'); }
 
 .race__scale {
   display: flex;

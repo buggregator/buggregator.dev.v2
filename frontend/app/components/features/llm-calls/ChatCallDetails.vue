@@ -48,7 +48,7 @@ const width = (tokens: number | null) => `${Math.max(3, ((tokens ?? 0) / biggest
   border: 1px solid var(--a-input);
   border-top: 0;
   border-radius: 0 0 7px 7px;
-  background: #131d33;
+  background: var(--surface);
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--a-text);
@@ -94,7 +94,7 @@ const width = (tokens: number | null) => `${Math.max(3, ((tokens ?? 0) / biggest
 
 .call-details p b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .call-details__bar {

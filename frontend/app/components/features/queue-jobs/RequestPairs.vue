@@ -69,12 +69,12 @@ const isOn = (pair: { sender: number, id: string }) =>
 
 .pairs__wires path {
   fill: none;
-  stroke: #3f4a5d;
+  stroke: var(--line-strong);
   stroke-width: 1.5;
 }
 
 .pairs__wires .pairs__wire--on {
-  stroke: #fbbf24;
+  stroke: var(--accent);
   stroke-width: 2.5;
 }
 
@@ -105,13 +105,13 @@ const isOn = (pair: { sender: number, id: string }) =>
 }
 
 .pairs button[aria-pressed="true"] {
-  border-color: #fbbf24;
-  background: #2a2414;
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .pairs button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .pairs b {
@@ -127,7 +127,7 @@ const isOn = (pair: { sender: number, id: string }) =>
   font-variant-ligatures: none;
   line-height: 1.6;
   overflow-wrap: anywhere;
-  color: #b6c0cf;
+  color: var(--text-3);
 }
 
 .pairs__sender {
@@ -164,7 +164,7 @@ const isOn = (pair: { sender: number, id: string }) =>
 .pairs__line :deep(code) {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.92em;
-  color: #dbe4ee;
+  color: var(--text-2);
 }
 
 @media (max-width: 767px) {
@@ -187,11 +187,11 @@ const isOn = (pair: { sender: number, id: string }) =>
   .pairs__inside span {
     padding: 0 10px;
     border-radius: 99px;
-    background: #2b3646;
+    background: var(--surface-2);
     font-family: "JetBrains Mono", monospace;
     font-size: 12px;
     line-height: 24px;
-    color: #e5e7eb;
+    color: var(--code-text);
   }
 }
 </style>

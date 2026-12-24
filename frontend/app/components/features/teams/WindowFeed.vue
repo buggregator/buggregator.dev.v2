@@ -76,7 +76,7 @@ const shown = computed(() => inProject(props.feed, project.value))
 
 .window-feed__projects button:focus-visible {
   outline: 2px solid var(--w-link);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .window-feed ul {
@@ -140,7 +140,7 @@ const shown = computed(() => inProject(props.feed, project.value))
   from {
     opacity: 0;
     transform: translateY(-22px);
-    background: #1d4ed8;
+    background: var(--action);
   }
 }
 

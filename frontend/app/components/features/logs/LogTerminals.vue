@@ -136,8 +136,8 @@ async function show(value: boolean) {
 }
 
 .terminal--stream {
-  border-color: #374151;
-  background: #111827;
+  border-color: var(--line);
+  background: var(--bg);
 }
 
 .terminal--stream ol {
@@ -153,8 +153,8 @@ async function show(value: boolean) {
   align-items: center;
   min-height: 33px;
   padding: 0 18px;
-  border-top: 1px solid #202b3b;
-  color: #e5e7eb;
+  border-top: 1px solid var(--surface-2);
+  color: var(--code-text);
 }
 
 .terminal--stream li:first-child {
@@ -162,11 +162,12 @@ async function show(value: boolean) {
 }
 
 .terminal--stream .terminal__last {
-  background: #2a2516;
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .terminal__quiet {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 @media (max-width: 899px) {

@@ -24,10 +24,10 @@ defineProps<{ isFailed: boolean, word: string, isWordHidden?: boolean }>()
   font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .trace-status--failed {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 </style>

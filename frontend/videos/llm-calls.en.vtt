@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.009
+Every call your app makes to a
+language model lands here.
+
+2
+00:00:05.009 --> 00:00:07.552
+Calls of one chat come together,
+
+3
+00:00:07.552 --> 00:00:10.977
+with tokens and an
+estimated cost.
+
+4
+00:00:11.082 --> 00:00:15.430
+Open a chat, and read it
+as the customer did,
+
+5
+00:00:15.430 --> 00:00:18.055
+with every call in between.
+
+6
+00:00:18.150 --> 00:00:22.056
+First, the bot looked the
+order up with a tool.
+
+7
+00:00:22.056 --> 00:00:25.087
+The tool said: payment failed.
+
+8
+00:00:25.190 --> 00:00:29.212
+The next call failed: the
+provider was overloaded.
+
+9
+00:00:29.212 --> 00:00:34.542
+The SDK tried again, and the bot
+answered: nothing was charged.
+
+10
+00:00:34.671 --> 00:00:38.171
+Anna's follow-up joins
+the same chat.
+
+11
+00:00:38.171 --> 00:00:40.958
+A second tool finds the charge.
+
+12
+00:00:41.061 --> 00:00:46.001
+Click a call to see the model
+that answered, and all it sent:
+
+13
+00:00:46.001 --> 00:00:48.405
+messages and tools.
+
+14
+00:00:48.499 --> 00:00:52.243
+The app sends the whole
+chat every time,
+
+15
+00:00:52.243 --> 00:00:58.072
+so “Thanks!” took 391 tokens,
+more than the first question.
+
+16
+00:00:58.170 --> 00:01:01.020
+Calls come through the proxy,
+
+17
+00:01:01.020 --> 00:01:03.911
+or from the traces your
+app already sends.
+
+18
+00:01:03.911 --> 00:01:08.719
+Open the trace: the call sits
+in the request that made it.

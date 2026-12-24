@@ -36,7 +36,7 @@ defineProps<{ event: TeamEvent, isCompact?: boolean }>()
 }
 
 .event-row + .event-row {
-  border-top: 1px solid #263142;
+  border-top: 1px solid var(--surface-2);
 }
 
 .event-row__time,
@@ -55,7 +55,7 @@ defineProps<{ event: TeamEvent, isCompact?: boolean }>()
 
 .event-row--error .event-row__text,
 .event-row--error .event-row__type {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .event-row__text {

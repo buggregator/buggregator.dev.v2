@@ -47,24 +47,25 @@ const body = field('body')
 .call-form__examples button {
   min-height: 34px;
   padding: 0 11px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  background: #1f2937;
+  background: var(--surface-2);
   font-size: 13.5px;
   font-weight: 500;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .call-form__examples button:hover {
-  background: #374151;
-  color: #fff;
+  background: var(--line);
+  color: var(--text);
 }
 
 .call-form__examples button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--action);
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px var(--action);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .call-form__line {
@@ -76,19 +77,19 @@ const body = field('body')
 .call-form__method,
 .call-form__path,
 .call-form__body {
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: theme('colors.code.bg');
   font-family: "JetBrains Mono", monospace;
   font-size: 13.5px;
   font-variant-ligatures: none;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .call-form__method:hover,
 .call-form__path:hover,
 .call-form__body:hover {
-  border-color: #6b7280;
+  border-color: var(--line-strong);
 }
 
 .call-form__method {
@@ -106,7 +107,7 @@ const body = field('body')
 
 .call-form__path span {
   padding-left: 11px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .call-form__path input {
@@ -125,13 +126,13 @@ const body = field('body')
 .call-form__examples button:focus-visible,
 .call-form__method:focus-visible,
 .call-form__login input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .call-form__path:focus-within,
 .call-form__body:focus {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 0;
 }
 
@@ -142,7 +143,7 @@ const body = field('body')
   min-height: 38px;
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
-  color: #d1d5db;
+  color: var(--text-2);
   cursor: pointer;
 }
 
@@ -151,7 +152,7 @@ const body = field('body')
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: #3b82f6;
+  accent-color: var(--action);
 }
 
 .call-form__body {

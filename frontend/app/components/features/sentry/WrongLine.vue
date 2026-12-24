@@ -34,7 +34,7 @@ const isFixed = ref(false)
 }
 
 .wrong-line__code {
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 

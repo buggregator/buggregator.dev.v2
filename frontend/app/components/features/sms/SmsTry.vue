@@ -37,8 +37,8 @@ const fieldId = useId()
 
 <style scoped>
 .try__label {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .try__samples {
@@ -51,62 +51,57 @@ const fieldId = useId()
 .try__sample {
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid theme('colors.landing-border-hover');
-  border-radius: 8px;
-  background: theme('colors.landing-surface');
-  font-size: 13.5px;
+  border-radius: var(--r);
+  font-size: 14.5px;
   font-weight: 500;
-  color: theme('colors.code.text');
+  color: var(--text-2);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .try__sample:hover {
-  background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
+  background: var(--surface-2);
 }
 
 .try__sample[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
-  font-weight: 600;
-  color: #fff;
+  color: var(--text);
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
 }
 
 .try__sample:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .try__field {
   display: block;
   width: 100%;
-  height: 112px;
-  padding: 12px 14px;
-  border: 1px solid theme('colors.landing-border-hover');
-  border-radius: 10px;
-  background: theme('colors.code.bg');
-  font-size: 15px;
+  height: 124px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  font-size: 16px;
   line-height: 1.5;
-  color: #fff;
+  color: var(--text);
+  background: var(--surface);
   resize: vertical;
 }
 
 .try__field:hover {
-  border-color: #566072;
+  border-color: var(--link);
 }
 
 .try__field:focus {
-  border-color: transparent;
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  border-color: var(--focus);
+  outline: 3px solid var(--focus);
+  outline-offset: -1px;
 }
 
 @media (max-width: 767px) {
   .try__sample {
     min-height: 44px;
-  }
-
-  /* 16 px: iOS does not zoom into the field. */
-  .try__field {
-    font-size: 16px;
   }
 }
 </style>

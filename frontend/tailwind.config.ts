@@ -19,58 +19,63 @@ export default {
         mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'Menlo', 'monospace'],
       },
       colors: {
-        // Landing sections
-        'section-dark': '#0c0e14',
-        'section-mid': '#111318',
-        'section-light': '#f8f9fa',
+        // Every colour is a role of the brand book (app/assets/css/brand-tokens.css),
+        // so theme('colors.…') follows the nearest [data-theme].
+        'section-dark': 'var(--bg)',
+        'section-mid': 'var(--bg-soft)',
 
-        // Landing surfaces
-        'landing-deepest': '#0c0e14',
-        'landing-base': '#111318',
-        'landing-surface': '#1a1d24',
-        'landing-elevated': '#22262e',
+        // Surfaces
+        'landing-deepest': 'var(--bg)',
+        'landing-base': 'var(--bg-soft)',
+        'landing-surface': 'var(--surface)',
+        'landing-elevated': 'var(--surface-2)',
 
-        // Landing borders
-        'landing-border-subtle': '#1e2128',
-        'landing-border': '#2a2f38',
-        // Border of a row or card under the pointer (with a lighter fill).
-        'landing-border-hover': '#3a404b',
+        // Borders; `hover` is also the edge of a field and of a second button.
+        'landing-border-subtle': 'var(--line)',
+        'landing-border': 'var(--line)',
+        'landing-border-hover': 'var(--line-strong)',
 
-        // Landing text (dark bg)
+        // Text
         'on-dark': {
-          primary: '#ffffff',
-          secondary: '#8b919a',
-          // 5.64:1 on #111318, 5.12:1 on #1a1d24.
-          muted: '#888e98',
-        },
-        // Landing text (light bg)
-        'on-light': {
-          primary: '#111827',
-          secondary: '#374151',
-          muted: '#6b7280',
+          primary: 'var(--text)',
+          secondary: 'var(--text-2)',
+          muted: 'var(--text-3)',
         },
 
-        // Accent
+        // Links, borders of the chosen thing, focus.
         accent: {
-          // Text, borders and focus rings on dark: #60a5fa gives 6.63:1 on #1a1d24.
-          DEFAULT: '#60a5fa',
-          hover: '#93c5fd',
-          subtle: 'rgba(59,130,246,0.12)',
-          // Fill behind white text: #3b82f6 gives only 3.68:1, these pass AA.
-          strong: '#2563eb',
-          'strong-hover': '#1d4ed8',
+          DEFAULT: 'var(--link)',
+          hover: 'var(--link-hover)',
+          subtle: 'var(--action-soft)',
+          // Fill behind white text.
+          strong: 'var(--action)',
+          'strong-hover': 'var(--action-hover)',
+          'strong-press': 'var(--action-press)',
+        },
+        // The one orange thing of a picture.
+        hot: {
+          DEFAULT: 'var(--accent)',
+          text: 'var(--accent-text)',
+          soft: 'var(--accent-soft)',
+          on: 'var(--on-accent)',
         },
 
         // Code
         code: {
-          bg: '#0d1117',
-          border: '#21262d',
-          text: '#c9d1d9',
-          keyword: '#ff7b72',
-          string: '#a5d6ff',
-          comment: '#8b949e',
-          prompt: '#22c55e',
+          bg: 'var(--code-bg)',
+          border: 'var(--line)',
+          text: 'var(--code-text)',
+          keyword: 'var(--code-key)',
+          string: 'var(--code-str)',
+          number: 'var(--code-num)',
+          comment: 'var(--code-dim)',
+          prompt: 'var(--code-dim)',
         },
+
+        // States
+        ok: { DEFAULT: 'var(--ok)', bg: 'var(--ok-bg)', line: 'var(--ok-line)' },
+        warn: { DEFAULT: 'var(--warn)', bg: 'var(--warn-bg)', line: 'var(--warn-line)' },
+        err: { DEFAULT: 'var(--err)', bg: 'var(--err-bg)', line: 'var(--err-line)' },
 
         // Event types
         sentry: '#f43f5e',
@@ -84,9 +89,9 @@ export default {
       },
       fontSize: {
         '2xs': ['0.7rem', { lineHeight: '1.1rem' }],
-        hero: ['3.5rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
-        'hero-sm': ['2.25rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
-        section: ['2rem', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        hero: ['3.75rem', { lineHeight: '1.02', letterSpacing: '-0.048em' }],
+        'hero-sm': ['2.625rem', { lineHeight: '1.02', letterSpacing: '-0.048em' }],
+        section: ['2.5rem', { lineHeight: '1.06', letterSpacing: '-0.04em' }],
       },
       animation: {
         fadeInUp: 'fadeInUp 400ms ease-out both',

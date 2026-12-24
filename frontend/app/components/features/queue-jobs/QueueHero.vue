@@ -42,7 +42,7 @@ const button = computed(() => {
         text="Buggregator shows how long each job of your queue waited, how long it ran, how often it was tried and which request sent it."
       />
 
-      <div ref="panel" class="queue-panel">
+      <div ref="panel" class="queue-panel" data-theme="dark">
         <div class="queue-panel__top">
           <div class="queue-panel__switch"><span aria-hidden="true">Workers</span><SegmentedButtons v-model="workers" :options="WORKERS" label="Workers" /></div>
           <div class="queue-panel__switch"><span aria-hidden="true">Order</span><SegmentedButtons v-model="isMailFirst" :options="ORDERS" label="Order" /></div>
@@ -84,13 +84,12 @@ const button = computed(() => {
   --intro-title-gap: 10px;
 
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 60% 50% at 40% 0, rgba(251, 191, 36, 0.055), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .queue-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -110,15 +109,16 @@ const button = computed(() => {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.92em;
   font-variant-ligatures: none;
-  color: #dbe4ee;
+  color: var(--text-2);
 }
 
 .queue-panel {
+  color: var(--text);
   margin-top: 24px;
   overflow: clip;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #0d1320;
+  background: var(--code-bg);
 }
 
 .queue-panel__top {
@@ -200,8 +200,8 @@ const button = computed(() => {
 
 .queue-panel__controls button:focus-visible,
 .queue-panel__controls input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .queue-panel__controls input {
@@ -209,7 +209,7 @@ const button = computed(() => {
   min-width: 60px;
   height: 36px;
   margin: 0;
-  accent-color: #60a5fa;
+  accent-color: var(--link);
 }
 
 .queue-panel__key {
@@ -217,7 +217,7 @@ const button = computed(() => {
   gap: 6px;
   align-items: center;
   font-size: 13px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .queue-panel__key i {
@@ -227,12 +227,12 @@ const button = computed(() => {
 }
 
 .queue-panel__waits {
-  background: repeating-linear-gradient(115deg, #526079 0 2px, transparent 2px 6px);
+  background: repeating-linear-gradient(115deg, var(--line-strong) 0 2px, transparent 2px 6px);
 }
 
 .queue-panel__runs {
   margin-left: 8px;
-  background: #60a5fa;
+  background: var(--link);
 }
 
 @media (max-width: 1199px) {

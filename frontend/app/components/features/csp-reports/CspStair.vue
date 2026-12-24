@@ -69,7 +69,7 @@ import { CSP_STAIR, STAIR_LABELS } from '~/data/csp-demo'
   padding: 7px 10px;
   overflow: hidden;
   border-radius: 6px;
-  background: #274b72;
+  background: var(--info-bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   font-weight: 500;
@@ -78,9 +78,9 @@ import { CSP_STAIR, STAIR_LABELS } from '~/data/csp-demo'
 }
 
 .csp-stair__stack > .csp-stair__stranger {
-  background: rgba(251, 113, 133, 0.16);
-  box-shadow: inset 0 0 0 1.5px #fb7185;
-  color: #fecdd3;
+  background: var(--err-bg);
+  box-shadow: inset 0 0 0 1.5px theme('colors.err.DEFAULT');
+  color: var(--err);
 }
 
 .csp-stair__change {
@@ -101,7 +101,7 @@ import { CSP_STAIR, STAIR_LABELS } from '~/data/csp-demo'
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   line-height: 1.6;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
   overflow-wrap: anywhere;
 }
 

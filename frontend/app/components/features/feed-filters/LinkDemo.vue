@@ -53,7 +53,7 @@ const events = computed(() => TEAM_EVENTS.filter(e => matches(e, link.value.filt
 
 .link-demo h3 {
   margin-bottom: 12px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -74,7 +74,7 @@ const events = computed(() => TEAM_EVENTS.filter(e => matches(e, link.value.filt
 
 .link-demo__address:focus-within {
   border-color: transparent;
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .link-demo__address input {
@@ -83,7 +83,7 @@ const events = computed(() => TEAM_EVENTS.filter(e => matches(e, link.value.filt
   height: 50px;
   outline: 0;
   background: none;
-  color: #fcd34d;
+  color: var(--accent-text);
 }
 
 .link-demo .ff-choices {
@@ -134,14 +134,14 @@ const events = computed(() => TEAM_EVENTS.filter(e => matches(e, link.value.filt
 }
 
 .link-demo__filter--unknown {
-  border-color: #854d0e;
-  background: #3a2f1a;
-  color: #fcd34d;
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 
 .link-demo__filters b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .link-demo__count {

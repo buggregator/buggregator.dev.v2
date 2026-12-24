@@ -44,7 +44,7 @@ async function open() {
   flex-direction: column;
   gap: 10px;
   padding: 16px 18px;
-  background: #0f1623;
+  background: var(--code-bg);
 }
 
 .page-shown__head {
@@ -53,13 +53,13 @@ async function open() {
   align-items: center;
   min-width: 0;
   font-size: 14px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .page-shown__head b {
   overflow: hidden;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -72,7 +72,7 @@ async function open() {
 
 .page-shown__type {
   padding: 2px 7px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
@@ -98,7 +98,7 @@ async function open() {
 .page-shown__text {
   font-size: 14.5px;
   line-height: 1.6;
-  color: #d1d5db;
+  color: var(--text-2);
   overflow-wrap: anywhere;
 }
 
@@ -116,8 +116,8 @@ async function open() {
 }
 
 .page-shown__open:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 899px) {

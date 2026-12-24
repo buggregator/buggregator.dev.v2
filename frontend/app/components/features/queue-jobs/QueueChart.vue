@@ -51,19 +51,19 @@ const label = computed(() => props.run.jobs
   height: 28px;
   font-size: 12.5px;
   white-space: nowrap;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .queue-chart__row--anna {
   font-weight: 600;
-  color: #fbbf24;
+  color: theme('colors.hot.DEFAULT');
 }
 
 .queue-chart__track {
   position: relative;
   height: 13px;
   border-radius: 3px;
-  background: #162032;
+  background: var(--surface-2);
 }
 
 .queue-chart__track i {
@@ -74,20 +74,20 @@ const label = computed(() => props.run.jobs
 }
 
 .queue-chart__wait {
-  background: repeating-linear-gradient(115deg, #526079 0 2px, transparent 2px 6px);
+  background: repeating-linear-gradient(115deg, var(--line-strong) 0 2px, transparent 2px 6px);
 }
 
 .queue-chart__run {
   min-width: 3px;
-  background: #60a5fa;
+  background: var(--link);
 }
 
 .queue-chart__row--anna .queue-chart__wait {
-  background: repeating-linear-gradient(115deg, #fbbf24 0 2px, transparent 2px 6px);
+  background: repeating-linear-gradient(115deg, theme('colors.hot.DEFAULT') 0 2px, transparent 2px 6px);
 }
 
 .queue-chart__row--anna .queue-chart__run {
-  background: #fff;
+  background: var(--text);
 }
 
 .queue-chart__axis {
@@ -97,7 +97,7 @@ const label = computed(() => props.run.jobs
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 20px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .queue-chart__axis span {
@@ -115,7 +115,7 @@ const label = computed(() => props.run.jobs
   position: absolute;
   inset: 0 auto 0 0;
   width: 1px;
-  background: #fff;
+  background: var(--text);
 }
 
 @media (max-width: 767px) {

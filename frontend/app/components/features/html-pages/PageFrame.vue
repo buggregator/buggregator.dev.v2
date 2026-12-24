@@ -40,6 +40,6 @@ const doc = computed(() => frameDocument(isOpen.value || !props.html ? props.htm
 
 .page-frame:focus-visible {
   outline: 2px solid theme('colors.accent.strong');
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 </style>

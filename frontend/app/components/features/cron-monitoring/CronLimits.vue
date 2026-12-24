@@ -136,8 +136,8 @@ const uid = useId()
 
 .limits__range input:focus-visible {
   border-radius: 8px;
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .limits__verdict {
@@ -180,7 +180,7 @@ const uid = useId()
   position: absolute;
   top: 0;
   bottom: 0;
-  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 1px solid var(--line);
 }
 
 .limits__tick span {
@@ -199,7 +199,7 @@ const uid = useId()
   bottom: 44px;
   left: 0;
   border-right: 2px solid var(--cron-miss);
-  background: repeating-linear-gradient(135deg, rgba(251, 191, 36, 0.3) 0 6px, rgba(251, 191, 36, 0.12) 6px 12px);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--cron-miss) 30%, transparent) 0 6px, color-mix(in srgb, var(--cron-miss) 12%, transparent) 6px 12px);
 }
 
 .limits__due {
@@ -207,7 +207,7 @@ const uid = useId()
   top: 26px;
   bottom: 44px;
   left: 0;
-  border-left: 2px solid #fff;
+  border-left: 2px solid var(--text);
 }
 
 .limits__label {
@@ -230,7 +230,7 @@ const uid = useId()
 
 .limits__label--max {
   top: 186px;
-  color: #c3c8d0;
+  color: var(--text-2);
 }
 
 .limits__run {
@@ -247,7 +247,7 @@ const uid = useId()
   font-weight: 600;
   text-indent: 12px;
   white-space: nowrap;
-  color: #0b0e18;
+  color: var(--ink-950);
 }
 
 .limits__run--stuck {
@@ -258,7 +258,7 @@ const uid = useId()
   position: absolute;
   top: 166px;
   height: 14px;
-  border: 2px solid #aab0ba;
+  border: 2px solid var(--text-3);
   border-top: 0;
 }
 

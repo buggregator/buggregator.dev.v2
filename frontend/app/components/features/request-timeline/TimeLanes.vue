@@ -62,21 +62,21 @@ const place = (bar: LaneBar) => ({
   align-items: center;
   height: var(--lane-height, 28px);
   font-size: 13px;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .lanes__row b {
   font-family: "JetBrains Mono", monospace;
   font-weight: 400;
   text-align: right;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .lanes__row--axis {
   height: 22px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .lanes__row--axis div {
@@ -97,7 +97,7 @@ const place = (bar: LaneBar) => ({
   position: relative;
   height: 18px;
   border-radius: 3px;
-  background: #1f2937;
+  background: var(--surface-2);
 }
 
 .bar {
@@ -107,14 +107,14 @@ const place = (bar: LaneBar) => ({
   height: 18px;
   padding: 0;
   border-radius: 3px;
-  background: #8b95a5;
+  background: var(--ink-400);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 600;
   line-height: 18px;
   text-align: center;
   white-space: nowrap;
-  color: #111827;
+  color: var(--on-accent);
   transition: left 250ms ease, width 250ms ease;
 }
 
@@ -125,14 +125,14 @@ const place = (bar: LaneBar) => ({
   inset: -5px -4px;
 }
 
-.bar--pickable:hover { background: #cbd5e1; }
-.bar--repeat { background: #fbbf24; }
-.bar--repeat:hover { background: #fcd34d; }
-.bar--failed { background: #fb7185; }
-.bar--warning { background: #fbbf24; }
+.bar--pickable:hover { background: var(--ink-200); }
+.bar--repeat { background: var(--accent); }
+.bar--repeat:hover { background: var(--orange-300); }
+.bar--failed { background: theme('colors.err.DEFAULT'); }
+.bar--warning { background: theme('colors.warn.DEFAULT'); }
 
 .bar[aria-pressed="true"] {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--text);
   outline-offset: 1px;
 }
 

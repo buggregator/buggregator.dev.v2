@@ -132,11 +132,11 @@ const SIGNALS: Signal[] = [
   font-size: 15px;
   font-weight: 600;
   line-height: 1.6;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .signals__verdict--paid {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .signals-note {
@@ -152,7 +152,7 @@ const SIGNALS: Signal[] = [
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 1099px) {

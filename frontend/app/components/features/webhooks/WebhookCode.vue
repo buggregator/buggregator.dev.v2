@@ -28,7 +28,7 @@ import { CONFIG_TABS, SCRIPT_TABS } from '~/data/webhooks-code'
 
 .hook-code h3 {
   margin-bottom: 14px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
 }

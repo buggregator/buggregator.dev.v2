@@ -46,8 +46,8 @@ onBeforeUnmount(() => observer?.disconnect())
 <style scoped>
 .otel-wire {
   position: relative;
-  border-right: 1px solid #374151;
-  background: #0f1522;
+  border-right: 1px solid var(--line);
+  background: var(--bg-soft);
 }
 
 .otel-wire svg {
@@ -59,17 +59,17 @@ onBeforeUnmount(() => observer?.disconnect())
 
 .otel-wire path {
   fill: none;
-  stroke: #334155;
+  stroke: var(--line-strong);
   stroke-width: 1.5;
 }
 
 .otel-wire text {
   font-size: 12px;
   font-weight: 500;
-  fill: #cbd5e1;
+  fill: var(--text-2);
 }
 
-.is-traces { fill: #60a5fa; }
+.is-traces { fill: var(--blue-400); }
 .is-logs { fill: #22d3ee; }
 .is-metrics { fill: #a78bfa; }
 
@@ -83,30 +83,30 @@ onBeforeUnmount(() => observer?.disconnect())
   justify-items: center;
   min-width: 74px;
   padding: 9px 8px;
-  border: 1.5px solid #4ade80;
+  border: 1.5px solid theme('colors.ok.DEFAULT');
   border-radius: 10px;
-  background: #0f1a17;
+  background: var(--ok-bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
-  color: #fff;
+  color: var(--text);
   transform: translate(50%, -50%);
 }
 
 .otel-wire__port small {
   font-family: "DM Sans", sans-serif;
   font-size: 12px;
-  color: #bbf7d0;
+  color: var(--ok);
 }
 
 .otel-wire--refused .otel-wire__port {
-  border-color: #fb7185;
-  background: #22121a;
+  border-color: theme('colors.err.DEFAULT');
+  background: var(--err-bg);
 }
 
 .otel-wire--refused .otel-wire__port small {
-  color: #fecdd3;
+  color: var(--err);
 }
 
 @media (max-width: 1199px) {
@@ -121,7 +121,7 @@ onBeforeUnmount(() => observer?.disconnect())
     display: block;
     height: 112px;
     border-right: 0;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid var(--line);
   }
 
   .otel-wire svg {
@@ -134,7 +134,7 @@ onBeforeUnmount(() => observer?.disconnect())
     top: 0;
     bottom: 30px;
     left: 50%;
-    border-left: 2px dashed #475569;
+    border-left: 2px dashed var(--line-strong);
   }
 
   .otel-wire__port {

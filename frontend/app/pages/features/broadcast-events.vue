@@ -7,6 +7,7 @@ import PassOn from '~/components/features/broadcast/PassOn.vue'
 import { REVERB_ENV } from '~/components/features/broadcast/samples'
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import { useFeatureHead } from '~/components/features/page/useFeatureHead'
@@ -34,7 +35,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="broadcast-page">
+  <FeaturePage page="broadcast" class="broadcast-page">
     <BroadcastHero />
 
     <FeatureSection
@@ -58,7 +59,7 @@ const steps: FeatureStep[] = [
       <EnvHosts />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The lost value in Buggregator" :width="1140">
+    <FeatureSection id="screen" tone="blue" title="The lost value in Buggregator">
       <AppShot
         :wide="{ src: '/features/broadcast-lost-value.webp', width: 1500, height: 797 }"
         :phone="{ src: '/features/broadcast-lost-value-390.webp', width: 780, height: 1560 }"
@@ -88,18 +89,18 @@ const steps: FeatureStep[] = [
         { feature: 'testing', text: 'Wait for an event in a test' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <!-- Colours of the channel kinds, always with the word beside. -->
 <style scoped>
 .broadcast-page {
-  --kind-private: #c4b5fd;
-  --kind-public: #7dd3fc;
-  --kind-presence: #6ee7b7;
+  --kind-private: var(--code-num);
+  --kind-public: var(--link);
+  --kind-presence: var(--ok);
 
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .broadcast-page :deep(.channel-kind--private) { color: var(--kind-private); }

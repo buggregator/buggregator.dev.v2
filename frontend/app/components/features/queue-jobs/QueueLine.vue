@@ -44,7 +44,7 @@ const workers = computed(() => workersAt(props.run, props.at))
   font-size: 13px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .queue-line {
@@ -64,7 +64,7 @@ const workers = computed(() => workersAt(props.run, props.at))
 .queue-line--empty {
   align-items: center;
   font-size: 14px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .queue-workers {
@@ -77,9 +77,9 @@ const workers = computed(() => workersAt(props.run, props.at))
 .queue-workers__desk {
   height: 104px;
   padding: 10px 12px 12px;
-  border: 1px solid #3b475b;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #121a29;
+  background: var(--bg);
 }
 
 .queue-workers__desk > span {
@@ -87,13 +87,13 @@ const workers = computed(() => workersAt(props.run, props.at))
   margin-bottom: 7px;
   font-size: 13px;
   line-height: 1.6;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .queue-workers__desk > p {
   font-size: 14px;
   line-height: 52px;
-  color: #8fd6a5;
+  color: var(--ok);
 }
 
 .queue-workers__desk--none {
@@ -105,7 +105,7 @@ const workers = computed(() => workersAt(props.run, props.at))
 
 .queue-workers__desk--none > span {
   margin: 0;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 @media (max-width: 767px) {

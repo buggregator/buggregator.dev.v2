@@ -78,7 +78,7 @@ onMounted(() => scrollToCall(path.at(-1), 90))
   overflow: hidden;
   border: 1px solid var(--xd-line);
   border-radius: 12px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .call-tree__head {
@@ -123,7 +123,7 @@ onMounted(() => scrollToCall(path.at(-1), 90))
   align-items: center;
   padding: 12px 16px;
   font-size: 13px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .call-tree__search input {
@@ -131,11 +131,11 @@ onMounted(() => scrollToCall(path.at(-1), 90))
   min-width: 150px;
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid #6b7280;
+  border: 1px solid var(--line-strong);
   border-radius: 7px;
   background: var(--xd-code);
   font-family: "JetBrains Mono", monospace;
-  color: #fff;
+  color: var(--text);
 }
 
 .call-tree__search span {
@@ -143,13 +143,13 @@ onMounted(() => scrollToCall(path.at(-1), 90))
 }
 
 .call-tree__search input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 
 .call-tree__rows:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .call-tree__columns {

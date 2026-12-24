@@ -28,14 +28,13 @@ const { log } = replay
 <style scoped>
 .dumps-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 45% 60% at 70% 30%, rgba(52, 211, 153, 0.07), transparent 70%) theme('colors.landing-deepest');
 }
 
 .dumps-hero__wrap {
   display: grid;
   grid-template: "intro window" auto "log window" 1fr / minmax(0, 392px) minmax(0, 1fr);
   gap: 26px 48px;
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }

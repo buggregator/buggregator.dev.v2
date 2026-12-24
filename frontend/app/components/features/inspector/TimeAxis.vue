@@ -15,19 +15,19 @@ defineProps<{ ms: number }>()
 .time-axis {
   display: flex;
   height: 26px;
-  border-bottom: 1px solid #374151;
-  background: #0f1623;
+  border-bottom: 1px solid var(--line);
+  background: var(--code-bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 26px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .time-axis span {
   flex: 1;
   padding-left: 7px;
   overflow: hidden;
-  border-left: 1px solid #374151;
+  border-left: 1px solid var(--line);
   white-space: nowrap;
 }
 

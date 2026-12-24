@@ -87,28 +87,28 @@ const judged = computed(() => judge(ERROR_CASES, included.value))
 
 .sources__verdict {
   padding: 0 6px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line);
   border-radius: 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .sources li.sources__error {
-  color: #fff;
+  color: var(--text);
 }
 
 .sources li.sources__error .feature-icon {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .sources__error .sources__verdict {
-  border-color: #9f1239;
-  background: #3b1d2a;
-  color: #fda4af;
+  border-color: var(--err-line);
+  background: var(--err-bg);
+  color: var(--err);
 }
 
 .sources__code {

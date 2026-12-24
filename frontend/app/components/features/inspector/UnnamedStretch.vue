@@ -84,13 +84,13 @@ const gap = computed(() => isNamed.value ? null : unnamedStretch(run.value))
 
 .stretch__run {
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 
 .stretch__axis {
   margin-left: var(--names-width);
-  border-left: 1px solid #374151;
+  border-left: 1px solid var(--line);
 }
 
 .stretch__rows {
@@ -104,7 +104,7 @@ const gap = computed(() => isNamed.value ? null : unnamedStretch(run.value))
 }
 
 .stretch__row + .stretch__row {
-  border-top: 1px solid #1f2937;
+  border-top: 1px solid var(--surface-2);
 }
 
 .stretch__row > span {
@@ -114,17 +114,17 @@ const gap = computed(() => isNamed.value ? null : unnamedStretch(run.value))
   font-variant-ligatures: none;
   line-height: 40px;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .stretch__row small {
   font-size: 12px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .stretch__row > div {
   position: relative;
-  border-left: 1px solid #374151;
+  border-left: 1px solid var(--line);
 }
 
 .stretch__row i {
@@ -133,15 +133,15 @@ const gap = computed(() => isNamed.value ? null : unnamedStretch(run.value))
   bottom: 9px;
   min-width: 4px;
   border-radius: 3px;
-  background: #7d8fa9;
+  background: var(--text-3);
 }
 
 .stretch__row .stretch__bar--view {
   right: 0;
-  background: #3b82f6;
+  background: var(--action);
 }
 
-.stretch__row .stretch__bar--pdf { background: #22d3ee; }
+.stretch__row .stretch__bar--pdf { background: var(--accent); }
 
 .stretch__plot {
   position: absolute;
@@ -156,14 +156,14 @@ const gap = computed(() => isNamed.value ? null : unnamedStretch(run.value))
   display: grid;
   place-content: center;
   padding: 4px;
-  border: 1.5px dashed #fbbf24;
+  border: 1.5px dashed var(--accent);
   border-radius: 6px;
-  background: rgba(251, 191, 36, 0.07);
+  background: var(--accent-soft);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
   text-align: center;
-  color: #fde68a;
+  color: var(--accent-text);
 }
 
 .stretch__code {

@@ -48,6 +48,6 @@ const doc = computed(() => previewDocument(props.html))
 
 .email-frame iframe:focus-visible {
   outline: 2px solid theme('colors.accent.strong');
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 </style>

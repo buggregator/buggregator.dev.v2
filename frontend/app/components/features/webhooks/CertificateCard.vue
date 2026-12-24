@@ -10,8 +10,8 @@ const props = defineProps<{ certificate: Certificate }>()
 const isChecked = ref(true)
 const verdict = computed(() => (isChecked.value ? props.certificate.checked : props.certificate.unchecked))
 const mark = computed(() => {
-  if (!verdict.value.isDelivered) return { icon: 'times', color: '#fb7185' } as const
-  return verdict.value.isRisky ? { icon: 'alert', color: '#fbbf24' } as const : { icon: 'check', color: '#4ade80' } as const
+  if (!verdict.value.isDelivered) return { icon: 'times', color: 'var(--err)' } as const
+  return verdict.value.isRisky ? { icon: 'alert', color: 'var(--warn)' } as const : { icon: 'check', color: 'var(--ok)' } as const
 })
 </script>
 

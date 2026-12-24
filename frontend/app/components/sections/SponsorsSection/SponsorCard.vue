@@ -47,6 +47,6 @@ defineProps<{
     class="group relative"
     :title="sponsor.name"
   >
-    <img :src="sponsor.avatar" :alt="sponsor.name" class="w-8 h-8 rounded-full object-cover hover:ring-2 hover:ring-accent/50 transition-all" />
+    <img :src="sponsor.avatar" :alt="sponsor.name" class="w-8 h-8 rounded-full object-cover hover:ring-2 hover:ring-accent transition-all" />
   </a>
 </template>

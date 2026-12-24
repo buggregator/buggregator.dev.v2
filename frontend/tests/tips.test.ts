@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import {
+import { colourCode,
   parseTip, splitBody, sortNewestFirst, checkRelated, featureKey, countWords, tipImages,
 } from '../server/lib/tips.ts'
 
@@ -142,4 +142,11 @@ test('every tip has its og:image card (npm run tips:og)', () => {
 
 test('public/ has no tips/ folder: it would turn /tips into a redirect to /tips/', () => {
   assert.equal(existsSync(join(here, '../public/tips')), false)
+})
+
+test('code has the colours of its language, and its text is escaped', () => {
+  assert.equal(colourCode('$a = f("<b>"); // x', 'php'),
+    '$a = <span class="tip-c-number">f</span>(<span class="tip-c-value">&quot;&lt;b&gt;&quot;</span>); <span class="tip-c-comment">// x</span>')
+  assert.equal(colourCode('$ docker run -p 1', 'bash'), '<span class="tip-c-prompt" aria-hidden="true">$ </span>docker run <span class="tip-c-key">-p</span> 1')
+  assert.equal(colourCode('GET /<a>', 'http'), 'GET /&lt;a&gt;')
 })

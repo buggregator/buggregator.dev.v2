@@ -1,0 +1,119 @@
+/* The page of a tip and of a case: one column of text, code and shots. */
+.article {
+  color: var(--text);
+  background: var(--bg);
+}
+
+.article__page {
+  padding: 122px 0 88px;
+}
+
+.article__wrap {
+  max-width: 824px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.article__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.article__crumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 10px;
+  color: var(--text-3);
+}
+
+.article__crumbs a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.article__crumbs a:hover {
+  color: var(--link);
+}
+
+.article h1 {
+  margin-bottom: 24px;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.article__wrap > section {
+  margin-top: 56px;
+}
+
+.article__wrap > section > h2 {
+  margin-bottom: 20px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.article__more {
+  display: grid;
+  gap: 8px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.article__more a {
+  overflow-wrap: anywhere;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.article__related {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article__checked {
+  margin-top: 40px;
+  font-size: 15px;
+  color: var(--text-3);
+}
+
+.article a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .article__page {
+    padding: 92px 0 60px;
+  }
+
+  .article__wrap {
+    padding: 0 16px;
+  }
+
+  .article h1 {
+    font-size: 36px;
+  }
+
+  .article__wrap > section > h2 {
+    font-size: 26px;
+  }
+
+  .article__related {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}

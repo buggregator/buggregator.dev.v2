@@ -75,13 +75,12 @@ const MINUTES = [0, 1, 2, 3, 4, 5]
 }
 
 .silent__client[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.landing-surface');
+  background: linear-gradient(var(--link), var(--link)) 0 50% / 3px calc(100% - 20px) no-repeat, var(--surface-2);
 }
 
 .silent__client:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .silent__client b {
@@ -116,11 +115,11 @@ const MINUTES = [0, 1, 2, 3, 4, 5]
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: 4px;
-  background: #338ced;
+  background: var(--blue-500);
 }
 
 .silent__track .silent__bar--endless {
-  background: repeating-linear-gradient(115deg, #e76624 0 8px, #b84d17 8px 12px);
+  background: repeating-linear-gradient(115deg, var(--accent) 0 8px, var(--orange-600) 8px 12px);
 }
 
 .silent__axis {
@@ -161,11 +160,11 @@ const MINUTES = [0, 1, 2, 3, 4, 5]
   width: 18px;
   height: 10px;
   border-radius: 3px;
-  background: #338ced;
+  background: var(--blue-500);
 }
 
 .silent__key .silent__bar--endless {
-  background: repeating-linear-gradient(115deg, #e76624 0 5px, #b84d17 5px 8px);
+  background: repeating-linear-gradient(115deg, var(--accent) 0 5px, var(--orange-600) 5px 8px);
 }
 
 .silent__setting {

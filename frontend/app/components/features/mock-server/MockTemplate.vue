@@ -100,7 +100,7 @@ const LEGEND = [
   border-radius: 8px;
   background: theme('colors.landing-deepest');
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .template__head input {
@@ -110,8 +110,8 @@ const LEGEND = [
 .template__head input:focus-visible,
 .template__head select:focus-visible,
 .template__again:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .template pre {
@@ -132,9 +132,9 @@ const LEGEND = [
   min-height: 306px;
 }
 
-.template__call { color: #93c5fd; }
-.template__fake { color: #d8b4fe; }
-.template__loop { color: #6ee7b7; }
+.template__call { color: var(--link); }
+.template__fake { color: var(--code-num); }
+.template__loop { color: var(--ok); }
 
 .template__foot {
   display: flex;

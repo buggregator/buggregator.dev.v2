@@ -76,7 +76,7 @@ function answer(choice: 'cancel' | 'release' | 'stop') {
   margin-left: auto;
   font-size: 12px;
   white-space: nowrap;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .debug-bar__idle {

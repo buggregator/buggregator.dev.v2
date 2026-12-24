@@ -77,14 +77,14 @@ function pickAccess(access: Access) {
 }
 
 .explorer__access[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  box-shadow: inset 3px 0 0 var(--link);
+  background: var(--surface-2);
 }
 
 .explorer__access:focus-visible,
 .explorer__all:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .explorer__access b {
@@ -96,8 +96,8 @@ function pickAccess(access: Access) {
   text-align: center;
 }
 
-.explorer__access--protected b { color: #fcd34d; }
-.explorer__access--private b { color: #fda4af; }
+.explorer__access--protected b { color: var(--warn); }
+.explorer__access--private b { color: var(--err); }
 
 .explorer__access small {
   display: block;

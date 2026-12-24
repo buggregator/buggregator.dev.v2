@@ -93,7 +93,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKey))
 }
 
 .ft-toast__close:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .ft-toast__loc {

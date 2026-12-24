@@ -28,7 +28,7 @@ defineProps<{ title: string, crumbs: Crumb[] }>()
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1.35;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .crumbs ol {
@@ -43,12 +43,12 @@ defineProps<{ title: string, crumbs: Crumb[] }>()
   gap: 10px;
   align-items: baseline;
   padding: 5px 0;
-  border-top: 1px solid #232d3d;
+  border-top: 1px solid var(--line);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-variant-ligatures: none;
   line-height: 1.4;
-  color: #fff;
+  color: var(--text);
   animation: crumb-in 0.25s both;
 }
 
@@ -66,16 +66,16 @@ defineProps<{ title: string, crumbs: Crumb[] }>()
 .crumbs__time {
   text-align: right;
   white-space: nowrap;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .crumbs__kind {
   font-weight: 500;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
-.crumbs__item--warning > :not(.crumbs__time) { color: #fbbf24; }
-.crumbs__item--error > :not(.crumbs__time) { color: #fda4af; }
+.crumbs__item--warning > :not(.crumbs__time) { color: theme('colors.warn.DEFAULT'); }
+.crumbs__item--error > :not(.crumbs__time) { color: var(--err); }
 
 @media (max-width: 639px) {
   .crumbs {

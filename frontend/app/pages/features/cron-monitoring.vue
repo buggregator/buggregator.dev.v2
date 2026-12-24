@@ -5,6 +5,7 @@ import CronInCode from '~/components/features/cron-monitoring/CronInCode.vue'
 import CronLimits from '~/components/features/cron-monitoring/CronLimits.vue'
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -48,7 +49,7 @@ const LIMITS = [
 </script>
 
 <template>
-  <div class="cron-page">
+  <FeaturePage page="cron" class="cron-page">
     <CronHero />
 
     <FeatureSection
@@ -72,7 +73,7 @@ const LIMITS = [
       <CronInCode />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="What needs you comes first" :width="1140">
+    <FeatureSection id="screen" tone="blue" title="What needs you comes first">
       <FeatureVideoBlock feature="cron">
         <AppShot
           :wide="{ src: '/features/cron-list.webp', width: 1500, height: 750 }"
@@ -102,9 +103,9 @@ const LIMITS = [
     />
 
     <FeatureSection title="What it does not do">
-      <ul class="cron-page__limits">
-        <li v-for="limit in LIMITS" :key="limit.title"><b>{{ limit.title }}</b>{{ limit.text }}</li>
-      </ul>
+      <dl class="site-limits">
+        <div v-for="limit in LIMITS" :key="limit.title"><dt>{{ limit.title }}</dt><dd>{{ limit.text }}</dd></div>
+      </dl>
     </FeatureSection>
 
     <FeatureRelated
@@ -115,17 +116,17 @@ const LIMITS = [
         { feature: 'email', text: 'The invoices it sent, before anybody gets them' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>
 /* The colours of the app (its _cron-tokens.scss, dark). */
 .cron-page {
-  --cron-ok: #4ade80;
-  --cron-err: #f87171;
-  --cron-miss: #fbbf24;
-  --cron-run: #60a5fa;
-  --cron-wait: #aab0ba;
+  --cron-ok: theme('colors.ok.DEFAULT');
+  --cron-err: var(--err);
+  --cron-miss: theme('colors.warn.DEFAULT');
+  --cron-run: var(--link);
+  --cron-wait: var(--text-3);
 }
 
 .cron-page__shot-title {
@@ -133,39 +134,5 @@ const LIMITS = [
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
-}
-
-/* Setup and this are one ground: no double gap between them. */
-.cron-page :deep(#setup) {
-  padding-bottom: 0;
-}
-
-.cron-page__limits {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px 36px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cron-page__limits li {
-  padding-top: 16px;
-  border-top: 1px solid theme('colors.landing-border-hover');
-  font-size: 15px;
-  line-height: 1.55;
-  color: theme('colors.on-dark.secondary');
-}
-
-.cron-page__limits b {
-  display: block;
-  font-weight: 600;
-  color: #fff;
-}
-
-@media (max-width: 899px) {
-  .cron-page__limits {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 </style>

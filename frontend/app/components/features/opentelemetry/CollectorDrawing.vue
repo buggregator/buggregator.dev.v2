@@ -36,21 +36,21 @@ defineProps<{ drawing: Drawing, copied: Signal[] }>()
 
 .drawing .is-ours {
   fill: #10201a;
-  stroke: #4ade80;
+  stroke: theme('colors.ok.DEFAULT');
   stroke-width: 1.5;
 }
 
 .drawing text {
   font-size: 13px;
   font-weight: 500;
-  fill: #fff;
+  fill: var(--text);
 }
 
 .drawing .drawing__small {
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 400;
-  fill: #aab2bf;
+  fill: var(--text-3);
 }
 
 .drawing path {
@@ -60,7 +60,7 @@ defineProps<{ drawing: Drawing, copied: Signal[] }>()
   animation: flow 1.1s linear infinite;
 }
 
-.is-traces { stroke: #60a5fa; }
+.is-traces { stroke: var(--blue-400); }
 .is-logs { stroke: #22d3ee; }
 .is-metrics { stroke: #a78bfa; }
 

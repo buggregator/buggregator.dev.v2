@@ -1,15 +1,15 @@
-/* Colours of the app's feed (design #12110) and what several parts share. */
+/* The app's feed in the roles of the brand book, and what several parts share. */
 .ff-page {
-  --a-bg: #111827;
-  --a-card: #1f2937;
-  --a-line: #374151;
-  --a-text: #f3f4f6;
-  --a-muted: #aab2bf;
-  --a-control: #4b5563;
-  --a-hover: #273244;
-  --a-on: #172554;
-  --a-on-line: #3b82f6;
-  --a-not: #fca5a5;
+  --a-bg: var(--surface);
+  --a-card: var(--surface-2);
+  --a-line: var(--line);
+  --a-text: var(--text);
+  --a-muted: var(--text-3);
+  --a-control: var(--line);
+  --a-hover: var(--surface-2);
+  --a-on: var(--info-bg);
+  --a-on-line: var(--action);
+  --a-not: var(--err);
 }
 
 .ff-page code,
@@ -24,19 +24,19 @@
   display: inline-block;
   min-width: 24px;
   padding: 1px 7px;
-  border: 1px solid #3a404b;
+  border: 1px solid theme('colors.landing-border-hover');
   border-bottom-width: 2px;
   border-radius: 5px;
-  background: #111318;
+  background: theme('colors.landing-base');
   font-size: 13px;
   line-height: 20px;
   text-align: center;
-  color: #fff;
+  color: var(--text);
 }
 
 .ff-page button:focus-visible {
-  outline: 2px solid #60a5fa;
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .ff-label {
@@ -52,9 +52,9 @@
   color: var(--a-muted);
 }
 
-.ff-label--error { border-color: #9f1239; background: #3b1d2a; color: #fda4af; }
-.ff-label--warning { border-color: #854d0e; background: #3a2f1a; color: #fcd34d; }
-.ff-label--good { border-color: #166534; background: #12291c; color: #86efac; }
+.ff-label--error { border-color: var(--err-line); background: var(--err-bg); color: var(--err); }
+.ff-label--warning { border-color: var(--warn-line); background: var(--warn-bg); color: var(--warn); }
+.ff-label--good { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok); }
 
 /* A row of ready choices: over the machines and under the address. */
 .ff-choices {
@@ -66,23 +66,24 @@
 .ff-choices button {
   min-height: 36px;
   padding: 0 13px;
-  border: 1px solid #3a404b;
+  border: 1px solid theme('colors.landing-border-hover');
   border-radius: 8px;
-  background: #1a1d24;
+  background: theme('colors.landing-surface');
   font-size: 14px;
   font-weight: 500;
-  color: #c9d1d9;
+  color: theme('colors.code.text');
 }
 
 .ff-choices button:hover {
-  background: #22262e;
-  color: #fff;
+  background: theme('colors.landing-elevated');
+  color: var(--text);
 }
 
 .ff-choices button[aria-pressed="true"] {
-  border-color: #60a5fa;
-  background: rgba(59, 130, 246, 0.12);
-  color: #fff;
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
+  color: var(--text);
 }
 
 /* A list of events; the rows are EventRow. */

@@ -85,13 +85,13 @@ watch(() => [props.frame, props.moves], () => {
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   line-height: 20px;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .source:focus-visible,
 .source button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .source__line {
@@ -102,11 +102,11 @@ watch(() => [props.frame, props.moves], () => {
   background: var(--line-ground);
 }
 
-.source__line:hover { --line-ground: #151d2d; }
+.source__line:hover { --line-ground: var(--bg-soft); }
 .source__line--paused,
 .source__line--paused:hover { --line-ground: var(--xd-paused); }
 .source__line--caller,
-.source__line--caller:hover { --line-ground: #1e1d1c; }
+.source__line--caller:hover { --line-ground: var(--surface); }
 
 .source button {
   --icon-size: 14px;
@@ -128,11 +128,11 @@ watch(() => [props.frame, props.moves], () => {
 
 .source__line--paused button {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .source button .feature-icon {
-  color: #fbbf24;
+  color: var(--accent);
 }
 
 .source button span:last-child {
@@ -149,11 +149,11 @@ watch(() => [props.frame, props.moves], () => {
 
 .source button:hover i,
 .source button:focus-visible i {
-  box-shadow: inset 0 0 0 1.5px #f43f5e;
+  box-shadow: inset 0 0 0 1.5px var(--err);
 }
 
 .source button i.source__dot--on {
-  background: #f43f5e;
+  background: var(--err);
 }
 
 .source .php-line {

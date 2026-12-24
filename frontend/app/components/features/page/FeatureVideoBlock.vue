@@ -11,7 +11,7 @@ const videos = featureVideosFor(FEATURE_PAGES[props.feature].to)
 
 <template>
   <div v-if="videos.length" id="video" class="feature-video-block">
-    <FeatureHeroVideo :videos="videos" accent-color="#2563eb" />
+    <FeatureHeroVideo :videos="videos" />
   </div>
   <slot v-else />
 </template>

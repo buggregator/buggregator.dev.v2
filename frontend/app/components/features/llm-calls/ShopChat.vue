@@ -55,7 +55,7 @@ const bubbles = computed<Bubble[]>(() => {
   border-radius: 18px;
   background: #fff;
   color: #16181d;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-window);
 }
 
 .shop-chat__head {
@@ -120,17 +120,17 @@ const bubbles = computed<Bubble[]>(() => {
 }
 
 .shop-chat__answer:hover {
-  border-color: #1d4ed8;
+  border-color: var(--blue-700);
   background: #fbfcff;
 }
 
 .shop-chat__answer[aria-pressed="true"] {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 2px #2563eb;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 2px var(--blue-600);
 }
 
 .shop-chat__answer:focus-visible {
-  outline: 2px solid #1d4ed8;
+  outline: 3px solid var(--blue-700);
   outline-offset: 4px;
 }
 
@@ -143,7 +143,7 @@ const bubbles = computed<Bubble[]>(() => {
   margin-top: 5px;
   font-size: 13px;
   font-weight: 600;
-  color: #1d4ed8;
+  color: var(--blue-700);
 }
 
 .shop-chat__explanation {

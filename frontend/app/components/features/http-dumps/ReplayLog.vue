@@ -26,7 +26,7 @@ defineProps<{ log: SentReplay[] }>()
 .replay-log {
   padding-top: 16px;
   border-top: 1px solid theme('colors.landing-border');
-  color: #fff;
+  color: var(--text);
 }
 
 .replay-log h2 {

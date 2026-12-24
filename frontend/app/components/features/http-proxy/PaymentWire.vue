@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import BrandBug from '~/components/brand/BrandBug.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import type { Tone, WireState } from '~/shared/lib/proxy/payment-run'
 
-// The line between two boxes of the stage: a dot travels with the call, the
+// The line between two boxes of the stage: a beetle travels with the call, the
 // words above and under it say the state. A drawing: the same is told in
 // text by the boxes and the calls below. Hidden on narrow screens.
 defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
@@ -12,7 +13,7 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   <div class="wire" :class="[`wire--${state}`, tone && `wire--${tone}`]" aria-hidden="true">
     <div class="wire__track">
       <span class="wire__words wire__words--above">{{ above }}</span>
-      <span class="wire__dot" />
+      <span class="wire__dot"><span class="wire__beetle"><BrandBug /></span></span>
       <FeatureIcon v-if="state === 'cut'" name="times" class="wire__break" />
       <span class="wire__words wire__words--below">{{ below }}</span>
     </div>
@@ -22,21 +23,21 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
 <style scoped>
 .wire {
   --tone: theme('colors.landing-border-hover');
-  --line: theme('colors.landing-border-hover');
+  --wire-line: theme('colors.landing-border-hover');
 
   min-width: 0;
   padding-top: 29px;
 }
 
-.wire--ok { --tone: #4ade80; }
-.wire--warn { --tone: #fbbf24; }
-.wire--err { --tone: #fb7185; }
+.wire--ok { --tone: theme('colors.ok.DEFAULT'); }
+.wire--warn { --tone: theme('colors.warn.DEFAULT'); }
+.wire--err { --tone: theme('colors.err.DEFAULT'); }
 
 .wire--go,
 .wire--back,
-.wire--hold { --line: theme('colors.accent.DEFAULT'); }
-.wire--done { --line: var(--tone); }
-.wire--cut { --line: #fb7185; }
+.wire--hold { --wire-line: theme('colors.accent.DEFAULT'); }
+.wire--done { --wire-line: var(--tone); }
+.wire--cut { --wire-line: theme('colors.err.DEFAULT'); }
 
 .wire__track {
   position: relative;
@@ -49,7 +50,7 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   top: 50%;
   right: 0;
   left: 0;
-  border-top: 2px solid var(--line);
+  border-top: 2px solid var(--wire-line);
 }
 
 .wire--off .wire__track::before {
@@ -75,11 +76,11 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
 }
 
 .wire__words--above {
-  top: calc(50% - 26px);
+  top: calc(50% - 36px);
 }
 
 .wire__words--below {
-  top: calc(50% + 12px);
+  top: calc(50% + 20px);
   padding: 0 6px;
   white-space: normal;
 }
@@ -95,7 +96,7 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   top: 50%;
   left: 50%;
   margin: -11px;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 /* As wide as the wire: moved with `transform`, it is no layout shift. */
@@ -107,16 +108,22 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   opacity: 0;
 }
 
-.wire__dot::before {
-  content: "";
+/* The drawing looks up: it turns to where it goes. */
+.wire__beetle {
+  --bug-paper: theme('colors.landing-surface');
+
   position: absolute;
-  top: -6px;
-  left: -6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: theme('colors.accent.DEFAULT');
-  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.22);
+  top: -16px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  rotate: 90deg;
+}
+
+.wire__beetle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .wire--go .wire__dot {
@@ -127,8 +134,11 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   animation: wire-travel 0.26s linear reverse forwards;
 }
 
-.wire--back .wire__dot::before {
-  background: var(--tone);
+/* The answer comes back in the colour of what it brings. */
+.wire--back .wire__beetle {
+  --bug: var(--tone);
+
+  rotate: -90deg;
 }
 
 .wire--hold .wire__dot {
@@ -136,7 +146,7 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
   transform: translateX(100%);
 }
 
-.wire--hold .wire__dot::before {
+.wire--hold .wire__beetle {
   animation: wire-pulse 1.4s ease-in-out infinite;
 }
 
@@ -146,12 +156,12 @@ defineProps<{ state: WireState, tone?: Tone, above: string, below: string }>()
 }
 
 @keyframes wire-pulse {
-  50% { box-shadow: 0 0 0 10px rgba(96, 165, 250, 0); }
+  50% { scale: 0.8; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wire .wire__dot,
-  .wire .wire__dot::before {
+  .wire .wire__beetle {
     animation: none;
   }
 }

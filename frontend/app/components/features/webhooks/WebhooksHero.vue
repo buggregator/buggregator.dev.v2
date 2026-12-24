@@ -54,7 +54,7 @@ const hasArrived = computed(() => !flight.value)
         text="Buggregator can send every new event on to an address of yours: an n8n workflow, a script, your own service. You name the type and the address."
       />
 
-      <div class="hooks-hero__stage">
+      <div class="hooks-hero__stage" data-theme="dark">
         <div class="hooks-hero__controls">
           <div><span>An event comes in</span><SegmentedButtons v-model="eventChoice" :options="EVENT_CHOICES" label="Event" /></div>
           <div><span>n8n is</span><SegmentedButtons v-model="receiverChoice" :options="N8N_STATES" label="State of n8n" /></div>
@@ -90,19 +90,19 @@ const hasArrived = computed(() => !flight.value)
 
 <style scoped>
 .hooks-hero {
-  --title-width: 30em;
+  --title-width: 14em;
 
   padding: var(--feature-hero-top) 0 40px;
-  background: theme('colors.landing-deepest');
 }
 
 .hooks-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
 
 .hooks-hero__stage {
+  color: var(--text);
   overflow: hidden;
   margin-top: 24px;
   border: 1px solid theme('colors.landing-border');
@@ -141,7 +141,7 @@ const hasArrived = computed(() => !flight.value)
   gap: 14px 72px;
   align-items: center;
   padding: 16px 22px;
-  background: radial-gradient(#252b36 1.1px, transparent 1.2px) 10px 10px / 20px 20px;
+  background: radial-gradient(var(--surface-2) 1.1px, transparent 1.2px) 10px 10px / 20px 20px;
 }
 
 .hooks-hero__event {
@@ -151,13 +151,6 @@ const hasArrived = computed(() => !flight.value)
 .hooks-hero__n8n {
   justify-content: flex-start;
   min-height: 232px;
-}
-
-/* One line over the buttons, which stand lower. */
-@media (min-width: 1200px) {
-  .hooks-hero :deep(.feature-intro__title) {
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 1199px) {

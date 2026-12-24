@@ -60,19 +60,19 @@ const fieldId = useId()
 
 .csp-policy__modes button:hover {
   background: theme('colors.landing-surface');
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-policy__modes button[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
   background: theme('colors.accent.subtle');
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-policy__modes button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .csp-policy__header {
@@ -91,7 +91,7 @@ const fieldId = useId()
 }
 
 .csp-policy__header:focus-within {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 

@@ -16,7 +16,7 @@ defineProps<{
 <template>
   <div class="app-shot">
     <div class="app-shot__bar" aria-hidden="true">
-      <i /><i /><i /><span>{{ address }}</span>
+      {{ address }}
     </div>
     <picture>
       <source media="(max-width: 639px)" :srcset="phone.src" :width="phone.width" :height="phone.height">
@@ -26,35 +26,24 @@ defineProps<{
 </template>
 
 <style scoped>
+/* The app is dark in every theme and on every ground. */
 .app-shot {
   overflow: hidden;
   scroll-margin-top: 88px;
-  border: 1px solid theme('colors.landing-border');
-  border-radius: 12px;
-  background: #161b22;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  border-radius: 14px;
+  background: #0c0e14;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-window);
 }
 
 .app-shot__bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  line-height: 1.6;
-  color: theme('colors.on-dark.secondary');
-}
-
-.app-shot__bar i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: theme('colors.landing-border-hover');
-}
-
-.app-shot__bar span {
-  margin-left: 4px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text-2);
+  background: var(--surface);
 }
 
 .app-shot picture,

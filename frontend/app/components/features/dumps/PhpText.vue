@@ -15,11 +15,11 @@ const pieces = computed(() => codePieces(props.code, 'phpFull'))
   font-family: "JetBrains Mono", monospace;
   font-variant-ligatures: none;
   white-space: pre;
-  color: #e5e7eb;
+  color: var(--code-text);
 }
 
 .php-text__keyword { color: theme('colors.code.keyword'); }
 .php-text__string { color: theme('colors.code.string'); }
-.php-text__variable { color: #79c0ff; }
-.php-text__name { color: #d2a8ff; }
+.php-text__variable { color: theme('colors.code.number'); }
+.php-text__name { color: theme('colors.code.number'); }
 </style>

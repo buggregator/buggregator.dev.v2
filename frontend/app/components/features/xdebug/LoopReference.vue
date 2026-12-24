@@ -25,7 +25,7 @@ const versions = [
         <h3>{{ version.title }}</h3>
         <b :class="{ 'loops__total--right': version.isFixed }"><FeatureIcon :name="version.isFixed ? 'check' : 'alert'" />{{ version.total }}</b>
       </header>
-      <pre class="loops__code"><span v-for="(line, i) in version.code" :key="i" :class="{ 'loops__new-line': line && line === version.line }"><PhpLine :text="line" /></span></pre>
+      <pre class="loops__code"><span v-for="(line, i) in version.code" :key="i" :class="{ 'loops__new-line': line && line === version.line }"><PhpLine :text="line" />{{ '\n' }}</span></pre>
       <ol class="loops__passes">
         <li v-for="(pass, i) in version.passes" :key="i">
           <p><b>Row {{ i + 1 }}</b> adds {{ euros(pass.added) }}{{ pass.added === cents[i] ? '' : `, not ${euros(cents[i]!)}` }}</p>
@@ -76,11 +76,11 @@ const versions = [
   font-family: "JetBrains Mono", monospace;
   font-size: 18px;
   font-weight: 500;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .loops__version header .loops__total--right {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .loops__code {
@@ -101,7 +101,7 @@ const versions = [
 }
 
 .loops__code .loops__new-line {
-  background: rgba(74, 222, 128, 0.16);
+  background: var(--ok-bg);
 }
 
 .loops__passes,
@@ -123,7 +123,7 @@ const versions = [
 
 .loops__passes p b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .loops__passes ul {
@@ -162,13 +162,13 @@ const versions = [
 }
 
 .loops__passes ul .loops__row--wrong {
-  border-color: rgba(251, 113, 133, 0.5);
-  background: rgba(251, 113, 133, 0.12);
-  color: #fecdd3;
+  border-color: var(--err-line);
+  background: var(--err-bg);
+  color: var(--err);
 }
 
 .loops__passes ul .loops__row--wrong span:last-child {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .loops__passes ul .loops__row--read {

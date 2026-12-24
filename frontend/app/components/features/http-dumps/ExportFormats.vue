@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import { EXPORT_FILES } from '~/data/http-dumps-demo'
-import BodyText from './BodyText.vue'
 
 // The webhook in the three formats of the export; «Download» saves the file
 // from the page itself.
+// `config` colours the names of headers as well as keys.
+const LANGS = { curl: 'sh', http: 'config', har: 'json' } as const
 const format = ref(EXPORT_FILES[0]!.id)
 const file = computed(() => EXPORT_FILES.find(f => f.id === format.value)!)
 
@@ -32,7 +34,7 @@ function download() {
         <span>{{ file.name }}</span>
         <button type="button" @click="download">Download</button>
       </div>
-      <pre ref="box" tabindex="0" aria-label="The exported file"><BodyText :text="file.text" /></pre>
+      <pre ref="box" tabindex="0" aria-label="The exported file"><CodeText :code="file.text" :lang="LANGS[file.id]" /></pre>
     </div>
   </div>
 </template>
@@ -63,8 +65,8 @@ function download() {
 }
 
 .export__formats button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: linear-gradient(var(--link), var(--link)) 0 50% / 3px calc(100% - 20px) no-repeat, var(--info-bg);
 }
 
 .export__formats b {
@@ -116,7 +118,7 @@ function download() {
   border: 1px solid theme('colors.landing-border-hover');
   border-radius: 9px;
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .export__bar button:hover {
@@ -124,8 +126,8 @@ function download() {
 }
 
 .export button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .export pre {
@@ -143,8 +145,8 @@ function download() {
 }
 
 .export pre:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 @media (max-width: 1239px) {
@@ -173,6 +175,11 @@ function download() {
     min-height: 44px;
     padding: 0 8px;
     text-align: center;
+  }
+
+  /* Side by side: the line of the chosen one is under it. */
+  .export__formats button[aria-pressed="true"] {
+    background: linear-gradient(var(--link), var(--link)) 50% 100% / calc(100% - 24px) 3px no-repeat, var(--info-bg);
   }
 
   .export__formats b {

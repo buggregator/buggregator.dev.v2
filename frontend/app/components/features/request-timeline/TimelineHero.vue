@@ -66,11 +66,10 @@ function onPickBar(id: string) {
   --title-width: 20em;
 
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
 .timeline-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -80,8 +79,8 @@ function onPickBar(id: string) {
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .request__body {
@@ -91,7 +90,7 @@ function onPickBar(id: string) {
 
 .request__time {
   min-width: 0;
-  border-right: 1px solid #374151;
+  border-right: 1px solid var(--line);
 }
 
 .request__head {
@@ -116,12 +115,12 @@ function onPickBar(id: string) {
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   line-height: 1.6;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .request__head b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .hint {
@@ -130,54 +129,54 @@ function onPickBar(id: string) {
   align-items: center;
   min-height: 62px;
   padding: 9px 20px;
-  border: solid #374151;
+  border: solid var(--line);
   border-width: 1px 0;
   font-size: 14px;
   line-height: 1.5;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .hint--repeat {
-  border-color: #57471d;
-  background: #2a2516;
-  color: #fde68a;
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--text-2);
 }
 
 .hint__tag {
   flex: none;
   padding: 0 6px;
   border-radius: 4px;
-  background: #fbbf24;
+  background: var(--accent);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 600;
   line-height: 20px;
-  color: #1f1703;
+  color: var(--on-accent);
 }
 
 .hint b {
-  color: #fff;
+  color: var(--text);
 }
 
 .hint code {
   overflow-wrap: anywhere;
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
-  color: #fff;
+  color: var(--text);
 }
 
 .request__side {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: #141c2b;
+  background: var(--bg-soft);
 }
 
 .request__side :deep(h3) {
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1.35;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 @media (max-width: 1199px) {
@@ -201,7 +200,7 @@ function onPickBar(id: string) {
   }
 
   .request__side {
-    border-top: 1px solid #374151;
+    border-top: 1px solid var(--line);
   }
 }
 

@@ -63,7 +63,7 @@ onUnmounted(stopIntro)
           <p class="filters-hero__note">A drawing of one hour: a line is a machine, a stroke is an event. In the app you see the list below.</p>
         </div>
 
-        <div class="filters-hero__app">
+        <div class="filters-hero__app" data-theme="dark">
           <div class="filters-hero__address"><i /><i /><i /><span>{{ SERVER_ADDRESS }}/<b v-if="query">?{{ query }}</b></span></div>
           <FilterLine v-model:filters="filters" v-model:text="text" :events="TEAM_EVENTS" />
           <ul class="ff-feed filters-hero__feed">
@@ -83,11 +83,10 @@ onUnmounted(stopIntro)
   --title-width: 17em;
 
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(96, 165, 250, 0.06), transparent 70%) theme('colors.landing-deepest');
 }
 
 .filters-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -111,7 +110,7 @@ onUnmounted(stopIntro)
 
 .filters-hero__count {
   font-size: 15px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .filters-hero__count b {
@@ -120,7 +119,7 @@ onUnmounted(stopIntro)
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: #fff;
+  color: var(--text);
 }
 
 .filters-hero__note {
@@ -131,10 +130,10 @@ onUnmounted(stopIntro)
 
 /* The lists of values reach over its edge: no `overflow: hidden`. */
 .filters-hero__app {
-  border: 1px solid theme('colors.landing-border');
+  color: var(--text);
   border-radius: 14px;
   background: var(--a-bg);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-window);
 }
 
 .filters-hero__address {
@@ -144,7 +143,7 @@ onUnmounted(stopIntro)
   padding: 10px 16px;
   border-bottom: 1px solid var(--a-line);
   border-radius: 14px 14px 0 0;
-  background: #161b22;
+  background: var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 13.5px;
   font-variant-ligatures: none;
@@ -166,7 +165,7 @@ onUnmounted(stopIntro)
 
 .filters-hero__address b {
   font-weight: 500;
-  color: #fcd34d;
+  color: var(--accent-text);
 }
 
 /* The place of seven rows stays when fewer are found. */

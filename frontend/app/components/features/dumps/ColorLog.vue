@@ -10,9 +10,9 @@ defineProps<{ text: string, color: 'red' | 'green' }>()
 <style scoped>
 .color-log {
   padding: 10px 14px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background: #111827;
+  background: var(--bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
 }
@@ -28,10 +28,10 @@ defineProps<{ text: string, color: 'red' | 'green' }>()
   height: 10px;
   margin-right: 9px;
   border-radius: 50%;
-  background: #4ade80;
+  background: theme('colors.ok.DEFAULT');
 }
 
 .color-log--red::before {
-  background: #fb7185;
+  background: theme('colors.err.DEFAULT');
 }
 </style>

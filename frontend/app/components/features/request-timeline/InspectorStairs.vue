@@ -48,8 +48,8 @@ const steps = (run as Array<[string, string, number, number]>).map(([type, label
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .stairs dl {
@@ -59,14 +59,14 @@ const steps = (run as Array<[string, string, number, number]>).map(([type, label
   justify-content: space-between;
   margin: 0;
   padding: 14px 20px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .stairs dt {
   font-size: 12.5px;
   line-height: 1.6;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .stairs dd {
@@ -78,7 +78,7 @@ const steps = (run as Array<[string, string, number, number]>).map(([type, label
 }
 
 .stairs .stairs__good {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .stairs__steps {
@@ -92,11 +92,11 @@ const steps = (run as Array<[string, string, number, number]>).map(([type, label
   min-width: 3px;
   height: 9px;
   border-radius: 2px;
-  background: #8b95a5;
+  background: var(--ink-400);
 }
 
-.stairs .stairs__step--view { background: #3b82f6; }
-.stairs .stairs__step--repeat { background: #fbbf24; }
+.stairs .stairs__step--view { background: var(--blue-500); }
+.stairs .stairs__step--repeat { background: var(--accent); }
 
 .stairs p {
   display: flex;
@@ -105,7 +105,7 @@ const steps = (run as Array<[string, string, number, number]>).map(([type, label
   padding: 12px 20px 0;
   font-size: 13.5px;
   line-height: 1.6;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .stairs p i {

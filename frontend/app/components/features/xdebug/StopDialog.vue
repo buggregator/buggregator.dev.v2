@@ -28,10 +28,10 @@ onMounted(() => cancel.value?.focus({ preventScroll: true }))
   width: 350px;
   max-width: calc(100% - 16px);
   padding: 14px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: var(--xd-panel);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-window);
 }
 
 .stop-dialog__title {
@@ -43,7 +43,7 @@ onMounted(() => cancel.value?.focus({ preventScroll: true }))
   margin: 4px 0 12px;
   font-size: 13px;
   line-height: 1.5;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .stop-dialog__buttons {
@@ -55,12 +55,12 @@ onMounted(() => cancel.value?.focus({ preventScroll: true }))
 .stop-dialog__buttons button {
   height: 32px;
   padding: 0 10px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 5px;
   font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .stop-dialog__buttons button:hover {
@@ -68,18 +68,18 @@ onMounted(() => cancel.value?.focus({ preventScroll: true }))
 }
 
 .stop-dialog__buttons button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .stop-dialog__buttons .stop-dialog__stop {
   border-color: transparent;
-  background: #be123c;
-  color: #fff;
+  background: var(--err);
+  color: var(--on-accent);
 }
 
 .stop-dialog__buttons .stop-dialog__stop:hover {
-  background: #9f1239;
+  background: color-mix(in srgb, var(--err) 80%, var(--text));
 }
 
 @media (max-width: 767px) {

@@ -84,7 +84,7 @@ OrderStatusUpdated::
 }
 
 .backend__db .backend__shipped {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .backend__ship {
@@ -101,7 +101,7 @@ OrderStatusUpdated::
   border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
   transition: background-color 150ms ease;
 }
 
@@ -110,8 +110,8 @@ OrderStatusUpdated::
 }
 
 .backend__ship:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 1279px) {

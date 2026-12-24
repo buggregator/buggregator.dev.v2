@@ -45,8 +45,8 @@ const rangeId = useId()
   gap: 12px 32px;
   align-items: end;
   padding: 14px 20px 12px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .controls label,
@@ -55,7 +55,7 @@ const rangeId = useId()
   margin-bottom: 6px;
   font-size: 13.5px;
   line-height: 1.6;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .controls label b {
@@ -63,7 +63,7 @@ const rangeId = useId()
   font-family: "JetBrains Mono", monospace;
   font-size: 15px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (min-width: 768px) {
@@ -84,21 +84,21 @@ const rangeId = useId()
 
 .controls input:focus-visible {
   border-radius: 4px;
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 /* Two rules each: a browser drops a rule with a selector it does not know. */
 .controls input::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 3px;
-  background: #4b5563;
+  background: var(--line-strong);
 }
 
 .controls input::-moz-range-track {
   height: 6px;
   border-radius: 3px;
-  background: #4b5563;
+  background: var(--line-strong);
 }
 
 .controls input::-webkit-slider-thumb {
@@ -106,7 +106,7 @@ const rangeId = useId()
   height: 22px;
   margin-top: -8px;
   appearance: none;
-  border: 3px solid #1f2937;
+  border: 3px solid var(--surface-2);
   border-radius: 50%;
   background: theme('colors.accent.DEFAULT');
 }
@@ -114,7 +114,7 @@ const rangeId = useId()
 .controls input::-moz-range-thumb {
   width: 18px;
   height: 18px;
-  border: 3px solid #1f2937;
+  border: 3px solid var(--surface-2);
   border-radius: 50%;
   background: theme('colors.accent.DEFAULT');
 }

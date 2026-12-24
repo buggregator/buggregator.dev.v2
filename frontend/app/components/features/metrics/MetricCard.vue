@@ -47,9 +47,9 @@ const name = computed(() => `${props.metric.name}, ${TYPE_NAMES[props.metric.typ
   width: 100%;
   min-width: 0;
   padding: 12px 14px 10px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #1f2937;
+  background: var(--surface-2);
   text-align: left;
 }
 
@@ -58,13 +58,13 @@ const name = computed(() => `${props.metric.name}, ${TYPE_NAMES[props.metric.typ
 }
 
 .metric-card--button:hover {
-  border-color: #6b7280;
-  background: #243042;
+  border-color: var(--line-strong);
+  background: var(--surface-2);
 }
 
 .metric-card--button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .metric-card--marked {
@@ -78,7 +78,7 @@ const name = computed(() => `${props.metric.name}, ${TYPE_NAMES[props.metric.typ
   justify-content: space-between;
   font-size: 12.5px;
   line-height: 1.4;
-  color: #f3f4f6;
+  color: var(--text);
 }
 
 .metric-card__name {
@@ -93,7 +93,7 @@ const name = computed(() => `${props.metric.name}, ${TYPE_NAMES[props.metric.typ
 .metric-card__service {
   font-size: 12px;
   white-space: nowrap;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .metric-card__value {
@@ -109,6 +109,6 @@ const name = computed(() => `${props.metric.name}, ${TYPE_NAMES[props.metric.typ
   margin-left: 5px;
   font-size: 12px;
   font-weight: 400;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 </style>

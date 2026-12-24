@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import { ORDER, RULES } from '~/data/proxy-demo'
@@ -43,7 +44,7 @@ const text = computed(() => {
     </div>
     <div class="captured__side">
       <SegmentedButtons v-model="side" class="captured__sides" :options="SIDES" label="Side of the call" />
-      <pre class="captured__text" tabindex="0" role="region" aria-label="The call as text">{{ text }}</pre>
+      <pre class="captured__text" tabindex="0" role="region" aria-label="The call as text"><CodeText :code="text" lang="config" /></pre>
     </div>
   </div>
 </template>
@@ -54,7 +55,7 @@ const text = computed(() => {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   border-top: 1px solid theme('colors.landing-border');
-  background: #111827;
+  background: var(--surface);
 }
 
 .captured__side {
@@ -63,7 +64,7 @@ const text = computed(() => {
 }
 
 .captured__side + .captured__side {
-  border-left: 1px solid #374151;
+  border-left: 1px solid var(--line);
 }
 
 .captured__title {
@@ -81,7 +82,7 @@ const text = computed(() => {
   margin-left: auto;
   font-size: 13px;
   font-weight: 400;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .captured__calls {
@@ -99,23 +100,23 @@ const text = computed(() => {
   padding: 8px 10px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #1f2937;
+  background: var(--surface-2);
   text-align: left;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .call:hover {
-  background: #243042;
+  background: var(--surface-2);
 }
 
 .call[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
+  background: linear-gradient(var(--link), var(--link)) 0 50% / 3px calc(100% - 20px) no-repeat, var(--info-bg);
 }
 
 .call:focus-visible,
 .captured__text:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .call__line {
@@ -132,26 +133,26 @@ const text = computed(() => {
   flex: none;
   padding: 0 5px;
   border-radius: 3px;
-  background: #374151;
+  background: var(--line);
   font-style: normal;
   font-weight: 600;
 }
 
-.call__line .call__status--ok { background: rgba(74, 222, 128, 0.15); color: #86efac; }
-.call__line .call__status--warn { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
-.call__line .call__status--err { background: rgba(251, 113, 133, 0.15); color: #fda4af; }
+.call__line .call__status--ok { background: var(--ok-bg); color: var(--ok); }
+.call__line .call__status--warn { background: var(--warn-bg); color: var(--warn); }
+.call__line .call__status--err { background: var(--err-bg); color: var(--err); }
 
 .call__path {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .call__rule {
   flex: none;
-  color: #c4b5fd;
+  color: var(--code-num);
 }
 
 .call__time {
@@ -165,7 +166,7 @@ const text = computed(() => {
   height: 6px;
   margin-top: 7px;
   border-radius: 3px;
-  background: #374151;
+  background: var(--line);
 }
 
 .call__bar i {
@@ -178,9 +179,9 @@ const text = computed(() => {
   background: theme('colors.accent.DEFAULT');
 }
 
-.call__bar .call__bar--ok { background: #4ade80; }
-.call__bar .call__bar--warn { background: #fbbf24; }
-.call__bar .call__bar--err { background: #fb7185; }
+.call__bar .call__bar--ok { background: theme('colors.ok.DEFAULT'); }
+.call__bar .call__bar--warn { background: theme('colors.warn.DEFAULT'); }
+.call__bar .call__bar--err { background: theme('colors.err.DEFAULT'); }
 
 .captured__axis {
   position: relative;
@@ -189,7 +190,7 @@ const text = computed(() => {
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   line-height: 16px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .captured__axis span {
@@ -202,7 +203,7 @@ const text = computed(() => {
 .captured__axis span:last-child { transform: translateX(-100%); }
 
 .captured__sides {
-  background: #111827;
+  background: var(--surface);
 }
 
 .captured__text {
@@ -216,7 +217,7 @@ const text = computed(() => {
   line-height: 1.62;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 @media (max-width: 1239px) {
@@ -232,7 +233,7 @@ const text = computed(() => {
   }
 
   .captured__side + .captured__side {
-    border-top: 1px solid #374151;
+    border-top: 1px solid var(--line);
     border-left: 0;
   }
 }

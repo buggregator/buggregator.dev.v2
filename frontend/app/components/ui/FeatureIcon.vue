@@ -28,9 +28,13 @@ defineProps<{ name: SiteIconName, svg?: undefined } | { svg: string, name?: unde
   fill: currentColor;
 }
 
-/* Outline icons stay outlined; only the Sentry mark is filled. */
 .feature-icon :deep(svg[fill="none"]) {
   fill: none;
   stroke: currentColor;
+}
+
+/* The one accented detail of a brand book icon. */
+.feature-icon :deep(.a) {
+  stroke: var(--icon-accent, theme('colors.accent.DEFAULT'));
 }
 </style>

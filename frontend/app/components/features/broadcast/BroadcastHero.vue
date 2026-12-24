@@ -23,7 +23,7 @@ const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'Th
         text="Laravel Reverb, Pusher, soketi: your backend sends, the browser listens, and nobody sees what went by. Buggregator stands in between and shows it."
       />
 
-      <div class="lab">
+      <div class="lab" data-theme="dark">
         <div class="lab__story">
           <ol aria-label="What went wrong">
             <li v-for="item in CASES" :key="item.id">
@@ -48,16 +48,16 @@ const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'Th
   --title-width: 17em;
 
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 50% 60% at 50% 40%, rgba(196, 181, 253, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
 .broadcast-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
 
 .lab {
+  color: var(--text);
   margin-top: 22px;
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
@@ -105,19 +105,19 @@ const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'Th
 
 .lab__case:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .lab__case[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--action);
+  background: var(--info-bg);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .lab__case:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .lab__panels {
@@ -179,7 +179,7 @@ const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'Th
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
-  color: #111827;
+  color: var(--bg);
   pointer-events: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   transform: translateX(-50%);

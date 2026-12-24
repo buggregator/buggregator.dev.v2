@@ -86,7 +86,7 @@ const when = ({ at, ms, error, status }: Failure['tries'][number]) => {
   min-width: 4px;
   height: 12px;
   border-radius: 3px;
-  background: #eb6263;
+  background: var(--err);
 }
 
 .tries__track .tries__fine {

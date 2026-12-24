@@ -33,8 +33,8 @@ const inputId = useId()
 
 <style scoped>
 .chat-growth {
-  --g-new: #60a5fa;
-  --g-old: #33415c;
+  --g-new: var(--link);
+  --g-old: var(--blue-900);
 
   padding: 26px;
   border: 1px solid theme('colors.landing-border');
@@ -91,20 +91,20 @@ const inputId = useId()
 .chat-growth__controls b {
   display: inline-block;
   min-width: 1.4em;
-  color: #fff;
+  color: var(--text);
 }
 
 .chat-growth__controls input {
   flex: 1 1 260px;
   min-width: 0;
   height: 44px;
-  accent-color: #60a5fa;
+  accent-color: var(--link);
   cursor: pointer;
 }
 
 .chat-growth__controls input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .chat-growth__controls i {
@@ -117,7 +117,7 @@ const inputId = useId()
 }
 
 .chat-growth__new { background: var(--g-new); }
-.chat-growth__old { background: var(--g-old); outline: 1px solid #4d5f80; }
+.chat-growth__old { background: var(--g-old); outline: 1px solid var(--blue-800); }
 
 .chat-growth__note {
   max-width: 56em;

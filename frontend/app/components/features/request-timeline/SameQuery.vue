@@ -77,20 +77,20 @@ function show(example: typeof EXAMPLES[number]) {
 
 .same__examples button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .same__examples button[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
   background: theme('colors.accent.subtle');
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .same__examples button:focus-visible,
 .same__pair textarea:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .same__pair {
@@ -120,7 +120,7 @@ function show(example: typeof EXAMPLES[number]) {
   font-size: 14px;
   font-variant-ligatures: none;
   line-height: 1.55;
-  color: #fff;
+  color: var(--text);
 }
 
 .same__pair p {
@@ -137,8 +137,8 @@ function show(example: typeof EXAMPLES[number]) {
 .same__pair mark {
   padding: 0 3px;
   border-radius: 3px;
-  background: #1e3a75;
-  color: #fff;
+  background: var(--info-bg);
+  color: var(--text);
 }
 
 .same__answer {
@@ -154,11 +154,11 @@ function show(example: typeof EXAMPLES[number]) {
   font-size: 18px;
   font-weight: 600;
   line-height: 1.6;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .same__answer--same {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .same__answer span:last-child {

@@ -30,10 +30,6 @@ export function tipFeatureKey(feature: string): string {
   return feature.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
-export function tipFeatureColor(feature: string): string {
-  return TIP_FEATURE_META[feature as TipFeature]?.color ?? '#3b82f6'
-}
-
 // «2026-11-10» → «10 Nov 2026», fixed locale and UTC so server and client agree.
 export function formatTipDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`)

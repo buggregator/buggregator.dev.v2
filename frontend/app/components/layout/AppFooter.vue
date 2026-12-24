@@ -2,14 +2,15 @@
 import FooterBrand from '~/components/layout/AppFooter/FooterBrand.vue'
 import FooterGroup from '~/components/layout/AppFooter/FooterGroup.vue'
 import FooterLink from '~/components/layout/AppFooter/FooterLink.vue'
-import FooterBottom from '~/components/layout/AppFooter/FooterBottom.vue'
+import FooterSea from '~/components/layout/AppFooter/FooterSea.vue'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES } from '~/data/features'
 import { FOOTER_RESOURCES, footerCommunity } from '~/data/footer'
 import type { FooterLink as FooterLinkData } from '~/data/footer'
 
-// Site footer (#6758, design #6756 A): brand with install and stars, the
-// feature groups of the «Features» menu in three columns (an accordion on
-// phones), Resources and Community, then the bottom row.
+// Site footer (#6758, design #6756 A): brand with the author and
+// the SeguriScan badge, the feature groups of the «Features» menu in three
+// columns (an accordion on phones), Resources and Community, then the sea with
+// the languages and the license.
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { discordUrl } = useRuntimeConfig().public
@@ -61,35 +62,38 @@ function linkProps(link: FooterLinkData) {
           </FooterGroup>
         </div>
       </div>
-
-      <FooterBottom />
     </div>
+
+    <FooterSea />
   </footer>
 </template>
 
 <style scoped>
 .ft {
-  padding: 56px 0 0;
-  border-top: 1px solid theme('colors.landing-border-subtle');
-  background: theme('colors.section-mid');
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 0;
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
 }
 
 .ft__inner {
-  max-width: 1200px;
+  position: relative;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
 
 .ft__grid {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr) 170px;
+  grid-template-columns: 300px minmax(0, 1fr) 150px;
   gap: 40px;
 }
 
 .ft__features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(3, auto);
+  gap: 28px;
 }
 
 .ft__column > * + * {
@@ -98,6 +102,17 @@ function linkProps(link: FooterLinkData) {
 
 .ft__side > * + * {
   margin-top: 28px;
+}
+
+/* The brand takes a line of its own: with «EN» marks the columns need the width. */
+@media (max-width: 1279px) {
+  .ft__grid {
+    grid-template-columns: minmax(0, 1fr) 170px;
+  }
+
+  .ft__grid > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -131,7 +146,7 @@ function linkProps(link: FooterLinkData) {
 
   .ft__features {
     display: block;
-    border-bottom: 1px solid theme('colors.landing-border-subtle');
+    border-bottom: 1px solid var(--line);
   }
 
   .ft__column > * + * {

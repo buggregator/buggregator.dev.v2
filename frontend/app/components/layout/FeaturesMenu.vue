@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
     <button
       ref="trigger"
       type="button"
-      class="features-menu__trigger"
+      class="features-menu__trigger marked"
       :aria-expanded="open"
       aria-controls="features-menu-panel"
       @click="onTriggerClick"
@@ -179,9 +179,14 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   height: 64px;
-  padding: 0 2px;
+  /* Room for the focus ring; the mark stays under the word. */
+  --mark-side: 14px;
+  --mark-bottom: 14px;
+
+  margin: 0 -14px;
+  padding: 0 14px;
   font-family: "DM Sans", sans-serif;
-  font-size: 0.875rem;
+  font-size: 16px;
   font-weight: 500;
   color: theme('colors.on-dark.secondary');
   transition: color 150ms ease;
@@ -193,19 +198,9 @@ onBeforeUnmount(() => {
 }
 
 .features-menu__trigger:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -14px;
+  outline: 3px solid var(--focus);
+  outline-offset: -11px;
   border-radius: 6px;
-}
-
-.features-menu__trigger[aria-expanded="true"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: theme('colors.on-dark.primary');
 }
 
 .features-menu__chevron {
@@ -228,7 +223,7 @@ onBeforeUnmount(() => {
   border: 1px solid theme('colors.landing-border');
   border-top: 0;
   border-radius: 0 0 14px 14px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-window);
 }
 
 .features-menu__cols {
@@ -246,8 +241,8 @@ onBeforeUnmount(() => {
   margin: 0 0 6px;
   padding: 0 10px;
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 20px;
   color: theme('colors.on-dark.muted');
 }

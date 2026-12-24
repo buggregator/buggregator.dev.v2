@@ -34,24 +34,23 @@ const model = defineModel<T>({ required: true })
   display: inline-flex;
   gap: 2px;
   max-width: 100%;
-  padding: 2px;
+  padding: 3px;
   overflow-x: auto;
   scrollbar-width: none;
-  border: 1px solid theme('colors.landing-border');
   border-radius: 9px;
-  background: theme('colors.landing-deepest');
+  background: var(--bg-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .segments__button {
   flex: none;
   min-height: 32px;
-  padding: 0 12px;
-  border: 1px solid transparent;
+  padding: 0 14px;
   border-radius: 7px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  color: theme('colors.on-dark.secondary');
+  color: var(--text-2);
   transition: background-color 150ms ease, color 150ms ease;
 }
 
@@ -62,20 +61,18 @@ const model = defineModel<T>({ required: true })
 }
 
 .segments__button:hover {
-  color: #fff;
-  background: theme('colors.landing-surface');
+  color: var(--text);
 }
 
 .segments__button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .segments__button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
-  font-weight: 600;
-  color: #fff;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text);
 }
 
 .segments__count {
@@ -91,8 +88,8 @@ const model = defineModel<T>({ required: true })
 }
 
 .segments--app {
-  border-color: #374151;
   background: #111827;
+  box-shadow: inset 0 0 0 1px #374151;
 }
 
 .segments--app .segments__button {
@@ -105,6 +102,7 @@ const model = defineModel<T>({ required: true })
 
 .segments--app .segments__button[aria-pressed="true"] {
   background: #1c3354;
+  box-shadow: none;
   color: #fff;
 }
 

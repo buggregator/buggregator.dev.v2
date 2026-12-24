@@ -170,9 +170,9 @@ const secondarySections: Section[] = [
 <style scoped>
 .demo-btn {
   @apply inline-flex items-center px-3 py-1 rounded-md font-mono text-xs cursor-pointer transition-all duration-150;
-  border: 1px solid #2a2f38;
+  border: 1px solid theme('colors.landing-border');
   background: transparent;
-  color: #8b919a;
+  color: theme('colors.on-dark.secondary');
 }
 
 .demo-btn:hover {

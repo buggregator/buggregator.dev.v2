@@ -48,44 +48,48 @@ const uid = `case-tabs-${props.group}-${useId()}`
 </template>
 
 <style scoped>
+/* The tabs look like the other short choices (SegmentedButtons). */
 .case-tabs__list {
-  display: flex;
+  display: inline-flex;
   gap: 2px;
-  margin-bottom: -1px;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 3px;
   overflow-x: auto;
+  border-radius: 9px;
   scrollbar-width: none;
+  background: var(--bg-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .case-tabs__tab {
-  min-height: 40px;
+  min-height: 32px;
   padding: 0 14px;
-  border: 1px solid transparent;
-  border-bottom: 0;
-  border-radius: 6px 6px 0 0;
-  font-family: "JetBrains Mono", monospace;
-  font-variant-ligatures: none;
-  font-size: 13px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
-  color: theme('colors.on-dark.secondary');
+  color: var(--text-2);
 }
 
 .case-tabs__tab:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .case-tabs__tab[aria-selected="true"] {
-  color: #fff;
-  border-color: var(--code-border);
-  background: var(--code-bg);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .case-tabs__tab:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
-/* The code box joins the active tab. */
-.case-tabs :deep(.tip-code) {
-  border-top-left-radius: 0;
+@media (max-width: 767px) {
+  .case-tabs__tab {
+    min-height: 44px;
+  }
 }
 </style>

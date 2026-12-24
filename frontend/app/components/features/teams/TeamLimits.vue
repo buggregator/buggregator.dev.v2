@@ -11,38 +11,7 @@ const LIMITS = [
 </script>
 
 <template>
-  <dl class="limits">
+  <dl class="site-limits">
     <div v-for="limit in LIMITS" :key="limit.title"><dt>{{ limit.title }}</dt><dd><CodeWords :text="limit.text" /></dd></div>
   </dl>
 </template>
-
-<style scoped>
-.limits {
-  margin: 0;
-  border-top: 1px solid theme('colors.landing-border');
-}
-
-.limits div {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 8px 40px;
-  padding: 18px 0;
-  border-bottom: 1px solid theme('colors.landing-border');
-  line-height: 1.6;
-}
-
-.limits dt {
-  font-weight: 600;
-}
-
-.limits dd {
-  margin: 0;
-  color: theme('colors.on-dark.secondary');
-}
-
-@media (max-width: 767px) {
-  .limits div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-</style>

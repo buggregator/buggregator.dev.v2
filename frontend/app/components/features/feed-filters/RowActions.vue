@@ -30,15 +30,15 @@ defineEmits<{ keep: [id: number], favorite: [id: number] }>()
 
 .row-actions button:hover {
   background: var(--a-line);
-  color: #fff;
+  color: var(--text);
 }
 
 .row-actions button:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .row-actions button[aria-pressed="true"] {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .row-actions .row-actions__favorite[aria-pressed="true"] :deep(svg) {

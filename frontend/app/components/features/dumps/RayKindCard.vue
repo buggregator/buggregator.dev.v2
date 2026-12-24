@@ -33,9 +33,9 @@ defineProps<{ kind: RayKindId }>()
 <style scoped>
 .ray-exception {
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 7px;
-  background: #111827;
+  background: var(--bg);
 }
 
 .ray-exception__type {
@@ -43,7 +43,7 @@ defineProps<{ kind: RayKindId }>()
   font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
-  color: #fda4af;
+  color: var(--err);
 }
 
 .ray-exception__message {
@@ -55,15 +55,15 @@ defineProps<{ kind: RayKindId }>()
 
 .ray-exception__frame {
   padding: 8px 14px;
-  background: #1f2937;
+  background: var(--surface);
   font-size: 13px;
   line-height: 1.6;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .ray-exception__frame b {
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .ray-exception__code {
@@ -74,9 +74,9 @@ defineProps<{ kind: RayKindId }>()
 
 .ray-count {
   padding: 10px 14px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  background: #111827;
+  background: var(--bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   line-height: 1.6;

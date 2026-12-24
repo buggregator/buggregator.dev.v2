@@ -55,7 +55,7 @@ const measures = MEASURES.map(m => ({
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #0d1320;
+  background: var(--code-bg);
 }
 
 .measure__lines {
@@ -74,7 +74,7 @@ const measures = MEASURES.map(m => ({
   padding-left: 58px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 /* The row has room for its text; the bar itself is to scale. */
@@ -82,7 +82,7 @@ const measures = MEASURES.map(m => ({
   width: 3px;
   height: max(2px, calc(var(--share) * var(--full-height)));
   border-radius: 2px;
-  background: #6b7280;
+  background: var(--line-strong);
 }
 
 .measure__gap b {
@@ -90,16 +90,16 @@ const measures = MEASURES.map(m => ({
 }
 
 .measure__gap--slowest {
-  background: linear-gradient(90deg, rgba(251, 191, 36, 0.1), transparent 75%);
+  background: linear-gradient(90deg, var(--accent-soft), transparent 75%);
   font-size: 30px;
   letter-spacing: -0.02em;
-  color: #fbbf24;
+  color: theme('colors.hot.DEFAULT');
 }
 
 .measure__gap--slowest i {
   width: 6px;
   margin-left: -1px;
-  background: #fbbf24;
+  background: theme('colors.hot.DEFAULT');
 }
 
 .measure__events {
@@ -111,9 +111,9 @@ const measures = MEASURES.map(m => ({
 .measure__facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 7px;
-  background: #111827;
+  background: var(--bg);
 }
 
 .measure__facts div {
@@ -121,13 +121,13 @@ const measures = MEASURES.map(m => ({
 }
 
 .measure__facts div + div {
-  border-left: 1px solid #374151;
+  border-left: 1px solid var(--line);
 }
 
 .measure__facts dt {
   font-size: 12px;
   line-height: 1.6;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .measure__facts dd {

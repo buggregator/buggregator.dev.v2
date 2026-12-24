@@ -108,11 +108,11 @@ useMovingCards(box, () => state.value)
 .door__verdict .feature-icon {
   margin-right: 8px;
   vertical-align: -4px;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .door__verdict.is-open .feature-icon {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .door__rooms {
@@ -126,11 +126,11 @@ useMovingCards(box, () => state.value)
 
 .door__room {
   padding: 18px;
-  background: #0a0c11;
+  background: var(--code-bg);
 }
 
 .door__room--inside {
-  background: #142036;
+  background: var(--info-bg);
 }
 
 .door__room h3 {
@@ -146,7 +146,7 @@ useMovingCards(box, () => state.value)
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-weight: 500;
-  color: #a8b3c7;
+  color: var(--text-2);
 }
 
 .door__room > p {
@@ -193,26 +193,26 @@ useMovingCards(box, () => state.value)
 }
 
 .door__room--inside li {
-  border-color: #2b416b;
-  background: #1a2945;
+  border-color: var(--info-line);
+  background: var(--info-bg);
 }
 
 .door__room--inside small {
-  color: #a8b3c7;
+  color: var(--text-2);
 }
 
 .door__room li.is-stranger {
-  border-color: #b45309;
+  border-color: var(--warn-line);
 }
 
 .door__room li.is-stranger small {
-  color: #fcd34d;
+  color: var(--warn);
 }
 
 .door__wall {
   display: grid;
   place-items: center;
-  background: repeating-linear-gradient(45deg, #2a2f38 0 8px, #1a1d24 8px 16px);
+  background: repeating-linear-gradient(45deg, theme('colors.landing-border') 0 8px, theme('colors.landing-surface') 8px 16px);
 }
 
 .door__wall > span {
@@ -230,7 +230,7 @@ useMovingCards(box, () => state.value)
 }
 
 .door__wall.is-open > span {
-  background: #b45309;
+  background: var(--warn-line);
 }
 
 @media (max-width: 1199px) {

@@ -39,7 +39,7 @@ const { t } = useI18n()
   padding: 8px 32px 10px;
   border-top: 1px solid theme('colors.landing-border');
   font-family: "DM Sans", sans-serif;
-  font-size: 0.8125rem;
+  font-size: 14.5px;
 }
 
 .menu-footer__link {

@@ -52,7 +52,8 @@ export default defineNuxtConfig({
     head: {
       // lang comes from i18n (useLocaleHead in the landing layout).
       htmlAttrs: {
-        class: 'dark',
+        'class': 'dark',
+        'data-theme': 'dark',
       },
       bodyAttrs: {
         class: 'theme-dark',
@@ -74,7 +75,7 @@ export default defineNuxtConfig({
       style: [
         {
           innerHTML: `
-            html.dark body { background-color: #0c0e14; color: #f8fafc; }
+            html.dark body { background-color: #0c0e14; color: #fff; }
           `.replace(/\n\s+/g, ' '),
         },
       ],
@@ -90,8 +91,11 @@ export default defineNuxtConfig({
 
   css: [
     '~/assets/css/styles.css',
+    '~/assets/css/brand-tokens.css',
     '~/assets/css/design-tokens.css',
+    '~/assets/css/brand-components.css',
     '~/assets/css/landing.css',
+    '~/assets/css/site-parts.css',
     '~/assets/css/symfony-var-dump.css',
   ],
 

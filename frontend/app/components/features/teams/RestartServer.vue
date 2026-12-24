@@ -73,8 +73,8 @@ const { left, note, isRestarting, restart } = useRestart(storage)
 }
 
 .restart__button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .restart__note {
@@ -119,7 +119,7 @@ const { left, note, isRestarting, restart } = useRestart(storage)
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .restart__server ul {
@@ -138,7 +138,7 @@ const { left, note, isRestarting, restart } = useRestart(storage)
   padding: 16px 14px;
   border: 1px solid theme('colors.landing-border-hover');
   border-radius: 12px;
-  background: #12161f;
+  background: var(--surface);
   transition: opacity 0.35s, transform 0.35s, border-color 0.35s;
 }
 
@@ -175,30 +175,30 @@ const { left, note, isRestarting, restart } = useRestart(storage)
   font-size: 13px;
   font-weight: 600;
   line-height: 1.6;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .restart__server li.is-half {
-  border-color: #b45309;
-  background: #1c150c;
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
 }
 
 .is-half .restart__result {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .restart__server li.is-gone {
-  border-color: #6b2737;
+  border-color: var(--err-line);
   border-style: dashed;
-  background: #170f14;
+  background: var(--err-bg);
 }
 
 .is-gone .restart__icon {
-  color: #6b7280;
+  color: var(--text-3);
 }
 
 .is-gone .restart__result {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 @media (max-width: 1199px) {

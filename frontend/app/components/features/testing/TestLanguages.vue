@@ -29,7 +29,7 @@ const output = computed(() => LANGUAGE_SAMPLES.find(s => s.id === active.value)!
 
 .languages__output h3 {
   margin: 12px 0 14px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
 }

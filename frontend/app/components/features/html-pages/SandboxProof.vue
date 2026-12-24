@@ -43,8 +43,8 @@ const tryCount = ref(0)
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 12px;
-  background: #161b22;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .proof__bar {
@@ -112,8 +112,8 @@ const tryCount = ref(0)
 }
 
 .proof__again:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 899px) {

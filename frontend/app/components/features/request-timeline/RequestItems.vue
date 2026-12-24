@@ -37,7 +37,7 @@ defineExpose({ focus })
 .items {
   margin: 0;
   padding: 4px 0 8px;
-  border-top: 1px solid #374151;
+  border-top: 1px solid var(--line);
   list-style: none;
 }
 
@@ -54,19 +54,22 @@ defineExpose({ focus })
   font-variant-ligatures: none;
   line-height: 1.3;
   text-align: left;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
-.items__row:hover { background: #1f2937; }
-.items__row[aria-pressed="true"] { background: #1c3354; }
+.items__row:hover { background: var(--surface-2); }
+.items__row[aria-pressed="true"] {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
+}
 
 .items__row:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
-.items__row span:not(:nth-child(3)) { color: #aab2bf; }
-.items__row[aria-pressed="true"] span { color: #e5e7eb; }
+.items__row span:not(:nth-child(3)) { color: var(--text-3); }
+.items__row[aria-pressed="true"] span { color: var(--text-2); }
 
 .items__row span:first-child,
 .items__row span:last-child {

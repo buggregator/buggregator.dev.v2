@@ -3,6 +3,8 @@ import HeroSection from '~/components/sections/HeroSection.vue'
 import HomeCommunity from '~/components/home/HomeCommunity.vue'
 import HomeEcosystem from '~/components/home/HomeEcosystem.vue'
 import HomeFeatures from '~/components/home/HomeFeatures.vue'
+import HomeHarnsy from '~/components/home/HomeHarnsy.vue'
+import HomeLast from '~/components/home/HomeLast.vue'
 import HomeNews from '~/components/home/HomeNews.vue'
 import HomePay from '~/components/home/HomePay.vue'
 import HomeReplaces from '~/components/home/HomeReplaces.vue'
@@ -11,7 +13,6 @@ import HomeStart from '~/components/home/HomeStart.vue'
 import HomeStory from '~/components/home/HomeStory.vue'
 import HomeTeam from '~/components/home/HomeTeam.vue'
 import DemoSection from '~/components/sections/DemoSection.vue'
-import AssemblyLineSection from '~/components/sections/AssemblyLineSection.vue'
 import { FIRST_SCREEN_FONTS } from '~/components/features/page/useFeatureHead'
 
 definePageMeta({ layout: 'landing' })
@@ -24,18 +25,18 @@ useSeoMeta({
   description: () => t('seo.home.description'),
   ogTitle: () => t('seo.home.ogTitle'),
   ogDescription: () => t('seo.home.ogDescription'),
-  // public/og/home.jpg: drawn by scripts/home-og-image.ts (#6831).
+  // public/og/home.jpg: drawn by scripts/home-og-image.ts.
   ogImage: `${siteUrl}/og/home.jpg`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: () => t('assemblyLine.alt'),
+  ogImageAlt: () => t('seo.home.imageAlt'),
   ogType: 'website',
   ogSiteName: 'Buggregator',
   twitterCard: 'summary_large_image',
   twitterTitle: () => t('seo.home.title'),
   twitterDescription: () => t('seo.home.twitterDescription'),
   twitterImage: `${siteUrl}/og/home.jpg`,
-  twitterImageAlt: () => t('assemblyLine.alt'),
+  twitterImageAlt: () => t('seo.home.imageAlt'),
 })
 
 // What the page shows, for search engines: no ratings or reviews (there are none).
@@ -68,14 +69,13 @@ useHead({
 // Without JavaScript the steps of the story stand under each other.
 useHead({
   noscript: [{
-    innerHTML: '<style>.home-story__panel{display:block!important;visibility:visible!important;grid-area:auto!important;margin-bottom:48px}.home-story__next{display:none!important}</style>',
+    innerHTML: '<style>.part{display:block!important;visibility:visible!important;grid-area:auto!important;margin-bottom:48px}.story__next{display:none!important}</style>',
   }],
 })
 
 // The demo stand is down: the section shows only when DEMO_ENABLED=true.
 const { demoEnabled } = useRuntimeConfig().public
 
-const hero = ref<InstanceType<typeof HeroSection> | null>(null)
 const story = ref<InstanceType<typeof HomeStory> | null>(null)
 </script>
 
@@ -83,12 +83,12 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
   <!-- One failed payment leads through the page (#12114): the product in use,
        what happened, then what each tool is for, how it looks, what it
        replaces, how to start, what is new, for teams, partners, community. -->
-  <div class="home">
-    <HeroSection ref="hero" />
+  <div class="home b page">
+    <HeroSection />
     <HomePay @open="story?.open($event)" />
     <HomeStory ref="story" />
     <HomeFeatures />
-    <HomeScreens @tour="hero?.watchTour('home_screens')" />
+    <HomeScreens />
     <DemoSection v-if="demoEnabled" />
     <HomeReplaces />
     <HomeStart />
@@ -96,9 +96,10 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
     <HomeTeam />
     <HomeEcosystem />
     <HomeCommunity />
-    <AssemblyLineSection />
+    <HomeHarnsy />
+    <HomeLast />
   </div>
 </template>
 
+<style src="~/assets/css/brand-pages.css"></style>
 <style src="~/components/home/home.css"></style>
-<style src="~/components/home/story/story.css"></style>

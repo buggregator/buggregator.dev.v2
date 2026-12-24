@@ -105,7 +105,7 @@ const summary = computed(() => {
 }
 
 .tools__search:focus-within {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .tools__search input {
@@ -113,7 +113,7 @@ const summary = computed(() => {
   height: 42px;
   background: none;
   font-size: 15px;
-  color: #fff;
+  color: var(--text);
   outline: 0;
 }
 
@@ -182,7 +182,7 @@ const summary = computed(() => {
 }
 
 .tool :deep(.feature-icon) {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .tool--added {
@@ -197,14 +197,14 @@ const summary = computed(() => {
 }
 
 .tool--found {
-  border-color: #fbbf24;
-  background: #fbbf24;
+  border-color: var(--accent);
+  background: var(--accent);
   font-weight: 500;
-  color: #1a1300;
+  color: var(--on-accent);
 }
 
 .tool--found :deep(.feature-icon) {
-  color: #1a1300;
+  color: var(--on-accent);
 }
 
 .tools__legend {

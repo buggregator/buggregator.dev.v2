@@ -25,14 +25,14 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
 </script>
 
 <template>
-  <div class="team-window" :class="{ 'team-window--light': isLight }">
+  <div class="team-window">
     <p class="team-window__who">
       <TeamAvatar :initials="who.initials" :color="who.color" />{{ who.name }}<span>{{ who.about }}</span>
       <button v-if="isInside" type="button" :aria-label="`${isLight ? 'Dark' : 'Light'} theme for ${who.name}`" @click="emit('theme')">
         <FeatureIcon :svg="TEAM_ICONS[isLight ? 'moon' : 'sun']" />
       </button>
     </p>
-    <div class="team-window__frame">
+    <div class="team-window__frame" :data-theme="isLight ? 'light' : 'dark'">
       <p class="team-window__address"><i /><i /><i /><span>{{ addressOf(screen) }}</span></p>
       <div v-if="isInside" class="team-window__app">
         <div class="team-window__rail" aria-hidden="true">
@@ -63,29 +63,20 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
 
 <style scoped>
 .team-window {
-  --w-ground: #111827;
-  --w-bar: #1f2937;
-  --w-line: #374151;
-  --w-text: #f9fafb;
-  --w-muted: #9ca3af;
-  --w-link: #93c5fd;
-  --w-error: #fb7185;
-  --w-error-bg: #4c1522;
-  --w-error-text: #fecdd3;
-
   min-width: 0;
 }
 
-.team-window--light {
-  --w-ground: #fff;
-  --w-bar: #f3f4f6;
-  --w-line: #d1d5db;
-  --w-text: #111827;
-  --w-muted: #4b5563;
-  --w-link: #1d4ed8;
-  --w-error: #be123c;
-  --w-error-bg: #ffe4e6;
-  --w-error-text: #9f1239;
+/* The app has both themes: `data-theme` on the frame turns the roles. */
+.team-window__frame {
+  --w-ground: var(--surface);
+  --w-bar: var(--surface-2);
+  --w-line: var(--line);
+  --w-text: var(--text);
+  --w-muted: var(--text-3);
+  --w-link: var(--link);
+  --w-error: var(--err);
+  --w-error-bg: var(--err-bg);
+  --w-error-text: var(--err);
 }
 
 .team-window__who {
@@ -118,12 +109,12 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
 
 .team-window__who button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .team-window__who button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .team-window__frame {
@@ -135,11 +126,7 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
   border-radius: 11px;
   background: var(--w-ground);
   color: var(--w-text);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-}
-
-.team-window--light .team-window__frame {
-  border-color: #cbd5e1;
+  box-shadow: var(--shadow-window);
 }
 
 .team-window__address {
@@ -225,7 +212,7 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-weight: 500;
-  color: #fda4af;
+  color: var(--err);
 }
 
 .team-window__sso {
@@ -241,7 +228,7 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
   background: #fff;
   font-size: 14px;
   font-weight: 500;
-  color: #111827;
+  color: var(--surface);
 }
 
 .team-window__no {
@@ -252,8 +239,8 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #4c1522;
-  color: #fecdd3;
+  background: var(--err-bg);
+  color: var(--err);
 }
 
 @media (max-width: 999px) {

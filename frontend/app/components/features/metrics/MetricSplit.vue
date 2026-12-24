@@ -80,7 +80,7 @@ const isP95 = computed(() => isSplit.value && props.metric.type === 'distributio
 }
 
 .split__note {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 @media (max-width: 699px) {

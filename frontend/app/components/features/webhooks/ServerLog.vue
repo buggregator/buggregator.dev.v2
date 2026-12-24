@@ -22,7 +22,7 @@ defineProps<{ lines: LogLine[], emptyText?: string }>()
   color: theme('colors.code.text');
 }
 
-.server-log__warn { color: #fbbf24; }
-.server-log__error { color: #fb7185; }
+.server-log__warn { color: theme('colors.warn.DEFAULT'); }
+.server-log__error { color: theme('colors.err.DEFAULT'); }
 .server-log__empty { color: theme('colors.on-dark.secondary'); }
 </style>

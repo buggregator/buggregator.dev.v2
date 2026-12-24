@@ -11,12 +11,12 @@ defineProps<{ status: number }>()
 .status {
   align-self: start;
   padding: 0 7px;
-  border-radius: 5px;
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 600;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-weight: 500;
 }
 
-.status--2 { background: rgba(74, 222, 128, 0.15); color: #86efac; }
-.status--4 { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
-.status--5 { background: rgba(251, 113, 133, 0.15); color: #fda4af; }
+.status--2 { color: var(--ok); background: var(--ok-bg); box-shadow: inset 0 0 0 1px var(--ok-line); }
+.status--4 { color: var(--warn); background: var(--warn-bg); box-shadow: inset 0 0 0 1px var(--warn-line); }
+.status--5 { color: var(--err); background: var(--err-bg); box-shadow: inset 0 0 0 1px var(--err-line); }
 </style>

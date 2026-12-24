@@ -61,12 +61,12 @@ onMounted(() => {
   overflow: auto;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .graph:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .graph__canvas {
@@ -81,35 +81,35 @@ onMounted(() => {
 
 .graph path {
   fill: none;
-  stroke: #6b7280;
+  stroke: var(--line-strong);
   stroke-width: 1.5;
 }
 
 .graph path.on {
-  stroke: #fbbf24;
+  stroke: theme('colors.warn.DEFAULT');
   stroke-width: 3;
 }
 
 .graph__box {
   position: absolute;
   padding: 4px 8px;
-  border: 1.5px solid #4b5563;
+  border: 1.5px solid var(--line-strong);
   border-radius: 6px;
   line-height: 1.3;
   text-align: center;
 }
 
 .graph__box:hover {
-  border-color: #fff;
+  border-color: var(--text);
 }
 
 .graph__box--on {
-  border-color: #fbbf24;
+  border-color: theme('colors.warn.DEFAULT');
 }
 
 .graph__box:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .graph__box b {

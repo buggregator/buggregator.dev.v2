@@ -42,7 +42,7 @@ const story = computed(() => {
         text="Buggregator stands between your app and a real API. It keeps each call with its answer. One rule, and that API is busy, slow or silent. Your app changes nothing."
       />
 
-      <div ref="stage" class="stage">
+      <div data-theme="dark" ref="stage" class="stage">
         <div class="stage__line">
           <div class="stage__shop">
             <h2 class="stage__title">What the customer sees</h2>
@@ -75,23 +75,20 @@ const story = computed(() => {
 <style scoped>
 .proxy-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 50% 60% at 50% 40%, rgba(59, 130, 246, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
 .proxy-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
 
-/* The whole stage fits the first screen: the words above it stand closer. */
 .proxy-hero__intro {
-  --intro-title-gap: 8px;
-
-  margin-bottom: 18px;
+  margin-bottom: 40px;
 }
 
 .stage {
+  color: var(--text);
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;

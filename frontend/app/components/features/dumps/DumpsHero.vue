@@ -36,7 +36,7 @@ async function onRelease(lock: Lock) {
         <template #text>Buggregator catches <code>dump()</code>, <code>dd()</code> and <code>ray()</code>. Your page and your JSON stay as they were.</template>
       </FeatureIntro>
 
-      <div class="dump-hero__panel">
+      <div class="dump-hero__panel" data-theme="dark">
         <div class="dump-hero__top">
           <div class="dump-hero__switch">
             <span>Dumps go to</span>
@@ -58,11 +58,10 @@ async function onRelease(lock: Lock) {
 <style scoped>
 .dump-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 60% 50% at 60% 0, rgba(34, 211, 238, 0.06), transparent 70%) theme('colors.landing-deepest');
 }
 
 .dump-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -77,11 +76,12 @@ async function onRelease(lock: Lock) {
 }
 
 .dump-hero__panel {
+  color: var(--text);
   margin-top: 24px;
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #0d1320;
+  background: var(--code-bg);
 }
 
 .dump-hero__top {
@@ -117,7 +117,7 @@ async function onRelease(lock: Lock) {
 }
 
 .dump-hero__phone {
-  border: solid #374151;
+  border: solid var(--line);
   border-width: 0 1px;
 }
 
@@ -141,7 +141,7 @@ async function onRelease(lock: Lock) {
   .dump-hero__feed {
     grid-column: 1 / -1;
     height: 380px;
-    border-top: 1px solid #374151;
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -200,7 +200,7 @@ async function onRelease(lock: Lock) {
   .dump-hero__phone {
     order: -1;
     border: 0;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid var(--line);
   }
 
   .dump-hero__feed {

@@ -1,10 +1,11 @@
-/* Series colours of the app's charts (design #12089). */
+/* Series of the charts. Orange is the culprit of the story, and only that. */
 .metrics-page {
-  --m-1: #338ced;
-  --m-2: #e76624;
-  --m-3: #00a888;
-  --m-error: #eb6263;
-  --m-p50: #1f7ae0;
-  --m-p95: #519ced;
-  --m-p99: #a9cff7;
+  --m-1: var(--blue-500);
+  --m-2: var(--blue-200);
+  --m-3: var(--ink-400);
+  --m-hot: var(--accent);
+  --m-error: var(--err);
+  --m-p50: var(--blue-500);
+  --m-p95: var(--blue-300);
+  --m-p99: var(--ink-0);
 }

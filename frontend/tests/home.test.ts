@@ -2,17 +2,18 @@
 // order NW-20418, the features, the stacks with their ports, the configs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { composeFile } from '../app/composables/useServerBinary.ts'
 import { SITE_ICONS } from '../app/data/feature-icons.ts'
 import { FEATURE_PAGES } from '../app/data/features.ts'
-import { HELM_COMMAND, PROXY_RULES, proxyConfig, TEAM_CONFIG, TEAM_NEEDS, yamlPieces } from '../app/data/home-config.ts'
-import { HOME_FEATURE_GROUPS, homeFeature, nextOpenTab, REPLACED_TOOLS } from '../app/data/home-features.ts'
-import { PORTS, portPieces, portsOf, STACKS } from '../app/data/home-start.ts'
+import { HELM_COMMAND, PROXY_RULES, PROXY_WALKS, proxyConfig, TEAM_CONFIG, TEAM_NEEDS } from '../app/data/home-config.ts'
+import { HOME_FEATURE_COLUMNS, HOME_FEATURE_GROUPS, homeFeature, nextOpenTab, REPLACED_TOOLS } from '../app/data/home-features.ts'
+import { HOME_SCREENS, screenVideo } from '../app/data/home-screens.ts'
+import { PORTS, portsOf, STACKS, stackRows } from '../app/data/home-start.ts'
 import {
   FAILED_PAYMENTS, FEED_FILTERS, feedAfter, filterFeed, GAVE_UP_MS, MOST_DECLINED, onAxis, ORDER, PAY_ENDS_AFTER, PAY_EVENTS,
-  PAY_FAILS_AFTER, spanLength, stepAnchor, stepOfAnchor, STORY_LOGS, STORY_SPANS, STORY_STEPS, TIMEOUTS, TRACE_SCALE_MS,
+  PAY_FAILS_AFTER, PAY_WALK_MS, spanLength, stepAnchor, stepOfAnchor, STORY_LOGS, STORY_SPANS, STORY_STEPS, TIMEOUTS, TRACE_SCALE_MS,
 } from '../app/data/home-story.ts'
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -27,8 +28,8 @@ test('events land in order; the shop gives up before the money is captured', () 
   const times = PAY_EVENTS.map(e => e.after)
   assert.deepEqual(times, [...times].sort((a, b) => a - b))
   const captured = PAY_EVENTS.find(e => e.isAnswer)!
-  assert.ok(PAY_EVENTS.find(e => e.id === 'timeout')!.after < PAY_FAILS_AFTER && PAY_FAILS_AFTER < captured.after)
-  assert.ok(PAY_ENDS_AFTER > times.at(-1)!)
+  assert.ok(PAY_EVENTS.find(e => e.id === 'timeout')!.after + PAY_WALK_MS <= PAY_FAILS_AFTER && PAY_FAILS_AFTER < captured.after)
+  assert.ok(PAY_ENDS_AFTER > times.at(-1)! + PAY_WALK_MS)
 })
 
 test('the feed is newest first, never empty, and filters by kind', () => {
@@ -77,16 +78,26 @@ test('failed payments are the ones of the Metrics page', () => {
   assert.equal(MOST_DECLINED, 7)
 })
 
-test('every feature, each once; one with a page is a link to it, one without is not', () => {
+test('every feature, each once, with a link to its page, in three columns', () => {
   const ids = HOME_FEATURE_GROUPS.flatMap(g => g.features)
   assert.equal(new Set(ids).size, ids.length)
   for (const id of Object.keys(FEATURE_PAGES)) assert.ok(ids.includes(id as never), id)
   for (const id of ids) {
     const feature = homeFeature(id)
-    assert.equal(feature.to, (FEATURE_PAGES as Record<string, { to: string }>)[id]?.to, id)
+    assert.equal(feature.to, FEATURE_PAGES[id].to, id)
     assert.ok(SITE_ICONS[feature.icon], id)
   }
-  assert.throws(() => homeFeature('nope' as never), /No feature nope/)
+  assert.deepEqual(HOME_FEATURE_COLUMNS.map(c => c.map(g => g.id)), [['broke', 'send'], ['slow', 'back'], ['talk', 'team']])
+})
+
+test('every tab of «See it in action» has a current video or a shot of its own', () => {
+  for (const { id, shot } of HOME_SCREENS) {
+    assert.ok(screenVideo(id) || shot, id)
+    if (shot) for (const size of ['', '-390']) assert.ok(existsSync(new URL(`../public/features/${shot}${size}.webp`, import.meta.url)), shot + size)
+  }
+  assert.equal(screenVideo('metrics')?.name, 'metrics')
+  // On its page, but of the old app.
+  assert.equal(screenVideo('xdebug'), undefined)
 })
 
 test('closing a tab moves the focus on, after the last one there is none', () => {
@@ -98,12 +109,13 @@ test('closing a tab moves the focus on, after the last one there is none', () =>
 })
 
 test('a snippet lights the ports it uses, and stays as it is', () => {
-  for (const { id, code } of STACKS) assert.equal(portPieces(code).map(p => p.text).join(''), code, id)
-  const lit = (id: string) => [...portsOf(STACKS.find(s => s.id === id)!.code)].sort((a, b) => a - b)
+  for (const s of STACKS) assert.equal(stackRows(s).map(row => row.map(p => p.text).join('')).join('\n'), s.code, s.id)
+  const lit = (id: string) => [...portsOf(STACKS.find(s => s.id === id)!)].sort((a, b) => a - b)
   assert.deepEqual(lit('laravel'), [1025, 8000, 9912])
   assert.deepEqual(lit('otel'), [4317, 8000])
   assert.deepEqual(lit('browser'), [8000])
-  assert.deepEqual([...portsOf('PORT=18000')], [8000])
+  assert.deepEqual([...portsOf({ id: 'x', label: '', file: '', lang: 'env', code: 'PORT=18000 1025' })], [8000, 1025])
+  for (const s of STACKS) assert.ok(stackRows(s).flat().some(p => p.kind), `${s.id} has no colours`)
 })
 
 test('Docker Compose publishes every port of the list on this computer only', () => {
@@ -112,7 +124,7 @@ test('Docker Compose publishes every port of the list on this computer only', ()
   assert.deepEqual([...ports].sort(), PORTS.map(p => `127.0.0.1:${p}:${p}`).sort())
 })
 
-test('the configs are valid YAML, and the pieces are the text', () => {
+test('the configs are valid YAML', () => {
   assert.equal(parse(proxyConfig('off')), null)
   const rule = (id: Parameters<typeof proxyConfig>[0]) => parse(proxyConfig(id)).proxy_rules[0]
   assert.equal(rule('wait').delay, '6s')
@@ -121,11 +133,16 @@ test('the configs are valid YAML, and the pieces are the text', () => {
   assert.equal(rule('hang').action, 'timeout')
   const file = TEAM_CONFIG.map(c => c.yaml).join('\n')
   assert.deepEqual(Object.keys(parse(file)), ['auth', 'database', 'retention', 'projects', 'webhooks', 'metrics'])
-  for (const yaml of [file, ...PROXY_RULES.map(r => proxyConfig(r.id))]) {
-    assert.equal(yamlPieces(yaml).map(p => p.text).join(''), yaml)
-  }
-  assert.deepEqual(yamlPieces('a:\n  - b_c: d'), [{ text: 'a', kind: 'key' }, { text: ':\n' }, { text: '  - b_c', kind: 'key' }, { text: ': d' }])
   assert.match(HELM_COMMAND, /^helm install/)
+})
+
+test('a request walks to the API only without a rule', () => {
+  for (const { id } of PROXY_RULES) {
+    const walk = PROXY_WALKS[id]
+    assert.equal(walk[0]!.at, 'app', id)
+    assert.equal(walk.some(s => s.at === 'api'), id === 'off', id)
+  }
+  assert.equal(PROXY_WALKS.answer500.at(-1)!.at, 'app')
 })
 
 test('every language has every text of the page', () => {

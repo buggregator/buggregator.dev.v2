@@ -42,7 +42,7 @@ const width = (ms: number) => `${ms / props.total * 100}%`
   justify-content: space-between;
   margin-bottom: 16px;
   font-size: 14px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .top__key {
@@ -51,12 +51,12 @@ const width = (ms: number) => `${ms / props.total * 100}%`
   height: 12px;
   margin: 0 7px 0 14px;
   border-radius: 3px;
-  background: #7f3b41;
+  background: var(--line-strong);
   vertical-align: -1px;
 }
 
 .top__key--own {
-  background: #ff7474;
+  background: var(--accent);
 }
 
 .top ol {
@@ -103,11 +103,11 @@ const width = (ms: number) => `${ms / props.total * 100}%`
   inset: 0 auto 0 0;
   min-width: 2px;
   border-radius: 3px;
-  background: #7f3b41;
+  background: var(--line-strong);
 }
 
 .top__bar .top__own {
-  background: #ff7474;
+  background: var(--accent);
 }
 
 .top__time,

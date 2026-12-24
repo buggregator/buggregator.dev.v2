@@ -10,15 +10,15 @@ defineProps<{ folder: string, file: string }>()
 <style scoped>
 .file-bar {
   padding: 0 16px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 38px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .file-bar b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 </style>

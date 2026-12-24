@@ -23,7 +23,7 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
         title="The page says “Thank you”. Your test knows better"
         text="A browser test sees the page. Buggregator sees the rest: the SMS, the mail, the webhook and the job that failed. Your test waits for them, then checks that nothing broke."
       />
-      <div ref="lab" class="lab">
+      <div ref="lab" class="lab" data-theme="dark">
         <div class="lab__bar">
           <div class="lab__scenarios" role="group" aria-label="What happens in the shop">
             <button
@@ -57,18 +57,18 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 <style scoped>
 .testing-hero {
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 50% 50% at 70% 45%, rgba(251, 113, 133, 0.06), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .testing-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
 
 .lab {
+  color: var(--text);
   margin-top: 28px;
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
@@ -106,14 +106,15 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 
 .lab__scenario:hover {
   background: theme('colors.landing-surface');
-  color: #fff;
+  color: var(--text);
 }
 
 .lab__scenario[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .lab__run {
@@ -140,8 +141,8 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 
 .lab__scenario:focus-visible,
 .lab__run:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .lab__stage {

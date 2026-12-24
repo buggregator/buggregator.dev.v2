@@ -40,7 +40,7 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
         text="Buggregator drives the Xdebug session from its own page. No IDE to set up."
       />
 
-      <div class="stage">
+      <div data-theme="dark" class="stage">
         <div class="stage__story">
           <p aria-live="polite"><RichLine :text="story" /></p>
           <button type="button" class="stage__again" @click="start"><FeatureIcon :svg="XDEBUG_ICONS.again" />Start again</button>
@@ -84,11 +84,10 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
 <style scoped>
 .xdebug-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 60% 50% at 40% 0, rgba(251, 191, 36, 0.06), transparent 70%) theme('colors.landing-deepest');
 }
 
 .xdebug-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -100,10 +99,11 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
 }
 
 .stage {
+  color: var(--text);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 292px;
   gap: 0 24px;
-  margin-top: 24px;
+  margin-top: 40px;
 }
 
 .stage__story {
@@ -145,8 +145,8 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
 }
 
 .stage__again:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .stage__receipt {
@@ -190,7 +190,7 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
   font-size: 12px;
   font-weight: 600;
   line-height: 30px;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .window__side :deep(.debug-side__title span) {
@@ -207,11 +207,11 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   line-height: 34px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .window__file b {
-  color: #fff;
+  color: var(--text);
 }
 
 .window--ended .source,

@@ -50,18 +50,19 @@ const toneById = computed(() => new Map(props.shown.map(e => [e.id, e.level === 
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   text-align: left;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 button.machine-lines__name:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .machine-lines__name[aria-pressed="true"] {
-  border-color: var(--a-on-line);
-  background: var(--a-on);
-  color: #fff;
+  border-color: transparent;
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
+  color: var(--text);
 }
 
 .machine-lines svg {
@@ -72,19 +73,24 @@ button.machine-lines__name:hover {
 
 .machine-lines path {
   fill: none;
-  stroke: #35445c;
+  stroke: var(--line-strong);
+  stroke-opacity: 0.6;
   stroke-width: 2.5;
   vector-effect: non-scaling-stroke;
   transition: stroke 350ms;
 }
 
+.machine-lines path:is(.on, .error) {
+  stroke-opacity: 1;
+}
+
 .machine-lines path.on {
-  stroke: #7dd3fc;
+  stroke: var(--link);
   stroke-width: 4;
 }
 
 .machine-lines path.error {
-  stroke: #fb7185;
+  stroke: theme('colors.err.DEFAULT');
   stroke-width: 5;
 }
 
@@ -94,7 +100,7 @@ button.machine-lines__name:hover {
   margin-left: 164px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 @media (max-width: 767px) {

@@ -33,7 +33,7 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
         title="See what your cron jobs did last night, and what they did not"
         text="Each job reports when it starts and when it ends. Buggregator knows the schedule, so it also sees the run that never came."
       />
-      <div ref="night" class="cron-hero__night">
+      <div ref="night" class="cron-hero__night" data-theme="dark">
         <div ref="story" class="cron-hero__story">
           <button type="button" class="cron-hero__play" @click="togglePlay">
             <FeatureIcon :svg="isPlaying ? PAUSE_ICON : SITE_ICONS.play" />{{ isPlaying ? 'Pause' : 'Play the night' }}
@@ -63,13 +63,12 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
 <style scoped>
 .cron-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 60% 60% at 60% 30%, rgba(99, 102, 241, 0.1), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .cron-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -79,11 +78,12 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
 }
 
 .cron-hero__night {
+  color: var(--text);
   margin-top: 22px;
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #0b0e18;
+  background: var(--code-bg);
 }
 
 .cron-hero__story {
@@ -120,12 +120,12 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
 
 .cron-hero__story button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .cron-hero__story button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .cron-hero__moment b {
@@ -136,10 +136,10 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
 }
 
 .cron-hero__story .cron-hero__moment[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--action);
+  background: var(--info-bg);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 /* As wide as «Play the night», so the moments stay where they are. */
@@ -153,7 +153,7 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
   justify-content: center;
   min-width: 144px;
   background: transparent;
-  color: #fff;
+  color: var(--text);
 }
 
 .cron-hero__story .cron-hero__play:hover {
@@ -200,7 +200,7 @@ function chooseMoment(moment: CronMoment, event: MouseEvent) {
   margin-top: 5px;
   font-size: 15px;
   line-height: 1.5;
-  color: #c3c8d0;
+  color: var(--text-2);
 }
 
 /* Three lines, the longest output: the page below does not move. */

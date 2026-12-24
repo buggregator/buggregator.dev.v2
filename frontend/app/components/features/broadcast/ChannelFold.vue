@@ -67,13 +67,13 @@ const summary = computed(() => isFolded.value
 .fold__control input {
   width: 100%;
   height: 44px;
-  accent-color: #60a5fa;
+  accent-color: var(--link);
   cursor: pointer;
 }
 
 .fold__control input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .fold__many {
@@ -110,9 +110,9 @@ const summary = computed(() => isFolded.value
   margin: 0;
   padding: 10px;
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #111827;
+  background: var(--bg);
   font-size: 13px;
   list-style: none;
 }
@@ -124,7 +124,7 @@ const summary = computed(() => isFolded.value
 
 .fold__few .fold__folded {
   outline: 1px solid theme('colors.accent.DEFAULT');
-  background: #1e2f4d;
+  background: var(--line);
 }
 
 @media (max-width: 1279px) {

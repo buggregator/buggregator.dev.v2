@@ -102,8 +102,8 @@ const rule = computed(() => `host: api.payments.example\naction: reset\nprobabil
 }
 
 .odds input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .odds__rule {
@@ -131,9 +131,9 @@ const rule = computed(() => `host: api.payments.example\naction: reset\nprobabil
   stroke-width: 2.6;
 }
 
-.odds__order--paid { background: #1b2f49; color: #bfdbfe; }
-.odds__order--retried { background: #14532d; color: #86efac; }
-.odds__order--lost { background: #7f1d2d; color: #fecdd3; }
+.odds__order--paid { background: var(--info-bg); color: var(--link); }
+.odds__order--retried { background: var(--ok-line); color: var(--ok); }
+.odds__order--lost { background: var(--err-line); color: var(--text); }
 
 .odds__key {
   display: flex;
@@ -165,7 +165,7 @@ const rule = computed(() => `host: api.payments.example\naction: reset\nprobabil
 .odds__key b {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--text);
 }
 
 .odds__note {

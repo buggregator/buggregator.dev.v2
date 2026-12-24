@@ -43,13 +43,12 @@ const step = computed(() => stepOf(verdict.value))
 <style scoped>
 .csp-hero {
   padding: var(--feature-hero-top) 0 56px;
-  background: radial-gradient(ellipse 44% 50% at 50% 40%, rgba(96, 165, 250, 0.08), transparent 70%) theme('colors.landing-deepest');
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -97,19 +96,19 @@ const step = computed(() => stepOf(verdict.value))
 
 .csp-hero__story button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-hero__story button[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
   background: theme('colors.accent.subtle');
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .csp-hero__story button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .csp-hero__story p {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
+import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { type FeatureVideo, videoFiles, videoLength, videoSchema } from '~/data/feature-videos'
 
 // A video guide in a feature page's hero (#9501): the poster first, the video
@@ -9,9 +10,10 @@ import { type FeatureVideo, videoFiles, videoLength, videoSchema } from '~/data/
 // several videos gets a switcher above the frame; the first shows first.
 const props = defineProps<{
   videos: FeatureVideo[]
-  accentColor: string
   // Hidden until opened (the home tour dialog): the poster waits until shown.
   lazyPoster?: boolean
+  // The video stands on its feature page too: that page tells search engines.
+  isRepeated?: boolean
 }>()
 
 const current = ref(0)
@@ -49,15 +51,17 @@ defineExpose({ play, stop })
 
 const { public: { siteUrl } } = useRuntimeConfig()
 useHead({
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: JSON.stringify(props.videos.map(v => videoSchema(v, siteUrl))),
-  }],
+  script: props.isRepeated
+    ? []
+    : [{
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify(props.videos.map(v => videoSchema(v, siteUrl))),
+      }],
 })
 </script>
 
 <template>
-  <figure class="feature-video" :style="{ '--accent': accentColor }">
+  <figure class="feature-video">
     <div
       v-if="videos.length > 1"
       class="feature-video__switch"
@@ -110,7 +114,7 @@ useHead({
           decoding="async"
         >
         <span class="feature-video__play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" /></svg>
+          <FeatureIcon name="play" />
         </span>
         <span class="feature-video__label">
           <span class="sr-only">Play video: </span>{{ video.title }}
@@ -131,51 +135,42 @@ useHead({
 .feature-video__switch {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .feature-video__choice {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.5rem;
-  padding: 0.375rem 0.875rem;
-  border-radius: 9999px;
-  border: 1px solid rgb(255 255 255 / 0.15);
-  background: rgb(255 255 255 / 0.04);
-  color: rgb(255 255 255 / 0.75);
-  font-size: 0.875rem;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--r);
+  font-size: 15.5px;
   font-weight: 500;
-  cursor: pointer;
-  transition: border-color 150ms ease-out, color 150ms ease-out;
+  color: var(--text-2);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .feature-video__choice:hover {
-  color: #fff;
-  border-color: rgb(255 255 255 / 0.3);
+  color: var(--text);
 }
 
 .feature-video__choice[aria-pressed='true'] {
-  color: #fff;
-  border-color: var(--accent);
-  background: rgb(255 255 255 / 0.08);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--link);
 }
 
 .feature-video__choice:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .feature-video__frame {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: #0b0d12;
-  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.6);
+  border-radius: 14px;
+  background: #0c0e14;
+  box-shadow: 0 30px 70px rgb(4 14 48 / 0.45);
 }
 
 .feature-video__media {
@@ -190,75 +185,75 @@ useHead({
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
+  color: #fff;
+}
+
+.feature-video__poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgb(8 11 18 / 0.85));
 }
 
 .feature-video__poster:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
+/* The white back of the beetle. */
 .feature-video__play {
+  --icon-size: 46px;
+
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: calc(50% - 56px);
+  left: calc(50% - 54px);
   display: grid;
   place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 9999px;
-  background: rgb(10 12 18 / 0.75);
-  color: #fff;
-  border: 1px solid rgb(255 255 255 / 0.25);
-  transform: translate(-50%, -50%);
-  transition: transform 150ms ease-out, background-color 150ms ease-out;
+  width: 108px;
+  height: 112px;
+  border-radius: 13px 13px 46px 46px;
+  color: #174bb8;
+  background: #fff;
+  transition: scale 180ms;
 }
 
-.feature-video__play svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-left: 0.2rem;
-}
-
-.feature-video__poster:hover .feature-video__play,
-.feature-video__poster:focus-visible .feature-video__play {
-  background: var(--accent);
-  transform: translate(-50%, -50%) scale(1.06);
+.feature-video__poster:hover .feature-video__play {
+  scale: 1.06;
 }
 
 .feature-video__label {
   position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 0.625rem;
-  border-radius: 0.5rem;
-  background: rgb(10 12 18 / 0.8);
-  color: #fff;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.2;
+  right: 30px;
+  bottom: 26px;
+  left: 30px;
+  font-size: 21px;
+  font-weight: 600;
+  text-align: left;
 }
 
 .feature-video__length {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: rgb(255 255 255 / 0.7);
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 400;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .feature-video__choice,
+@media (max-width: 767px) {
   .feature-video__play {
-    transition: none;
+    --icon-size: 30px;
+
+    top: calc(50% - 38px);
+    left: calc(50% - 34px);
+    width: 68px;
+    height: 71px;
+    border-radius: 8px 8px 29px 29px;
   }
 
-  .feature-video__poster:hover .feature-video__play,
-  .feature-video__poster:focus-visible .feature-video__play {
-    transform: translate(-50%, -50%);
+  .feature-video__label {
+    right: 14px;
+    bottom: 12px;
+    left: 14px;
+    font-size: 15px;
   }
 }
 </style>

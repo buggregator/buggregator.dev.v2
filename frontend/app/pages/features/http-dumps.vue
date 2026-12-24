@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppShot from '~/components/features/page/AppShot.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -42,7 +43,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div>
+  <FeaturePage page="httpDumps">
     <DumpsHero />
 
     <FeatureSection
@@ -79,7 +80,7 @@ const steps: FeatureStep[] = [
       <WhoAnswers />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same webhook in Buggregator" :width="1160">
+    <FeatureSection id="screen" tone="blue" title="The same webhook in Buggregator">
       <div class="dumps-shots">
         <div>
           <h3>Change the address, a header or the body, send it, and read the answer</h3>
@@ -103,7 +104,7 @@ const steps: FeatureStep[] = [
       </div>
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="HTTP dumps at work" :width="1100">
+    <FeatureSection v-if="hasVideo" title="HTTP dumps at work">
       <FeatureVideoBlock feature="httpDumps" />
     </FeatureSection>
 
@@ -122,7 +123,7 @@ const steps: FeatureStep[] = [
         { feature: 'email', text: 'Every email your app sends' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

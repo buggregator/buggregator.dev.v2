@@ -112,15 +112,15 @@
 
 /* ── Focus ring for accessibility ── */
 .landing *:focus-visible {
-  outline: 2px solid var(--accent-blue);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 /* Inside clipping boxes (tab bars, code blocks) an outer ring is cut off: draw it inside. */
 .landing .overflow-hidden *:focus-visible,
 .landing .overflow-x-auto *:focus-visible,
 .landing [role="tab"]:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 /* Small controls keep their look but get a 44×44 px hit area (WCAG 2.5.5).
@@ -137,7 +137,9 @@
 
 /* ── Where the hero of a feature page starts, under the fixed navbar ── */
 .landing {
-  --feature-hero-top: 108px;
+  --feature-hero-top: 122px;
+  /* The content of a page with 32 px at each side: 1248 px, as on the home page. */
+  --page-width: 1312px;
 }
 
 @media (max-width: 767px) {

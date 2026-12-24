@@ -90,7 +90,7 @@ const copyLink = () => copy(`http://${SERVER_ADDRESS}/${filters.value.length ? `
 }
 
 .filter-line__search:focus-within {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .filter-line__search input {
@@ -99,7 +99,7 @@ const copyLink = () => copy(`http://${SERVER_ADDRESS}/${filters.value.length ? `
   outline: 0;
   background: none;
   font-size: 14px;
-  color: #fff;
+  color: var(--text);
 }
 
 .filter-line__search input::placeholder {
@@ -128,7 +128,7 @@ const copyLink = () => copy(`http://${SERVER_ADDRESS}/${filters.value.length ? `
 
 .filter-line__button:hover {
   background: var(--a-hover);
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 767px) {

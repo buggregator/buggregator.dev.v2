@@ -22,15 +22,15 @@ defineEmits<{ toggle: [path: string] }>()
 <style scoped>
 .dump-tree {
   padding: 11px 12px;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 7px;
-  background: #111827;
+  background: var(--bg);
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   font-variant-ligatures: none;
   line-height: 1.7;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--code-text);
 }
 
 .dump-tree--wrapped {
@@ -42,9 +42,9 @@ defineEmits<{ toggle: [path: string] }>()
 .dump-tree--protected :deep(.dump-node__protected),
 .dump-tree--private :deep(.dump-node__private) {
   border-radius: 2px;
-  background: rgba(96, 165, 250, 0.32);
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.32);
-  color: #fff;
+  background: color-mix(in srgb, var(--action) 55%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--action) 55%, transparent);
+  color: var(--text);
 }
 
 @media (max-width: 767px) {

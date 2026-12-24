@@ -105,8 +105,8 @@ function restart() {
 }
 
 .cert__restart:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .cert ol {
@@ -150,11 +150,11 @@ function restart() {
   display: flex;
   gap: 6px;
   align-items: center;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .cert li .cert__refused {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .cert__story {

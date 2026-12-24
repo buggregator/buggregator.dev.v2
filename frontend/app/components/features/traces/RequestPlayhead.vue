@@ -106,7 +106,7 @@ const button = computed(() => {
 
 <style scoped>
 .playhead {
-  --wait: repeating-linear-gradient(115deg, #4a5263 0 2px, #262b35 2px 7px);
+  --wait: repeating-linear-gradient(115deg, var(--line-strong) 0 2px, var(--surface-2) 2px 7px);
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) 296px;
@@ -169,7 +169,7 @@ const button = computed(() => {
 }
 
 .lane__wait {
-  border: 1px solid #4a5263;
+  border: 1px solid var(--line-strong);
   background: var(--wait);
 }
 
@@ -189,7 +189,7 @@ const button = computed(() => {
   font-family: "JetBrains Mono", monospace;
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .playhead__line,
@@ -202,12 +202,12 @@ const button = computed(() => {
 .playhead__line {
   width: 2px;
   margin-left: -1px;
-  background: #fff;
+  background: var(--text);
 }
 
 .playhead__fog {
   right: 0;
-  background: rgba(26, 29, 36, 0.72);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 .playhead__answer {
@@ -227,7 +227,7 @@ const button = computed(() => {
   top: -8px;
   right: 0;
   height: 12px;
-  border-left: 1.5px dashed #9ca3af;
+  border-left: 1.5px dashed var(--ink-400);
 }
 
 .playhead__controls {
@@ -260,13 +260,13 @@ const button = computed(() => {
 }
 
 .playhead__button:active {
-  background: #1e40af;
+  background: theme('colors.accent.strong-press');
 }
 
 .playhead__button:focus-visible,
 .playhead input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .playhead__now {
@@ -344,7 +344,7 @@ const button = computed(() => {
 }
 
 .playhead__key-work {
-  background: #fb923c;
+  background: var(--text-3);
 }
 
 .playhead__seen {
@@ -389,7 +389,7 @@ const button = computed(() => {
 
 .screen--bank {
   background: #0f2b3d;
-  color: #fff;
+  color: var(--text);
 }
 
 .screen--bank b {
@@ -397,23 +397,23 @@ const button = computed(() => {
 }
 
 .screen--bank small {
-  color: #b6cad6;
+  color: var(--text-2);
 }
 
 .playhead-verdict {
   margin-top: 18px;
   padding: 13px 18px;
-  border: 1px solid #57471d;
+  border: 1px solid var(--warn-line);
   border-radius: 10px;
-  background: #2a2516;
+  background: var(--warn-bg);
   font-size: 15px;
   line-height: 1.6;
-  color: #fde68a;
+  color: var(--warn);
 }
 
 .playhead-verdict b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 899px) {

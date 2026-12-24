@@ -51,7 +51,7 @@ const current = computed(() => FAILURES.find(f => f.id === selected.value)!)
 
 .provider-fails h3 {
   margin-bottom: 12px;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -88,14 +88,14 @@ const current = computed(() => FAILURES.find(f => f.id === selected.value)!)
 
 .provider-fails__choice:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .provider-fails__choice[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--link);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .provider-fails__choice[aria-pressed="true"] small {
@@ -103,8 +103,8 @@ const current = computed(() => FAILURES.find(f => f.id === selected.value)!)
 }
 
 .provider-fails__choice:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .provider-fails__rule .code-tabs {

@@ -61,9 +61,9 @@ defineProps<{ isSharing?: boolean }>()
 }
 
 .window-event__link.is-hot {
-  border-color: #1d4ed8;
-  background: #1d4ed8;
-  color: #fff;
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
 }
 
 .window-event__page {
@@ -126,13 +126,13 @@ defineProps<{ isSharing?: boolean }>()
 .window-event__file code {
   display: block;
   padding: 0 12px;
-  border: solid #0b1220;
+  border: solid var(--code-bg);
   border-width: 8px 0;
-  background: #1e3a8a;
+  background: var(--err-bg);
   font-variant-ligatures: none;
   line-height: 1.7;
   white-space: pre-wrap;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 @media (max-width: 767px) {

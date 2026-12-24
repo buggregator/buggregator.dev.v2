@@ -103,7 +103,7 @@ curl 'http://127.0.0.1:8000/api/genai/calls?has_error=true&window=1h'`,
 
 .llm-in-code h3 {
   margin-bottom: 12px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
 }

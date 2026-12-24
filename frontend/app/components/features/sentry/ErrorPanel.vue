@@ -60,8 +60,8 @@ const toggle = (file: string) => { openFrame.value = openFrame.value === file ? 
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .error-panel__layer {
@@ -84,7 +84,7 @@ const toggle = (file: string) => { openFrame.value = openFrame.value === file ? 
   padding: 22px 20px;
   font-size: 15px;
   line-height: 1.6;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .error-panel__clock strong {
@@ -92,7 +92,7 @@ const toggle = (file: string) => { openFrame.value = openFrame.value === file ? 
   font-size: 34px;
   font-weight: 600;
   line-height: 1;
-  color: #fff;
+  color: var(--text);
 }
 
 .error-panel__tags {
@@ -106,33 +106,33 @@ const toggle = (file: string) => { openFrame.value = openFrame.value === file ? 
 .error-panel__tag {
   padding: 1px 7px;
   border-radius: 4px;
-  background: #273244;
+  background: var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 500;
   line-height: 20px;
-  color: #e5e7eb;
+  color: var(--text-2);
 }
 
 .error-panel__tag--error {
-  background: #4c1d2b;
-  color: #fecdd3;
+  background: var(--err-bg);
+  color: var(--err);
 }
 
 .error-panel__events {
   margin-left: auto;
   font-size: 13px;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .error-panel__events b {
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .error-panel__title {
   padding: 10px 20px 14px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
 }
 
 .error-panel__title h2 {
@@ -147,15 +147,15 @@ const toggle = (file: string) => { openFrame.value = openFrame.value === file ? 
   font-family: "JetBrains Mono", monospace;
   font-size: 13.5px;
   line-height: 1.5;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .error-panel__feedback {
   margin: 14px 20px 0;
   padding: 11px 14px;
-  border: 1px solid #2b4a7c;
+  border: 1px solid var(--info-line);
   border-radius: 9px;
-  background: #14233c;
+  background: var(--info-bg);
   font-size: 14.5px;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -168,13 +168,13 @@ const toggle = (file: string) => { openFrame.value = openFrame.value === file ? 
 .error-panel__feedback small {
   margin-left: 8px;
   font-size: 13px;
-  color: #b3bfd3;
+  color: var(--text-2);
 }
 
 .error-panel__frames {
   margin: 14px 20px 0;
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 9px;
 }
 
@@ -187,15 +187,15 @@ const toggle = (file: string) => { openFrame.value = openFrame.value === file ? 
   width: 100%;
   min-height: 38px;
   padding: 8px 14px;
-  border-top: 1px solid #374151;
-  background: #1f2937;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   font-weight: 500;
   font-variant-ligatures: none;
   line-height: 1.5;
   text-align: left;
-  color: #93c5fd;
+  color: var(--link);
 }
 
 .error-panel__frame:first-child {
@@ -203,18 +203,18 @@ const toggle = (file: string) => { openFrame.value = openFrame.value === file ? 
 }
 
 .error-panel__frame:hover {
-  background: #273244;
+  background: var(--surface-2);
 }
 
 .error-panel__frame:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .error-panel__frame span {
   font-size: 12.5px;
   font-weight: 400;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 @media (max-width: 639px) {

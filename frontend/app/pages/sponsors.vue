@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { sponsors } from '~/data/sponsors'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
+import FeatureSection from '~/components/features/page/FeatureSection.vue'
+import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import SiteLink from '~/components/ui/SiteLink.vue'
 import SponsorCard from '~/components/sections/SponsorsSection/SponsorCard.vue'
 import PatreonIcon from '~/components/icons/PatreonIcon.vue'
 
@@ -33,153 +37,188 @@ const companyPerks = [
 </script>
 
 <template>
-  <div class="pt-16 pb-16">
-    <!-- Hero -->
-    <section
-      class="relative text-center bg-section-dark overflow-hidden flex items-center justify-center"
-      style="padding: 96px 0 80px;"
-    >
-      <div class="relative z-10 max-w-2xl mx-auto px-4">
-        <h1 class="text-3xl lg:text-4xl font-bold text-white mb-4 font-sans">
-          {{ t('sponsors.page.title') }}
-        </h1>
-        <p class="text-base text-white/70 leading-relaxed mb-8 font-sans">
-          {{ t('sponsors.page.subheadline') }}
-        </p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <a
-            :href="patreonUrl as string"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium text-white no-underline"
-            style="background: #FF424D;"
-            @click="trackEvent('cta_click', { cta_location: 'sponsors_hero', cta_text: 'patreon' })"
-          >
-            <PatreonIcon />
-            {{ t('sponsors.page.ctaPatreon') }}
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why sponsor -->
-    <section class="py-16 bg-section-dark border-t border-landing-border-subtle">
-      <div class="max-w-[900px] mx-auto px-4">
-        <h2 class="text-xl font-bold text-white mb-8 text-center font-sans">
-          {{ t('sponsors.page.why.title') }}
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div
-            v-for="key in ['free', 'recognition', 'oss']"
-            :key="key"
-            class="rounded-xl p-6"
-            style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);"
-          >
-            <h3 class="text-sm font-semibold text-white mb-2 font-sans">
-              {{ t(`sponsors.page.why.${key}.title`) }}
-            </h3>
-            <p class="text-xs text-white/60 leading-relaxed font-sans">
-              {{ t(`sponsors.page.why.${key}.body`) }}
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Current sponsors -->
-    <section class="py-16 bg-section-dark">
-      <div class="max-w-[900px] mx-auto px-4 text-center">
-        <h2 class="text-xl font-bold text-white mb-8 font-sans">
-          {{ hasSponsors ? t('sponsors.page.currentSponsors') : t('sponsors.page.noSponsors') }}
-        </h2>
-        <div v-if="hasSponsors" class="flex flex-wrap justify-center gap-4">
-          <SponsorCard v-for="s in sponsors" :key="s.id" :sponsor="s" :tier="s.tier" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Tiers -->
-    <section class="py-16 bg-section-dark">
-      <div class="max-w-[800px] mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Individual -->
-          <div class="rounded-xl p-6" style="background: rgba(255,69,77,0.08); border: 1px solid rgba(255,69,77,0.2);">
-            <p class="text-sm font-semibold text-white font-sans">{{ t('sponsors.page.tiers.individual.label') }}</p>
-            <p class="text-xs text-white/40 font-sans mb-3">{{ t('sponsors.page.tiers.individual.via') }}</p>
-            <p class="text-xs text-white/60 font-sans mb-4">{{ t('sponsors.page.tiers.individual.from') }}</p>
-            <ul class="space-y-2 mb-6">
-              <li v-for="perk in individualPerks" :key="perk" class="flex items-start gap-2 text-xs text-white/60 font-sans">
-                <svg class="w-3.5 h-3.5 text-[#22c55e] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
-                {{ perk }}
-              </li>
-            </ul>
-            <a
-              :href="patreonUrl as string"
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center gap-2 text-sm font-medium text-[#FF424D] no-underline hover:underline font-sans"
-            >
-              <PatreonIcon />
-              {{ t('sponsors.page.tiers.individual.cta') }}
-            </a>
-          </div>
-
-          <!-- Company -->
-          <div class="rounded-xl p-6" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2);">
-            <p class="text-sm font-semibold text-white font-sans">{{ t('sponsors.page.tiers.company.label') }}</p>
-            <p class="text-xs text-white/40 font-sans mb-3">{{ t('sponsors.page.tiers.company.via') }}</p>
-            <p class="text-xs text-white/60 font-sans mb-4">{{ t('sponsors.page.tiers.company.from') }}</p>
-            <ul class="space-y-2 mb-6">
-              <li v-for="perk in companyPerks" :key="perk" class="flex items-start gap-2 text-xs text-white/60 font-sans">
-                <svg class="w-3.5 h-3.5 text-[#22c55e] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
-                {{ perk }}
-              </li>
-            </ul>
-            <a
-              :href="`mailto:${sponsorEmail}`"
-              class="inline-flex items-center gap-2 text-sm font-medium text-accent no-underline hover:underline font-sans"
-            >
-              {{ t('sponsors.page.tiers.company.cta') }} {{ sponsorEmail }}
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact CTA -->
-    <section class="py-16 bg-section-dark">
-      <div class="max-w-lg mx-auto px-4 text-center">
-        <h3 class="text-lg font-semibold text-white mb-3 font-sans">
-          {{ t('sponsors.page.contact.title') }}
-        </h3>
-        <p class="text-sm text-white/60 mb-6 font-sans">
-          {{ t('sponsors.page.contact.body') }}
-        </p>
-        <a
-          :href="`mailto:${sponsorEmail}`"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white/80 no-underline font-mono hover:text-white transition-colors"
-          style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);"
-        >
-          {{ sponsorEmail }}
-        </a>
-        <p class="text-xs text-white/40 mt-6 font-sans">
-          {{ t('sponsors.page.contact.or') }}
-        </p>
-        <a
-          :href="patreonUrl as string"
-          target="_blank"
-          rel="noopener"
-          class="inline-flex items-center gap-2 mt-3 text-sm text-[#FF424D] no-underline hover:underline font-mono"
-        >
-          <PatreonIcon />
-          patreon.com/butschster
+  <FeaturePage page="sponsors">
+    <section class="sponsors-hero">
+      <div class="sponsors-hero__wrap">
+        <h1>{{ t('sponsors.page.title') }}</h1>
+        <p>{{ t('sponsors.page.subheadline') }}</p>
+        <a :href="patreonUrl as string" target="_blank" rel="noopener" class="site-button" @click="trackEvent('cta_click', { cta_location: 'sponsors_hero', cta_text: 'patreon' })">
+          <PatreonIcon />{{ t('sponsors.page.ctaPatreon') }}
         </a>
       </div>
     </section>
-  </div>
+
+    <FeatureSection :title="t('sponsors.page.why.title')">
+      <dl class="sponsors-why">
+        <div v-for="key in ['free', 'recognition', 'oss']" :key="key">
+          <dt>{{ t(`sponsors.page.why.${key}.title`) }}</dt>
+          <dd>{{ t(`sponsors.page.why.${key}.body`) }}</dd>
+        </div>
+      </dl>
+    </FeatureSection>
+
+    <FeatureSection :title="hasSponsors ? t('sponsors.page.currentSponsors') : t('sponsors.page.noSponsors')">
+      <div v-if="hasSponsors" class="sponsors-now">
+        <SponsorCard v-for="s in sponsors" :key="s.id" :sponsor="s" :tier="s.tier" />
+      </div>
+      <div class="sponsors-tiers">
+        <div class="sponsors-tier">
+          <h3>{{ t('sponsors.page.tiers.individual.label') }}</h3>
+          <p>{{ t('sponsors.page.tiers.individual.via') }} · {{ t('sponsors.page.tiers.individual.from') }}</p>
+          <ul><li v-for="perk in individualPerks" :key="perk"><FeatureIcon name="check" />{{ perk }}</li></ul>
+          <SiteLink :href="patreonUrl as string">{{ t('sponsors.page.tiers.individual.cta') }}</SiteLink>
+        </div>
+        <div class="sponsors-tier">
+          <h3>{{ t('sponsors.page.tiers.company.label') }}</h3>
+          <p>{{ t('sponsors.page.tiers.company.via') }} · {{ t('sponsors.page.tiers.company.from') }}</p>
+          <ul><li v-for="perk in companyPerks" :key="perk"><FeatureIcon name="check" />{{ perk }}</li></ul>
+          <a :href="`mailto:${sponsorEmail}`" class="site-link">{{ t('sponsors.page.tiers.company.cta') }} {{ sponsorEmail }}</a>
+        </div>
+      </div>
+    </FeatureSection>
+
+    <FeatureSection :title="t('sponsors.page.contact.title')" :lead="t('sponsors.page.contact.body')">
+      <div class="sponsors-contact">
+        <a :href="`mailto:${sponsorEmail}`" class="site-button site-button--second">{{ sponsorEmail }}</a>
+        <span>{{ t('sponsors.page.contact.or') }}</span>
+        <SiteLink :href="patreonUrl as string">patreon.com/butschster</SiteLink>
+      </div>
+    </FeatureSection>
+  </FeaturePage>
 </template>
 
+<style scoped>
+.sponsors-hero {
+  padding: var(--feature-hero-top) 0 88px;
+}
+
+.sponsors-hero__wrap {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.sponsors-hero h1 {
+  max-width: 13em;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.sponsors-hero p {
+  max-width: 36em;
+  margin: 20px 0 30px;
+  font-size: 20px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--text-2);
+}
+
+.sponsors-why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin: 0;
+}
+
+.sponsors-why > div {
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.sponsors-why dt {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.sponsors-why dd {
+  margin: 10px 0 0;
+  color: var(--text-2);
+}
+
+.sponsors-now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.sponsors-tiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sponsors-tier {
+  padding: 28px 30px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.sponsors-tier h3 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.sponsors-tier p {
+  margin-top: 6px;
+  color: var(--text-2);
+}
+
+.sponsors-tier ul {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.sponsors-tier li {
+  --icon-size: 20px;
+
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sponsors-tier li .feature-icon {
+  color: var(--ok);
+}
+
+.sponsors-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  align-items: center;
+  color: var(--text-2);
+}
+
+@media (max-width: 899px) {
+  .sponsors-why,
+  .sponsors-tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .sponsors-hero {
+    padding-bottom: 60px;
+  }
+
+  .sponsors-hero__wrap {
+    padding: 0 16px;
+  }
+
+  .sponsors-hero h1 {
+    font-size: 40px;
+  }
+
+  .sponsors-tier {
+    padding: 22px 18px;
+  }
+}
+</style>

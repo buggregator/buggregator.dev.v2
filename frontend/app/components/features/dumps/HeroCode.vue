@@ -46,13 +46,13 @@ defineExpose({ focusCall: () => buttons.value.find(b => b.dataset.call === props
   gap: 6px;
   align-items: center;
   padding: 14px 16px;
-  border-top: 1px solid #374151;
+  border-top: 1px solid var(--line);
 }
 
 .hero-code__calls span {
   width: 100%;
   font-size: 13px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .hero-code__calls button {
@@ -70,18 +70,18 @@ defineExpose({ focusCall: () => buttons.value.find(b => b.dataset.call === props
 
 .hero-code__calls button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .hero-code__calls button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
-  color: #fff;
+  border-color: var(--action);
+  background: var(--info-bg);
+  color: var(--text);
 }
 
 .hero-code__calls button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 767px) {

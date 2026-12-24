@@ -37,6 +37,8 @@ const shown = computed(() => REENCODED.find(l => l.id === language.value)!)
 
 <style scoped>
 .reencoded {
+  --mark-bg: var(--link);
+
   padding: 22px 24px;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
@@ -86,11 +88,11 @@ const shown = computed(() => REENCODED.find(l => l.id === language.value)!)
   gap: 6px;
   align-items: center;
   font-weight: 600;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .reencoded dt .reencoded__fits {
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .reencoded dd {
@@ -112,8 +114,8 @@ const shown = computed(() => REENCODED.find(l => l.id === language.value)!)
 }
 
 .reencoded__after {
-  --mark-bg: #fb7185;
-  --mark-color: #23040a;
+  --mark-bg: theme('colors.err.DEFAULT');
+  --mark-color: var(--on-accent);
 }
 
 .reencoded__fix {

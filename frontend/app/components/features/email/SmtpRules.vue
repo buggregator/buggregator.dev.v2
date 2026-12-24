@@ -90,18 +90,18 @@ const yaml = computed<CodeTab[]>(() => [{ id: 'yaml', label: 'buggregator.yaml',
 }
 
 .rules__cases button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .rules__cases button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  box-shadow: inset 3px 0 0 var(--link);
+  background: var(--surface-2);
   font-weight: 600;
 }
 
 .rules__cases button[aria-pressed="true"] span {
-  color: #b8bec8;
+  color: var(--text-3);
 }
 
 .rules__outcome {
@@ -166,14 +166,14 @@ const yaml = computed<CodeTab[]>(() => [{ id: 'yaml', label: 'buggregator.yaml',
   align-items: center;
   margin-bottom: 8px;
   padding: 2px 7px;
-  border: 1px solid rgba(251, 113, 133, 0.5);
+  border: 1px solid var(--err-line);
   border-radius: 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .rules__yours {

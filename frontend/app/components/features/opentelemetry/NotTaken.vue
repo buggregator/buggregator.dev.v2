@@ -79,7 +79,7 @@ import { FEATURE_PAGES } from '~/data/features'
   font-weight: 500;
   font-variant-ligatures: none;
   overflow-wrap: anywhere;
-  color: #fff;
+  color: var(--text);
 }
 
 .not-taken .not-taken__answer {
@@ -88,11 +88,11 @@ import { FEATURE_PAGES } from '~/data/features'
   font-variant-ligatures: none;
   line-height: 1.65;
   overflow-wrap: anywhere;
-  color: #fecdd3;
+  color: var(--err);
 }
 
 .not-taken .not-taken__answer--partly {
-  color: #fde68a;
+  color: var(--warn);
 }
 
 .not-taken a {
@@ -107,8 +107,8 @@ import { FEATURE_PAGES } from '~/data/features'
 }
 
 .not-taken a:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 899px) {

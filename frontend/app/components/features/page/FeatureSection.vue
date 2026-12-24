@@ -1,35 +1,42 @@
 <script setup lang="ts">
+import BrandPattern from '~/components/brand/BrandPattern.vue'
+
 // One section of a feature page: ground, width, heading and the short text
 // under it. The ground follows the place on the page: every second block is
 // lighter, so two neighbours always have an edge. A longer title: set
-// `--title-width` on it (22em by default).
+// `--title-width` on it (15em by default).
 defineProps<{
   title: string
   // Plain text; the slot `lead` takes one with code in it.
   lead?: string
   // A short line above the heading.
   eyebrow?: string
-  // Only for a page with an order of its own (home): a fixed ground.
-  tone?: 'deep' | 'mid'
-  // Max width of the content, 1280 by default.
-  width?: number
+  // `blue`: the block with the real screens, one on a page. `deep` and `mid`
+  // only for a page with an order of its own: a fixed ground.
+  tone?: 'deep' | 'mid' | 'blue'
   // The heading on the left, the content on the right; the slot `aside` is
   // under the heading, `below` takes the whole width under both.
   split?: boolean
+  // A drawing of the book next to the heading (public/brand/<name>-dark.svg).
+  drawing?: 'connect' | 'found'
 }>()
 
 const headingId = useId()
 </script>
 
 <template>
-  <section class="feature-section" :class="tone && `feature-section--${tone}`" :aria-labelledby="headingId">
-    <div class="feature-section__wrap" :style="width ? { maxWidth: `${width}px` } : undefined">
+  <section class="feature-section" :class="tone && `feature-section--${tone}`" :data-theme="tone === 'blue' ? 'blue' : undefined" :aria-labelledby="headingId">
+    <BrandPattern v-if="tone === 'blue'" name="home-screens" is-alive />
+    <div class="feature-section__wrap">
       <div :class="{ 'feature-section__split': split }">
-        <div>
-          <p v-if="eyebrow" class="feature-section__eyebrow">{{ eyebrow }}</p>
-          <h2 :id="headingId" class="feature-section__title">{{ title }}</h2>
-          <p v-if="lead || $slots.lead" class="feature-section__lead"><slot name="lead">{{ lead }}</slot></p>
-          <slot name="aside" />
+        <div class="feature-section__head">
+          <div>
+            <p v-if="eyebrow" class="site-tag site-tag--link feature-section__eyebrow">{{ eyebrow }}</p>
+            <h2 :id="headingId" class="feature-section__title">{{ title }}</h2>
+            <p v-if="lead || $slots.lead" class="feature-section__lead"><slot name="lead">{{ lead }}</slot></p>
+            <slot name="aside" />
+          </div>
+          <img v-if="drawing" :src="`/brand/${drawing}-dark.svg`" alt="" width="320" height="220" loading="lazy" class="feature-section__drawing">
         </div>
         <div class="feature-section__body">
           <slot />
@@ -42,68 +49,89 @@ const headingId = useId()
 
 <style scoped>
 .feature-section {
-  --section-ground: theme('colors.landing-deepest');
+  --section-ground: var(--bg);
 
-  padding: 88px 0;
+  position: relative;
+  isolation: isolate;
+  padding: 112px 0;
   scroll-margin-top: 64px;
-  font-family: "DM Sans", sans-serif;
-  color: #fff;
+  font-family: var(--font-ui);
+  color: var(--text);
   background: var(--section-ground);
 }
 
 /* The hero is the first child of the page, so the even ones are lighter. */
-.feature-section:nth-child(even):not(.feature-section--deep),
+.feature-section:nth-child(even):not(.feature-section--deep, .feature-section--blue),
 .feature-section--mid {
-  --section-ground: theme('colors.landing-base');
+  --section-ground: var(--bg-soft);
 }
 
+
 .feature-section__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
 
+.feature-section__head {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.feature-section__drawing {
+  flex: none;
+  width: 236px;
+  height: auto;
+  margin: -26px 20px -26px 0;
+}
+
 .feature-section__eyebrow {
-  margin-bottom: 12px;
-  font-family: "JetBrains Mono", monospace;
+  width: fit-content;
+  height: 26px;
+  margin-bottom: 16px;
+  padding: 0 10px;
+  font-family: var(--font-mono);
   font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  color: theme('colors.accent.DEFAULT');
 }
 
 .feature-section__title {
-  max-width: var(--title-width, 22em);
-  font-size: 32px;
+  max-width: var(--title-width, 15em);
+  font-size: 50px;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.06;
 }
 
 .feature-section__lead {
-  max-width: 40em;
-  margin-top: 12px;
-  font-size: 17px;
-  line-height: 1.6;
-  color: theme('colors.on-dark.secondary');
+  max-width: 38em;
+  margin-top: 16px;
+  font-size: 20px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--text-2);
 }
 
 .feature-section__lead :slotted(code) {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.92em;
   font-weight: 500;
 }
 
 .feature-section__body {
-  margin-top: 32px;
+  margin-top: 44px;
 }
 
 @media (min-width: 900px) {
   .feature-section__split {
     display: grid;
     grid-template-columns: var(--split-columns, minmax(0, 1fr) minmax(0, 1fr));
-    gap: 40px;
+    gap: 56px;
     align-items: start;
+  }
+
+  .feature-section__split .feature-section__title {
+    font-size: 40px;
   }
 
   .feature-section__split .feature-section__body {
@@ -111,9 +139,23 @@ const headingId = useId()
   }
 }
 
+@media (max-width: 1023px) {
+  .feature-section__title {
+    font-size: 42px;
+  }
+
+  .feature-section__drawing {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .feature-section {
-    padding: 56px 0;
+    padding: 72px 0;
+  }
+
+  .feature-section--blue {
+    padding-top: 150px;
   }
 
   .feature-section__wrap {
@@ -121,7 +163,15 @@ const headingId = useId()
   }
 
   .feature-section__title {
-    font-size: 26px;
+    font-size: 36px;
+  }
+
+  .feature-section__lead {
+    font-size: 18px;
+  }
+
+  .feature-section__body {
+    margin-top: 28px;
   }
 }
 </style>

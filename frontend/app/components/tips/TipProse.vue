@@ -40,143 +40,137 @@ async function onClick(e: MouseEvent) {
 
 <style scoped>
 .tip-prose {
-  font-family: theme('fontFamily.sans');
-  font-size: 1rem;
-  line-height: 1.7;
-  color: theme('colors.on-dark.secondary');
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-2);
   /* Long URLs and identifiers in the text wrap instead of widening a phone screen. */
   overflow-wrap: anywhere;
 }
-.tip-prose :deep(pre) {
-  overflow-wrap: normal;
-}
+
 .tip-prose-lead {
-  font-size: 1.125rem;
-  color: #e5e7eb;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text);
 }
-.tip-prose :deep(> * + *) {
-  margin-top: 1rem;
-}
+
+.tip-prose :deep(> * + *) { margin-top: 18px; }
+
 .tip-prose :deep(h3) {
-  margin-top: 2rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #fff;
-  line-height: 1.4;
+  margin-top: 36px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
 }
-.tip-prose :deep(h3:first-child) {
-  margin-top: 0;
+
+.tip-prose :deep(h3:first-child) { margin-top: 0; }
+
+.tip-prose :deep(a:not(.tip-shot)) {
+  color: var(--link);
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
 }
-.tip-prose :deep(a) {
-  color: theme('colors.accent.DEFAULT');
-  text-decoration: none;
+
+.tip-prose :deep(a:not(.tip-shot):hover) { text-decoration-thickness: 2px; }
+
+.tip-prose :deep(a:focus-visible),
+.tip-prose :deep(.tip-copy:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
-.tip-prose :deep(a:hover) {
-  text-decoration: underline;
-}
+
 .tip-prose :deep(strong) {
-  color: #fff;
   font-weight: 600;
+  color: var(--text);
 }
+
 .tip-prose :deep(ul),
-.tip-prose :deep(ol) {
-  padding-left: 1.25rem;
-}
+.tip-prose :deep(ol) { padding-left: 22px; }
 .tip-prose :deep(ul) { list-style: disc; }
 .tip-prose :deep(ol) { list-style: decimal; }
-.tip-prose :deep(li + li) { margin-top: 0.25rem; }
+.tip-prose :deep(li + li) { margin-top: 6px; }
+
 .tip-prose :deep(:not(pre) > code) {
-  font-family: theme('fontFamily.mono');
-  font-size: 0.875em;
-  padding: 0.1em 0.35em;
-  border-radius: 0.25rem;
-  background: theme('colors.landing-surface');
-  color: #e5e7eb;
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-variant-ligatures: none;
+  color: var(--text);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
+
 .tip-prose :deep(.tip-code) {
-  border: 1px solid var(--code-border);
-  border-radius: 0.75rem;
   overflow: hidden;
+  border-radius: 12px;
   background: var(--code-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
+
 .tip-prose :deep(.tip-code-head) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.25rem 0.25rem 0.25rem 1rem;
-  border-bottom: 1px solid var(--code-border);
-  font-family: theme('fontFamily.mono');
-  font-size: 0.75rem;
-  color: theme('colors.on-dark.muted');
+  min-height: 48px;
+  padding: 6px 8px 6px 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-3);
 }
+
 .tip-prose :deep(.tip-copy) {
-  min-height: 36px;
   min-width: 44px;
-  padding: 0 0.75rem;
-  border-radius: 0.375rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.06);
-  color: theme('colors.on-dark.secondary');
-  font-family: theme('fontFamily.mono');
-  font-size: 0.75rem;
-  cursor: pointer;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  color: var(--text-2);
 }
+
 .tip-prose :deep(.tip-copy:hover) {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  background: var(--surface-2);
 }
-.tip-prose :deep(.tip-copy:focus-visible) {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
-}
+
 .tip-prose :deep(pre) {
   margin: 0;
-  padding: 1rem;
+  padding: 16px 18px;
   overflow-x: auto;
-  font-family: theme('fontFamily.mono');
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  color: var(--code-text);
+  overflow-wrap: normal;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-variant-ligatures: none;
+  line-height: 1.7;
   white-space: pre;
+  color: var(--code-text);
 }
+
+.tip-prose :deep(.tip-c-comment) { color: var(--code-dim); }
+.tip-prose :deep(.tip-c-prompt) { color: var(--code-dim); user-select: none; }
+.tip-prose :deep(.tip-c-key) { color: var(--code-key); }
+.tip-prose :deep(.tip-c-value) { color: var(--code-str); }
+.tip-prose :deep(.tip-c-number) { color: var(--code-num); }
+
 .tip-prose :deep(.tip-shot) {
   display: block;
-  border: 1px solid theme('colors.landing-border');
-  border-radius: 0.75rem;
   overflow: hidden;
-  background: theme('colors.landing-surface');
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
 }
+
+.tip-prose :deep(.tip-shot:hover) { box-shadow: 0 0 0 2px var(--link); }
+
 .tip-prose :deep(.tip-shot img) {
   display: block;
   width: 100%;
   height: auto;
 }
-.tip-prose :deep(.tip-shot-hint) {
-  display: none;
-}
-/* Phones: the shot is ~360 px wide, small text needs the full-size file. */
-@media (max-width: 639px) {
-  .tip-prose :deep(.tip-shot-hint) {
-    display: block;
-    padding: 0.5rem 0.75rem;
-    border-top: 1px solid theme('colors.landing-border');
-    font-family: theme('fontFamily.mono');
-    font-size: 0.75rem;
-    color: theme('colors.on-dark.muted');
-    text-align: center;
-  }
-}
-.tip-prose :deep(.tip-shot:hover) {
-  border-color: theme('colors.accent.DEFAULT');
-}
-.tip-prose :deep(.tip-shot:focus-visible) {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
-}
-.tip-prose :deep(.tip-c-comment) { color: var(--code-comment); }
-.tip-prose :deep(.tip-c-prompt) { color: var(--code-prompt); user-select: none; }
-.tip-prose :deep(.tip-c-key) { color: var(--code-keyword); }
-.tip-prose :deep(.tip-c-value) { color: var(--code-string); }
+
+.tip-prose :deep(.tip-shot-hint) { display: none; }
 
 /* Tables (cases, #9860): a reference list of API calls. Scrolls on a phone. */
 .tip-prose :deep(table) {
@@ -184,22 +178,42 @@ async function onClick(e: MouseEvent) {
   width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: 15.5px;
   overflow-wrap: normal;
 }
+
 .tip-prose :deep(th),
 .tip-prose :deep(td) {
-  padding: 10px 12px;
-  border-bottom: 1px solid theme('colors.landing-border-subtle');
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
+
 .tip-prose :deep(th) {
-  color: #fff;
-  font-weight: 600;
+  border-color: var(--line-strong);
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
+  color: var(--text-3);
 }
-.tip-prose :deep(td code) {
-  white-space: nowrap;
+
+.tip-prose :deep(td code) { white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .tip-prose { font-size: 17px; }
+  .tip-prose-lead { font-size: 18px; }
+  .tip-prose :deep(pre) { font-size: 13px; }
+  .tip-prose :deep(.tip-copy) { min-height: 44px; }
+
+  /* The shot is ~360 px wide here, small text needs the full-size file. */
+  .tip-prose :deep(.tip-shot-hint) {
+    display: block;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    text-align: center;
+    color: var(--text-3);
+  }
 }
 </style>

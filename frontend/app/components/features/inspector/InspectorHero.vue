@@ -29,7 +29,7 @@ const ordersId = useId()
         text="One export of a shop, written three ways, each run for real in Laravel at 128 MB. Change the way and the number of orders. The orders are the same, the memory is not."
       />
 
-      <div class="export">
+      <div data-theme="dark" class="export">
         <div class="export__controls">
           <div class="export__control">
             <span aria-hidden="true">Load with</span>
@@ -62,11 +62,10 @@ const ordersId = useId()
   --title-width: 20em;
 
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
 .inspector-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -76,12 +75,13 @@ const ordersId = useId()
 }
 
 .export {
-  margin-top: 24px;
+  color: var(--text);
+  margin-top: 40px;
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
 }
 
 .export__controls {
@@ -90,8 +90,8 @@ const ordersId = useId()
   gap: 16px 44px;
   align-items: center;
   padding: 14px 20px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .export__control {
@@ -99,7 +99,7 @@ const ordersId = useId()
   gap: 12px;
   align-items: center;
   font-size: 14px;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .export__control :deep(.segments__button) {
@@ -117,8 +117,8 @@ const ordersId = useId()
 
 .export__control input:focus-visible {
   border-radius: 8px;
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .export__control output {
@@ -126,7 +126,7 @@ const ordersId = useId()
   font-family: "JetBrains Mono", monospace;
   font-size: 15px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .export__body {
@@ -146,7 +146,7 @@ const ordersId = useId()
   grid-column: 1;
   grid-row: 1;
   min-width: 0;
-  border-right: 1px solid #374151;
+  border-right: 1px solid var(--line);
 }
 
 .export__chart {
@@ -154,7 +154,7 @@ const ordersId = useId()
   flex: 1;
   flex-direction: column;
   padding: 14px 18px 12px;
-  border-top: 1px solid #374151;
+  border-top: 1px solid var(--line);
 }
 
 .export__chart h2 {
@@ -162,7 +162,7 @@ const ordersId = useId()
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .export__chart svg {
@@ -181,7 +181,7 @@ const ordersId = useId()
   }
 
   .export__cause {
-    border-top: 1px solid #374151;
+    border-top: 1px solid var(--line);
     border-right: 0;
   }
 

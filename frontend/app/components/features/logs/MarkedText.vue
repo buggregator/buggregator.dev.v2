@@ -14,7 +14,7 @@ const pieces = computed(() => markPieces(props.text, props.terms))
 mark {
   padding: 0 1px;
   border-radius: 2px;
-  background: #fbbf24;
-  color: #1f1703;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 </style>

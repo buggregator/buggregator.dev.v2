@@ -30,11 +30,11 @@ const FILES = [
 
   padding: 12px 0;
   overflow: hidden;
-  border-right: 1px solid #16171b;
-  background: #24262c;
+  border-right: 1px solid var(--line);
+  background: var(--surface-2);
   font-size: 13px;
   line-height: 27px;
-  color: #b9bec8;
+  color: var(--text-2);
 }
 
 .tree > div {
@@ -46,8 +46,8 @@ const FILES = [
 }
 
 .tree .tree__file--open {
-  background: #2d4368;
-  color: #fff;
+  background: var(--info-line);
+  color: var(--text);
 }
 
 @media (max-width: 1199px) {

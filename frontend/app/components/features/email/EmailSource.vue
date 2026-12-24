@@ -14,8 +14,8 @@ const restKb = computed(() => Math.round((props.html.length - MAX_LENGTH) / 1024
 </template>
 
 <style scoped>
-.email-source__tag { color: #7ee787; }
-.email-source__attribute { color: #79c0ff; }
+.email-source__tag { color: var(--code-key); }
+.email-source__attribute { color: theme('colors.code.number'); }
 .email-source__value { color: theme('colors.code.string'); }
 .email-source__rest { color: theme('colors.code.comment'); }
 </style>

@@ -186,8 +186,8 @@ const answer = computed(() => ({
   color: #aab2bf;
 }
 
-.shop-phone__size--bad { font-weight: 700; color: #fb7185; }
-.shop-phone__size--good { font-weight: 700; color: #4ade80; }
+.shop-phone__size--bad { font-weight: 700; color: theme('colors.err.DEFAULT'); }
+.shop-phone__size--good { font-weight: 700; color: theme('colors.ok.DEFAULT'); }
 
 @media (max-width: 767px) {
   .shop-phone {

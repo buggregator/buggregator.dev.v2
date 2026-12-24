@@ -62,7 +62,7 @@ watch(() => props.events, () => list.value?.scrollTo({ top: 0 }), { flush: 'post
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: #111827;
+  background: var(--bg-soft);
   font-size: 13px;
 }
 
@@ -72,8 +72,8 @@ watch(() => props.events, () => list.value?.scrollTo({ top: 0 }), { flush: 'post
   align-items: center;
   height: 38px;
   padding-left: 12px;
-  border-bottom: 1px solid #16171b;
-  background: #24262c;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .panel__head > b {
@@ -88,23 +88,23 @@ watch(() => props.events, () => list.value?.scrollTo({ top: 0 }), { flush: 'post
 
 .panel__tabs button {
   padding: 0 10px;
-  color: #a6abb5;
+  color: var(--text-3);
 }
 
 .panel__tabs button:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .panel__tabs button[aria-selected="true"] {
   box-shadow: inset 0 -2px theme('colors.accent.DEFAULT');
-  color: #fff;
+  color: var(--text);
 }
 
 .panel__tabs button:focus-visible,
 .panel__list:focus-visible,
 .panel__terminal:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .panel__tools {
@@ -112,7 +112,7 @@ watch(() => props.events, () => list.value?.scrollTo({ top: 0 }), { flush: 'post
   gap: 10px;
   margin-left: auto;
   padding-right: 13px;
-  color: #a6abb5;
+  color: var(--text-3);
 }
 
 .panel__view {
@@ -129,19 +129,19 @@ watch(() => props.events, () => list.value?.scrollTo({ top: 0 }), { flush: 'post
   align-items: center;
   height: 38px;
   padding: 0 13px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
-  color: #9ca3af;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-3);
 }
 
 .panel__bar b {
   padding: 1px 8px;
   border-radius: 9px;
-  background: #374151;
+  background: var(--line);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .panel__bar span {
@@ -157,7 +157,7 @@ watch(() => props.events, () => list.value?.scrollTo({ top: 0 }), { flush: 'post
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #34d399;
+  background: var(--ok);
 }
 
 .panel__list {
@@ -185,17 +185,17 @@ watch(() => props.events, () => list.value?.scrollTo({ top: 0 }), { flush: 'post
 
 .panel__terminal {
   padding: 14px;
-  background: #16171b;
+  background: var(--line);
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   line-height: 1.7;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 @media (max-width: 767px) {
   .panel {
     height: 372px;
-    border-top: 6px solid #16171b;
+    border-top: 6px solid var(--line);
   }
 
   .panel__head {

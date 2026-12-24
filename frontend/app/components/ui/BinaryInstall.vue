@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import BinaryPlatformPicker from '~/components/ui/BinaryPlatformPicker.vue'
 
 // Install-and-run commands for the standalone binary, with an OS picker.
@@ -59,7 +60,7 @@ async function copyCommands() {
     <pre class="font-mono text-xs leading-relaxed whitespace-pre-wrap break-all"><template
       v-for="(cmd, i) in commands"
       :key="i"
-    ><span class="text-code-prompt select-none">{{ prompt }} </span><span class="text-code-text">{{ cmd }}</span>
+    ><span class="text-code-prompt select-none">{{ prompt }} </span><span class="text-code-text"><CodeText :code="cmd" lang="sh" /></span>
 </template></pre>
 
     <div class="mt-3 space-y-1.5 font-sans text-xs leading-relaxed text-on-dark-secondary">

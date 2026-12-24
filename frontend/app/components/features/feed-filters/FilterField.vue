@@ -105,7 +105,7 @@ function onFocusOut({ relatedTarget }: FocusEvent) {
 
 .filter-field__button:hover {
   background: var(--a-hover);
-  color: #fff;
+  color: var(--text);
 }
 
 .filter-field__button b {
@@ -113,7 +113,7 @@ function onFocusOut({ relatedTarget }: FocusEvent) {
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .filter-field--on .filter-field__button {
@@ -137,7 +137,7 @@ function onFocusOut({ relatedTarget }: FocusEvent) {
   border: 1px solid var(--a-control);
   border-radius: 9px;
   background: var(--a-card);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-window);
 }
 
 .filter-field__list h3,
@@ -176,7 +176,7 @@ function onFocusOut({ relatedTarget }: FocusEvent) {
 }
 
 .filter-field__value button:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .filter-field__value .feature-icon {
@@ -206,7 +206,7 @@ function onFocusOut({ relatedTarget }: FocusEvent) {
 
 .filter-field__value .filter-field__hide:hover,
 .filter-field__value .filter-field__hide[aria-pressed="true"] {
-  background: #3b1d2a;
+  background: var(--err-bg);
 }
 
 /* A narrower line wraps its fields: the list takes the line's width, whatever its button. */

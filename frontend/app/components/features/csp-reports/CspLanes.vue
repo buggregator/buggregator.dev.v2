@@ -108,12 +108,12 @@ const LANES = [
   height: 12px;
   margin-top: -6px;
   border-radius: 50%;
-  background: #4ade80;
+  background: theme('colors.ok.DEFAULT');
 }
 
 .csp-lanes--silent .csp-lanes__wire i {
   left: calc(var(--stop) - 14px);
-  background: #fb7185;
+  background: theme('colors.err.DEFAULT');
 }
 
 .csp-lanes__stop {
@@ -123,7 +123,7 @@ const LANES = [
   top: 50%;
   left: calc(var(--stop) + 2px);
   margin-top: -11px;
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .csp-lanes__result b {
@@ -134,11 +134,11 @@ const LANES = [
   align-items: center;
   font-size: 16px;
   font-weight: 600;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .csp-lanes--silent .csp-lanes__result b {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .csp-lanes__result > span {

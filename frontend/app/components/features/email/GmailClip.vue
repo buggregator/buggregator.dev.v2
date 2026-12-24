@@ -152,8 +152,8 @@ const inputId = useId()
 
 .clip input:focus-visible {
   border-radius: 8px;
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .clip input::-webkit-slider-runnable-track {
@@ -208,11 +208,11 @@ const inputId = useId()
   align-items: center;
   margin-bottom: 4px;
   font-weight: 600;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .clip__verdict--over b {
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .clip__mail {

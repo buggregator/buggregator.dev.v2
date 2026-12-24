@@ -2,6 +2,7 @@
 import AppShot from '~/components/features/page/AppShot.vue'
 import CodeTabs from '~/components/features/page/CodeTabs.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -51,7 +52,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div class="queue-page">
+  <FeaturePage page="queues" class="queue-page">
     <QueueHero :runs="data.runs" />
 
     <FeatureSection title="Refused twice, paid back on the third try">
@@ -91,7 +92,7 @@ const steps: FeatureStep[] = [
       <CodeTabs :tabs="ASK" label="Ways to ask" />
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same jobs in Buggregator" :width="1164">
+    <FeatureSection id="screen" tone="blue" title="The same jobs in Buggregator">
       <div class="queue-shots">
         <FeatureVideoBlock feature="queues">
           <AppShot
@@ -127,7 +128,7 @@ const steps: FeatureStep[] = [
         { feature: 'sentry', text: 'The error behind a failed attempt' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>
@@ -165,7 +166,7 @@ const steps: FeatureStep[] = [
   font-family: "JetBrains Mono", monospace;
   font-size: 0.92em;
   font-variant-ligatures: none;
-  color: #dbe4ee;
+  color: var(--text-2);
 }
 
 /* The envelope stands first, on the left; the heading is read first. */

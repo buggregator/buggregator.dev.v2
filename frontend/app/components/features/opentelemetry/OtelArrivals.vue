@@ -52,7 +52,7 @@ watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port
   gap: 12px;
   min-width: 0;
   padding: 18px 20px 18px 56px;
-  background: #141c2b;
+  background: var(--bg-soft);
 }
 
 .arrivals h2 {
@@ -69,7 +69,7 @@ watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
   font-weight: 500;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .arrivals__list {
@@ -96,45 +96,45 @@ watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port
 .arrivals__why,
 .arrivals__default {
   padding: 13px 16px;
-  border: 1px solid #7f3345;
+  border: 1px solid var(--err-line);
   border-radius: 10px;
-  background: #24141c;
+  background: var(--err-bg);
   font-size: 15px;
   line-height: 1.5;
-  color: #fde2e7;
+  color: var(--err);
 }
 
 .arrivals__why button {
   min-height: 44px;
   margin-top: 8px;
   padding: 0 20px;
-  border: 1px solid #a8596c;
+  border: 1px solid var(--err-line);
   border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .arrivals__why button:hover {
-  background: #3a1f2a;
+  background: var(--err-bg);
 }
 
 .arrivals__why button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .arrivals__default {
-  border-color: #1f5136;
-  background: #10201a;
-  color: #d1fae5;
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+  color: var(--ok);
 }
 
 .arrivals__default code {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.88em;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .arrivals__bar {
@@ -142,7 +142,7 @@ watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port
   height: 8px;
   margin-top: 6px;
   border-radius: 2px;
-  background: #fb7185;
+  background: theme('colors.err.DEFAULT');
 }
 
 .arrivals__log {
@@ -157,11 +157,11 @@ watch([() => props.setup.app, () => props.setup.protocol, () => props.setup.port
   width: 46px;
 }
 
-.is-failed { color: #fb7185; }
-.is-dim { color: #aab2bf; }
-.is-info { color: #86efac; }
-.is-warn { color: #fde68a; }
-.is-error { color: #fda4af; }
+.is-failed { color: theme('colors.err.DEFAULT'); }
+.is-dim { color: var(--text-3); }
+.is-info { color: var(--ok); }
+.is-warn { color: var(--warn); }
+.is-error { color: var(--err); }
 
 @media (max-width: 1199px) {
   .arrivals {

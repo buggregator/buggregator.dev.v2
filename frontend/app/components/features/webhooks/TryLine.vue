@@ -66,8 +66,8 @@ const summary = computed(() => started.value.map((t, i) => `Try ${i + 1} at ${t.
 }
 
 .try-line__try :deep(svg) { stroke-width: 3; }
-.try-line__try--bad { border-color: #fb7185; background: #4c1522; color: #fecdd3; }
-.try-line__try--good { border-color: #4ade80; background: #12351f; color: #bbf7d0; }
+.try-line__try--bad { border-color: theme('colors.err.DEFAULT'); background: var(--err-bg); color: var(--err); }
+.try-line__try--good { border-color: theme('colors.ok.DEFAULT'); background: var(--ok-bg); color: var(--ok); }
 
 .try-line__answer,
 .try-line__tick {
@@ -77,8 +77,8 @@ const summary = computed(() => started.value.map((t, i) => `Try ${i + 1} at ${t.
 }
 
 .try-line__answer { top: -3px; font-weight: 500; }
-.try-line__answer--good { color: #4ade80; }
-.try-line__answer--bad { color: #fb7185; }
+.try-line__answer--good { color: theme('colors.ok.DEFAULT'); }
+.try-line__answer--bad { color: theme('colors.err.DEFAULT'); }
 .try-line__tick { top: 44px; color: theme('colors.on-dark.secondary'); }
 
 @media (max-width: 767px) {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import CodeTabs from '~/components/features/page/CodeTabs.vue'
 import FeatureRelated from '~/components/features/page/FeatureRelated.vue'
+import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
@@ -45,7 +46,7 @@ const steps: FeatureStep[] = [
 </script>
 
 <template>
-  <div>
+  <FeaturePage page="inspector">
     <InspectorHero :exports="exportRuns" />
 
     <FeatureSection
@@ -85,7 +86,7 @@ const steps: FeatureStep[] = [
       </div>
     </FeatureSection>
 
-    <FeatureSection id="screen" title="The same runs in Buggregator">
+    <FeatureSection id="screen" tone="blue" title="The same runs in Buggregator">
       <InspectorShots />
       <div v-if="hasVideo" class="inspector-video">
         <h3>Inspector in one minute</h3>
@@ -108,7 +109,7 @@ const steps: FeatureStep[] = [
         { feature: 'metrics', text: 'Time and memory over the last hour, as charts' },
       ]"
     />
-  </div>
+  </FeaturePage>
 </template>
 
 <style scoped>

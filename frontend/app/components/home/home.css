@@ -1,188 +1,131 @@
-/* What the blocks of the home page share: the colours of the app in its
-   pictures, links, buttons, chips and code boxes. Loaded by pages/index.vue. */
-.home {
-  --home-line: #3a404b;
-  --home-text: #c9d1d9;
-  --app-bg: #111827;
-  --app-bar: #1f2937;
-  --app-line: #374151;
-  --app-dim: #9ca3af;
-  --app-text: #e5e7eb;
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --err: #fb7185;
-  --teal: #5eead4;
-  --sky: #93c5fd;
-
-  font-family: var(--font-ui);
+/* What the pages of the design (brand-pages.css) need changed on the home page.
+   Loaded by pages/index.vue. */
+/* First screen: the echo of the braces. The picture (scripts/brand/scenes.cjs,
+   homeHero) starts under the menu; the words stay between the braces. */
+.b.home .v-echo {
+  padding: 230px var(--side) 96px;
+  text-align: center;
 }
 
-/* Closer than on the feature pages: twelve blocks have to stay a short page. */
-@media (min-width: 768px) {
-  .home .feature-section {
-    padding: 64px 0;
-  }
+.b.home .v-echo .pattern {
+  top: 64px;
 }
 
-.home h3 {
+.b.home .v-echo__words {
+  display: grid;
+  justify-items: center;
+  max-width: 740px;
+  margin: 0 auto 56px;
+  pointer-events: none;
+}
+
+.b.home .v-echo__words :is(a, button, pre, h1, p) {
+  pointer-events: auto;
+}
+
+.b.home .v-echo h1 {
+  font-size: 66px;
   text-wrap: balance;
 }
 
-.home-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  margin-top: 10px;
+.b.home .v-echo .lead {
+  max-width: 31em;
+  text-wrap: balance;
 }
 
-.home-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--accent-blue);
-  text-decoration: none;
-}
-
-.home-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.home-button {
-  --icon-size: 18px;
-
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--accent-blue-strong);
-  text-decoration: none;
-  transition: background-color 150ms ease;
-}
-
-.home-button:hover {
-  background: var(--accent-blue-strong-hover);
-}
-
-.home-button[aria-disabled="true"] {
-  cursor: progress;
-  background: var(--accent-blue-strong-hover);
-}
-
-.home-button--ghost {
-  border-color: var(--home-line);
-  background: none;
-}
-
-.home-button--ghost:hover {
-  background: var(--bg-elevated);
-}
-
-.home-note {
+.b.home .v-echo .langs {
+  max-width: 40em;
   margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--text-on-dark-secondary);
+  color: var(--text-2);
+  text-wrap: balance;
 }
 
-.home-chips {
+.b.home .v-echo .cmd {
+  width: 100%;
+  max-width: 660px;
+  text-align: left;
+}
+
+.b.home .v-echo .more {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  justify-content: center;
+  gap: 10px 28px;
+  margin-top: 20px;
 }
 
-.home-chips button {
-  min-height: 38px;
-  padding: 0 13px;
-  border: 1px solid var(--home-line);
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--home-text);
-  background: var(--bg-surface);
+.b.home .v-echo .screen {
+  max-width: 1120px;
+  margin-inline: auto;
 }
 
-.home-chips button:hover {
-  color: #fff;
-  background: var(--bg-elevated);
-}
-
-.home-chips button[aria-pressed="true"] {
-  border-color: var(--accent-blue);
-  color: #fff;
-  background: var(--accent-blue-subtle);
-}
-
-.home-code {
-  overflow: hidden;
-  border: 1px solid var(--code-border);
-  border-radius: 12px;
-  background: var(--code-bg);
-}
-
-.home-code__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 46px;
-  padding: 0 8px 0 18px;
-  border-bottom: 1px solid var(--code-border);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--code-comment);
-}
-
-.home-pre {
-  margin: 0;
-  padding: 18px;
-  overflow: auto;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-variant-ligatures: none;
-  line-height: 1.7;
-  color: var(--code-text);
-}
-
-.home-pre .is-key { color: var(--code-keyword); }
-.home-pre .is-string { color: var(--code-string); }
-.home-pre .is-comment { color: var(--code-comment); }
-
-.home-tag {
-  display: inline-block;
-  padding: 1px 8px;
-  border: 1px solid #4b5563;
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 20px;
-  color: #d1d5db;
-}
-
-.home-tag--error {
-  border-color: var(--err);
-  color: var(--err);
-}
-
-@media (max-width: 767px) {
-  .home-link,
-  .home-chips button {
-    min-height: 44px;
+/* Narrower: the braces come closer with the words. */
+@container (max-width: 1239px) {
+  .b.home .v-echo {
+    padding-top: 204px;
   }
 
-  .home-pre {
-    padding: 14px;
-    font-size: 12px;
+  .b.home .v-echo .pattern :is(img, svg) {
+    transform: translateX(-50%) scale(.9);
+    transform-origin: 50% 0;
   }
+
+  .b.home .v-echo__words {
+    max-width: 610px;
+  }
+
+  .b.home .v-echo h1 {
+    font-size: 54px;
+  }
+}
+
+@container (max-width: 920px) {
+  .b.home .v-echo .pattern :is(img, svg) {
+    transform: translateX(-50%) scale(.8);
+  }
+
+  .b.home .v-echo__words {
+    max-width: 540px;
+  }
+
+  .b.home .v-echo h1 {
+    font-size: 50px;
+  }
+}
+
+@container (max-width: 760px) {
+  .b.home .v-echo {
+    padding: 256px 20px 72px;
+  }
+
+  .b.home .v-echo .pattern :is(img, svg) {
+    transform: translateX(-50%);
+  }
+
+  .b.home .v-echo__words {
+    max-width: none;
+    margin-bottom: 40px;
+  }
+
+  .b.home .v-echo h1 {
+    font-size: 42px;
+  }
+
+  .b.home .v-echo .lead {
+    font-size: 18px;
+  }
+
+  .b.home .v-echo .screen {
+    margin-inline: -8px;
+  }
+}
+
+/* The icons of the site at the sizes of the design. */
+.home .ico {
+  --icon-size: 24px;
+  --icon-accent: var(--link);
+}
+
+.home .ui {
+  --icon-size: 1.15em;
 }

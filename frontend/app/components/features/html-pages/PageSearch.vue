@@ -63,11 +63,11 @@ const summary = computed(() => {
 }
 
 .page-search__field:hover {
-  border-color: #566072;
+  border-color: var(--line-strong);
 }
 
 .page-search__field:focus-within {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .page-search__field input {
@@ -78,7 +78,7 @@ const summary = computed(() => {
   outline: 0;
   background: none;
   font-size: 16px;
-  color: #fff;
+  color: var(--text);
 }
 
 .page-search button {
@@ -94,19 +94,19 @@ const summary = computed(() => {
 
 .page-search button:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .page-search button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--action);
+  background: var(--info-bg);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .page-search button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .page-week {

@@ -27,8 +27,8 @@ const note = computed(() => spanNote(props.span, props.rows, props.logs))
   flex: 1;
   min-height: 150px;
   padding: 12px 18px 14px;
-  border-top: 1px solid #374151;
-  background: #111827;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .span-detail h3 {
@@ -53,7 +53,7 @@ const note = computed(() => spanNote(props.span, props.rows, props.logs))
 .span-detail dt {
   font-size: 12.5px;
   line-height: 1.6;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .span-detail dd {
@@ -72,7 +72,7 @@ const note = computed(() => spanNote(props.span, props.rows, props.logs))
   margin-top: 10px;
   font-size: 14px;
   line-height: 1.5;
-  color: #cbd5e1;
+  color: var(--text-2);
 }
 
 .span-detail p .feature-icon {

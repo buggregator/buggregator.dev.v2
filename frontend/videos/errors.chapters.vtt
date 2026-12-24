@@ -1,34 +1,33 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:11.730
-Errors in one place
+00:00:00.000 --> 00:00:07.049
+Errors arrive live
 
 2
-00:00:11.730 --> 00:00:21.699
-The timeline
+00:00:07.049 --> 00:00:14.448
+One group
 
 3
-00:00:21.699 --> 00:00:32.409
-Grouped view
+00:00:14.448 --> 00:00:22.600
+The customer's words
 
 4
-00:00:32.409 --> 00:00:43.220
-The stack trace
+00:00:22.600 --> 00:00:31.609
+The line that threw
 
 5
-00:00:43.220 --> 00:00:53.890
-Breadcrumbs
+00:00:31.609 --> 00:00:40.959
+The steps before
 
 6
-00:00:53.890 --> 00:01:05.348
-Request and context
+00:00:40.959 --> 00:00:48.498
+Tags and runtime
 
 7
-00:01:05.348 --> 00:01:17.688
-The full trace
+00:00:48.498 --> 00:00:56.690
+The whole request
 
 8
-00:01:17.688 --> 00:01:24.410
-One place
-
+00:00:56.690 --> 00:01:04.678
+Paid after all

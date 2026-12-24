@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CodeText from '~/components/ui/CodeText.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import { CAPTURED_AT, REPLAY_CHOICES } from '~/data/http-dumps-demo'
 import ReplayBody from './ReplayBody.vue'
@@ -15,7 +16,7 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 </script>
 
 <template>
-  <div class="replay">
+  <div data-theme="dark" class="replay">
     <div class="replay__head">
       <h2>Replay the request</h2>
       <span>from the payment provider, captured at {{ CAPTURED_AT }}</span>
@@ -36,7 +37,7 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
       <button type="button" class="replay__button" @click="send">Send again</button>
     </div>
     <div class="replay__answer" aria-live="polite">
-      <StatusCode :status="answer.status" /><code>{{ answer.body }}</code>
+      <StatusCode :status="answer.status" /><code><CodeText :code="answer.body" lang="json" /></code>
       <p>{{ answer.comment }}</p>
     </div>
   </div>
@@ -45,11 +46,11 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 <style scoped>
 .replay {
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-  color: #fff;
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
+  color: var(--text);
 }
 
 .replay__head {
@@ -58,8 +59,8 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
   align-items: center;
   justify-content: space-between;
   padding: 11px 18px;
-  border-bottom: 1px solid #374151;
-  background: #1f2937;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .replay__head h2 {
@@ -70,7 +71,7 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 
 .replay__head span {
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .replay__address {
@@ -86,10 +87,10 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 .replay__address b {
   padding: 0 9px;
   border-radius: 7px;
-  background: rgba(96, 165, 250, 0.16);
+  background: var(--info-bg);
   font-weight: 600;
   line-height: 36px;
-  color: #93c5fd;
+  color: var(--link);
 }
 
 .replay__address span {
@@ -97,13 +98,13 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
   min-width: 0;
   padding: 0 12px;
   overflow: hidden;
-  border: 1px solid #374151;
+  border: 1px solid var(--line);
   border-radius: 7px;
-  background: #0d1117;
+  background: var(--code-bg);
   line-height: 34px;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .replay__choices {
@@ -116,30 +117,31 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 .replay__choices button {
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  background: #1f2937;
+  background: var(--surface-2);
   font-size: 13.5px;
   font-weight: 500;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .replay__choices button:hover {
-  background: #374151;
-  color: #fff;
+  background: var(--line);
+  color: var(--text);
 }
 
 .replay__choices button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--action);
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px var(--action);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .replay__choices button:focus-visible,
 .replay__button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .replay__send,
@@ -157,7 +159,7 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 
 .replay__handler {
   font-size: 14px;
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .replay__button {
@@ -175,7 +177,7 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 }
 
 .replay__button:active {
-  background: #1e40af;
+  background: theme('colors.accent.strong-press');
 }
 
 .replay__answer {
@@ -185,8 +187,8 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
   align-content: start;
   min-height: 116px;
   padding: 14px 18px 16px;
-  border-top: 1px solid #374151;
-  background: #0f1623;
+  border-top: 1px solid var(--line);
+  background: var(--code-bg);
 }
 
 .replay__answer :deep(.status),
@@ -198,7 +200,7 @@ const HANDLERS = [{ value: false, label: 'With the bug' }, { value: true, label:
 
 .replay__answer code {
   overflow-wrap: anywhere;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .replay__answer p {

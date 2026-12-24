@@ -42,14 +42,14 @@ const isEmpty = computed(() => props.state.destination === 'answer')
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: #1f2937;
+  background: var(--surface);
 }
 
 .hero-feed__bar {
   display: flex;
   justify-content: space-between;
   padding: 0 16px;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid var(--line);
   font-size: 13.5px;
   line-height: 38px;
 }
@@ -59,7 +59,7 @@ const isEmpty = computed(() => props.state.destination === 'answer')
 }
 
 .hero-feed__bar span {
-  color: #aab2bf;
+  color: var(--text-3);
 }
 
 .hero-feed__list {
@@ -74,10 +74,10 @@ const isEmpty = computed(() => props.state.destination === 'answer')
   place-items: center;
   height: 100%;
   padding: 24px;
-  border: 1.5px dashed #4b5563;
+  border: 1.5px dashed var(--line-strong);
   border-radius: 10px;
   font-size: 14px;
   text-align: center;
-  color: #aab2bf;
+  color: var(--text-3);
 }
 </style>

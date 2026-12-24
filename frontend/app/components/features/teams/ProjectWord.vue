@@ -68,15 +68,15 @@ function onInput(event: Event) {
   align-items: center;
   margin-top: 8px;
   padding: 0 14px;
-  border: 1px solid #6b7280;
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: theme('colors.landing-deepest');
   color: theme('colors.on-dark.secondary');
 }
 
 .word__field:focus-within {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .word__field input {
@@ -89,7 +89,7 @@ function onInput(event: Event) {
   font-family: "JetBrains Mono", monospace;
   font-size: 17px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 .word__examples {
@@ -124,13 +124,14 @@ function onInput(event: Event) {
 }
 
 .word__examples button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: transparent;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 2px var(--action);
 }
 
 .word__examples button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .word__note {
@@ -146,13 +147,13 @@ function onInput(event: Event) {
 .word__note b {
   font-weight: 600;
   overflow-wrap: anywhere;
-  color: #fff;
+  color: var(--text);
 }
 
 .word__note .feature-icon {
   margin-right: 6px;
   vertical-align: -4px;
-  color: #fbbf24;
+  color: theme('colors.warn.DEFAULT');
 }
 
 .word__addresses {
@@ -197,15 +198,15 @@ function onInput(event: Event) {
   margin: 0 -1px;
   padding: 2px 5px;
   border-radius: 4px;
-  background: #1d3b73;
-  color: #fff;
-  box-shadow: inset 0 0 0 1px #60a5fa;
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px var(--info-line);
+  color: var(--info);
 }
 
 .word__addresses mark.is-number {
-  background: #451a03;
-  color: #fde68a;
-  box-shadow: inset 0 0 0 1px #fbbf24;
+  background: var(--warn-bg);
+  color: var(--warn);
+  box-shadow: inset 0 0 0 1px theme('colors.warn.DEFAULT');
 }
 
 @media (max-width: 999px) {

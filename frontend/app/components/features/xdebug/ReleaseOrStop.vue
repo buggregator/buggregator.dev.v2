@@ -100,7 +100,7 @@ const results = computed(() => [
   padding: 0 16px;
   font-size: 13px;
   line-height: 30px;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .ways__line--paused {
@@ -127,7 +127,7 @@ const results = computed(() => [
   font-style: normal;
   font-weight: 500;
   white-space: nowrap;
-  color: #c3cad5;
+  color: var(--text-2);
 }
 
 .ways__line--lost .php-line {
@@ -136,7 +136,7 @@ const results = computed(() => [
 }
 
 .ways__line--lost em {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 .ways__results {
@@ -169,11 +169,11 @@ const results = computed(() => [
   margin: 2px 0 0;
   font-size: 18px;
   font-weight: 600;
-  color: #4ade80;
+  color: theme('colors.ok.DEFAULT');
 }
 
 .ways__results .ways__result--lost {
-  color: #fb7185;
+  color: theme('colors.err.DEFAULT');
 }
 
 @media (max-width: 899px) {

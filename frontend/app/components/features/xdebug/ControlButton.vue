@@ -45,7 +45,7 @@ defineProps<{
   font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
 .control--named {
@@ -55,11 +55,11 @@ defineProps<{
 
 .control--primary {
   background: theme('colors.accent.strong');
-  color: #fff;
+  color: var(--text);
 }
 
 .control--danger {
-  color: #fda4af;
+  color: var(--err);
 }
 
 .control[aria-disabled="true"] {
@@ -69,11 +69,11 @@ defineProps<{
 
 button.control:hover { background: var(--xd-line); }
 button.control--primary:hover { background: theme('colors.accent.strong-hover'); }
-button.control--danger:hover { background: rgba(244, 63, 94, 0.14); }
+button.control--danger:hover { background: var(--err-bg); }
 
 .control:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 1199px) {

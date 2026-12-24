@@ -18,8 +18,8 @@ const tokens = computed(() => phpTokens(props.text))
 }
 
 .php-line__keyword { color: theme('colors.code.keyword'); }
-.php-line__variable { color: #79c0ff; }
+.php-line__variable { color: theme('colors.code.text'); }
 .php-line__string { color: theme('colors.code.string'); }
-.php-line__call { color: #d2a8ff; }
-.php-line__type { color: #ffa657; }
+.php-line__call { color: theme('colors.code.number'); }
+.php-line__type { color: var(--code-num); }
 </style>

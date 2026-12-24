@@ -1,26 +1,16 @@
-import { FEATURE_PAGES, type FeatureId } from './features.ts'
-import type { FeatureIconName } from './feature-icons'
+import { FEATURE_PAGES, type FeatureId, type FeaturePage } from './features.ts'
 
 // «What do you need to find out?» on the home page: every feature under six
 // questions. The order differs from the menu on purpose.
 
-export type HomeFeatureId = FeatureId | 'traces' | 'llm' | 'testing'
-export type HomeFeature = { id: HomeFeatureId, label: string, icon: FeatureIconName, to?: string }
+export type HomeFeatureId = FeatureId
+export type HomeFeature = FeaturePage & { id: HomeFeatureId }
+export type HomeFeatureGroup = { id: string, features: HomeFeatureId[] }
 
-// Features whose page is not on the site yet. The page in FEATURE_PAGES wins,
-// so a card gets its link together with its page.
-const WITHOUT_PAGE: Partial<Record<HomeFeatureId, { label: string, icon: FeatureIconName }>> = {
-  testing: { label: 'Testing API', icon: 'testing' },
-}
-
-export function homeFeature(id: HomeFeatureId): HomeFeature {
-  const page = (FEATURE_PAGES as Partial<Record<HomeFeatureId, HomeFeature>>)[id] ?? WITHOUT_PAGE[id]
-  if (!page) throw new Error(`No feature ${id}`)
-  return { id, label: page.label, icon: page.icon, to: 'to' in page ? page.to as string : undefined }
-}
+export const homeFeature = (id: HomeFeatureId): HomeFeature => ({ id, ...FEATURE_PAGES[id] })
 
 // Titles: home.features.groups.<id>.
-export const HOME_FEATURE_GROUPS: { id: string, features: HomeFeatureId[] }[] = [
+export const HOME_FEATURE_GROUPS: HomeFeatureGroup[] = [
   { id: 'broke', features: ['sentry', 'opentelemetry', 'traces', 'requestTimeline', 'csp'] },
   { id: 'slow', features: ['profiler', 'inspector', 'metrics', 'xdebug'] },
   { id: 'talk', features: ['httpDumps', 'proxy', 'mock'] },
@@ -28,6 +18,10 @@ export const HOME_FEATURE_GROUPS: { id: string, features: HomeFeatureId[] }[] = 
   { id: 'back', features: ['dumps', 'htmlPages', 'logs', 'queues', 'cron'] },
   { id: 'team', features: ['llm', 'mcp', 'testing', 'feedFilters', 'teams', 'webhooks', 'jetbrains'] },
 ]
+
+/** The groups in three columns, first to third and fourth to sixth. */
+const COLUMNS = 3
+export const HOME_FEATURE_COLUMNS = Array.from({ length: COLUMNS }, (_, i) => HOME_FEATURE_GROUPS.filter((_, j) => j % COLUMNS === i))
 
 // «Nine things you can stop running»: the tab of the tool and what takes over.
 // Texts: home.replaces.before.<id> and home.replaces.now.<id>.

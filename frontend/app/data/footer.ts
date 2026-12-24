@@ -1,5 +1,5 @@
 // Footer links next to the feature groups (#6758, design #6756 A). The groups
-// themselves come from FEATURE_MENU_COLUMNS, so the menu and the footer agree.
+// themselves come from FEATURE_MENU_COLUMNS (features.ts), so the menu and the footer agree.
 // `to`: a page of this site; `localized`: it has ru/es versions (localePath),
 // otherwise it is English only and shows «EN» on the ru/es site.
 // `href`: another site, opens in a new tab.

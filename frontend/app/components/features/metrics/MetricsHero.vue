@@ -38,7 +38,7 @@ async function choose(step: number) {
         text="Point OpenTelemetry or a Sentry SDK at Buggregator. Each metric gets its chart by itself, grouped by service. There are no dashboards to build."
       />
 
-      <div class="story">
+      <div data-theme="dark" class="story">
         <ol class="story__steps" aria-label="Find the cause">
           <li v-for="(step, i) in steps" :key="step.metric">
             <button type="button" class="story__step" :aria-pressed="current === i" @click="choose(i)">{{ i + 1 }}. {{ step.label }}</button>
@@ -47,7 +47,7 @@ async function choose(step: number) {
         <p class="story__text" aria-live="polite">{{ current === null ? STORY_START : steps[current]!.text }}</p>
       </div>
 
-      <div id="metrics-wall" ref="wall" class="wall" :class="{ 'wall--focus': marked }">
+      <div data-theme="dark" id="metrics-wall" ref="wall" class="wall" :class="{ 'wall--focus': marked }">
         <MetricCard
           v-for="(metric, i) in set.metrics"
           :key="metric.name"
@@ -70,21 +70,21 @@ async function choose(step: number) {
 <style scoped>
 .metrics-hero {
   padding: var(--feature-hero-top) 0 72px;
-  background: radial-gradient(ellipse 60% 50% at 50% 0, rgba(51, 140, 237, 0.08), transparent 70%) theme('colors.landing-deepest');
 }
 
 .metrics-hero__wrap {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 32px;
 }
 
 .story {
+  color: var(--text);
   display: flex;
   flex-wrap: wrap;
   gap: 14px 20px;
   align-items: center;
-  margin-top: 32px;
+  margin-top: 40px;
   padding: 16px 18px;
   border: 1px solid theme('colors.landing-border');
   border-bottom: 0;
@@ -115,20 +115,21 @@ async function choose(step: number) {
 
 .story__step:hover {
   background: theme('colors.landing-elevated');
-  color: #fff;
+  color: var(--text);
 }
 
 .story__step[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
+  border-color: var(--action);
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px var(--action);
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .story__step:focus-visible,
 .wall-more:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .story__text {
@@ -142,13 +143,14 @@ async function choose(step: number) {
 }
 
 .wall {
+  color: var(--text);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   padding: 18px;
   border: 1px solid theme('colors.landing-border');
   border-radius: 0 0 14px 14px;
-  background: #111827;
+  background: var(--surface);
 }
 
 .wall--focus > :not(.metric-card--marked) {

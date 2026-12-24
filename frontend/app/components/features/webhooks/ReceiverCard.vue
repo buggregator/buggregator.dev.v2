@@ -22,7 +22,7 @@ defineProps<{ icon: string, name: string, answer?: string }>()
   padding: 12px 14px;
   border: 1px solid theme('colors.landing-border-hover');
   border-radius: 12px;
-  background: #14171e;
+  background: var(--surface);
 }
 
 .receiver__name {
@@ -58,7 +58,7 @@ defineProps<{ icon: string, name: string, answer?: string }>()
 
 .receiver :slotted(p) b {
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (max-width: 999px) {
