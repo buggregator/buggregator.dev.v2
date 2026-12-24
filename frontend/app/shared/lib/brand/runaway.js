@@ -1,8 +1,8 @@
 // The 404 page: the beetle of the big «0» has left its braces and walks about (design #12343, 404.js), copied.
-// It looks at the pointer, runs and flies away; a click or `grab()` catches it, then `onCatch(count)`.
+// It looks at the pointer, runs and flies away, sits on the aeroplane; a click or `grab()` catches it: the braces
+// carry it to its place among the marks on the hull, then `onCatch(count)`.
 import { beetle, mixOut, over, part } from './beetles.js'
 
-const DARK = { bg: '#0C0E14', brace: '#2563EB', bug: '#60A5FA', hotBrace: '#93C5FD', hot: '#FF875D' }
 const BRACE = 'M-111-200C-67-188-54-158-54-109V-68Q-54-6 0 0Q-54 6-54 68V109C-54 158-67 188-111 200'
 const n1 = v => +(+v).toFixed(2)
 const at = (x, y, s, body) => `<g transform="translate(${n1(x)} ${n1(y)}) scale(${+s.toFixed(4)})">${body}</g>`
@@ -12,15 +12,17 @@ export function runaway(nf, { onCatch }) {
   const $ = s => nf.querySelector(s), yard = $('.yard'), place = $('.home-place')
   const still = matchMedia('(prefers-reduced-motion: reduce)'), timers = new Set(), off = new AbortController(), on = { signal: off.signal }
   yard.innerHTML = '<svg><g class="pen"></g><g class="runner"></g><g class="net"></g></svg>'
-  const [pen, runner, net] = yard.firstChild.children, tone = DARK, rnd = (a, b) => a + Math.random() * (b - a), norm = a => Math.atan2(Math.sin(a), Math.cos(a))
-  let W, H, edge, home, size, walls, caught = 0, last = 0, tired = 0, pointer = null, shown = true
-  const b = { x: 0, y: 0, a: 0, v: 0, step: 0, open: 0, out: 0, z: 1, mode: 'home', t: 0, wait: 1500, to: null }
+  const [pen, runner, net] = yard.firstChild.children, css = getComputedStyle(nf), role = v => css.getPropertyValue(v).trim().toUpperCase(), tone = { bg: role('--bg'), brace: role('--action'), hotBrace: role('--link'), hot: role('--accent') }, dark = parseInt(tone.bg.slice(1, 3), 16) < 100, rnd = (a, b) => a + Math.random() * (b - a), norm = a => Math.atan2(Math.sin(a), Math.cos(a))
+  let W, H, edge, home, size, walls, perches, caught = 0, last = 0, tired = 0, pointer = null, shown = true
+  const b = { x: 0, y: 0, a: 0, v: 0, step: 0, open: 0, out: 0, z: 1, mode: 'home', t: 0, wait: 1500, to: null, perch: null }
+  const middle = el => { const r = nf.getBoundingClientRect(), q = el.getBoundingClientRect(); return { x: q.x - r.x + q.width / 2, y: q.y - r.y + q.height / 2, w: q.width } }
   function room() {
-    const r = nf.getBoundingClientRect(), p = place.getBoundingClientRect(), q = s => { const x = $(s).getBoundingClientRect(); return [x.x - r.x, x.y - r.y, x.right - r.x, x.bottom - r.y] }
-    W = r.width; H = r.height - $('.jar').offsetHeight; home = { x: p.x - r.x + p.width / 2, y: p.y - r.y + p.height / 2 }; size = p.width / 310; edge = 82 * size + 14
+    const r = nf.getBoundingClientRect(), p = place.getBoundingClientRect(), box = el => { const x = el.getBoundingClientRect(); return [x.x - r.x, x.y - r.y, x.right - r.x, x.bottom - r.y] }, q = s => box($(s))
+    W = r.width; H = q('.spine')[1]; home = { x: p.x - r.x + p.width / 2, y: p.y - r.y + p.height / 2 }; size = p.width / 310; edge = 82 * size + 14
     // What it walks around: the digits, the words, the buttons. In the air it passes behind them.
-    walls = [q('.four span'), q('.four span:last-child'), q('.nf h1'), q('.nf .lead'), q('.nf .go')]
-    if (b.mode === 'home') Object.assign(b, { x: home.x, y: home.y }); else Object.assign(b, { x: Math.min(b.x, W - 60), y: Math.min(b.y, H - 60) })
+    walls = [q('.four span'), q('.four span:last-child'), q('.nf h1'), q('.nf .lead'), q('.nf .go'), ...[...nf.querySelectorAll('.keep-off')].map(box)]
+    perches = [...nf.querySelectorAll('.perch')]
+    if (b.mode === 'home') Object.assign(b, { x: home.x, y: home.y }); else if (b.perch) Object.assign(b, middle(b.perch)); else Object.assign(b, { x: Math.min(b.x, W - 60), y: Math.min(b.y, H - 60) })
     drawPen(b.mode === 'home' || b.mode === 'kept' ? 1 : 0)
   }
   const pair = (x, y, z, dx, c, w = 26) => at(x, y, 1, braces(dx, z, c, w))
@@ -32,25 +34,28 @@ export function runaway(nf, { onCatch }) {
     for (let i = 0; i < 60; i++) { const x = rnd(edge, W - edge), y = rnd(edge, H - edge); if (!inWall(x, y, 74 * size + 20) && (!far || !pointer || Math.hypot(x - pointer.x, y - pointer.y) > Math.min(W, H) * .5)) return { x, y } }
     return { x: W - 70, y: H - 70 }
   }
+  // A place on the aeroplane: smaller there, as it is farther from us.
+  const seat = () => { const perch = perches[Math.floor(Math.random() * perches.length)]; return { ...middle(perch), perch, z: .66 } }
   const mode = (m, more = {}) => Object.assign(b, { mode: m, t: 0, ...more })
   // The way of a flight. It keeps off the buttons: nobody should press Home instead of the beetle.
   const along = (p, q, bend, e) => { const s = Math.sin(e * Math.PI) * bend; return [p.x + (q.x - p.x) * e - (q.y - p.y) * s, p.y + (q.y - p.y) * e + (q.x - p.x) * s] }
   function crosses(p, q, bend) { const w = walls[4]; let n = 0; for (let e = 0; e <= 1; e += .04) { const [x, y] = along(p, q, bend, e); if (x > w[0] - 70 && x < w[2] + 70 && y > w[1] - 70 && y < w[3] + 70) n++; if (x < 0 || y < 0 || x > W || y > H) n += .5 } return n }
   function takeOff(first = goal(true)) {
     const p = { x: b.x, y: b.y }; let best = { n: 1e9 }
-    for (let i = 0; i < 30 && best.n; i++) { const to = i ? goal(true) : first, bend = rnd(-.45, .45), n = crosses(p, to, bend); if (n < best.n) best = { n, to, bend } }
-    mode('fly', { from: p, to: best.to, bend: best.bend, long: 620 + Math.hypot(best.to.x - b.x, best.to.y - b.y) * .9 })
+    for (let i = 0; i < 30 && best.n; i++) { const to = i && !first.perch ? goal(true) : first, bend = rnd(-.45, .45), n = crosses(p, to, bend); if (n < best.n) best = { n, to, bend } }
+    mode('fly', { from: p, z0: b.z, perch: null, to: best.to, bend: best.bend, long: 620 + Math.hypot(best.to.x - b.x, best.to.y - b.y) * .9 })
   }
   function think(dt) {
     b.t += dt; tired = Math.max(0, tired - dt)
     const d = pointer ? Math.hypot(pointer.x - b.x, pointer.y - b.y) : 1e9, near = 110 + 80 * size
     if (b.mode === 'home') { // first it only looks out, then it flies out of the braces
       b.open = b.t > b.wait - 700 && b.t < b.wait - 350 ? .22 : 0
-      if (b.t > b.wait) { drawPen(0); takeOff(goal()) }
+      if (b.z < 1 || b.t < 400) b.z = b.born ? Math.max(.01, over(part(b.t, 0, 380))) : 1 // the next one climbs in
+      if (b.t > b.wait) { b.z = 1; drawPen(0); takeOff(seat()) }
     } else if (b.mode === 'stand') {
       const look = pointer && d < 520 ? Math.atan2(pointer.y - b.y, pointer.x - b.x) + Math.PI / 2 : b.a + Math.sin(b.t / 420) * .012 // it watches the pointer
       b.a += norm(look - b.a) * Math.min(1, dt / 160); b.v = 0
-      if (d < near) flee(d); else if (b.t > b.wait) Math.random() < .16 ? takeOff(goal()) : mode('walk', { to: goal() })
+      if (d < near) flee(d); else if (b.t > b.wait) b.perch || Math.random() < .3 ? takeOff(b.perch ? goal() : seat()) : mode('walk', { to: goal() })
     } else if (b.mode === 'walk' || b.mode === 'run') {
       const want = b.mode === 'run' ? 400 + caught * 16 : 96, dx = b.to.x - b.x, dy = b.to.y - b.y
       let ax = dx / Math.hypot(dx, dy), ay = dy / Math.hypot(dx, dy)
@@ -63,23 +68,25 @@ export function runaway(nf, { onCatch }) {
       const lift = 260, u = part(b.t, lift, b.long), e = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, [x, y] = along(b.from, b.to, b.bend, e)
       if (u && u < 1) { const a = Math.atan2(y - b.y, x - b.x) + Math.PI / 2; if (Math.hypot(x - b.x, y - b.y) > .3) b.a += norm(a - b.a) * Math.min(1, dt / 90) }
       b.x = x; b.y = y; const down = part(b.t, lift + b.long - 120, 300)
-      b.open = Math.min(1, over(part(b.t, 0, 220))) * (1 - mixOut(part(down, .4, .6))); b.out = mixOut(part(b.t, 110, 190)) * (1 - mixOut(part(down, 0, .6))); b.z = 1 + .3 * Math.sin(Math.min(1, u * 1.02) * Math.PI)
-      if (down === 1) { b.open = b.out = 0; b.z = 1; b.v = 0; tired = 2400; mode('stand', { wait: 500 }) }
-    } else if (b.mode === 'caught') { // braces snap shut around it, then carry it to the «0»
-      const shut = over(part(b.t, 0, 240)), u = part(b.t, 520, 620), e = u * u * (3 - 2 * u)
-      b.x = b.from.x + (home.x - b.from.x) * e; b.y = b.from.y + (home.y - b.from.y) * e; b.a = b.turn + norm(-b.turn) * e; b.open = b.open0 * (1 - part(b.t, 0, 160)); b.out = b.out0 * (1 - part(b.t, 0, 160)); b.z = 1
-      net.innerHTML = at(b.x, b.y, 1, `<g transform="rotate(${n1(b.a * 57.3)})">${braces((250 - 122 * shut) * size, .62 * size, tone.hotBrace, 26)}</g>`)
-      if (u === 1) { net.innerHTML = ''; drawPen(1); add(); mode('home', { x: home.x, y: home.y, a: 0, wait: 2600, open: 0, out: 0 }) }
+      b.open = Math.min(1, over(part(b.t, 0, 220))) * (1 - mixOut(part(down, .4, .6))); b.out = mixOut(part(b.t, 110, 190)) * (1 - mixOut(part(down, 0, .6))); b.z = b.z0 + ((b.to.z ?? 1) - b.z0) * e + .3 * Math.sin(Math.min(1, u * 1.02) * Math.PI)
+      if (down === 1) { b.open = b.out = 0; b.z = b.to.z ?? 1; b.v = 0; tired = 2400; mode('stand', { perch: b.to.perch, wait: b.to.perch ? rnd(3200, 6000) : 500 }) }
+    } else if (b.mode === 'caught') { // braces snap shut around it, then carry it to its place on the hull
+      const shut = over(part(b.t, 0, 240)), u = part(b.t, 420, 680), e = u * u * (3 - 2 * u), end = slot(), k = b.z0 + (end.w / (282 * size) - b.z0) * e
+      b.x = b.from.x + (end.x - b.from.x) * e; b.y = b.from.y + (end.y - b.from.y) * e - Math.sin(u * Math.PI) * 60; b.a = b.turn + norm(-b.turn) * e; b.open = b.open0 * (1 - part(b.t, 0, 160)); b.out = b.out0 * (1 - part(b.t, 0, 160)); b.z = k
+      net.innerHTML = at(b.x, b.y, k, `<g transform="rotate(${n1(b.a * 57.3)})">${braces((250 - 122 * shut) * size, .62 * size, tone.hotBrace, 26 * size)}</g>`)
+      if (u === 1) { net.innerHTML = ''; drawPen(1); add(); mode('home', { x: home.x, y: home.y, a: 0, wait: 2600, open: 0, out: 0, z: .01, born: true }) }
     }
   }
-  function flee(d) { if (d < 74 + 60 * size && !tired) return takeOff(); if (b.mode !== 'run') mode('run', { to: goal(true) }); else if (b.t > 1600) mode('run', { to: goal(true) }) }
-  const show = () => { runner.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.a * 57.2958).toFixed(1)}) scale(${(body() * b.z).toFixed(3)})`); runner.innerHTML = beetle(tone.hot, tone.bg, { open: b.open, out: b.out, beat: .5 + .5 * Math.sin(b.t / 1000 * Math.PI * 22), tuck: b.out, step: b.v ? b.step : undefined, dark: true }) }
+  // Where the next mark goes; with the line full, its first place.
+  const slot = () => middle(['.mark--next', '.marks__line--now .mark'].map($).find(el => el?.offsetWidth))
+  function flee(d) { if (b.perch || (d < 74 + 60 * size && !tired)) return takeOff(); if (b.mode !== 'run') mode('run', { to: goal(true) }); else if (b.t > 1600) mode('run', { to: goal(true) }) }
+  const show = () => { runner.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.a * 57.2958).toFixed(1)}) scale(${(body() * b.z).toFixed(3)})`); runner.innerHTML = beetle(tone.hot, tone.bg, { open: b.open, out: b.out, beat: .5 + .5 * Math.sin(b.t / 1000 * Math.PI * 22), tuck: b.out, step: b.v ? b.step : undefined, dark }) }
   const add = () => { caught++; onCatch(caught) }
   function grab() {
     if (b.mode === 'caught') return
     if (still.matches) { add(); show(); return }
     if (b.mode === 'home') drawPen(0)
-    mode('caught', { from: { x: b.x, y: b.y }, turn: norm(b.a), open0: b.open, out0: b.out })
+    mode('caught', { from: { x: b.x, y: b.y }, z0: b.z, perch: null, turn: norm(b.a), open0: b.open, out0: b.out })
   }
   let frame = 0 // one loop, however often it is woken
   const next = () => { frame ||= requestAnimationFrame(tick) }
@@ -91,7 +98,7 @@ export function runaway(nf, { onCatch }) {
   const wake = () => { if (!still.matches) next() }, spot = e => { const r = nf.getBoundingClientRect(); return { x: e.clientX - r.x, y: e.clientY - r.y } }
   nf.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') pointer = spot(e) }, on); nf.addEventListener('pointerleave', () => { pointer = null }, on)
   nf.addEventListener('pointerdown', e => { // a near miss counts too, more generous for a finger
-    if (e.target.closest('a, .jar')) return
+    if (e.target.closest('a, button')) return
     const p = spot(e), d = Math.hypot(p.x - b.x, p.y - b.y), reach = e.pointerType === 'touch' ? 62 : 44 + 40 * size
     if (d < reach) return grab()
     if (e.pointerType === 'touch') { pointer = p; if (['walk', 'stand', 'run'].includes(b.mode) && d < 230) flee(d); timers.add(setTimeout(() => { pointer = null }, 700)) }

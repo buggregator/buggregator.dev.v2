@@ -1,12 +1,149 @@
-/* Page 404 (design #12343, 404.css). Loaded by BugYard.vue. */
+/* Page 404 (design #12343, 404.css; the aeroplane #12364). Loaded by BugYard.vue. */
 /* 404: the beetle of the big «0» has left its braces */
-.b .nf { position: relative; overflow: hidden; isolation: isolate; min-height: calc(100svh - 72px); display: grid; grid-template-rows: 1fr auto; touch-action: manipulation; user-select: none }
-.b .yard { position: absolute; inset: 0; z-index: -1 } .b .yard svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.b .nf-text { align-self: center; justify-self: center; text-align: center; padding: 34px var(--side) 40px; pointer-events: none } .b .nf-text :is(a) { pointer-events: auto }
-.b .four { display: flex; align-items: center; justify-content: center; font-size: 330px; font-weight: 700; line-height: .84; letter-spacing: -.07em; margin-bottom: 38px !important } .b .home-place { width: 310px; height: 280px }
-.b .nf h1 { font-size: 60px } .b .nf .lead { font-size: 21px; color: var(--text-2); margin-top: 14px } .b .nf .go { display: flex; justify-content: center; gap: 12px; margin-top: 28px }
-.b .jar { display: flex; align-items: center; gap: 26px; min-height: 92px; padding: 14px var(--side); border-top: 1px solid var(--line); background: var(--bg) } .b .jar p { font-size: 17px; color: var(--text-2); white-space: nowrap } .b .jar p b { font-size: 30px; color: var(--text); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-right: 4px }
-.b .catch { min-height: 44px } .b .row-of { flex: 1; min-width: 0; display: flex; justify-content: flex-end; align-items: center; gap: 16px; height: 48px; color: var(--text) } .b .row-of svg { width: auto; height: 30px; animation: drop .35s cubic-bezier(.2, 1.300, .4, 1) } @keyframes drop { from { transform: scale(1.500); opacity: 0 } }
+.b .nf {
+  /* One unit of the aeroplane's drawing; its hull is `--hull` high from the spine down. */
+  --u: clamp(.62px, min(100cqw / 1440, 100svh / 880), 1.5px);
+  --hull: calc(var(--u) * 190);
+  position: relative; overflow: hidden; isolation: isolate; min-height: calc(100svh - 64px); margin-top: 64px;
+  display: grid; grid-template-rows: 1fr auto; touch-action: manipulation; user-select: none;
+}
+.b .yard { position: absolute; inset: 0; z-index: 2; pointer-events: none }
+.b .yard svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.b .nf-text { position: relative; z-index: 3; align-self: center; justify-self: center; text-align: center; padding: 30px var(--side) 34px; pointer-events: none }
+.b .nf-text a { pointer-events: auto }
+.b .four { display: flex; align-items: center; justify-content: center; font-size: 310px; font-weight: 700; line-height: .84; letter-spacing: -.07em; margin-bottom: 32px !important }
+.b .home-place { width: 291px; height: 263px }
+.b .nf h1 { font-size: 60px }
+.b .nf .lead { font-size: 21px; color: var(--text-2); margin-top: 14px }
+.b .nf .go { display: flex; justify-content: center; gap: 12px; margin-top: 28px }
+
+/* The aeroplane. The same blues on both themes: it is painted. */
+.b .plane { position: relative; z-index: 1; height: calc(var(--u) * 110 + var(--hull)); color: #fff }
+.b .plane__ship { position: absolute; inset: 0; animation: nf-bob 7s ease-in-out infinite }
+.b .plane svg { display: block; overflow: visible }
+.b .plane :is(.plane__nose, .plane__tail) { position: absolute; top: 0; height: calc(var(--u) * 520) }
+.b .plane__nose { left: 0; width: calc(var(--u) * 620) }
+.b .plane__tail { right: 0; width: calc(var(--u) * 330) }
+.b .plane__hull {
+  position: absolute; top: calc(var(--u) * 110); bottom: -20px; left: calc(var(--u) * 619); right: calc(var(--u) * 329);
+  border-top: calc(var(--u) * 2) solid var(--blue-400);
+  background:
+    linear-gradient(var(--blue-900) 0 0) calc(var(--u) * 120) 0 / calc(var(--u) * 2) 100% no-repeat,
+    radial-gradient(circle, var(--blue-500) 34%, transparent 42%) calc(var(--u) * 128) 0 / calc(var(--u) * 4) calc(var(--u) * 14) repeat-y,
+    radial-gradient(circle, var(--blue-500) 34%, transparent 42%) calc(var(--u) * 110) 0 / calc(var(--u) * 4) calc(var(--u) * 14) repeat-y,
+    var(--blue-700);
+}
+.b .p-hull { fill: var(--blue-700) }
+.b .p-light { fill: var(--blue-600) }
+.b .p-white { fill: var(--blue-100) }
+.b .p-wing { fill: var(--blue-600); stroke: var(--blue-400); stroke-width: 2 }
+.b .p-edge { fill: none; stroke: var(--blue-400); stroke-width: 2 }
+.b .p-line { fill: none; stroke: var(--blue-900); stroke-width: 2 }
+.b .p-rivet { fill: none; stroke: var(--blue-500); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 0 14 }
+.b .p-pit { fill: var(--blue-950) }
+.b .p-glass { fill: rgb(191 214 254 / .4); stroke: var(--blue-200); stroke-width: 3; stroke-linejoin: round }
+.b .p-helmet { fill: var(--blue-400) }
+.b .p-face { fill: var(--blue-100) }
+.b .p-strap { fill: none; stroke: var(--blue-900); stroke-width: 6 }
+.b .p-goggles { fill: var(--blue-950); stroke: #fff; stroke-width: 4 }
+.b .p-shine { stroke: #fff; stroke-width: 4; stroke-linecap: round }
+.b .p-pipes { fill: var(--blue-950) }
+.b .p-disc { fill: var(--blue-300); opacity: .16 }
+.b .p-blade { fill: var(--blue-500) }
+.b .p-tip { fill: #fff }
+.b .scarf { fill: var(--blue-100); transform-origin: 406px 100px; animation: nf-scarf 1.1s ease-in-out infinite alternate }
+.b .pilot { transform-origin: 386px 124px; animation: nf-pilot 5s ease-in-out infinite }
+.b .blades { transform-origin: 76px 232px; animation: nf-blades .9s ease-in-out infinite alternate }
+.b .plane__wing { position: absolute; left: calc(var(--u) * 470); top: calc(var(--u) * 238); width: calc(var(--u) * 560) }
+.b .plane__name { position: absolute; left: calc(var(--u) * 172); top: calc(var(--u) * 244); width: calc(var(--u) * 270) }
+/* Light runs over the metal. */
+.b .plane__glint { position: absolute; pointer-events: none; top: calc(var(--u) * 112); bottom: 0; left: calc(var(--u) * 330); right: calc(var(--u) * 250); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent) }
+.b .plane__glint::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgb(147 197 253 / .22) 48%, rgb(220 231 255 / .34) 50%, rgb(147 197 253 / .22) 52%, transparent 58%); translate: -70% 0; animation: nf-glint 8s linear 1.5s infinite }
+.b .cloud { position: absolute; left: 0; width: calc(var(--u) * 190); fill: var(--surface-2); animation: nf-cloud 46s linear infinite }
+.b .cloud:nth-child(1) { top: calc(var(--u) * 26); animation-delay: -20s }
+.b .cloud:nth-child(2) { top: calc(var(--u) * -14); width: calc(var(--u) * 130); animation-duration: 64s; animation-delay: -52s }
+.b .cloud:nth-child(3) { top: calc(var(--u) * 48); width: calc(var(--u) * 150); animation-delay: -41s }
+.b .perch { position: absolute; width: 1px; height: 1px; visibility: hidden }
+.b .perch--wing { left: calc(var(--u) * 860); top: calc(var(--u) * 260) }
+.b .perch--spine { right: calc(var(--u) * 330); top: calc(var(--u) * 78) }
+
+/* What is painted on it. */
+.b .marks { position: absolute; z-index: 0; left: calc(var(--u) * 348); top: calc(var(--u) * 138); display: grid; gap: calc(var(--u) * 10) }
+/* No seam of the hull runs through the marks. */
+.b .marks::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--u) * -8); background: var(--blue-700) }
+.b .marks__line { display: flex; gap: calc(var(--u) * 24) }
+.b .marks__five { display: flex; gap: calc(var(--u) * 8) }
+.b .mark { position: relative; width: calc(var(--u) * 56) }
+.b .mark svg { width: 100%; height: auto }
+/* Chalk corners: where the next one goes. */
+.b .mark__place { visibility: hidden } .b .mark--next .mark__place { visibility: visible }
+.b .mark__place path { fill: none; stroke: var(--blue-300); stroke-width: 1.4 }
+.b .mark--tenth { --mark-bug: var(--orange-400) }
+.b .mark--tenth .mark__place path { stroke: var(--orange-400) }
+.b .mark__card, .b .mark__spray { position: absolute; inset: calc(var(--u) * -9); pointer-events: none; opacity: 0 }
+.b .mark__card { --mark-bug: currentColor; display: grid; align-content: center; padding: calc(var(--u) * 9); border-radius: 4px; background: var(--blue-100); color: var(--blue-900) }
+.b .mark__spray { inset: calc(var(--u) * -26); background: radial-gradient(circle, #fff 30%, transparent 36%) 0 0 / 7px 7px, radial-gradient(circle, #fff 30%, transparent 36%) 3px 4px / 11px 11px; mask-image: radial-gradient(closest-side, #000, transparent) }
+.b .mark--tenth .mark__spray { background-image: radial-gradient(circle, var(--orange-400) 30%, transparent 36%), radial-gradient(circle, #fff 30%, transparent 36%) }
+.b .mark--fresh .mark__card { animation: nf-card .95s ease-out }
+.b .mark--fresh .mark__spray { animation: nf-spray .8s ease-out .18s }
+.b .mark--fresh > svg { animation: nf-paint .3s ease-out .2s backwards }
+.b .mark--fresh.mark--tenth > svg { animation: nf-tenth 1.3s cubic-bezier(.2, 1.5, .4, 1) .2s backwards }
+
+/* The hatch: a riveted plate with a switch. */
+.b .hatch { position: absolute; left: calc(var(--u) * 1016); top: calc(var(--u) * 146); display: flex; align-items: center; gap: 20px }
+.b .hatch p { font-size: 16px; line-height: 1.1; color: var(--blue-100); white-space: nowrap }
+.b .hatch p b { display: block; font-size: 38px; line-height: 1; color: #fff; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.b .catch {
+  --screw: radial-gradient(circle, var(--blue-300) 2px, transparent 2.6px);
+  display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 22px 0 20px; border-radius: 10px; color: #fff; font-weight: 700; font-size: 18px; white-space: nowrap; cursor: pointer;
+  background: var(--screw) 5px 5px / 8px 8px no-repeat, var(--screw) calc(100% - 5px) 5px / 8px 8px no-repeat, var(--screw) 5px calc(100% - 5px) / 8px 8px no-repeat, var(--screw) calc(100% - 5px) calc(100% - 5px) / 8px 8px no-repeat, var(--blue-800);
+  box-shadow: inset 0 0 0 2px var(--blue-400);
+}
+.b .catch:hover { background-color: var(--blue-900) }
+.b .catch:focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+.b .catch__lever { position: relative; width: 22px; height: 40px; border-radius: 11px; background: var(--blue-950); box-shadow: inset 0 0 0 2px var(--blue-300) }
+.b .catch__lever::after { content: ""; position: absolute; left: 4px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: translate .5s cubic-bezier(.3, 1.5, .5, 1) }
+.b .catch:active .catch__lever::after { translate: 0 18px; transition-duration: .06s }
+
+@keyframes nf-bob { 50% { transform: translateY(3px) } }
+@keyframes nf-blades { from { transform: scaleY(1) } to { transform: scaleY(-1) } }
+@keyframes nf-scarf { from { transform: rotate(-5deg) scaleY(.8) } to { transform: rotate(6deg) scaleY(1.25) } }
+@keyframes nf-pilot { 0%, 60%, 100% { transform: rotate(0) } 68%, 84% { transform: rotate(-7deg) } }
+@keyframes nf-glint { 0% { translate: -70% 0 } 45%, 100% { translate: 70% 0 } }
+@keyframes nf-cloud { from { transform: translateX(-20cqw) } to { transform: translateX(105cqw) } }
+@keyframes nf-card { 0% { opacity: 1; transform: scale(1.5) rotate(-6deg) } 16%, 55% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(70%) rotate(16deg) } }
+@keyframes nf-spray { 0% { opacity: 0; transform: scale(.4) } 25% { opacity: 1 } 100% { opacity: 0; transform: scale(1.5) } }
+@keyframes nf-paint { from { opacity: 0 } }
+@keyframes nf-tenth { 0% { opacity: 0; transform: scale(1) } 45% { opacity: 1; transform: scale(1.9) } 100% { transform: none } }
+
+/* The text and the cockpit share the height where there is room beside them. */
+@container (min-width: 1200px) { .b .plane { margin-top: calc(var(--u) * -76) } }
+@container (max-width: 1199px) {
+  .b .nf { --u: .74px; --hull: 214px }
+  .b .four { font-size: 240px } .b .home-place { width: 225px; height: 204px }
+  .b .marks { top: 104px } .b .marks__line:not(.marks__line--now) { display: none }
+  .b .mark { width: 40px } .b .marks__five { gap: 8px } .b .marks__line { gap: 20px }
+  .b .plane__name { top: 184px } .b .plane__wing { top: 236px }
+  .b .perch--wing { top: 262px }
+  .b .hatch { left: 360px; top: 150px }
+}
+@container (max-width: 900px) { .b .mark { width: 36px } }
 @container (max-width: 760px) {
-  .b .nf { min-height: calc(100svh - 62px) } .b .four { font-size: 150px; margin-bottom: 22px !important } .b .home-place { width: 144px; height: 128px } .b .nf h1 { font-size: 40px } .b .nf .lead { font-size: 18px } .b .nf .go { flex-wrap: wrap } .b .nf-text { padding-bottom: 120px } .b .jar { gap: 14px; padding-block: 8px; min-height: 74px } .b .jar p { font-size: 15.500px } .b .catch { min-height: 44px } .b .row-of svg { height: 26px } .b .row-of { gap: 12px; height: 44px }
+  .b .nf { --u: .62px; --hull: 236px }
+  .b .nf-text { padding: 24px 20px 20px }
+  .b .four { font-size: 150px; margin-bottom: 20px !important } .b .home-place { width: 144px; height: 128px }
+  .b .nf h1 { font-size: 40px } .b .nf .lead { font-size: 18px; margin-top: 10px } .b .nf .go { flex-wrap: wrap; margin-top: 20px }
+  .b .plane__tail { right: -34px } .b .plane__hull { right: 0 } .b .plane__glint { right: 0 } .b .p-pipes { display: none }
+  .b .plane__name { left: 124px; top: 84px; width: 200px }
+  .b .marks { left: 124px; top: 116px } .b .marks__line { display: grid; gap: 8px } .b .mark { width: 42px }
+  .b .hatch { left: 124px; top: 196px; gap: 14px } .b .hatch p { font-size: 14px } .b .hatch p b { font-size: 26px } .b .catch { min-height: 52px; padding: 0 18px 0 16px; font-size: 16px } .b .catch__lever { height: 32px } .b .catch:active .catch__lever::after { translate: 0 10px }
+  .b .plane__wing { left: 150px; top: 258px } .b .perch--wing { left: 330px; top: 268px } .b .perch--spine { right: 66px; top: 44px }
+}
+/* A low window: the text gives way, so the marks and the hatch are seen at once. */
+@media (max-height: 800px) and (min-width: 761px) {
+  .b .nf-text { padding-block: 18px 26px } .b .four { font-size: 200px; margin-bottom: 20px !important } .b .home-place { width: 188px; height: 170px }
+  .b .nf h1 { font-size: 48px } .b .nf .lead { font-size: 19px; margin-top: 10px } .b .nf .go { margin-top: 20px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b .plane, .b .plane *, .b .plane *::before { animation: none !important; transition: none !important }
 }

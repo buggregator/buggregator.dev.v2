@@ -11,7 +11,7 @@ const locale = (code: string) => JSON.parse(readFileSync(join(root, 'i18n/locale
 test('the 404 page and the share picture speak en, ru and es', () => {
   for (const code of ['en', 'ru', 'es']) {
     const l = locale(code)
-    for (const key of ['title', 'line', 'home', 'docs', 'errorTitle', 'errorLine']) {
+    for (const key of ['title', 'line', 'home', 'docs', 'catch', 'caught', 'errorTitle', 'errorLine']) {
       assert.ok(l.notFound?.[key], `${code}: notFound.${key}`)
     }
     assert.ok(l.seo.home.imageAlt, `${code}: seo.home.imageAlt`)
@@ -24,6 +24,15 @@ test('the workshop with beetles is nowhere on the site', () => {
   for (const f of ['app/error.vue', 'app/pages/index.vue', 'scripts/home-og-image.ts']) {
     assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /assembly-?line/i, f)
   }
+})
+
+test('the marks on the aeroplane of 404 are the logo itself, beetle included', () => {
+  const shapes = (f: string) => [...readFileSync(join(root, f), 'utf8').matchAll(/\sd="([^"]+)"/g)].map(m => m[1])
+  const logo = shapes('public/brand/logo-mark.svg')
+  assert.equal(logo.length, 4)
+  assert.deepEqual(shapes('app/components/brand/BrandMark.vue'), logo)
+  // As an <img> the beetle of the logo turned black and only the braces were seen.
+  assert.doesNotMatch(readFileSync(join(root, 'app/components/brand/BugYard.vue'), 'utf8'), /<img/)
 })
 
 // The size from the JPEG frame header (SOF0..SOF2).
