@@ -22,6 +22,7 @@
     "test:email": "node --test tests/email.test.ts",
     "test:llm-calls": "node --test tests/llm-calls.test.ts",
     "test:traces": "node --test tests/traces.test.ts",
+    "test:mock": "node --test tests/mock-server.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
     "test:http-dumps": "node --test tests/http-dumps.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
