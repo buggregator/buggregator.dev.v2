@@ -5,7 +5,7 @@ import BrandPlane from '~/components/brand/BrandPlane.vue'
 
 // The 404 page as a yard: the beetle of the big «0» leaves its braces, walks
 // about and runs from the pointer, which is a gun sight near it. A click, a tap
-// or Enter shoots it down, and it is painted on the side of the aeroplane, as
+// or Enter shoots it down (not in its braces), and it is painted on the side of the aeroplane, as
 // the marks under a cockpit: by fives, every tenth in orange. The slot is the
 // text of the page; it is never covered. The server renders the still «404».
 const { t } = useI18n()
@@ -27,15 +27,8 @@ const lines = computed(() => {
     fives: [0, 5].map(five => Array.from({ length: 5 }, (_, i) => start + five + i + 1)),
   }))
 })
-let game: { hit: () => void, stop: () => void } | undefined
+let game: { stop: () => void } | undefined
 let isGone = false
-// A shot at the beetle in its braces before the script is here: kept for it.
-let isShotEarly = false
-function shootEarly(event: PointerEvent) {
-  const place = yard.value?.querySelector('.home-place')?.getBoundingClientRect()
-  if (game || !place) return
-  isShotEarly ||= event.clientX > place.left && event.clientX < place.right && event.clientY > place.top && event.clientY < place.bottom
-}
 
 onMounted(async () => {
   const { runaway } = await import('~/shared/lib/brand/runaway.js')
@@ -48,7 +41,6 @@ onMounted(async () => {
       plane.value?.shake(count % TEN === 0)
     },
   })
-  if (isShotEarly) game.hit()
 })
 onBeforeUnmount(() => {
   isGone = true
@@ -57,7 +49,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section ref="yard" class="nf" @pointerdown="shootEarly">
+  <section ref="yard" class="nf">
     <div class="nf-text">
       <BrandNotFound :is-empty="isAlive" />
       <slot />
