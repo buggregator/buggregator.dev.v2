@@ -23,7 +23,12 @@ function trySearch(search: string) {
   list.value?.scrollTo({ top: 0 })
 }
 
-// The button that was pressed goes away with these two: the focus goes on.
+// The button that was pressed goes away with these three: the focus goes on.
+function clearSearch() {
+  setSearch('')
+  bar.value?.focus()
+}
+
 function showAll() {
   reset()
   bar.value?.focus()
@@ -57,7 +62,7 @@ async function openRequest(traceId: string) {
           @source="filters.source = $event"
           @level="toggleLevel"
           @try="trySearch"
-          @clear="showAll"
+          @clear="clearSearch"
         />
         <LogChart :bars="bars" />
         <div v-show="told" class="stream__told">

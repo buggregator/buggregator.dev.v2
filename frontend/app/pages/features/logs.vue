@@ -47,7 +47,7 @@ const steps: FeatureStep[] = [
 
     <FeatureSection
       title="38 levels come in, 6 come out"
-      lead="Monolog names eight levels, OpenTelemetry numbers 24, Sentry has six. One click on “Error” finds them all. A line keeps the name it came with."
+      lead="Monolog names eight levels, OpenTelemetry numbers 24, Sentry has six. One click on “Error” finds the errors of all three. A Monolog line also keeps its own level name."
     >
       <LogLevels />
     </FeatureSection>
