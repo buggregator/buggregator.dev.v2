@@ -22,7 +22,7 @@ const place = (bar: LaneBar) => ({
 </script>
 
 <template>
-  <div class="lanes">
+  <div class="lanes" :class="{ 'lanes--pickable': isPickable }">
     <div class="lanes__row lanes__row--axis" aria-hidden="true">
       <span /><span />
       <div><span v-for="mark in marks" :key="mark.left" :style="{ left: mark.left }">{{ mark.label }}</span></div>
@@ -181,8 +181,20 @@ const place = (bar: LaneBar) => ({
     display: none;
   }
 
+}
+
+/* A finger gets the whole height of a lane. */
+@media (max-width: 767px) {
+  .lanes--pickable {
+    --lane-height: 44px;
+  }
+
   .bar--pickable::after {
-    inset: -6px;
+    inset: -13px -4px;
+  }
+
+  .bar--dot::after {
+    inset: -17px;
   }
 }
 

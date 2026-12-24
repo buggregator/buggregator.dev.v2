@@ -122,7 +122,7 @@ watch(() => [props.frame, props.moves], () => {
   height: 20px;
   padding-right: 12px;
   background: var(--line-ground);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--xd-muted);
 }
 
@@ -163,13 +163,13 @@ watch(() => [props.frame, props.moves], () => {
 @media (max-width: 767px) {
   .source {
     flex: none;
-    height: 230px;
+    height: 312px;
   }
 
   .source__line,
   .source button {
-    height: 26px;
-    line-height: 26px;
+    height: 44px;
+    line-height: 44px;
   }
 
   .source button {

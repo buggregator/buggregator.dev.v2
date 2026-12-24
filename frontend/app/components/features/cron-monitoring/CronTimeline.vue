@@ -281,7 +281,8 @@ function onLineClick(event: MouseEvent, job: CronJob) {
   .timeline__status {
     grid-row: calc(var(--row) * 2 + 2);
     grid-column: 1 / -1;
-    min-height: 0;
+    align-content: start;
+    min-height: 44px;
     background: none;
   }
 

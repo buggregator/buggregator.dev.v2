@@ -136,7 +136,8 @@ const drawn = computed(() => props.bars.map(bar => ({
 
 @media (max-width: 767px) {
   .flame {
-    --row: 44px;
+    /* A bar is a pixel lower than its row: 44 px for a finger. */
+    --row: 45px;
 
     margin: 0 12px;
   }

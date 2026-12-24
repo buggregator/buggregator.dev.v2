@@ -97,15 +97,28 @@ const brackets = computed(() => (props.value.type === 'array' ? ['[', ']'] : ['{
   .dump-node__toggle {
     position: relative;
     width: 26px;
-    height: 22px;
-    vertical-align: -6px;
+    height: 44px;
+    background: none;
+    vertical-align: middle;
   }
 
-  /* A finger gets 44 px. */
+  /* The row is 44 px high for a finger, the key looks as it did. */
+  .dump-node__toggle::before {
+    content: "";
+    position: absolute;
+    inset: 11px 0;
+    border-radius: 4px;
+    background: #2b3646;
+  }
+
   .dump-node__toggle::after {
     content: "";
     position: absolute;
-    inset: -11px -9px;
+    inset: 0 -9px;
+  }
+
+  .dump-node__toggle .feature-icon {
+    position: relative;
   }
 }
 

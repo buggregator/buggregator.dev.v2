@@ -79,11 +79,16 @@ defineExpose({ focus })
   white-space: nowrap;
 }
 
+@media (max-width: 767px) {
+  .items__row {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 639px) {
   .items__row {
     grid-template-columns: 52px 44px minmax(0, 1fr) 52px;
     gap: 8px;
-    min-height: 44px;
     padding: 0 14px;
     font-size: 12.5px;
   }
