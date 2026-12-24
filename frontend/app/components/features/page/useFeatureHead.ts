@@ -8,7 +8,12 @@ export const FIRST_SCREEN_FONTS = ['DMSans-Regular', 'DMSans-Medium', 'DMSans-Se
  * itself (TechArticle, as on the tips) and the way to it from the home page.
  * The video adds its own VideoObject (FeatureHeroVideo).
  */
-export function useFeatureHead(feature: FeatureId, { title, description }: { title: string, description: string }) {
+export function useFeatureHead(feature: FeatureId, { title, description, fonts = [] }: {
+  title: string
+  description: string
+  // More files of public/fonts the first screen needs, without the extension.
+  fonts?: string[]
+}) {
   const { siteUrl } = useRuntimeConfig().public
   const { label, to } = FEATURE_PAGES[feature]
   const url = `${siteUrl}${to}`
@@ -28,7 +33,7 @@ export function useFeatureHead(feature: FeatureId, { title, description }: { tit
   })
 
   useHead({
-    link: FIRST_SCREEN_FONTS.map(name => ({ rel: 'preload', as: 'font', type: 'font/woff2', href: `/fonts/${name}.woff2`, crossorigin: 'anonymous' as const })),
+    link: [...FIRST_SCREEN_FONTS, ...fonts].map(name => ({ rel: 'preload', as: 'font', type: 'font/woff2', href: `/fonts/${name}.woff2`, crossorigin: 'anonymous' as const })),
     script: [{
       type: 'application/ld+json',
       innerHTML: JSON.stringify([

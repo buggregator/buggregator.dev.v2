@@ -10,8 +10,6 @@ export type HomeFeature = { id: HomeFeatureId, label: string, icon: FeatureIconN
 // Features whose page is not on the site yet. The page in FEATURE_PAGES wins,
 // so a card gets its link together with its page.
 const WITHOUT_PAGE: Partial<Record<HomeFeatureId, { label: string, icon: FeatureIconName }>> = {
-  traces: { label: 'Traces', icon: 'trace' },
-  llm: { label: 'LLM calls', icon: 'llm' },
   testing: { label: 'Testing API', icon: 'testing' },
 }
 

@@ -3,12 +3,12 @@ import type { FeatureIconName } from '~/data/feature-icons'
 // The feature pages of the site. They are English only
 // (defineI18nRoute(false)): the path has no locale prefix in any locale.
 export type FeatureId =
-  | 'sentry' | 'csp' | 'profiler' | 'metrics' | 'xdebug'
+  | 'sentry' | 'traces' | 'csp' | 'profiler' | 'metrics' | 'xdebug'
   | 'httpDumps' | 'proxy' | 'mock'
   | 'email' | 'sms' | 'broadcast'
   | 'dumps' | 'logs' | 'cron'
   | 'requestTimeline' | 'queues' | 'feedFilters'
-  | 'mcp' | 'htmlPages'
+  | 'llm' | 'mcp' | 'htmlPages'
 
 export type FeaturePage = {
   label: string
@@ -20,6 +20,7 @@ export type FeaturePage = {
 
 export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   sentry: { label: 'Sentry', to: '/features/sentry', icon: 'sentry' },
+  traces: { label: 'Traces', to: '/features/traces', icon: 'trace' },
   csp: { label: 'CSP reports', to: '/features/csp-reports', icon: 'shield' },
   requestTimeline: { label: 'Request timeline', to: '/features/request-timeline', icon: 'view-timeline' },
   profiler: { label: 'Profiler', to: '/features/profiler', icon: 'profiler' },
@@ -37,6 +38,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   queues: { label: 'Queue jobs', to: '/features/queue-jobs', icon: 'layers' },
   cron: { label: 'Cron monitoring', to: '/features/cron-monitoring', icon: 'clock' },
   feedFilters: { label: 'Feed filters', to: '/features/feed-filters', icon: 'filter' },
+  llm: { label: 'LLM calls', to: '/features/llm-calls', icon: 'llm', isNew: true },
   mcp: { label: 'MCP & API', to: '/features/mcp-api', icon: 'agent', isNew: true },
 }
 
@@ -46,7 +48,7 @@ export type FeatureGroup = { id: string, features: FeatureId[] }
 // Group titles: nav.menu.groups.<id>.
 export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   [
-    { id: 'errors', features: ['sentry', 'requestTimeline', 'csp'] },
+    { id: 'errors', features: ['sentry', 'traces', 'requestTimeline', 'csp'] },
     { id: 'perf', features: ['profiler', 'metrics', 'xdebug'] },
   ],
   [
@@ -55,7 +57,7 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   ],
   [
     { id: 'mail', features: ['email', 'sms', 'broadcast'] },
-    { id: 'agents', features: ['mcp', 'feedFilters'] },
+    { id: 'agents', features: ['llm', 'mcp', 'feedFilters'] },
   ],
 ]
 

@@ -30,7 +30,7 @@ const rows = PICTURE_BARS[props.feature]
     </span>
 
     <span v-else-if="feature === 'csp'" class="picture__page">
-      <span>northwind.test</span><span>script-src</span><span class="is-error"><FeatureIcon name="blocked" />pay-widget.js</span>
+      <span>northwind.example</span><span>script-src</span><span class="is-error"><FeatureIcon name="blocked" />pay-widget.js</span>
     </span>
 
     <span v-else-if="feature === 'proxy'" class="picture__chain">

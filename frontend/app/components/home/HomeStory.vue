@@ -30,16 +30,26 @@ watch(active, (id) => { reached.value = Math.max(reached.value, ids.indexOf(id))
 
 const nextId = computed(() => ids[ids.indexOf(active.value) + 1])
 const nextText = computed(() => nextId.value ? t('home.story.next', { name: t(`home.story.steps.${nextId.value}.name`) }) : t('home.story.restart'))
-const goOn = () => { active.value = nextId.value ?? ids[0]! }
-
 const board = ref<HTMLElement | null>(null)
+const NAVBAR = 64
+const scrollToStory = () => {
+  const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  board.value?.scrollIntoView({ block: 'start', behavior: isStill ? 'instant' : 'smooth' })
+}
+
+/** «Next». On a low screen the start of the new step may be above it: go there. */
+async function goOn() {
+  active.value = nextId.value ?? ids[0]!
+  await nextTick()
+  const top = document.getElementById(stepAnchor(active.value))?.getBoundingClientRect().top ?? NAVBAR
+  if (top < NAVBAR) scrollToStory()
+}
 
 /** Show a step and bring the panel to the screen, with the focus on it. */
 async function open(id: StepId) {
   active.value = id
   await nextTick()
-  const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  board.value?.scrollIntoView({ block: 'start', behavior: isStill ? 'instant' : 'smooth' })
+  scrollToStory()
   document.getElementById(stepAnchor(id))?.focus({ preventScroll: true })
 }
 defineExpose({ open })

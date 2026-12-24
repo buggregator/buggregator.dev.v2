@@ -7,7 +7,8 @@
 - [Getting started](https://docs.buggregator.dev/getting-started.md)
 
 ## Features
-- [Sentry: errors, traces, logs and metrics](https://buggregator.dev/features/sentry)
+- [Sentry: errors, traces, logs and metrics](https://buggregator.dev/features/sentry): keep the Sentry SDK, change the DSN; the error with its code, breadcrumbs, user feedback and trace, grouped by type and message
+- [Traces (OpenTelemetry, Sentry)](https://buggregator.dev/features/traces): every request of every service in one list, the waterfall, call graph, sequence and flame graph of each, self time of every span
 - [Email testing (SMTP)](https://buggregator.dev/features/email-testing)
 - [Profiler (XHProf)](https://buggregator.dev/features/profiler)
 - [HTTP proxy](https://buggregator.dev/features/http-proxy)
@@ -25,4 +26,5 @@
 - [Queue jobs](https://buggregator.dev/features/queue-jobs)
 - [Cron monitoring](https://buggregator.dev/features/cron-monitoring)
 - [Feed filters](https://buggregator.dev/features/feed-filters)
+- [LLM calls](https://buggregator.dev/features/llm-calls): every call to OpenAI, Anthropic, Gemini or Ollama, the calls of one chat together, with prompts, tools, errors, tokens and an estimated cost
 - [MCP server and REST API](https://buggregator.dev/features/mcp-api): AI assistants (Claude Code, Codex, Cursor) read errors, logs, traces, mail, HTTP calls, dumps, profiles and Xdebug sessions, read-only if you want; REST API for tests and scripts

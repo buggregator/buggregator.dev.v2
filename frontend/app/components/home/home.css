@@ -76,7 +76,7 @@
   background: var(--accent-blue-strong-hover);
 }
 
-.home-button:disabled {
+.home-button[aria-disabled="true"] {
   cursor: progress;
   background: var(--accent-blue-strong-hover);
 }

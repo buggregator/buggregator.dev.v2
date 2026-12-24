@@ -12,7 +12,7 @@ const money = (value: number) => new Intl.NumberFormat(locale.value, { minimumFr
 </script>
 
 <template>
-  <HomeWindow class="pay-shop" address="northwind.test/checkout">
+  <HomeWindow class="pay-shop" address="northwind.example/checkout">
     <template #name>{{ t('home.pay.app') }}</template>
     <div class="pay-shop__body">
       <p class="pay-shop__order">{{ t('home.pay.order') }}</p>
@@ -26,7 +26,7 @@ const money = (value: number) => new Intl.NumberFormat(locale.value, { minimumFr
           <dd>{{ money(ORDER.total) }} EUR</dd>
         </div>
       </dl>
-      <button type="button" class="pay-shop__pay" :disabled="state === 'waiting'" @click="$emit('pay')">{{ buttonText }}</button>
+      <button type="button" class="pay-shop__pay" :aria-disabled="state === 'waiting'" @click="$emit('pay')">{{ buttonText }}</button>
       <p class="pay-shop__message" :class="{ 'is-bad': state === 'failed' }" aria-live="polite">
         {{ state === 'failed' ? t('home.pay.failed') : t('home.pay.idle') }}
       </p>
@@ -91,7 +91,7 @@ const money = (value: number) => new Intl.NumberFormat(locale.value, { minimumFr
   background: #44403c;
 }
 
-.pay-shop__pay:disabled {
+.pay-shop__pay[aria-disabled="true"] {
   cursor: progress;
   background: #57534e;
 }

@@ -27,7 +27,7 @@ const filters = computed(() => FEED_FILTERS.map(f => ({ ...f, label: f.label ?? 
       </div>
       <ol class="pay-feed__list" :aria-label="t('home.pay.events')">
         <li v-for="e in shown" :key="e.id" :class="{ 'is-new': e.after }">
-          <a :href="`#${stepAnchor(e.step)}`" :class="{ 'is-answer': e.isAnswer }" @click.prevent="$emit('open', e.step)">
+          <a :href="`#${stepAnchor(e.step)}`" :class="{ 'is-answer': e.isAnswer }" @click.exact.prevent="$emit('open', e.step)">
             <time>{{ e.time }}</time>
             <span class="pay-feed__type" :class="`is-${e.type}`">{{ e.type }}</span>
             <span class="pay-feed__text">{{ e.title }}<small>{{ e.note }}</small></span>

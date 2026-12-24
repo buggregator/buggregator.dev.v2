@@ -30,10 +30,14 @@ function pick(next: Tab) {
 }
 
 const imageTag = useServerImageTag()
+// «Get started» lists the HTTP proxy too, so its Docker line publishes 8080.
+const dockerLine = computed(() => props.hasCompose
+  ? t('hero.command').replace(' ghcr.io/', ' -p 127.0.0.1:8080:8080 ghcr.io/')
+  : t('hero.command'))
 const binaryOs = computed(() => isCompose.value ? null : binaryOsOf(target.value))
 const lines = computed(() => {
   if (isCompose.value) return composeFile(imageTag.value).split('\n')
-  return binaryOs.value ? binaryOneLiners(binaryOs.value) : [t('hero.command')]
+  return binaryOs.value ? binaryOneLiners(binaryOs.value) : [dockerLine.value]
 })
 const prompt = computed(() => binaryOs.value ? binaryPrompt(binaryOs.value) : '$')
 

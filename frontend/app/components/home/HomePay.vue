@@ -17,6 +17,7 @@ const isWaiting = computed(() => state.value === 'waiting')
 const buttonText = computed(() => t(`home.pay.${{ idle: 'button', waiting: 'waiting', failed: 'again' }[state.value]}`))
 
 function onPay() {
+  if (isWaiting.value) return
   trackEvent('cta_click', { cta_location: 'home_pay', cta_text: state.value === 'failed' ? 'play_again' : 'pay' })
   play()
 }
@@ -39,7 +40,7 @@ onUnmounted(() => observer?.disconnect())
     <div class="home-pay__stage">
       <div class="home-pay__head">
         <h2 id="home-pay-title">{{ t('home.pay.title') }}</h2>
-        <button type="button" class="home-button home-pay__play" :disabled="isWaiting" @click="onPay">{{ buttonText }}</button>
+        <button type="button" class="home-button home-pay__play" :aria-disabled="isWaiting" @click="onPay">{{ buttonText }}</button>
       </div>
       <div ref="stage" class="home-pay__columns">
         <PayShop :state="state" :button-text="buttonText" @pay="onPay" />
