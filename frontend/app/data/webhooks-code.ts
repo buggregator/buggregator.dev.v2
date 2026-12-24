@@ -71,8 +71,10 @@ createServer(async (req, res) => {
   const event = JSON.parse(Buffer.concat(await req.toArray()))
   res.writeHead(204).end() // answer at once, then work
 
-  const { exception, message } = event.payload
-  const error = exception?.values[0].value ?? message
+  const { exception, message, logentry } = event.payload
+  const note = logentry ?? message
+  const error = exception?.values?.at(-1)?.value
+    ?? note?.formatted ?? note?.message ?? note
   const text = \`\${event.project}: \${error}\`
   console.log(text)
 
@@ -103,7 +105,10 @@ class Hook(BaseHTTPRequestHandler):
             event = json.loads(body)
             payload = event["payload"]
             found = payload.get("exception", {}).get("values")
-            error = found[0]["value"] if found else payload["message"]
+            note = payload.get("logentry") or payload.get("message")
+            if isinstance(note, dict):
+                note = note.get("formatted") or note.get("message")
+            error = found[-1]["value"] if found else note
             print(f'{event["project"]}: {error}', flush=True)
 
 HTTPServer(("127.0.0.1", 3000), Hook).serve_forever()`,
@@ -119,7 +124,10 @@ if (!hash_equals(getenv('HOOK_SECRET'), $_SERVER['HTTP_X_WEBHOOK_SECRET'] ?? '')
 }
 
 $event = json_decode(file_get_contents('php://input'), true);
-$error = $event['payload']['exception']['values'][0]['value'] ?? $event['payload']['message'];
+$payload = $event['payload'];
+$note = $payload['logentry'] ?? $payload['message'] ?? '';
+$values = $payload['exception']['values'] ?? [];
+$error = end($values)['value'] ?? $note['formatted'] ?? $note['message'] ?? $note;
 
 error_log("{$event['project']}: {$error}");
 http_response_code(204);`,
@@ -135,7 +143,7 @@ const setupConfig = (host: string) => `webhooks:
 // From inside a container 127.0.0.1 is the container itself.
 export const SETUP_CONFIG: Sample[] = [
   { id: 'binary', label: 'Binary', lang: 'config', code: setupConfig('127.0.0.1') },
-  { id: 'docker', label: 'Docker', lang: 'config', code: setupConfig('host.docker.internal') },
+  { id: 'docker', label: 'Docker', lang: 'config', code: `# On Linux let your script listen on 0.0.0.0\n${setupConfig('host.docker.internal')}` },
 ]
 
 export const SETUP_ERROR: Sample = {

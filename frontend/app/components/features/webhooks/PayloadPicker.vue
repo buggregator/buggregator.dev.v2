@@ -22,7 +22,7 @@ watch(type, (next) => {
   if (list.value) list.value.scrollTop = 0
 })
 
-const NOTE = 'A Sentry message without an exception has its text in `payload.message`. In n8n, headers arrive in lower case: `$json.headers[\'x-webhook-secret\']`.'
+const NOTE = 'Without an exception the text is in `payload.message`, in `payload.message.formatted` when it has parameters, or in `payload.logentry` (Python logging). In n8n, headers arrive in lower case: `$json.headers[\'x-webhook-secret\']`.'
 </script>
 
 <template>

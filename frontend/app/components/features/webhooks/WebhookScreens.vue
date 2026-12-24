@@ -24,7 +24,7 @@ const COUNTERS = { src: '/features/webhooks-metrics.webp', width: 446, height: 1
         <p>Not with <code>"*"</code><span>The dump is an event too, so it would call itself again and again.</span></p>
       </div>
       <AppShot :wide="COUNTERS" :phone="COUNTERS" alt="The Metrics page of Buggregator counts webhook calls: 6 sent, 0 failed" address="127.0.0.1:8000/metrics" />
-      <p class="hook-screens__note"><CodeWords text="With `metrics: enabled` the server counts its calls. Prometheus also gets the dropped ones." /></p>
+      <p class="hook-screens__note"><CodeWords text="With `metrics.enabled: true` the server counts its calls. Prometheus also gets the dropped ones." /></p>
     </div>
   </div>
 </template>

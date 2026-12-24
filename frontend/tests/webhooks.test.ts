@@ -135,3 +135,14 @@ test('Slack is named only with something in between', () => {
   assert.ok(sentences.length)
   for (const s of sentences) assert.match(s, /stands in between|its own JSON/, s)
 })
+
+test('the Node.js script finds the text of every form a Sentry event has', () => {
+  const code = SCRIPT_TABS.find(t => t.id === 'node')!.code
+  const lines = code.match(/const \{ exception[\s\S]*?\?\? note\n/)![0]
+  const textOf = (payload: object) => new Function('event', `${lines}; return error`)({ payload })
+  assert.equal(textOf({ message: 'plain' }), 'plain')
+  assert.equal(textOf({ message: { message: 'order %s', params: ['7'], formatted: 'order 7' } }), 'order 7')
+  assert.equal(textOf({ logentry: { message: 'from logging' } }), 'from logging')
+  assert.equal(textOf({ exception: { values: [{ value: 'cause' }, { value: 'thrown' }] } }), 'thrown')
+  for (const { id, code: sample } of SCRIPT_TABS) assert.match(sample, /logentry[\s\S]*formatted/, id)
+})
