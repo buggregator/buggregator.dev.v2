@@ -84,6 +84,7 @@ test('the story follows the verdict', () => {
   assert.match(storyOf(verdict(['pay'])), /^You allowed a script nobody knows/)
   assert.match(storyOf(verdict(['spy'], 'report')), /^One report is left/)
   assert.match(storyOf(verdict(['spy'])), /^The shop works/)
+  assert.equal(onlyStrangerLeft(verdict(['spy', 'img'])), false)
   assert.match(storyOf(verdict(['img', 'spy'], 'report')), /the 2 things/)
   assert.match(storyOf(verdict(['img', 'spy'])), /1 more thing is missing/)
   assert.match(storyOf(verdict(['img', 'api', 'spy'])), /2 more things are missing/)
@@ -102,6 +103,7 @@ test('report only blocks nothing, and the page says so', () => {
 
 test('a report line reads as in the app', () => {
   assert.deepEqual(reportLine('pay'), { directive: 'script-src-elem', blocked: 'js.payments.example/v3', at: 'checkout' })
+  assert.equal(reportLine('css').directive, 'style-src-elem')
   assert.deepEqual(reportLine('img'), { directive: 'img-src', blocked: 'img.northwind-cdn.example/mug.jpg', at: 'checkout:14' })
 })
 
