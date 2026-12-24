@@ -21,7 +21,7 @@ test('a page finds its video by path, with or without a locale prefix or trailin
 })
 
 test('a page may have several videos, the first shows first', () => {
-  assert.deepEqual(featureVideosFor('/features/request-timeline').map(v => v.name), ['traces', 'inspector'])
+  for (const [path, names] of Object.entries(FEATURE_VIDEOS)) assert.deepEqual(featureVideosFor(path).map(v => v.name), names)
 })
 
 test('every page in the map exists and names known videos', () => {

@@ -2,7 +2,7 @@
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import CodeBox from '~/components/features/http-proxy/CodeBox.vue'
-import CodeWords from '~/components/features/http-proxy/CodeWords.vue'
+import CodeWords from '~/components/ui/CodeWords.vue'
 import { CERTIFICATES, type CertStore } from '~/data/proxy-demo'
 
 // `buggregator proxy trust` and what a restart does to the certificate.

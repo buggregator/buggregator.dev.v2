@@ -6,7 +6,7 @@ import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
 import { useFeatureHead } from '~/components/features/page/useFeatureHead'
 import CertificateRestart from '~/components/features/http-proxy/CertificateRestart.vue'
-import CodeWords from '~/components/features/http-proxy/CodeWords.vue'
+import CodeWords from '~/components/ui/CodeWords.vue'
 import ProxyHero from '~/components/features/http-proxy/ProxyHero.vue'
 import ProxyInCode from '~/components/features/http-proxy/ProxyInCode.vue'
 import RetryCompare from '~/components/features/http-proxy/RetryCompare.vue'

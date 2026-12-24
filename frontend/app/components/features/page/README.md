@@ -47,7 +47,7 @@ It draws no background and no width: the page's own hero component does.
 | `lead` | `string` | text under the title; the slot `lead` takes one with `<code>` in it |
 | `tone` | `'deep' \| 'mid'` | ground; alternate them, `deep` by default |
 | `width` | `number` | max width in px, 1280 by default |
-| `split` | `boolean` | heading on the left, content on the right; the slot `below` takes the whole width under them |
+| `split` | `boolean` | heading on the left, content on the right; the slot `aside` stands under the heading, `below` takes the whole width under both; other widths: `--split-columns` |
 
 A longer title: set `--title-width` on it (22em by default).
 
@@ -103,6 +103,8 @@ In `sh`, a leading `$ ` is drawn as a prompt and is not copied.
 ]" />
 ```
 
+A page may open a tab itself: `codeTabs.value?.open('mail')` on the component's ref.
+
 `CodeSample` (`code`, `lang`, `isWrapped`, `mark`) is the highlighted text alone, without box and button. `mark`: the words to look at, coloured with `--mark-color` and `--mark-bg`.
 
 ## FeatureSwitch
@@ -150,6 +152,10 @@ The `#setup` section: step 1 starts Buggregator (Binary and Docker), then your s
 `<FeatureIcon name="copy" />` (`components/ui/`) draws a shared icon from `app/data/feature-icons.ts`; size: `--icon-size`.
 The menu loads that file on every page. An icon only your page has stays in your folder, made with `outlineIcon(...paths)`:
 `<FeatureIcon :svg="PHONE_ICONS.bell" />` (`components/features/sms/phone-icons.ts`).
+
+## focusSibling(event, rowSelector)
+
+↑ and ↓ in a list of buttons (`page/row-keys.ts`): `const row = focusSibling(event, '.my-list__row')` on the list's `keydown`.
 
 ## Rules that are easy to miss
 
