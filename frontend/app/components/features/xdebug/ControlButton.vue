@@ -72,8 +72,8 @@ button.control--primary:hover { background: theme('colors.accent.strong-hover');
 button.control--danger:hover { background: rgba(244, 63, 94, 0.14); }
 
 .control:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 1199px) {

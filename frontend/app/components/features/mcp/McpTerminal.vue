@@ -154,8 +154,8 @@ button.terminal__read[aria-pressed="true"] {
 
 .terminal__read:focus-visible,
 .terminal__claim:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .terminal__answer {

@@ -125,13 +125,13 @@ const body = field('body')
 .call-form__examples button:focus-visible,
 .call-form__method:focus-visible,
 .call-form__login input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .call-form__path:focus-within,
 .call-form__body:focus {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 0;
 }
 

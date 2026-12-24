@@ -90,7 +90,7 @@ const verb = computed(() => {
 
 .replay-body textarea:focus {
   border-color: transparent;
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .replay-body__change {

@@ -145,8 +145,8 @@ function onOpenSpan(id: string, by: 'click' | 'key') {
 }
 
 .browser__errors:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .browser__body {

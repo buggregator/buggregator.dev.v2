@@ -124,8 +124,8 @@ function download() {
 }
 
 .export button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .export pre {
@@ -143,8 +143,8 @@ function download() {
 }
 
 .export pre:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 @media (max-width: 1239px) {

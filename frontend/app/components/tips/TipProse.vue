@@ -126,8 +126,8 @@ async function onClick(e: MouseEvent) {
   background: rgba(255, 255, 255, 0.12);
 }
 .tip-prose :deep(.tip-copy:focus-visible) {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 .tip-prose :deep(pre) {
   margin: 0;
@@ -170,8 +170,8 @@ async function onClick(e: MouseEvent) {
   border-color: theme('colors.accent.DEFAULT');
 }
 .tip-prose :deep(.tip-shot:focus-visible) {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 .tip-prose :deep(.tip-c-comment) { color: var(--code-comment); }
 .tip-prose :deep(.tip-c-prompt) { color: var(--code-prompt); user-select: none; }

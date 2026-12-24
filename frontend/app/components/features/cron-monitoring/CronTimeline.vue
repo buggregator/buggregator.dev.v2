@@ -145,8 +145,8 @@ function onLineClick(event: MouseEvent, job: CronJob) {
 }
 
 .timeline__job button:focus-visible::after {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .timeline__job span,

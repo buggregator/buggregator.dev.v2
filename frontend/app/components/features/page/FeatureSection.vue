@@ -47,7 +47,7 @@ const headingId = useId()
   padding: 88px 0;
   scroll-margin-top: 64px;
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: theme('colors.on-dark.primary');
   background: var(--section-ground);
 }
 
@@ -65,8 +65,7 @@ const headingId = useId()
 
 .feature-section__eyebrow {
   margin-bottom: 12px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1;
   color: theme('colors.accent.DEFAULT');
@@ -74,17 +73,16 @@ const headingId = useId()
 
 .feature-section__title {
   max-width: var(--title-width, 22em);
-  font-size: 32px;
+  font-size: 44px;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.06;
 }
 
 .feature-section__lead {
   max-width: 40em;
-  margin-top: 12px;
-  font-size: 17px;
-  line-height: 1.6;
+  margin-top: 18px;
+  font-size: 19px;
+  line-height: 1.5;
   color: theme('colors.on-dark.secondary');
 }
 
@@ -95,7 +93,7 @@ const headingId = useId()
 }
 
 .feature-section__body {
-  margin-top: 32px;
+  margin-top: 40px;
 }
 
 @media (min-width: 900px) {
@@ -104,6 +102,10 @@ const headingId = useId()
     grid-template-columns: var(--split-columns, minmax(0, 1fr) minmax(0, 1fr));
     gap: 40px;
     align-items: start;
+  }
+
+  .feature-section__split .feature-section__title {
+    font-size: 38px;
   }
 
   .feature-section__split .feature-section__body {
@@ -121,7 +123,7 @@ const headingId = useId()
   }
 
   .feature-section__title {
-    font-size: 26px;
+    font-size: 32px;
   }
 }
 </style>

@@ -28,11 +28,11 @@ const hasVideo = featureVideosFor(page.to).length > 0
       <p class="feature-intro__text"><slot name="text">{{ text }}</slot></p>
     </div>
     <div class="feature-intro__actions">
-      <a href="#setup" class="feature-intro__button">Get started</a>
-      <a v-if="hasVideo" href="#video" class="feature-intro__button feature-intro__button--ghost">
+      <a href="#setup" class="site-button">Get started</a>
+      <a v-if="hasVideo" href="#video" class="site-button site-button--second">
         <FeatureIcon name="play" />Watch the guide
       </a>
-      <a v-else href="#screen" class="feature-intro__button feature-intro__button--ghost">See it in the app</a>
+      <a v-else href="#screen" class="site-button site-button--second">See it in the app</a>
     </div>
   </div>
 </template>
@@ -51,8 +51,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
   display: flex;
   align-items: center;
   gap: 9px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   color: theme('colors.on-dark.secondary');
 }
@@ -60,16 +59,15 @@ const hasVideo = featureVideosFor(page.to).length > 0
 .feature-intro__title {
   max-width: var(--title-width, 15em);
   margin: 16px 0 var(--intro-title-gap, 14px);
-  font-size: 44px;
+  font-size: 48px;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.04;
 }
 
 .feature-intro__text {
   max-width: 42em;
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 19px;
+  line-height: 1.5;
   color: theme('colors.on-dark.secondary');
 }
 
@@ -82,55 +80,12 @@ const hasVideo = featureVideosFor(page.to).length > 0
 
 .feature-intro__actions {
   display: flex;
-  gap: 10px;
-  margin-top: 22px;
+  gap: 14px;
+  margin-top: 28px;
 }
 
 .feature-intro--row .feature-intro__actions {
   margin-top: 0;
-}
-
-.feature-intro__button {
-  --icon-size: 20px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: theme('colors.accent.strong');
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  color: #fff;
-  text-decoration: none;
-  transition: background-color 150ms ease;
-}
-
-.feature-intro__button:hover {
-  background: theme('colors.accent.strong-hover');
-}
-
-.feature-intro__button:active {
-  background: theme('colors.accent.strong-press');
-}
-
-.feature-intro__button--ghost {
-  border-color: theme('colors.landing-border-hover');
-  background: transparent;
-}
-
-.feature-intro__button--ghost:hover,
-.feature-intro__button--ghost:active {
-  background: theme('colors.landing-elevated');
-}
-
-.feature-intro__button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
 }
 
 @media (max-width: 899px) {
@@ -141,10 +96,10 @@ const hasVideo = featureVideosFor(page.to).length > 0
 
 @media (max-width: 767px) {
   .feature-intro__title {
-    font-size: 34px;
+    font-size: 38px;
   }
 
-  .feature-intro__button {
+  .feature-intro__actions .site-button {
     flex: 1;
     padding: 0 14px;
   }

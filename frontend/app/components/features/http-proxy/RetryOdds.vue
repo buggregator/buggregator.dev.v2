@@ -102,8 +102,8 @@ const rule = computed(() => `host: api.payments.example\naction: reset\nprobabil
 }
 
 .odds input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .odds__rule {

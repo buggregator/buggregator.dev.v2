@@ -110,7 +110,7 @@ const without = computed(() => rows.value.filter(r => r.fate !== 'compared').len
 }
 
 .field-table thead button:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .field-table tbody tr {

@@ -41,8 +41,8 @@ const model = defineModel<number>({ required: true })
 .stack button[aria-current] { background: rgba(59, 130, 246, 0.2); }
 
 .stack button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .stack b {

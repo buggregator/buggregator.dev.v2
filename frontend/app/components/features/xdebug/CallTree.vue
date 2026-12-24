@@ -143,13 +143,13 @@ onMounted(() => scrollToCall(path.at(-1), 90))
 }
 
 .call-tree__search input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 
 .call-tree__rows:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .call-tree__columns {

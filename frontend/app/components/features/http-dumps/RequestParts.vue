@@ -122,8 +122,8 @@ async function show(id: RequestPartId | undefined) {
 
 .parts__row:focus-visible,
 .parts__bytes:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .parts__name {

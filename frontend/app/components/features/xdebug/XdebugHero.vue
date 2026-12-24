@@ -145,8 +145,8 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
 }
 
 .stage__again:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .stage__receipt {

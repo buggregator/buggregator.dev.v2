@@ -30,9 +30,9 @@ defineProps<{
   overflow: hidden;
   scroll-margin-top: 88px;
   border: 1px solid theme('colors.landing-border');
-  border-radius: 12px;
-  background: #161b22;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  border-radius: 14px;
+  background: theme('colors.landing-surface');
+  box-shadow: var(--shadow-window);
 }
 
 .app-shot__bar {

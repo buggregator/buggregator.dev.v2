@@ -115,7 +115,7 @@ const drawn = computed(() => props.bars.map(bar => ({
 
 .flame__bar:focus-visible {
   z-index: 3;
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 

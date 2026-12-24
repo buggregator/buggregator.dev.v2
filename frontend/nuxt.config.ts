@@ -95,6 +95,7 @@ export default defineNuxtConfig({
     '~/assets/css/design-tokens.css',
     '~/assets/css/brand-components.css',
     '~/assets/css/landing.css',
+    '~/assets/css/site-parts.css',
     '~/assets/css/symfony-var-dump.css',
   ],
 

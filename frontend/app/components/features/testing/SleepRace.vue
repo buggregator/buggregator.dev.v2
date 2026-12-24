@@ -87,8 +87,8 @@ const ICONS = { good: { name: 'check' }, wasteful: { name: 'clock' }, failed: { 
 }
 
 .race__row input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .race__row code {

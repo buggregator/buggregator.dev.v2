@@ -66,8 +66,8 @@ const isCurrent = computed(() => route.path.replace(/\/$/, '') === props.feature
 }
 
 .feature-link:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
   background: theme('colors.landing-elevated');
   color: theme('colors.on-dark.primary');
 }

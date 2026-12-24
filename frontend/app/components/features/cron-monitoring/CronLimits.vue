@@ -136,8 +136,8 @@ const uid = useId()
 
 .limits__range input:focus-visible {
   border-radius: 8px;
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .limits__verdict {

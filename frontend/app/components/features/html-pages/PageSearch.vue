@@ -67,7 +67,7 @@ const summary = computed(() => {
 }
 
 .page-search__field:focus-within {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .page-search__field input {
@@ -105,8 +105,8 @@ const summary = computed(() => {
 }
 
 .page-search button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .page-week {

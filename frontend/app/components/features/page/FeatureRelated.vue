@@ -39,7 +39,7 @@ const tips = computed(() => tipsLinkFor(path, counts.value))
 }
 
 .feature-related__link {
-  --icon-size: 20px;
+  --icon-size: 24px;
 
   display: flex;
   gap: 12px;
@@ -49,21 +49,23 @@ const tips = computed(() => tipsLinkFor(path, counts.value))
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;
   background: theme('colors.landing-surface');
-  font-weight: 500;
+  font-size: 17px;
+  font-weight: 600;
   line-height: 1.4;
-  color: #fff;
+  color: theme('colors.on-dark.primary');
   text-decoration: none;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .feature-related__link:hover {
-  border-color: theme('colors.landing-border-hover');
-  background: theme('colors.landing-elevated');
+  --icon-accent: var(--accent-text);
+
+  border-color: theme('colors.accent.DEFAULT');
 }
 
 .feature-related__link:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .feature-related__text {
@@ -90,8 +92,8 @@ const tips = computed(() => tipsLinkFor(path, counts.value))
 }
 
 .feature-related__tips:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 1023px) {

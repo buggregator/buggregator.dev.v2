@@ -1,8 +1,8 @@
 /* What the blocks of the home page share: the colours of the app in its
    pictures, links, buttons, chips and code boxes. Loaded by pages/index.vue. */
 .home {
-  --home-line: theme('colors.landing-border-hover');
-  --home-text: theme('colors.code.text');
+  --home-line: var(--line-strong);
+  --home-text: var(--text-2);
   --app-bg: #111827;
   --app-bar: #1f2937;
   --app-line: #374151;
@@ -47,44 +47,6 @@
 .home-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.home-button {
-  --icon-size: 18px;
-
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--accent-blue-strong);
-  text-decoration: none;
-  transition: background-color 150ms ease;
-}
-
-.home-button:hover {
-  background: var(--accent-blue-strong-hover);
-}
-
-.home-button[aria-disabled="true"] {
-  cursor: progress;
-  background: var(--accent-blue-strong-hover);
-}
-
-.home-button--ghost {
-  border-color: var(--home-line);
-  background: none;
-}
-
-.home-button--ghost:hover {
-  background: var(--bg-elevated);
 }
 
 .home-note {
@@ -159,12 +121,12 @@
 .home-tag {
   display: inline-block;
   padding: 1px 8px;
-  border: 1px solid #4b5563;
+  border: 1px solid var(--line);
   border-radius: 5px;
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 20px;
-  color: #d1d5db;
+  color: var(--text-2);
 }
 
 .home-tag--error {

@@ -95,8 +95,8 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
 
 .examples button:focus-visible,
 .dialog__check:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .settings {
@@ -221,7 +221,7 @@ const NOTE_ICONS = { ok: 'check', warn: 'alert' } as const
 }
 
 .dialog__row input:focus {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 

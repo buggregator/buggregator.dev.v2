@@ -36,7 +36,7 @@ const track = (text: string) => trackEvent('cta_click', { cta_location: 'communi
   <FeatureSection id="community" tone="deep" :title="t('home.community.title')" :lead="t('home.community.lead')">
     <div class="home-community">
       <div>
-        <a href="https://github.com/buggregator/server" target="_blank" rel="noopener" class="home-button" @click="track('star_github')">
+        <a href="https://github.com/buggregator/server" target="_blank" rel="noopener" class="site-button" @click="track('star_github')">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" /></svg>
           {{ t('home.community.star') }}<em v-if="exact">{{ exact }}</em>
         </a>
@@ -73,7 +73,7 @@ const track = (text: string) => trackEvent('cta_click', { cta_location: 'communi
   align-items: start;
 }
 
-.home-community .home-button em {
+.home-community .site-button em {
   padding-left: 10px;
   border-left: 1px solid rgba(255, 255, 255, 0.3);
   font-family: var(--font-mono);
@@ -128,7 +128,7 @@ const track = (text: string) => trackEvent('cta_click', { cta_location: 'communi
 }
 
 .home-community__faces a:hover {
-  outline: 2px solid var(--accent-blue);
+  outline: 3px solid var(--focus);
 }
 
 .home-community__sponsors {

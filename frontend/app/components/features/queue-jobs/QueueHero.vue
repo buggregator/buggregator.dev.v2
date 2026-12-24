@@ -200,8 +200,8 @@ const button = computed(() => {
 
 .queue-panel__controls button:focus-visible,
 .queue-panel__controls input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .queue-panel__controls input {

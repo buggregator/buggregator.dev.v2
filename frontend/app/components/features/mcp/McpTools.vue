@@ -105,7 +105,7 @@ const summary = computed(() => {
 }
 
 .tools__search:focus-within {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .tools__search input {

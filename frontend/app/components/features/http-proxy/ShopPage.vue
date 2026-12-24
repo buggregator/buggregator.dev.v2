@@ -173,7 +173,7 @@ watch(() => props.outcome, async () => {
 
 .shop button:focus-visible {
   outline: 2px solid #1d4ed8;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* The narrow column: «Your order is saved…» stays on two lines, so «Pay again»

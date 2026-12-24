@@ -107,7 +107,7 @@ onMounted(() => {
             <NuxtLink v-if="s.to" :to="s.to" class="home-link home-story__page">{{ t('home.story.open') }}<FeatureIcon name="arrow-right" /></NuxtLink>
           </div>
         </div>
-        <button type="button" class="home-button home-button--ghost home-story__next" @click="goOn">
+        <button type="button" class="site-button site-button--second home-story__next" @click="goOn">
           {{ nextText }}<FeatureIcon v-if="nextId" name="arrow-right" />
         </button>
       </div>

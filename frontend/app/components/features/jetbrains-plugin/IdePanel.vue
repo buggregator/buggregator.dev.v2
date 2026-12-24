@@ -103,8 +103,8 @@ watch(() => props.events, () => list.value?.scrollTo({ top: 0 }), { flush: 'post
 .panel__tabs button:focus-visible,
 .panel__list:focus-visible,
 .panel__terminal:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .panel__tools {

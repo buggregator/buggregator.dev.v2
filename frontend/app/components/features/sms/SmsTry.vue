@@ -72,8 +72,8 @@ const fieldId = useId()
 }
 
 .try__sample:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .try__field {
@@ -96,7 +96,7 @@ const fieldId = useId()
 
 .try__field:focus {
   border-color: transparent;
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 @media (max-width: 767px) {

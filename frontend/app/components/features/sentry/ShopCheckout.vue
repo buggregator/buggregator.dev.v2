@@ -271,7 +271,7 @@ const isFixed = (mugs: number) => props.isPaying || mugs < 1 || mugs > MAX_MUGS
 
 .shop :focus-visible {
   outline: 2px solid #1d4ed8;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 @media (max-width: 639px) {

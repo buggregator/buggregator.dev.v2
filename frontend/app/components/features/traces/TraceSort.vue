@@ -38,8 +38,8 @@ const ORDERS = [{ value: 'duration', label: 'Slowest first' }, { value: 'recent'
 }
 
 .trace-sort button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 @media (max-width: 767px) {

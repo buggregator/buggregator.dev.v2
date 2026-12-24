@@ -62,8 +62,8 @@ async function onCopy() {
 }
 
 .ft-install__cmd:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
   mask-image: none;
 }
 
@@ -89,8 +89,8 @@ async function onCopy() {
 }
 
 .ft-install__copy:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .ft-install__copy--done {

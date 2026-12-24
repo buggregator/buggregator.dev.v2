@@ -140,8 +140,8 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 
 .lab__scenario:focus-visible,
 .lab__run:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .lab__stage {

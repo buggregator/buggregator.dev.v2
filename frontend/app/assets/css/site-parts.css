@@ -1,0 +1,127 @@
+/*
+ * The parts every page is made of, by the brand book (#12290): headings,
+ * buttons, tags, chips, the braces around the chosen thing. The book's own
+ * classes (brand-components.css) work only inside a block with the class `b`.
+ */
+
+/* Headings: two thoughts of a title stand close, no widows. */
+.landing :where(h1, h2) {
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.landing :where(h3, h4) {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ── Button ── */
+.site-button {
+  --icon-size: 20px;
+  --icon-accent: currentColor;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--on-action);
+  background: var(--action);
+  text-decoration: none;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.site-button:hover { background: var(--action-hover); }
+.site-button:active { background: var(--action-press); }
+
+.site-button[aria-disabled="true"] {
+  cursor: progress;
+  background: var(--action-hover);
+}
+
+.site-button--second {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.site-button--second:hover {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--link);
+}
+
+.site-button--second:active { background: var(--line); }
+
+/* ── Tag: a word on a thing. `--new` is the orange one, once on a screen. ── */
+.site-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--text-2);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.site-tag--link { color: var(--link); }
+
+.site-tag--new {
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: none;
+}
+
+/* ── Braces hold the thing that is chosen: hover, current, selected ── */
+.braced { position: relative; }
+
+.braced::before,
+.braced::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.55em;
+  height: 1.7em;
+  background: currentColor;
+  mask: var(--brace) center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+}
+
+.braced::before {
+  left: var(--braces-out, -0.75em);
+  transform: translate(5px, -50%) scaleX(-1);
+}
+
+.braced::after {
+  right: var(--braces-out, -0.75em);
+  transform: translate(-5px, -50%);
+}
+
+.braced:is(:hover, [aria-current="page"], [aria-selected="true"], [aria-expanded="true"])::before {
+  opacity: 1;
+  transform: translate(0, -50%) scaleX(-1);
+}
+
+.braced:is(:hover, [aria-current="page"], [aria-selected="true"], [aria-expanded="true"])::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}

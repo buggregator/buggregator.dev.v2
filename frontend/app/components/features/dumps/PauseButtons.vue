@@ -62,8 +62,8 @@ defineExpose({ focus: () => first.value?.focus({ preventScroll: true }) })
 
 .pause-buttons button:focus-visible {
   z-index: 1;
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .pause-buttons .feature-icon {

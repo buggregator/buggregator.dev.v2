@@ -37,8 +37,8 @@ defineProps<{
   outline: none;
 }
 .tip-card-link:focus-visible::after {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 .tip-card:hover .tip-card-link {
   color: theme('colors.accent.DEFAULT');

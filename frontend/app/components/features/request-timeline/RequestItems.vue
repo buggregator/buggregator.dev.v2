@@ -61,8 +61,8 @@ defineExpose({ focus })
 .items__row[aria-pressed="true"] { background: #1c3354; }
 
 .items__row:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .items__row span:not(:nth-child(3)) { color: #aab2bf; }

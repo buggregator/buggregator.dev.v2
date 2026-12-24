@@ -80,8 +80,8 @@ const uid = `case-tabs-${props.group}-${useId()}`
 }
 
 .case-tabs__tab:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 /* The code box joins the active tab. */

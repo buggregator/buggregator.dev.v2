@@ -28,8 +28,8 @@ const model = defineModel<boolean>({ required: true })
 }
 
 .switch:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .switch__track {
@@ -38,7 +38,8 @@ const model = defineModel<boolean>({ required: true })
   width: 34px;
   height: 20px;
   border-radius: 10px;
-  background: #4b5563;
+  background: theme('colors.landing-elevated');
+  box-shadow: inset 0 0 0 1px theme('colors.landing-border-hover');
 }
 
 .switch__track::after {
@@ -48,7 +49,7 @@ const model = defineModel<boolean>({ required: true })
   left: 3px;
   width: 14px;
   height: 14px;
-  border-radius: 50%;
+  border-radius: 4px 4px 7px 7px;
   background: #fff;
   transition: left 150ms ease;
 }

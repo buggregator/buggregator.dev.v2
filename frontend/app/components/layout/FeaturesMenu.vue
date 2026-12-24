@@ -193,7 +193,7 @@ onBeforeUnmount(() => {
 }
 
 .features-menu__trigger:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: -14px;
   border-radius: 6px;
 }

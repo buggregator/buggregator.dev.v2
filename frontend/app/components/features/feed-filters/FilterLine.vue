@@ -90,7 +90,7 @@ const copyLink = () => copy(`http://${SERVER_ADDRESS}/${filters.value.length ? `
 }
 
 .filter-line__search:focus-within {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .filter-line__search input {

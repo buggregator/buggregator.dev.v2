@@ -54,7 +54,7 @@ async function copyCode() {
           :ref="el => setTabRef(tab.id, el)"
           type="button"
           role="tab"
-          class="code-tabs__tab"
+          class="code-tabs__tab braced"
           :aria-selected="active === tab.id"
           :aria-controls="`${uid}-panel-${tab.id}`"
           :tabindex="tabindex(tab.id)"
@@ -101,35 +101,33 @@ async function copyCode() {
 .code-tabs__list {
   display: flex;
   min-width: 0;
-  padding: 0 6px;
+  gap: 34px;
+  padding: 0 24px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
 .code-tabs__tab {
   min-height: 44px;
-  padding: 0 12px;
-  border-bottom: 2px solid transparent;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
+  flex: none;
+  font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
   color: theme('colors.code.comment');
 }
 
 .code-tabs__tab:hover {
-  color: #fff;
+  color: theme('colors.on-dark.primary');
 }
 
 .code-tabs__tab[aria-selected="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  color: #fff;
+  color: theme('colors.accent.DEFAULT');
 }
 
 .code-tabs__tab:focus-visible,
 .code-tabs__copy:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .code-tabs__title {
@@ -163,7 +161,7 @@ async function copyCode() {
 }
 
 .code-tabs__copy:hover {
-  color: #fff;
+  color: theme('colors.on-dark.primary');
 }
 
 /* One sample has no bar: its button lies over the corner of the box. */

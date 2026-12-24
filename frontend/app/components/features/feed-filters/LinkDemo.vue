@@ -74,7 +74,7 @@ const events = computed(() => TEAM_EVENTS.filter(e => matches(e, link.value.filt
 
 .link-demo__address:focus-within {
   border-color: transparent;
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
 }
 
 .link-demo__address input {

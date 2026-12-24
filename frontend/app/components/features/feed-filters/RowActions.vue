@@ -34,7 +34,7 @@ defineEmits<{ keep: [id: number], favorite: [id: number] }>()
 }
 
 .row-actions button:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .row-actions button[aria-pressed="true"] {

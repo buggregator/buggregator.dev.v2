@@ -108,7 +108,7 @@ const look = computed(() => props.looks[chosen.value]!)
 }
 
 .looks__grid button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 5px;
 }
 

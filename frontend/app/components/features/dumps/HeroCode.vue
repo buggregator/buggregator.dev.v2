@@ -80,8 +80,8 @@ defineExpose({ focusCall: () => buttons.value.find(b => b.dataset.call === props
 }
 
 .hero-code__calls button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 767px) {

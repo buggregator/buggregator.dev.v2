@@ -39,7 +39,7 @@ const model = defineModel<T>({ required: true })
   scrollbar-width: none;
   border: 1px solid theme('colors.landing-border');
   border-radius: 9px;
-  background: theme('colors.landing-deepest');
+  background: theme('colors.landing-base');
 }
 
 .segments__button {
@@ -62,20 +62,18 @@ const model = defineModel<T>({ required: true })
 }
 
 .segments__button:hover {
-  color: #fff;
-  background: theme('colors.landing-surface');
+  color: theme('colors.on-dark.primary');
 }
 
 .segments__button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .segments__button[aria-pressed="true"] {
-  border-color: theme('colors.accent.DEFAULT');
-  background: theme('colors.accent.subtle');
-  font-weight: 600;
-  color: #fff;
+  border-color: theme('colors.landing-border-hover');
+  background: theme('colors.landing-surface');
+  color: theme('colors.on-dark.primary');
 }
 
 .segments__count {

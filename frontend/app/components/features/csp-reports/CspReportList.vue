@@ -71,8 +71,8 @@ function allow(part: CheckoutPart) {
 }
 
 .csp-reports:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .csp-reports__row {
@@ -123,8 +123,8 @@ function allow(part: CheckoutPart) {
 }
 
 .csp-reports__row button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .csp-reports__row--stranger {

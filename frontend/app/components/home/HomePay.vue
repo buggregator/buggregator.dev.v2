@@ -40,13 +40,13 @@ onUnmounted(() => observer?.disconnect())
     <div class="home-pay__stage">
       <div class="home-pay__head">
         <h2 id="home-pay-title">{{ t('home.pay.title') }}</h2>
-        <button type="button" class="home-button home-pay__play" :aria-disabled="isWaiting" @click="onPay">{{ buttonText }}</button>
+        <button type="button" class="site-button home-pay__play" :aria-disabled="isWaiting" @click="onPay">{{ buttonText }}</button>
       </div>
       <div ref="stage" class="home-pay__columns">
         <PayShop :state="state" :button-text="buttonText" @pay="onPay" />
         <PayFeed :events="events" :is-ended="isEnded" @open="$emit('open', $event)">
           <p>{{ t('home.pay.end') }}</p>
-          <a class="home-button" href="#story">{{ t('home.pay.cta') }}<FeatureIcon name="chevron-down" /></a>
+          <a class="site-button" href="#story">{{ t('home.pay.cta') }}<FeatureIcon name="chevron-down" /></a>
         </PayFeed>
       </div>
     </div>

@@ -83,8 +83,8 @@ const emit = defineEmits<{ toggle: [], details: [] }>()
 button.call__twist:hover { background: var(--xd-line); }
 
 .call button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .call__file { color: var(--xd-muted); }

@@ -202,8 +202,8 @@ ${taken.value.curl}`,
 }
 
 .email-code__note a:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .email-code__taken {
@@ -261,7 +261,7 @@ ${taken.value.curl}`,
 
 .email-code__picked {
   outline: 3px solid theme('colors.accent.strong');
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .email-code__result {

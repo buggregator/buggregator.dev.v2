@@ -60,8 +60,8 @@ const termsOf = (key: string) => isValueSearched(props.line, key) ? props.terms 
 }
 
 .log-row:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .log-row__quiet {
@@ -147,8 +147,8 @@ const termsOf = (key: string) => isValueSearched(props.line, key) ? props.terms 
 }
 
 .log-row__request:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 1099px) {

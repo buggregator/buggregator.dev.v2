@@ -52,7 +52,7 @@ async function close(id: string) {
         </li>
       </ul>
       <div class="home-replaces__end">
-        <button ref="allButton" type="button" class="home-button home-button--ghost" @click="toggleAll">
+        <button ref="allButton" type="button" class="site-button site-button--second" @click="toggleAll">
           {{ isAllClosed ? t('home.replaces.reopen') : t('home.replaces.closeAll') }}
         </button>
         <p>{{ t('home.replaces.done') }} {{ t('home.replaces.next') }}</p>

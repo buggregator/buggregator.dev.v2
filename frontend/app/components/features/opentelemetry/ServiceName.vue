@@ -78,7 +78,7 @@ const services = computed(() => sdk.value === 'node' ? 'Node' : 'Python')
 }
 
 .service-name input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 

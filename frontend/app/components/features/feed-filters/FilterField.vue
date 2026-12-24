@@ -176,7 +176,7 @@ function onFocusOut({ relatedTarget }: FocusEvent) {
 }
 
 .filter-field__value button:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .filter-field__value .feature-icon {

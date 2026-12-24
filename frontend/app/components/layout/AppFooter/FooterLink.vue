@@ -53,8 +53,8 @@ const { t } = useI18n()
 }
 
 .ft-link:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
   color: theme('colors.on-dark.primary');
 }
 

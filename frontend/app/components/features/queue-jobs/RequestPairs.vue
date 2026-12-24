@@ -110,8 +110,8 @@ const isOn = (pair: { sender: number, id: string }) =>
 }
 
 .pairs button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .pairs b {

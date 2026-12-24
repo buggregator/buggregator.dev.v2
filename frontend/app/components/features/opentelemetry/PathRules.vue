@@ -93,7 +93,7 @@ function pick(index: number) {
 }
 
 .path-rules input:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 

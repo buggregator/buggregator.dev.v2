@@ -144,8 +144,8 @@ const panels = computed(() => VIEWS.map(id => ({ id, isOpen: view.value === id }
 
 .viewer__tabs button:focus-visible,
 .viewer__pane:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .viewer__stage,

@@ -96,14 +96,15 @@ const allSteps = computed(() => [
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 5px 5px 17px 17px;
   background: theme('colors.accent.strong');
   font-weight: 700;
+  color: var(--on-action);
 }
 
 .feature-steps__content h3 {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1.35;
 }
 
@@ -148,7 +149,7 @@ const allSteps = computed(() => [
   border-radius: 8px;
   background: theme('colors.landing-surface');
   font-weight: 500;
-  color: #fff;
+  color: theme('colors.on-dark.primary');
 }
 
 .feature-steps__binary {
@@ -171,8 +172,8 @@ const allSteps = computed(() => [
 }
 
 .feature-steps__docs:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 767px) {

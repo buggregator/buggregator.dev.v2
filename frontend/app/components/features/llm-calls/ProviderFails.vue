@@ -103,8 +103,8 @@ const current = computed(() => FAILURES.find(f => f.id === selected.value)!)
 }
 
 .provider-fails__choice:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .provider-fails__rule .code-tabs {

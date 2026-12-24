@@ -126,8 +126,8 @@ async function onCopy() {
 }
 
 .hero-cmd__text:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
   border-radius: 4px;
 }
 
@@ -169,8 +169,8 @@ async function onCopy() {
 }
 
 .hero-cmd__copy:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .hero-cmd__copy--done,

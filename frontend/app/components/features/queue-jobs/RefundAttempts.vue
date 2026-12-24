@@ -139,7 +139,7 @@ const pauses = props.attempts.slice(1).map((next, i) => ({
 }
 
 .refund__knot:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline: 3px solid var(--focus);
   outline-offset: 8px;
 }
 

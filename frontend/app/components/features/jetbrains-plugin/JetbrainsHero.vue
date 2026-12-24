@@ -168,8 +168,8 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
 
 .ide__run:focus-visible,
 .ide__divider:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .ide__run .feature-icon :deep(svg[fill="none"]) {

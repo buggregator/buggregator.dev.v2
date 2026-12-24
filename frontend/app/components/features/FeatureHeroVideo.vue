@@ -165,7 +165,7 @@ useHead({
 
 .feature-video__choice:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .feature-video__frame {
@@ -198,7 +198,7 @@ useHead({
 
 .feature-video__poster:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .feature-video__play {

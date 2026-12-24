@@ -90,8 +90,8 @@ const yaml = computed<CodeTab[]>(() => [{ id: 'yaml', label: 'buggregator.yaml',
 }
 
 .rules__cases button:focus-visible {
-  outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .rules__cases button[aria-pressed="true"] {
