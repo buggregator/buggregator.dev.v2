@@ -43,7 +43,7 @@ Sentry.captureFeedback({
 // `sentry` is this page: its link leads to the real screens below.
 const ARRIVALS: Array<{ icon: SiteIconName, text: string, feature: FeatureId }> = [
   { icon: 'sentry', text: 'Errors and messages', feature: 'sentry' },
-  { icon: 'trace', text: 'Transactions and spans', feature: 'requestTimeline' },
+  { icon: 'trace', text: 'Transactions and spans', feature: 'traces' },
   { icon: 'logs', text: 'Logs', feature: 'logs' },
   { icon: 'metrics', text: 'Metrics', feature: 'metrics' },
   { icon: 'sms', text: 'User feedback, on its error', feature: 'sentry' },

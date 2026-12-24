@@ -80,7 +80,7 @@ const steps: FeatureStep[] = [
 
     <FeatureRelated
       :links="[
-        { feature: 'requestTimeline', text: 'The request around the error, with everything it did' },
+        { feature: 'traces', text: 'The request around the error, across services' },
         { feature: 'logs', text: 'What every service wrote at that moment' },
         { feature: 'cron', text: 'Scheduled tasks that never started' },
         { feature: 'mcp', text: 'Your assistant reads the error and its trace' },

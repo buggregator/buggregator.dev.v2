@@ -35,7 +35,8 @@ const BOTTOM = 16
 
 const seriesColor = (label: string, i: number) => (label === '500' ? 'var(--m-error)' : SERIES[i % SERIES.length]!)
 
-function linesOf(metric: Metric, split: boolean): Line[] {
+/** The series a chart draws, with their names. */
+export function linesOf(metric: Metric, split: boolean): Line[] {
   if (split && metric.split) return metric.split.map((s, i) => ({ label: s.label, color: seriesColor(s.label, i), values: s.values }))
   if (metric.type === 'distribution') return PERCENTILES.map(([label, color]) => ({ label, color, values: metric.all[label] }))
   return [{ label: '', color: SERIES[0]!, values: metric.type === 'counter' ? metric.all.increase : metric.all.avg }]

@@ -18,7 +18,7 @@ export function groupErrors(events: ErrorEvent[]): ErrorGroup[] {
 
 // The 14 timeouts of the story, 12:26 to 12:32.
 const ORDERS = [20391, 20393, 20394, 20397, 20398, 20402, 20403, 20406, 20409, 20411, 20413, 20415, 20417, 20418]
-export const TIMEOUTS_PER_MINUTE = [2, 2, 3, 1, 2, 3, 1]
+export const TIMEOUTS_PER_MINUTE = [2, 2, 3, 2, 2, 2, 1]
 
 /** The same timeouts with the order number in the message, or beside it in a tag. */
 export const timeouts = (isNumberInMessage: boolean): ErrorEvent[] => ORDERS.map((number) => {

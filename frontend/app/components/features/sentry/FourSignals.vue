@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
-import type { SiteIconName } from '~/data/feature-icons'
+import { outlineIcon, SITE_ICONS, type SiteIconName } from '~/data/feature-icons'
 
 // Four signals of one request on a line of time: two say «not paid», two «paid».
+const TIMES = outlineIcon('M18 6l-12 12', 'M6 6l12 12')
+
 type Signal = { at: string, icon: SiteIconName, name: string, text: string, isPaid: boolean, isCode?: boolean }
 
 const SIGNALS: Signal[] = [
@@ -22,7 +24,7 @@ const SIGNALS: Signal[] = [
           <h3><FeatureIcon :name="signal.icon" />{{ signal.name }}</h3>
           <p class="signals__text" :class="{ 'signals__text--code': signal.isCode }">{{ signal.text }}</p>
           <p class="signals__verdict" :class="{ 'signals__verdict--paid': signal.isPaid }">
-            <FeatureIcon :name="signal.isPaid ? 'check' : 'times'" />{{ signal.isPaid ? 'Paid' : 'Not paid' }}
+            <FeatureIcon :svg="signal.isPaid ? SITE_ICONS.check : TIMES" />{{ signal.isPaid ? 'Paid' : 'Not paid' }}
           </p>
         </article>
       </li>
