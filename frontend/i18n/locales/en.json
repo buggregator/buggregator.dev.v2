@@ -212,7 +212,20 @@
     "catch": "Catch the beetle",
     "caught": "caught",
     "errorTitle": "Something broke",
-    "errorLine": "Something went wrong on our side. Try again in a moment."
+    "errorLine": "Something went wrong on our side. Try again in a moment.",
+    "games": {
+      "switch": "Choose a game",
+      "plane": "Plane",
+      "periscope": "Periscope",
+      "shelves": "Bug catcher",
+      "sound": "Sound",
+      "loading": "The game is loading",
+      "failed": "The game did not load. The links work.",
+      "again": "Play again",
+      "star": "Star Buggregator on GitHub",
+      "ten": "Ten beetles down!",
+      "close": "Close"
+    }
   },
   "home": {
     "pay": {

@@ -8,6 +8,10 @@ import BrandPlane from '~/components/brand/BrandPlane.vue'
 // or Enter shoots it down (not in its braces), and it is painted on the side of the aeroplane, as
 // the marks under a cockpit: by fives, every tenth in orange. The slot is the
 // text of the page; it is never covered. The server renders the still «404».
+// It wakes up when `isOn` says so, not before: another game may be the chosen one.
+// `caught` tells the page how many are shot down.
+const props = defineProps<{ isOn: boolean }>()
+const emit = defineEmits<{ caught: [count: number] }>()
 const { t } = useI18n()
 
 const yard = ref<HTMLElement | null>(null)
@@ -30,18 +34,22 @@ const lines = computed(() => {
 let game: { stop: () => void } | undefined
 let isGone = false
 
-onMounted(async () => {
+async function wake() {
   const { runaway } = await import('~/shared/lib/brand/runaway.js')
   if (isGone || !yard.value) return
   isAlive.value = true
   game = runaway(yard.value, {
-    onHit: (count: number) => { caught.value = count },
+    onHit: (count: number) => {
+      caught.value = count
+      emit('caught', count)
+    },
     onLand: (count: number) => {
       painted.value = count
       plane.value?.shake(count % TEN === 0)
     },
   })
-})
+}
+onMounted(() => watch(() => props.isOn, (isOn) => { if (isOn) wake() }, { immediate: true }))
 onBeforeUnmount(() => {
   isGone = true
   game?.stop()

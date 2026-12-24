@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
-import BugYard from '~/components/brand/BugYard.vue'
+import NotFoundGames from '~/components/brand/NotFoundGames.vue'
 
 // The site's error page: 404 says «Bug not found — but we will catch it» and
-// the bug walks about the page; any other error shows its code and its own words.
+// has a choice of three games; any other error shows its code and its own words.
 const props = defineProps<{ error: NuxtError }>()
 
 const { t } = useI18n()
@@ -22,7 +22,7 @@ const goHome = () => clearError({ redirect: localePath('/') })
 <template>
   <NuxtLayout name="landing">
     <div class="b page">
-      <BugYard v-if="notFound">
+      <NotFoundGames v-if="notFound">
         <h1>{{ title }}</h1>
         <p class="lead">{{ line }}</p>
         <div class="go">
@@ -30,7 +30,7 @@ const goHome = () => clearError({ redirect: localePath('/') })
           <a :href="`${localePath('/')}#features`" class="btn second">{{ t('notFound.features') }}</a>
           <a :href="docsUrl" target="_blank" rel="noopener" class="btn second">{{ t('notFound.docs') }}</a>
         </div>
-      </BugYard>
+      </NotFoundGames>
       <section v-else class="broken">
         <p class="broken__code">{{ error.statusCode || 500 }}</p>
         <h1>{{ title }}</h1>

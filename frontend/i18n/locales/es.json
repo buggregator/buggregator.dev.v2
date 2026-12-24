@@ -212,7 +212,20 @@
     "catch": "Atrapar al escarabajo",
     "caught": "atrapados",
     "errorTitle": "Algo se rompió",
-    "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento."
+    "errorLine": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.",
+    "games": {
+      "switch": "Elige un juego",
+      "plane": "Avión",
+      "periscope": "Periscopio",
+      "shelves": "Cazabugs",
+      "sound": "Sonido",
+      "loading": "El juego se está cargando",
+      "failed": "El juego no se cargó. Los enlaces funcionan.",
+      "again": "Jugar otra vez",
+      "star": "Dar una estrella en GitHub",
+      "ten": "¡Diez escarabajos derribados!",
+      "close": "Cerrar"
+    }
   },
   "home": {
     "pay": {
