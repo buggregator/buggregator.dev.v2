@@ -19,8 +19,6 @@ const KNOWN_SIZES: Record<string, [number, number]> = {
   '/features/csp-reports.png': [1600, 1000],
   '/features/email-send-to-inbox.png': [1600, 1000],
   '/features/request-timeline.png': [1600, 1000],
-  '/features/queue-jobs.png': [1600, 1000],
-  '/features/queue-jobs-list.png': [1600, 1000],
   '/features/html-pages.png': [1600, 1000],
   '/features/html-pages-feed.png': [1600, 1000],
   '/features/email-calendar-invite.png': [1600, 1000],

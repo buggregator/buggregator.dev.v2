@@ -1,0 +1,57 @@
+{
+  "runs": [
+    {
+      "workers": 1,
+      "isMailFirst": false,
+      "jobs": [
+        { "id": "ba2fe651-94b7-45c3-bea8-5e780a744a9d", "clicked": -0.18, "queued": 0.0, "started": 0.05, "ended": 18.08, "waitedMs": 124, "ranMs": 18030, "worker": 0 },
+        { "id": "a6bbd7d2-a49f-4024-8713-33071aff378e", "clicked": 1.05, "queued": 1.11, "started": 18.13, "ended": 19.05, "waitedMs": 17050, "ranMs": 916, "worker": 0 },
+        { "id": "36bc2b3d-1856-45bd-b3af-e64b68126ab2", "clicked": 1.05, "queued": 1.13, "started": 19.08, "ended": 20.01, "waitedMs": 17971, "ranMs": 923, "worker": 0 },
+        { "id": "a3af942b-f4b4-4e8a-80f5-717290081f09", "clicked": 1.05, "queued": 1.16, "started": 20.06, "ended": 20.98, "waitedMs": 18924, "ranMs": 925, "worker": 0 },
+        { "id": "61057853-46f3-4e07-b012-a9d969f63007", "clicked": 2.25, "queued": 2.29, "started": 21.04, "ended": 21.14, "waitedMs": 18780, "ranMs": 103, "worker": 0 }
+      ]
+    },
+    {
+      "workers": 1,
+      "isMailFirst": true,
+      "jobs": [
+        { "id": "52e41417-0ff4-45bf-8df0-559cbdf480b7", "clicked": -0.17, "queued": 0.0, "started": 0.06, "ended": 18.08, "waitedMs": 106, "ranMs": 18017, "worker": 0 },
+        { "id": "993cf0b8-1373-4b83-9087-f54336f12b54", "clicked": 1.05, "queued": 1.08, "started": 18.2, "ended": 19.12, "waitedMs": 17132, "ranMs": 925, "worker": 0 },
+        { "id": "8e0a6686-814e-46de-b0af-cb0d0e0d3282", "clicked": 1.05, "queued": 1.1, "started": 19.18, "ended": 20.1, "waitedMs": 18096, "ranMs": 923, "worker": 0 },
+        { "id": "f1adecd4-529d-4050-b45c-ea9470466873", "clicked": 1.05, "queued": 1.11, "started": 20.15, "ended": 21.07, "waitedMs": 19050, "ranMs": 925, "worker": 0 },
+        { "id": "1e0271ea-4b6b-48da-95d6-d35c53714bd1", "clicked": 2.15, "queued": 2.17, "started": 18.12, "ended": 18.16, "waitedMs": 15963, "ranMs": 42, "worker": 0 }
+      ]
+    },
+    {
+      "workers": 2,
+      "isMailFirst": false,
+      "jobs": [
+        { "id": "0b0ff097-12f7-44b5-a962-75de7fabd764", "clicked": -0.43, "queued": 0.0, "started": 0.1, "ended": 18.12, "waitedMs": 214, "ranMs": 18021, "worker": 0 },
+        { "id": "95a0c1f7-9627-4f9e-9e75-d368ca593a6c", "clicked": 1.12, "queued": 1.16, "started": 1.25, "ended": 2.17, "waitedMs": 109, "ranMs": 923, "worker": 1 },
+        { "id": "f0976883-8cea-462d-a533-e783d4758300", "clicked": 1.12, "queued": 1.18, "started": 2.22, "ended": 3.14, "waitedMs": 1066, "ranMs": 918, "worker": 1 },
+        { "id": "8f12ea02-061d-48b1-9655-e241a51f14d7", "clicked": 1.12, "queued": 1.19, "started": 3.19, "ended": 4.12, "waitedMs": 2017, "ranMs": 923, "worker": 1 },
+        { "id": "d317de78-d5bd-4458-953a-f3216bb92d18", "clicked": 2.23, "queued": 2.25, "started": 4.16, "ended": 4.23, "waitedMs": 1926, "ranMs": 62, "worker": 1 }
+      ]
+    },
+    {
+      "workers": 2,
+      "isMailFirst": true,
+      "jobs": [
+        { "id": "32ffc7cc-b054-4f81-ba86-47f6cbca1fa4", "clicked": -0.49, "queued": 0.0, "started": 0.1, "ended": 18.12, "waitedMs": 288, "ranMs": 18023, "worker": 0 },
+        { "id": "ff1e5884-0978-4696-97eb-d83ba90035e3", "clicked": 1.22, "queued": 1.25, "started": 1.34, "ended": 2.26, "waitedMs": 108, "ranMs": 922, "worker": 1 },
+        { "id": "89bfbb96-3d21-41b9-ac3d-f5f31d4bb6f4", "clicked": 1.22, "queued": 1.27, "started": 2.3, "ended": 3.21, "waitedMs": 1045, "ranMs": 916, "worker": 1 },
+        { "id": "f66e842a-9991-4897-adc6-cd7b2cf39cfd", "clicked": 1.22, "queued": 1.28, "started": 3.34, "ended": 4.26, "waitedMs": 2071, "ranMs": 923, "worker": 1 },
+        { "id": "ea18f8a0-4183-48ca-8624-be60a14b8032", "clicked": 2.32, "queued": 2.35, "started": 3.25, "ended": 3.3, "waitedMs": 923, "ranMs": 49, "worker": 1 }
+      ]
+    }
+  ],
+  "refund": {
+    "id": "d9c18799-5c9a-425c-9681-9602a768dc1f",
+    "attempts": [
+      { "started": 0.16, "ended": 0.62, "ranMs": 461, "pauseMs": null, "isFailed": true },
+      { "started": 10.45, "ended": 10.88, "ranMs": 426, "pauseMs": 9831, "isFailed": true },
+      { "started": 30.47, "ended": 30.92, "ranMs": 454, "pauseMs": 19590, "isFailed": false }
+    ]
+  },
+  "consoleJobId": "cc4e0d88-ecf7-4fbe-9b22-d3415c00537e"
+}
