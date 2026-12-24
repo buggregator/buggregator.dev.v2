@@ -275,7 +275,7 @@ const S = {
   sponsors: (t, s) => {
     const p = 31; let d = ''
     for (let i = -7; i <= 7; i++) for (let j = -8; j <= 8; j++) { const x = (j + (Math.abs(i) % 2) * .5) / 6, y = -(i - .6) / 5.6, f = (x * x + y * y - 1) ** 3 - x * x * y * y * y; if (f > 0) continue; const hot = i === -1 && j === 0; d += B((j + (Math.abs(i) % 2) * .5) * p, i * p, hot ? 58 : 27, hot ? t.hot : (i + j) % 2 ? t.bug : t.brace, t, hot ? 0 : (j * 40 + i * 25) % 360) }
-    const more = s.ph ? [[-330, 0], [330, 0]] : [[370, -10], [-1010, 14], [-1230, -20]]
+    const more = s.ph ? [[-330, 0], [330, 0]] : [[370, -10], [610, 20]]
     return at(-10, -8, .9, d) + more.map(([x, y], k) => op(.42 - k * .1, at(x, y, .5, d.replaceAll(t.hot, t.brace)))).join('')
   },
 }
