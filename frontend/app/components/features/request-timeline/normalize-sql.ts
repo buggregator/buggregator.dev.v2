@@ -2,12 +2,13 @@
 // (modules/sentry/n_plus_one.go, 2.23.0), the same six rules in the same
 // order. If one side changes, change the other.
 
+// Go's `\s` is these five characters; the one of JavaScript takes a no-break space too.
 const STRING = /'(?:[^']|'')*'/g
 const PG_PARAM = /\$\d+\b/g
 const NUMBER = /\b\d+(?:\.\d+)?\b/g
-const IN_LIST = /\bIN\s*\(\s*\?(?:\s*,\s*\?)*\s*\)/gi
-const VALUES_LIST = /\bVALUES\s*\(\s*\?(?:\s*,\s*\?)*\s*\)(?:\s*,\s*\(\s*\?(?:\s*,\s*\?)*\s*\))*/gi
-const SPACES = /\s+/g
+const IN_LIST = /\bIN[\t\n\f\r ]*\([\t\n\f\r ]*\?(?:[\t\n\f\r ]*,[\t\n\f\r ]*\?)*[\t\n\f\r ]*\)/gi
+const VALUES_LIST = /\bVALUES[\t\n\f\r ]*\([\t\n\f\r ]*\?(?:[\t\n\f\r ]*,[\t\n\f\r ]*\?)*[\t\n\f\r ]*\)(?:[\t\n\f\r ]*,[\t\n\f\r ]*\([\t\n\f\r ]*\?(?:[\t\n\f\r ]*,[\t\n\f\r ]*\?)*[\t\n\f\r ]*\))*/gi
+const SPACES = /[\t\n\f\r ]+/g
 
 /** The shape of a query: its strings, numbers and lists become `?`. */
 export function normalizeSql(query: string): string {

@@ -129,6 +129,10 @@ function toggle(id: keyof Sent, isOn: boolean) {
 }
 
 @media (max-width: 639px) {
+  .join__note {
+    min-height: 82px;
+  }
+
   .join__switches {
     width: 100%;
   }

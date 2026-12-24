@@ -28,6 +28,11 @@ for (const [name, query, want] of GO_CASES) {
   test(`normalizeSql as in the server: ${name}`, () => assert.equal(normalizeSql(query), want))
 }
 
+test('a no-break space is no space for the server', () => {
+  assert.equal(normalizeSql('select\u00a01'), 'select\u00a0?')
+  assert.equal(compareQueries('select * from a', 'select *\u00a0from a'), 'different')
+})
+
 test('two queries: same, different, only capitals, one missing', () => {
   assert.deepEqual(EXAMPLES.map(e => compareQueries(e.first, e.second)), ['same', 'same', 'same', 'different', 'capitals'])
   assert.equal(compareQueries('INSERT INTO a VALUES (1,\'x\'),(2,\'y\')', 'INSERT INTO a VALUES ($1, $2)'), 'same')

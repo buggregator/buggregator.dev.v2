@@ -184,6 +184,11 @@ function onPickBar(id: string) {
   .request__body {
     grid-template-columns: minmax(0, 1fr) 372px;
   }
+
+  /* The N+1 hint takes three lines here: the page must not jump at the fifth order. */
+  .hint {
+    min-height: 83px;
+  }
 }
 
 @media (max-width: 999px) {

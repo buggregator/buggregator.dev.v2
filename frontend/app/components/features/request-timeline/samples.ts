@@ -43,6 +43,12 @@ $inspector->addSegment(fn () => $orders->load(),
 INSPECTOR_API_KEY=test
 INSPECTOR_INGESTION_KEY=test
 INSPECTOR_ENABLE=true` },
+  { id: 'laravel-web', label: 'bootstrap/app.php', lang: 'php', code: `// Laravel 11 and newer: without it no web request arrives
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware
+        ->appendToGroup('web', WebRequestMonitoring::class)
+        ->appendToGroup('api', WebRequestMonitoring::class);
+})` },
 ]
 
 export const SENTRY_ENV: CodeTab = { id: 'laravel', label: 'Laravel', lang: 'env', code: `SENTRY_LARAVEL_DSN=http://sentry@127.0.0.1:8000/1
