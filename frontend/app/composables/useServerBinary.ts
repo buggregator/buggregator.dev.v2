@@ -59,23 +59,27 @@ export function binaryInstallCommand(os: BinaryOs): string {
     : `curl -fsSL ${SCRIPTS_BASE}install.sh | sh`
 }
 
+// What a feature adds to the run line: variables (one of the listeners' own
+// replaces its address) and flags, for example a database file.
+export type BinaryRunOptions = { env?: Record<string, string>, args?: string }
+
 /**
  * Install, then start it on 127.0.0.1: one entry per command as it is shown
  * (no prompt). A shell line continued with «\» stays one entry with newlines
- * inside. Copy joins the entries with newlines. `env`: what a feature needs
- * besides, or another address for one of the listeners.
+ * inside. Copy joins the entries with newlines.
  */
-export function binaryCommands(os: BinaryOs, env: Record<string, string> = {}): string[] {
+export function binaryCommands(os: BinaryOs, { env = {}, args = '' }: BinaryRunOptions = {}): string[] {
   const binds = LOCAL_BINDS.filter(b => b.windows || os !== 'windows').map(b => [b.env, `127.0.0.1:${b.port}`])
-  const variables = Object.entries({ ...Object.fromEntries(binds), ...env })
+  const variables = Object.entries<string>({ ...Object.fromEntries(binds), ...env })
+  const flags = args && ` ${args}`
   if (os === 'windows') {
     return [
       binaryInstallCommand(os),
       ...variables.map(([name, value]) => `$env:${name} = "${value}"`),
-      `& ${WINDOWS_EXE}`,
+      `& ${WINDOWS_EXE}${flags}`,
     ]
   }
-  return [binaryInstallCommand(os), [...variables.map(([name, value]) => `${name}=${value}`), UNIX_BIN].join(' \\\n  ')]
+  return [binaryInstallCommand(os), [...variables.map(([name, value]) => `${name}=${value}`), `${UNIX_BIN}${flags}`].join(' \\\n  ')]
 }
 
 /** Prompt shown before each command: PowerShell on Windows, sh elsewhere. */
@@ -108,7 +112,7 @@ export function detectBinaryOs(userAgent: string, platformHint = ''): BinaryOs {
  * renders the default; the visitor's OS is applied after mount, so server
  * and client HTML match on hydration.
  */
-export function useBinaryPlatform(env: Record<string, string> = {}) {
+export function useBinaryPlatform(run: BinaryRunOptions = {}) {
   const os = useState<BinaryOs>('binary-os', () => DEFAULT_BINARY_OS)
   const detected = useState<boolean>('binary-os-detected', () => false)
 
@@ -119,7 +123,7 @@ export function useBinaryPlatform(env: Record<string, string> = {}) {
     os.value = detectBinaryOs(nav.userAgent, nav.userAgentData?.platform ?? '')
   })
 
-  const commands = computed(() => binaryCommands(os.value, env))
+  const commands = computed(() => binaryCommands(os.value, run))
   const installCommand = computed(() => binaryInstallCommand(os.value))
   const prompt = computed(() => binaryPrompt(os.value))
   const copyText = computed(() => commands.value.join('\n'))

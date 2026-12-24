@@ -14,8 +14,8 @@ export function useShipment() {
   const isSent = ref(true)
   const flight = ref<Moment['flight']>(null)
   const openChannel = ref(ORDER_CHANNEL)
-  // True once the visitor shipped: the new row slides in, not on page load.
-  const isFresh = ref(false)
+  // How often the visitor shipped: each run's row slides in anew, none on page load.
+  const run = ref(0)
 
   const events = computed(() => eventsOf(caseId.value, isSent.value))
   const isDelivered = computed(() => isSent.value && caseId.value === 'ok')
@@ -33,7 +33,7 @@ export function useShipment() {
     stop()
     caseId.value = id
     isSent.value = false
-    isFresh.value = true
+    run.value++
     openChannel.value = ORDER_CHANNEL
     const isAnimated = window.matchMedia(SIDE_BY_SIDE).matches && !window.matchMedia(REDUCED_MOTION).matches
     stop = playMoments(shipMoments(id, isAnimated), show)
@@ -41,5 +41,5 @@ export function useShipment() {
 
   onBeforeUnmount(() => stop())
 
-  return { caseId, isSent, flight, openChannel, isFresh, events, isDelivered, ship }
+  return { caseId, isSent, flight, openChannel, run, events, isDelivered, ship }
 }

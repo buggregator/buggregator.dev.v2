@@ -8,7 +8,7 @@ import { useShipment } from './useShipment'
 
 // The hero of /features/broadcast-events: one stuck page, three causes. The
 // backend, Buggregator and the customer's page side by side.
-const { caseId, isSent, flight, openChannel, isFresh, events, isDelivered, ship } = useShipment()
+const { caseId, isSent, flight, openChannel, run, events, isDelivered, ship } = useShipment()
 
 const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'The order is shipped. Anna’s page should say so in a moment.')
 </script>
@@ -34,7 +34,7 @@ const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'Th
         </div>
         <div class="lab__panels">
           <BackendPanel class="lab__panel lab__panel--backend" @ship="ship()" />
-          <ChannelConsole v-model:channel="openChannel" class="lab__panel lab__panel--console" :events="events" :is-missing="isSent && caseId === 'none'" :is-fresh="isFresh" />
+          <ChannelConsole v-model:channel="openChannel" class="lab__panel lab__panel--console" :events="events" :is-missing="isSent && caseId === 'none'" :run="run" />
           <CustomerPage class="lab__panel lab__panel--customer" :is-delivered="isDelivered" :is-sent="isSent" />
           <span v-if="flight" :key="flight" class="lab__flight" :class="`lab__flight--${flight}`" :style="{ animationDuration: `${FLIGHT_MS}ms` }" aria-hidden="true">order.status</span>
         </div>

@@ -9,7 +9,8 @@ const props = defineProps<{
   events: Broadcast[]
   // The order was shipped and no event came.
   isMissing: boolean
-  isFresh: boolean
+  // The visitor's run, 0 on page load: a new one brings a new row.
+  run: number
 }>()
 const openChannel = defineModel<string>('channel', { required: true })
 
@@ -46,9 +47,9 @@ watch([openChannel, rows], () => {
         <div v-if="isGap" class="console__gap">{{ SHIPPED_AT }}: nothing came</div>
         <div
           v-for="(event, i) in shown"
-          :key="`${event.channel} ${event.time}`"
+          :key="`${event.channel} ${event.time} ${isNew(event) ? run : ''}`"
           class="console__event"
-          :class="{ 'console__event--open': i === 0 && !isGap, 'console__event--in': isFresh && isNew(event) }"
+          :class="{ 'console__event--open': i === 0 && !isGap, 'console__event--in': run > 0 && isNew(event) }"
         >
           <span>{{ event.time }}</span><b>{{ event.name }}</b><span class="console__size">{{ sizeOf(event.data) }} B</span><span class="console__data">{{ event.data }}</span>
         </div>

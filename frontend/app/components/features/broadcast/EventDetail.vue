@@ -29,7 +29,7 @@ const payload = computed(() => JSON.stringify(JSON.parse(props.event.data), null
         </li>
       </ul>
       <p v-if="lost" class="detail__note"><FeatureIcon name="alert" /><span>A listener that reads <code>e.{{ lost.path }}</code> gets nothing to show.</span></p>
-      <p v-else-if="isNew" class="detail__note detail__note--ok"><FeatureIcon name="check" /><span>Sent by pusher-http-php 7.3.0, signature valid.</span></p>
+      <p v-else-if="isNew" class="detail__note detail__note--ok"><FeatureIcon name="check" /><span>Sent by pusher-http-php 7.3.0.</span></p>
       <template v-if="hasPayload">
         <h3>Payload <span>{{ sizeOf(event.data) }} B</span></h3>
         <pre class="detail__payload"><template v-for="(part, i) in payload" :key="i"><mark v-if="i > 0">{{ LOST }}</mark>{{ part }}</template></pre>

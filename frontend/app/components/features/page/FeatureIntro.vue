@@ -12,6 +12,8 @@ const props = defineProps<{
   text: string
   // `row`: the buttons stand on the right of the text.
   layout?: 'stack' | 'row'
+  // No video yet: the second button leads to the real screens at this anchor.
+  appHref?: string
 }>()
 
 const page = FEATURE_PAGES[props.feature]
@@ -30,6 +32,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
       <a v-if="hasVideo" href="#video" class="feature-intro__button feature-intro__button--ghost">
         <FeatureIcon name="play" />Watch the guide
       </a>
+      <a v-else-if="appHref" :href="appHref" class="feature-intro__button feature-intro__button--ghost">See it in the app</a>
     </div>
   </div>
 </template>
@@ -56,7 +59,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
 
 .feature-intro__title {
   max-width: var(--title-width, 15em);
-  margin: 16px 0 14px;
+  margin: var(--intro-title-margin, 16px 0 14px);
   font-size: 44px;
   font-weight: 700;
   line-height: 1.1;

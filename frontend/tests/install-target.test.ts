@@ -52,10 +52,19 @@ test('binary tabs show install + start, start bound to 127.0.0.1 on one line', (
 
 test('a feature adds variables to the run command and moves a listener', () => {
   const env = { PROXY_ADDR: '127.0.0.1:8081', BROADCAST_UPSTREAM: 'http://localhost:8080' }
-  const run = binaryCommands('unix', env).at(-1)!
+  const run = binaryCommands('unix', { env }).at(-1)!
   assert.match(run, /PROXY_ADDR=127\.0\.0\.1:8081 /)
   assert.doesNotMatch(run, /127\.0\.0\.1:8080/)
   assert.match(run, /BROADCAST_UPSTREAM=http:\/\/localhost:8080 \\\n {2}~\/\.local/)
-  assert.ok(binaryCommands('windows', env).includes('$env:PROXY_ADDR = "127.0.0.1:8081"'))
-  assert.deepEqual(binaryCommands('unix', {}), binaryCommands('unix'))
+  assert.ok(binaryCommands('windows', { env }).includes('$env:PROXY_ADDR = "127.0.0.1:8081"'))
+})
+
+test('flags of a feature page go to the end of the run line only', () => {
+  for (const os of ['unix', 'windows'] as const) {
+    const plain = binaryCommands(os)
+    const flagged = binaryCommands(os, { args: '-db buggregator.db' })
+    assert.deepEqual(flagged.slice(0, -1), plain.slice(0, -1))
+    assert.equal(flagged.at(-1), `${plain.at(-1)} -db buggregator.db`)
+    assert.deepEqual(binaryCommands(os, { env: undefined, args: undefined }), plain)
+  }
 })

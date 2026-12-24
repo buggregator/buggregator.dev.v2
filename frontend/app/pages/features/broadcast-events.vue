@@ -87,7 +87,7 @@ const steps: FeatureStep[] = [
         { feature: 'httpDumps', text: 'Webhooks and any other request your app sends' },
         { feature: 'queues', text: 'A broadcast waits in the queue first' },
         { feature: 'mock', text: 'Answers of an API that is not ready' },
-        { feature: 'mcp', text: 'Read the events from a test or an assistant' },
+        { feature: 'testing', text: 'Wait for an event in a test' },
       ]"
     />
   </div>

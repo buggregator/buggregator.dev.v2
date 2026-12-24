@@ -13,6 +13,7 @@ const props = defineProps<{
   // the page has a title and samples of its own.
   startTitle?: string
   startText: string
+  // A tab `binary` without `code` is the install command.
   startTabs?: CodeTab[]
   // Ports to publish from Docker.
   ports: number[]
@@ -20,6 +21,9 @@ const props = defineProps<{
   env?: Record<string, string>
   // The same for the binary, where the addresses may differ.
   binaryEnv?: Record<string, string>
+  // A folder for the container, and flags for the binary: a database file.
+  volume?: string
+  binaryArgs?: string
   steps: FeatureStep[]
   docs: { href: string, label: string }
 }>()
@@ -30,6 +34,7 @@ const options = [
   // On Linux the name of the host is not known to a container by itself.
   ...(Object.values(props.env ?? {}).some(v => v.includes('host.docker.internal')) ? ['--add-host=host.docker.internal:host-gateway'] : []),
   ...Object.entries(props.env ?? {}).map(([name, value]) => `-e ${name}=${value}`),
+  ...(props.volume ? [`-v ${props.volume}`] : []),
 ].join(' ')
 const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
   { id: 'binary', label: 'Binary' },
@@ -46,8 +51,8 @@ const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
           <h3>{{ startTitle ?? 'Start Buggregator' }}</h3>
           <p>{{ startText }}</p>
           <CodeTabs :tabs="firstTabs" label="How to run" cta-location="feature_setup">
-            <template v-if="!startTabs" #binary>
-              <div class="feature-steps__binary"><BinaryInstall bare :env="binaryEnv" cta-location="feature_setup" /></div>
+            <template v-if="firstTabs.some(tab => tab.id === 'binary' && !tab.code)" #binary>
+              <div class="feature-steps__binary"><BinaryInstall bare :env="binaryEnv" :args="binaryArgs" cta-location="feature_setup" /></div>
             </template>
           </CodeTabs>
         </div>
