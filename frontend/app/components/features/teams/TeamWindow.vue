@@ -265,7 +265,7 @@ const isInside = computed(() => props.screen === 'feed' || props.screen === 'eve
 /* One height for all steps: the page under the story stays where it is. */
 @media (max-width: 767px) {
   .team-window__frame {
-    height: 292px;
+    height: 318px;
   }
 
   .team-window__who button {

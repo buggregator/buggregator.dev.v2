@@ -66,15 +66,15 @@ const steps: FeatureStep[] = [
       :start-tabs="RUN_TABS"
       :ports="[8000, 1025, 9912, 9913]"
       :steps="steps"
-      :docs="{ href: 'https://docs.buggregator.dev/config/sso.html', label: 'Sign-in in the documentation' }"
+      :docs="{ href: 'https://docs.buggregator.dev/config/sso.html', label: 'Single sign-on in the documentation' }"
     />
 
     <FeatureRelated
       :links="[
+        { feature: 'webhooks', text: 'Let the server tell n8n or your script' },
         { feature: 'feedFilters', text: 'In a shared feed, see only what is yours' },
-        { feature: 'mcp', text: 'Your assistant reads the same events' },
         { feature: 'testing', text: 'Tests wait for a mail on the shared server' },
-        { feature: 'sentry', text: 'The error behind the link' },
+        { feature: 'mcp', text: 'Your assistant reads the same events' },
       ]"
     />
   </div>

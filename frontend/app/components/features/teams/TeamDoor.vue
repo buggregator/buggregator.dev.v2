@@ -215,7 +215,7 @@ useMovingCards(box, () => state.value)
   background: repeating-linear-gradient(45deg, #2a2f38 0 8px, #1a1d24 8px 16px);
 }
 
-.door__wall span {
+.door__wall > span {
   --icon-size: 20px;
 
   z-index: 1;
@@ -229,7 +229,7 @@ useMovingCards(box, () => state.value)
   background: theme('colors.accent.strong');
 }
 
-.door__wall.is-open span {
+.door__wall.is-open > span {
   background: #b45309;
 }
 
@@ -260,7 +260,7 @@ useMovingCards(box, () => state.value)
     height: 26px;
   }
 
-  .door__wall span {
+  .door__wall > span {
     margin: -9px 0;
   }
 }

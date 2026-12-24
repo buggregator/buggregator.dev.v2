@@ -226,6 +226,21 @@ watch(index, async () => {
   }
 }
 
+/* The heading runs over the buttons: on one line, as designed. */
+@media (min-width: 1200px) {
+  .teams-hero :deep(.feature-intro--row) {
+    row-gap: 0;
+  }
+
+  .teams-hero :deep(.feature-intro--row > div:first-child) {
+    display: contents;
+  }
+
+  .teams-hero :deep(:is(.feature-intro__name, .feature-intro__title)) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 999px) {
   .story__windows {
     gap: 14px;

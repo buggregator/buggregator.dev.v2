@@ -137,7 +137,7 @@ defineProps<{ isSharing?: boolean }>()
 
 @media (max-width: 767px) {
   .window-event__title {
-    font-size: 17px;
+    font-size: 16px;
   }
 }
 </style>
