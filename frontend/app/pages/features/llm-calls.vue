@@ -23,6 +23,8 @@ defineI18nRoute(false)
 useFeatureHead('llm', {
   title: 'See every LLM call your app makes, on your machine — Buggregator',
   description: 'Read what your app sent to OpenAI, Anthropic, Gemini or Ollama: whole chats with prompts, tool calls, errors, retries, tokens and cost. Through a local proxy or your traces. Free and open source.',
+  // The numbers in the hero: without it a line of them breaks anew.
+  fonts: ['JetBrainsMono-Regular', 'JetBrainsMono-Medium', 'JetBrainsMono-SemiBold'],
 })
 
 const hasVideo = featureVideosFor('/features/llm-calls').length > 0
@@ -93,7 +95,7 @@ const steps: FeatureStep[] = [
     <FeatureRelated
       :links="[
         { feature: 'proxy', text: 'Make the provider slow, or let it fail' },
-        { feature: 'requestTimeline', text: 'The model call inside the request that made it' },
+        { feature: 'traces', text: 'The model call inside the request that made it' },
         { feature: 'mcp', text: 'Your assistant reads these chats too' },
         { feature: 'mock', text: 'Stand in for the APIs your tools call' },
       ]"

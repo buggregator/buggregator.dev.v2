@@ -21,6 +21,7 @@ test('env, yaml, php, js', () => {
   assert.deepEqual(marked('use A;\nf(\'http://a\'); // x', 'php'), [['keyword', 'use'], ['string', '\'http://a\''], ['comment', '// x']])
   assert.deepEqual(marked('from a import b\nx=False # c', 'python'), [['keyword', 'from'], ['keyword', 'import'], ['keyword', 'False'], ['comment', '# c']])
   assert.deepEqual(marked('rules:\n  - name: a: b\n    body: \'{"c": 1}\'', 'rule'), [['keyword', 'rules'], ['keyword', 'name'], ['keyword', 'body']])
+  assert.deepEqual(marked('} catch (E $e) { throw $thrown', 'php'), [['keyword', 'catch'], ['keyword', 'throw']])
   assert.deepEqual(marked('const constant = \'c\'', 'js'), [['keyword', 'const'], ['string', '\'c\'']])
 })
 

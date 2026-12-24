@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends string | boolean">
+<script setup lang="ts" generic="T extends string | number | boolean">
 // Two or three buttons, one is on: iPhone / Android, Locked / Short / Full.
 // The picker of the install box (SegmentedPicker) is a row on code background.
 defineProps<{
@@ -6,13 +6,15 @@ defineProps<{
   // Accessible name of the group.
   label: string
   size?: 'small'
+  // `app`: in the colours of the app, for a drawn screen of it.
+  tone?: 'app'
 }>()
 
 const model = defineModel<T>({ required: true })
 </script>
 
 <template>
-  <div class="segments" :class="{ 'segments--small': size === 'small' }" role="group" :aria-label="label">
+  <div class="segments" :class="{ 'segments--small': size === 'small', 'segments--app': tone === 'app' }" role="group" :aria-label="label">
     <button
       v-for="option in options"
       :key="String(option.value)"
@@ -30,19 +32,24 @@ const model = defineModel<T>({ required: true })
 .segments {
   display: inline-flex;
   gap: 2px;
+  max-width: 100%;
   padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
   border: 1px solid theme('colors.landing-border');
   border-radius: 9px;
   background: theme('colors.landing-deepest');
 }
 
 .segments__button {
+  flex: none;
   min-height: 32px;
   padding: 0 12px;
   border: 1px solid transparent;
   border-radius: 7px;
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
   color: theme('colors.on-dark.secondary');
   transition: background-color 150ms ease, color 150ms ease;
 }
@@ -60,13 +67,31 @@ const model = defineModel<T>({ required: true })
 
 .segments__button:focus-visible {
   outline: 2px solid theme('colors.accent.DEFAULT');
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .segments__button[aria-pressed="true"] {
   border-color: theme('colors.accent.DEFAULT');
   background: theme('colors.accent.subtle');
   font-weight: 600;
+  color: #fff;
+}
+
+.segments--app {
+  border-color: #374151;
+  background: #111827;
+}
+
+.segments--app .segments__button {
+  color: #c3cad5;
+}
+
+.segments--app .segments__button:hover {
+  background: #273244;
+}
+
+.segments--app .segments__button[aria-pressed="true"] {
+  background: #1c3354;
   color: #fff;
 }
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { PHONE_ICONS } from '~/components/features/sms/phone-icons'
+import { SITE_ICONS } from '~/data/feature-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import PhoneNote from '~/components/features/sms/PhoneNote.vue'
 import type { NotificationState, PhoneOs } from '~/shared/lib/sms/phone'
@@ -8,10 +10,10 @@ import type { SmsFacts } from '~/shared/lib/sms/sms-facts'
 defineProps<{ os: PhoneOs, state: NotificationState, text: string, facts: SmsFacts }>()
 
 const TILES = [
-  { icon: 'wifi', label: 'Internet', isOn: true },
-  { icon: 'bluetooth', label: 'Bluetooth', isOn: true },
-  { icon: 'bell', label: 'Silent', isOn: false },
-  { icon: 'flashlight', label: 'Torch', isOn: false },
+  { svg: SITE_ICONS.wifi, label: 'Internet', isOn: true },
+  { svg: PHONE_ICONS.bluetooth, label: 'Bluetooth', isOn: true },
+  { svg: PHONE_ICONS.bell, label: 'Silent', isOn: false },
+  { svg: PHONE_ICONS.flashlight, label: 'Torch', isOn: false },
 ] as const
 </script>
 
@@ -27,7 +29,7 @@ const TILES = [
     <div aria-hidden="true">
       <div class="shade__clock">12:47 <small>Thu, 24 Dec</small></div>
       <div class="shade__tiles">
-        <span v-for="tile in TILES" :key="tile.label" :class="{ 'is-on': tile.isOn }"><FeatureIcon :name="tile.icon" />{{ tile.label }}</span>
+        <span v-for="tile in TILES" :key="tile.label" :class="{ 'is-on': tile.isOn }"><FeatureIcon :svg="tile.svg" />{{ tile.label }}</span>
       </div>
     </div>
     <PhoneNote v-bind="{ os, state, text, facts }" />
