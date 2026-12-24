@@ -32,6 +32,7 @@
     "test:xdebug": "node --test tests/xdebug.test.ts",
     "test:logs": "node --test tests/logs.test.ts",
     "test:timeline": "node --test tests/request-timeline.test.ts",
+    "test:jetbrains": "node --test tests/jetbrains-plugin.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
     "test:feed-filters": "node --test tests/feed-filters.test.ts",
     "test:opentelemetry": "node --test tests/opentelemetry.test.ts",

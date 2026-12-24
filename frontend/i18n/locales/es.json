@@ -333,7 +333,8 @@
         "testing": "Un test que espera el SMS",
         "feedFilters": "Solo tus eventos en un servidor compartido",
         "teams": "Un servidor y una lista de quién puede entrar",
-        "webhooks": "Cada error llega a tu n8n o a tu script"
+        "webhooks": "Cada error llega a tu n8n o a tu script",
+        "jetbrains": "Los eventos en un panel de tu IDE"
       }
     },
     "screens": {
