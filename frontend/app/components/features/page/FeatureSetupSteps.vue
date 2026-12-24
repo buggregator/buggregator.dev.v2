@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import BinaryInstall from '~/components/ui/BinaryInstall.vue'
+import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import CodeTabs, { type CodeTab } from '~/components/features/page/CodeTabs.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 
 // Setup of a feature page: start Buggregator (binary or Docker), then what
 // this feature needs, three steps at most.
-// `code`: one sample, or several as tabs (one per framework).
-export type FeatureStep = { title: string, text: string, code?: CodeTab | CodeTab[] }
+// `path`: where to click, menu after menu. `code`: one sample, or several as
+// tabs (one per framework).
+export type FeatureStep = { title: string, text: string, path?: string[], code?: CodeTab | CodeTab[] }
 
 const props = defineProps<{
+  // What comes before the start, for example a plugin to install.
+  before?: FeatureStep[]
   // The first step: «Start Buggregator» with the binary and Docker, unless
   // the page has a title and samples of its own.
   startTitle?: string
@@ -26,6 +30,9 @@ const props = defineProps<{
   binaryArgs?: string
   steps: FeatureStep[]
   docs: { href: string, label: string }
+  // Another heading than «Setup in 60 seconds», with its own line under it.
+  title?: string
+  lead?: string
 }>()
 
 const imageTag = useServerImageTag()
@@ -40,29 +47,29 @@ const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
   { id: 'binary', label: 'Binary' },
   { id: 'docker', label: 'Docker', code: `$ docker run ${options} ghcr.io/buggregator/server:${imageTag.value}` },
 ])
+const allSteps = computed(() => [
+  ...(props.before ?? []),
+  { title: props.startTitle ?? 'Start Buggregator', text: props.startText, code: firstTabs.value, isStart: true },
+  ...props.steps,
+].map(step => ({ isStart: false, path: undefined, ...step, tabs: step.code ? [step.code].flat() : [] })))
 </script>
 
 <template>
-  <FeatureSection id="setup" title="Setup in 60 seconds" lead="No registration. No account. Start it and point your app at it." :width="900">
+  <FeatureSection id="setup" :title="title ?? 'Setup in 60 seconds'" :lead="lead ?? 'No registration. No account. Start it and point your app at it.'" :width="900">
     <ol class="feature-steps">
-      <li class="feature-steps__step">
-        <span class="feature-steps__number" aria-hidden="true">1</span>
-        <div class="feature-steps__content">
-          <h3>{{ startTitle ?? 'Start Buggregator' }}</h3>
-          <p>{{ startText }}</p>
-          <CodeTabs :tabs="firstTabs" label="How to run" cta-location="feature_setup">
-            <template v-if="firstTabs.some(tab => tab.id === 'binary' && !tab.code)" #binary>
-              <div class="feature-steps__binary"><BinaryInstall bare :env="binaryEnv" :args="binaryArgs" cta-location="feature_setup" /></div>
-            </template>
-          </CodeTabs>
-        </div>
-      </li>
-      <li v-for="(step, i) in steps" :key="step.title" class="feature-steps__step">
-        <span class="feature-steps__number" aria-hidden="true">{{ i + 2 }}</span>
+      <li v-for="(step, i) in allSteps" :key="step.title" class="feature-steps__step">
+        <span class="feature-steps__number" aria-hidden="true">{{ i + 1 }}</span>
         <div class="feature-steps__content">
           <h3>{{ step.title }}</h3>
           <p>{{ step.text }}</p>
-          <CodeTabs v-if="step.code" :tabs="[step.code].flat()" :label="step.title" />
+          <ul v-if="step.path" class="feature-steps__path" aria-label="Where to click">
+            <li v-for="(place, n) in step.path" :key="place"><FeatureIcon v-if="n" name="chevron-right" /><span>{{ place }}</span></li>
+          </ul>
+          <CodeTabs v-if="step.tabs.length" :tabs="step.tabs" :label="step.isStart ? 'How to run' : step.title" :cta-location="step.isStart ? 'feature_setup' : undefined">
+            <template v-if="step.isStart && step.tabs.some(tab => tab.id === 'binary' && !tab.code)" #binary>
+              <div class="feature-steps__binary"><BinaryInstall bare :env="binaryEnv" :args="binaryArgs" cta-location="feature_setup" /></div>
+            </template>
+          </CodeTabs>
         </div>
       </li>
     </ol>
@@ -109,6 +116,39 @@ const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
 
 .feature-steps__step:last-child .feature-steps__content p:last-child {
   margin-bottom: 0;
+}
+
+.feature-steps__path {
+  --icon-size: 15px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.feature-steps__path + .code-tabs {
+  margin-top: 12px;
+}
+
+.feature-steps__path li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: theme('colors.on-dark.secondary');
+}
+
+.feature-steps__path li span:last-child {
+  padding: 6px 11px;
+  border: 1px solid theme('colors.landing-border-hover');
+  border-radius: 8px;
+  background: theme('colors.landing-surface');
+  font-weight: 500;
+  color: #fff;
 }
 
 .feature-steps__binary {

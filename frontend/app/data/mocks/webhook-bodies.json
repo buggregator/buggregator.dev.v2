@@ -1,0 +1,93 @@
+{
+  "sentry": {
+    "uuid": "5ddeeefcf8ee48e3a52746ed8fbb9b41",
+    "type": "sentry",
+    "payload": {
+      "event_id": "5ddeeefcf8ee48e3a52746ed8fbb9b41",
+      "timestamp": 1798109375.78,
+      "platform": "php",
+      "level": "error",
+      "server_name": "checkout-1",
+      "environment": "local",
+      "release": "checkout@2026.12.4",
+      "transaction": "POST /api/checkout",
+      "tags": {
+        "order": "NW-20418"
+      },
+      "sdk": {
+        "name": "sentry.php",
+        "version": "4.34.0"
+      },
+      "user": {
+        "email": "anna@example.com"
+      },
+      "exception": {
+        "values": [
+          {
+            "type": "App\\Payment\\PaymentTimeout",
+            "value": "No answer from payments after 5.00 s",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "src/Http/CheckoutController.php",
+                  "lineno": 48,
+                  "function": "App\\Http\\CheckoutController::pay",
+                  "in_app": true
+                },
+                {
+                  "filename": "src/Payment/PaymentClient.php",
+                  "lineno": 16,
+                  "function": "App\\Payment\\PaymentClient::capture",
+                  "context_line": "        throw new PaymentTimeout('No answer from payments after 5.00 s');",
+                  "in_app": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "timestamp": 1798109375.813,
+    "project": "shop"
+  },
+  "smtp": {
+    "uuid": "0643c2d2-ccae-4589-b57b-22371af8a54c",
+    "type": "smtp",
+    "payload": {
+      "id": null,
+      "subject": "Your payment did not go through",
+      "from": [
+        {
+          "email": "orders@northwind.example",
+          "name": "Northwind"
+        }
+      ],
+      "to": [
+        {
+          "email": "anna@example.com",
+          "name": ""
+        }
+      ],
+      "cc": [],
+      "bcc": [],
+      "reply_to": [],
+      "text": "Order NW-20418, 84.50 EUR\r\n",
+      "html": "",
+      "raw": "From: Northwind <orders@northwind.example>\r\nTo: anna@example.com\r\nSubject: Your payment did not go through\r\nContent-Type: text/plain; charset=\"utf-8\"\r\nContent-Transfer-Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nOrder NW-20418, 84.50 EUR\r\n"
+    },
+    "timestamp": 1798109375.840318,
+    "project": "shop"
+  },
+  "sms": {
+    "uuid": "a0582dae-dbe8-4ae8-8afc-bc9436836372",
+    "type": "sms",
+    "payload": {
+      "from": "Northwind",
+      "to": "+15550002222",
+      "message": "482913 is your Northwind code",
+      "gateway": "clickatell"
+    },
+    "timestamp": 1798109375.859347,
+    "project": "shop"
+  }
+}
