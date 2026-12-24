@@ -26,6 +26,9 @@ const props = defineProps<{
   binaryArgs?: string
   steps: FeatureStep[]
   docs: { href: string, label: string }
+  // Another heading than «Setup in 60 seconds», with its own line under it.
+  title?: string
+  lead?: string
 }>()
 
 const imageTag = useServerImageTag()
@@ -43,7 +46,7 @@ const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
 </script>
 
 <template>
-  <FeatureSection id="setup" title="Setup in 60 seconds" lead="No registration. No account. Start it and point your app at it." :width="900">
+  <FeatureSection id="setup" :title="title ?? 'Setup in 60 seconds'" :lead="lead ?? 'No registration. No account. Start it and point your app at it.'" :width="900">
     <ol class="feature-steps">
       <li class="feature-steps__step">
         <span class="feature-steps__number" aria-hidden="true">1</span>

@@ -77,9 +77,10 @@ const measures = MEASURES.map(m => ({
   color: #c3cad5;
 }
 
+/* The row has room for its text; the bar itself is to scale. */
 .measure__gap i {
   width: 3px;
-  height: 100%;
+  height: max(2px, calc(var(--share) * var(--full-height)));
   border-radius: 2px;
   background: #6b7280;
 }
