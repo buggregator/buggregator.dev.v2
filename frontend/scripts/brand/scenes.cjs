@@ -294,11 +294,12 @@ const FOOT = {
   crowd: t => { let d = ''; for (let i = 0; i < 4; i++) for (let j = 0; j < 46; j++) d += op(.35 + i * .2, B(j * 58 + (i % 2) * 29, 44 + i * 37, 38, i % 2 ? t.brace : t.bug, t, (i + j) % 2 * 180)); return d },
 }
 
-// The first screen of the home page: all free, every one at its own angle and size.
-// One is held by its braces, the others run about, every size and way.
-const swarm = (t, list, x0, y0, z0, a0) => list.map(([x, y, z, a], i) => op(.95 - (Math.abs(x) > 760 ? .25 : 0) - (i % 3) * .14, B(x, y, z, i % 3 === 1 ? t.brace : t.bug, t, a))).join('') + cell(x0, y0, z0, t, 1, a0)
-const homeHero = t => swarm(t, [[668, 118, 92, -38], [330, 118, 62, 62], [694, 262, 116, 146], [312, 292, 78, -58], [590, 356, 66, 214], [438, 372, 88, 20], [800, 170, 70, 80], [850, 330, 128, -24], [960, 120, 100, 160], [1010, 250, 60, -70], [1130, 330, 90, 40], [1180, 140, 124, -30]], 494, 214, 138, 24)
-const homeHeroPhone = t => swarm(t, [[-60, 38, 44, -40], [-142, 104, 58, 130], [176, 36, 42, 70], [182, 128, 54, -30], [-52, 132, 36, 200], [-168, 26, 32, 20], [270, 70, 60, 10], [-270, 80, 60, 10]], 62, 82, 74, 24)
+// Home: one pair of braces holds the words, its echo goes out to the edges and breathes; the beetle stands on top.
+const echo = (t, y, h, dx, n, step) => range(n).map(i => n - 1 - i).map(i => g(P(0, y, h * (1 + i * .024), dx + i * step, i > n * .58 ? t.brace : t.bug, i ? 4.8 * h / 725 + .6 : 12.6 * h / 725 + 1.4), `stroke-opacity="${n1(1 - i / n)}" class="breath" style="animation-delay:${n1(i * .14)}s"`)).join('')
+const homeHero = t => echo(t, 442, 860, 604, 17, 16) + B(0, 84, 108, t.hot, t)
+// The share picture of home, 1200 x 630.
+const homeShare = t => echo(t, 315, 560, 486, 15, 12) + B(0, 104, 112, t.hot, t)
+const homeHeroPhone = t => echo(t, 88, 146, 112, 13, 8) + B(0, 88, 88, t.hot, t)
 
 // id: ground, clickable, what the picture says. Order of the menu.
 const PAGES = {
@@ -311,4 +312,4 @@ const PAGES = {
   feedFilters: ['dark', 1, 'A crowd above, yours below'], teams: ['dark', 1, 'Every team in its own braces'], webhooks: ['blue', 0, 'A flight in formation, one leads'], jetbrains: ['dark', 1, 'They look over the edge of the window'],
   tips: ['dark', 1, 'A glass over the crowd'], sponsors: ['dark', 1, 'A heart'],
 }
-module.exports = { S, FOOT, PAGES, homeHero, homeHeroPhone, TONES }
+module.exports = { S, FOOT, PAGES, homeHero, homeHeroPhone, homeShare, TONES }

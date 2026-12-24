@@ -7,9 +7,9 @@ import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { HOME_VIDEO, VIDEOS, videoLength } from '~/data/feature-videos'
 import { FEATURE_RELEASE } from '~/data/features'
 
-// First screen, «The whole window» (design #12343): who and what on blue, one
-// line about other languages, one command with Copy, other ways to install, AI
-// setup; under them a whole window of the app that starts the tour video.
+// First screen, «The echo of the braces» (brand book, #12366): the beetle on top,
+// one pair of braces round the words, one command with Copy, other ways to
+// install, AI setup; under them a whole window of the app that starts the tour.
 const { t } = useI18n()
 const { trackEvent } = useGtag()
 
@@ -26,29 +26,23 @@ const watchTour = () => {
 </script>
 
 <template>
-  <section class="hero v-whole on-blue" aria-labelledby="hero-title">
-    <BrandPattern name="home-hero" is-alive is-eager is-fading />
-    <div>
+  <section class="hero v-echo" aria-labelledby="hero-title">
+    <BrandPattern name="home-hero" is-alive is-eager away="" />
+    <div class="v-echo__words">
       <a :href="FEATURE_RELEASE.url" target="_blank" rel="noopener" class="tag ver">{{ t('hero.badge.release', { version: FEATURE_RELEASE.tag }) }}</a>
       <h1 id="hero-title">{{ t('hero.headline') }} <em>{{ t('hero.headlineSub') }}</em></h1>
-    </div>
-    <div class="two-up">
-      <div>
-        <p class="lead">{{ t('hero.subheadline') }}</p>
-        <p class="langs">{{ t('hero.languages') }}</p>
+      <p class="lead">{{ t('hero.subheadline') }}</p>
+      <p class="langs">{{ t('hero.languages') }}</p>
+      <HeroCommand is-main />
+      <div class="more">
+        <a href="#how-it-works" class="link" @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'other_ways' })">
+          {{ t('hero.install.otherWays') }}<FeatureIcon name="chevron-down" />
+        </a>
+        <a :href="AGENT_SETUP_URL" target="_blank" rel="noopener" class="link" @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'agent_setup' })">
+          {{ t('hero.aiAgent') }}<FeatureIcon name="arrow-up-right" />
+        </a>
       </div>
-      <div>
-        <HeroCommand is-main />
-        <div class="more">
-          <a href="#how-it-works" class="link" @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'other_ways' })">
-            {{ t('hero.install.otherWays') }}<FeatureIcon name="chevron-down" />
-          </a>
-          <a :href="AGENT_SETUP_URL" target="_blank" rel="noopener" class="link" @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'agent_setup' })">
-            {{ t('hero.aiAgent') }}<FeatureIcon name="arrow-up-right" />
-          </a>
-        </div>
-        <p class="trust">{{ t('hero.trustLine') }}</p>
-      </div>
+      <p class="trust">{{ t('hero.trustLine') }}</p>
     </div>
     <TourScreen data-test="hero-tour" :title="t('hero.tour')" :length="tourLength" :alt="t('hero.shotAlt')" is-eager @play="watchTour()" />
 

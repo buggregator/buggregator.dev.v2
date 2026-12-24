@@ -484,7 +484,7 @@
     },
     "harnsy": {
       "titleStart": "Tus pull requests",
-      "titleEnd": "van al equipo de harnsy.",
+      "titleEnd": "van a un equipo de harnsy.",
       "lead": "Cada issue y cada pull request de Buggregator pasa por nuestro equipo de agentes de IA en harnsy: revisa el código, te responde y crea las nuevas funciones.",
       "same": "¿Quieres lo mismo para tu proyecto? Pruébalo tú mismo.",
       "cta": "Probar harnsy"

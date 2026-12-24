@@ -11,6 +11,7 @@ const LIFE = {
   hand: 'animation:hand 24s steps(24) infinite|to{transform:rotate(360deg)}',
   bob: 'animation:bob 3.4s ease-in-out infinite|50%{translate:0 -9px}',
   echo: 'animation:echo 4.2s ease-in-out infinite|0%,40%,to{opacity:1}14%{opacity:.35}',
+  breath: 'animation:breath 7s ease-in-out infinite|0%,64%,to{opacity:1}26%{opacity:.5}',
   nest: 'animation:nest 4.6s ease-in-out infinite|0%,44%,to{transform:none}14%{transform:scaleX(1.03)}',
   ring: 'animation:ring 4.4s ease-in-out infinite|0%,50%,to{opacity:1}16%{opacity:.3}',
   type: 'animation:type 1.7s ease-in-out infinite|0%,50%,to{translate:0 0}22%{translate:0 -13px}',
@@ -38,7 +39,7 @@ function page(id, tone, phone) {
   return svg(phone ? 760 : W, phone ? 206 : H, live(id + (phone ? '-p' : ''), used + `<g mask="url(#${id}-low)"><g transform="translate(${phone ? '380 126' : `${1280 + (at ? at.x : 500)} ${at ? at.y : 246}`}) scale(${k})">${body}</g></g>`))
 }
 for (const [id, [tone]] of Object.entries(PAGES)) for (const phone of [0, 1]) { const f = id + (phone ? '-phone' : ''); save(`brand/pages/${f}.svg`, page(id, tone, phone)) }
-save('brand/home-hero.svg', svg(W, 420, `<g transform="translate(1280)">${homeHero(TONES.blue)}</g>`)); save('brand/home-hero-phone.svg', svg(760, 158, `<g transform="translate(380)">${homeHeroPhone(TONES.blue)}</g>`))
+save('brand/home-hero.svg', svg(W, 960, live('home', `<g transform="translate(1280)">${homeHero(TONES.dark)}</g>`))); save('brand/home-hero-phone.svg', svg(760, 176, live('home-p', `<g transform="translate(380)">${homeHeroPhone(TONES.dark)}</g>`)))
 for (const k in FOOT) for (const [dir, tone, bg] of [['brand', 'dark', '#11151E']]) save(`${dir}/footer-${k}.svg`, svg(W, 150, live('foot-' + k, `<g opacity=".5">${FOOT[k]({ ...TONES[tone], bg })}</g>`)))
 const size = d => fs.readdirSync(d, { withFileTypes: true }).map(e => e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size).reduce((a, b) => a + b, 0)
 console.log(Object.keys(PAGES).length, 'pages', Math.round(size(out + '/brand/pages') / 1024), 'KB')

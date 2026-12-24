@@ -1,17 +1,122 @@
 /* What the pages of the design (brand-pages.css) need changed on the home page.
    Loaded by pages/index.vue. */
-/* The menu of the site lies over the page: the first screen starts under it. */
-.b.home .v-whole {
-  padding-top: 128px;
+/* First screen: the echo of the braces. The picture (scripts/brand/scenes.cjs,
+   homeHero) starts under the menu; the words stay between the braces. */
+.b.home .v-echo {
+  padding: 230px var(--side) 96px;
+  text-align: center;
 }
 
-.b.home .v-whole .pattern {
+.b.home .v-echo .pattern {
   top: 64px;
 }
 
+.b.home .v-echo__words {
+  display: grid;
+  justify-items: center;
+  max-width: 740px;
+  margin: 0 auto 56px;
+  pointer-events: none;
+}
+
+.b.home .v-echo__words :is(a, button, pre, h1, p) {
+  pointer-events: auto;
+}
+
+.b.home .v-echo h1 {
+  font-size: 66px;
+  text-wrap: balance;
+}
+
+.b.home .v-echo .lead {
+  max-width: 31em;
+  text-wrap: balance;
+}
+
+.b.home .v-echo .langs {
+  max-width: 40em;
+  margin-top: 12px;
+  color: var(--text-2);
+  text-wrap: balance;
+}
+
+.b.home .v-echo .cmd {
+  width: 100%;
+  max-width: 660px;
+  text-align: left;
+}
+
+.b.home .v-echo .more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  margin-top: 20px;
+}
+
+.b.home .v-echo .screen {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* Narrower: the braces come closer with the words. */
+@container (max-width: 1239px) {
+  .b.home .v-echo {
+    padding-top: 204px;
+  }
+
+  .b.home .v-echo .pattern :is(img, svg) {
+    transform: translateX(-50%) scale(.9);
+    transform-origin: 50% 0;
+  }
+
+  .b.home .v-echo__words {
+    max-width: 610px;
+  }
+
+  .b.home .v-echo h1 {
+    font-size: 54px;
+  }
+}
+
+@container (max-width: 920px) {
+  .b.home .v-echo .pattern :is(img, svg) {
+    transform: translateX(-50%) scale(.8);
+  }
+
+  .b.home .v-echo__words {
+    max-width: 540px;
+  }
+
+  .b.home .v-echo h1 {
+    font-size: 50px;
+  }
+}
+
 @container (max-width: 760px) {
-  .b.home .v-whole {
-    padding: 228px 20px 72px;
+  .b.home .v-echo {
+    padding: 256px 20px 72px;
+  }
+
+  .b.home .v-echo .pattern :is(img, svg) {
+    transform: translateX(-50%);
+  }
+
+  .b.home .v-echo__words {
+    max-width: none;
+    margin-bottom: 40px;
+  }
+
+  .b.home .v-echo h1 {
+    font-size: 42px;
+  }
+
+  .b.home .v-echo .lead {
+    font-size: 18px;
+  }
+
+  .b.home .v-echo .screen {
+    margin-inline: -8px;
   }
 }
 
