@@ -64,7 +64,8 @@ test('lanes: each item in its own, the queries counted one by one', () => {
   assert.deepEqual(lanes.map(l => [l.name, l.count ?? l.bars.length, l.bars.length]), [
     ['Request', 1, 1], ['Queries', 22, 3], ['Cache', 2, 2], ['Logs', 2, 2], ['HTTP out', 1, 1], ['Jobs', 1, 1], ['Views', 1, 1],
   ])
-  assert.deepEqual(lanes[1]!.bars.find(b => b.tone)?.text, '×20')
+  const block = lanes[1]!.bars.find(b => b.text)!
+  assert.deepEqual([block.text, block.tone], ['×20', 'repeat'])
 })
 
 test('the hint in words, for one order too', () => {
@@ -105,6 +106,8 @@ test('the page logs a warning once it is slow', () => {
 test('the code: the query in the loop is marked, eager loading replaces it', () => {
   assert.deepEqual(codeLines(load(20)).filter(l => l.tone).map(l => [l.no, l.tone]), [[31, 'repeat']])
   assert.deepEqual(codeLines(load(20, 2.1, true)).filter(l => l.tone).map(l => l.tone), ['fixed', 'fixed', 'fixed'])
+  assert.deepEqual(codeLines(load(20)).map(l => l.no), [28, 29, 30, 31, 32, 33])
+  assert.deepEqual(codeLines(load(20, 2.1, true)).map(l => l.no), [28, 29, undefined, 30, 31, 32, 33])
   assert.match(codeLines(load(50))[0]!.text, /paginate\(50\)/)
 })
 
