@@ -53,7 +53,7 @@ const events = computed(() => TEAM_EVENTS.filter(e => matches(e, link.value.filt
 
 .link-demo h3 {
   margin-bottom: 12px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
 }

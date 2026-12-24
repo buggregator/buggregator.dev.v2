@@ -14,7 +14,7 @@ const services = new Set(LOG.map(line => line.service)).size
 </script>
 
 <template>
-  <div class="terminal">
+  <div class="terminal" data-theme="dark">
     <div class="terminal__bar">
       <span class="terminal__name"><FeatureIcon name="terminal" />Claude Code</span>
       <SegmentedButtons v-model="hasEvents" :options="MODES" label="What the assistant can read" class="terminal__modes" />
@@ -55,6 +55,7 @@ const services = new Set(LOG.map(line => line.service)).size
 
 <style scoped>
 .terminal {
+  color: var(--text);
   overflow: hidden;
   border-radius: 14px;
   background: var(--surface);

@@ -29,7 +29,8 @@ const most = Math.max(...COUNTERS.map(c => c.count))
         address="bugs.northwind.example/audit"
       />
     </div>
-    <div>
+    <!-- The beetles of the blue ground never stand under text. -->
+    <div class="answers__panel" data-theme="dark">
       <h3>Which app is so loud?</h3>
       <p><CodeWords text="With `METRICS_ENABLED=true` Prometheus reads `/metrics`: events by project and type, HTTP requests, webhook calls. Counters only, no content." /></p>
       <p class="answers__name"><CodeWords text="`buggregator_events_received_total`" /></p>
@@ -51,17 +52,25 @@ const most = Math.max(...COUNTERS.map(c => c.count))
   align-items: start;
 }
 
+.answers__panel {
+  padding: 22px 24px 24px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-window);
+  color: var(--text);
+}
+
 .answers h3 {
   margin-bottom: 6px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
 }
 
 .answers p {
   margin-bottom: 16px;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
   color: theme('colors.on-dark.secondary');
 }
 

@@ -63,7 +63,7 @@ onUnmounted(stopIntro)
           <p class="filters-hero__note">A drawing of one hour: a line is a machine, a stroke is an event. In the app you see the list below.</p>
         </div>
 
-        <div class="filters-hero__app">
+        <div class="filters-hero__app" data-theme="dark">
           <div class="filters-hero__address"><i /><i /><i /><span>{{ SERVER_ADDRESS }}/<b v-if="query">?{{ query }}</b></span></div>
           <FilterLine v-model:filters="filters" v-model:text="text" :events="TEAM_EVENTS" />
           <ul class="ff-feed filters-hero__feed">
@@ -130,6 +130,7 @@ onUnmounted(stopIntro)
 
 /* The lists of values reach over its edge: no `overflow: hidden`. */
 .filters-hero__app {
+  color: var(--text);
   border-radius: 14px;
   background: var(--a-bg);
   box-shadow: 0 0 0 1px var(--line), var(--shadow-window);

@@ -16,7 +16,7 @@ const isBehind = (number: number) => props.explanation.calls.includes(number)
 </script>
 
 <template>
-  <div class="app-chat">
+  <div class="app-chat" data-theme="dark">
     <div class="app-chat__totals">
       <span>{{ totals.calls }} <small>calls, {{ totals.failed }} failed</small></span>
       <span>{{ formatCount(totals.input) }} / {{ formatCount(totals.output) }} <small>tokens in / out</small></span>
@@ -46,6 +46,7 @@ const isBehind = (number: number) => props.explanation.calls.includes(number)
   overflow: hidden;
   border-radius: 14px;
   background: var(--a-bg);
+  color: var(--text);
   box-shadow: 0 0 0 1px var(--line), var(--shadow-window);
 }
 

@@ -198,8 +198,9 @@ function onInput(event: Event) {
   margin: 0 -1px;
   padding: 2px 5px;
   border-radius: 4px;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px var(--info-line);
+  color: var(--info);
 }
 
 .word__addresses mark.is-number {

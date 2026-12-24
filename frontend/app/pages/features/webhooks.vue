@@ -116,7 +116,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .hooks-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .hooks-page__certificates {

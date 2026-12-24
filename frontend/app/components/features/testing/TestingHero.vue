@@ -23,7 +23,7 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
         title="The page says “Thank you”. Your test knows better"
         text="A browser test sees the page. Buggregator sees the rest: the SMS, the mail, the webhook and the job that failed. Your test waits for them, then checks that nothing broke."
       />
-      <div ref="lab" class="lab">
+      <div ref="lab" class="lab" data-theme="dark">
         <div class="lab__bar">
           <div class="lab__scenarios" role="group" aria-label="What happens in the shop">
             <button
@@ -68,6 +68,7 @@ const { scenario, hasCheck, clock, isRunning, steps, shopStage, events, verdict,
 }
 
 .lab {
+  color: var(--text);
   margin-top: 28px;
   overflow: hidden;
   border: 1px solid theme('colors.landing-border');

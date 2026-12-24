@@ -15,7 +15,7 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
 </script>
 
 <template>
-  <div class="proof">
+  <div class="proof" data-theme="dark">
     <h2 class="proof__title">{{ title }}</h2>
     <p class="sr-only" aria-live="polite">{{ evidenceText(evidence) }}</p>
     <McpLanes :has-events="hasEvents" :evidence="evidence" class="proof__lanes" />
@@ -36,6 +36,7 @@ const isMarked = (id: number) => proof.value.marks.includes(id)
 
 <style scoped>
 .proof {
+  color: var(--text);
   padding: 18px;
   border: 1px solid theme('colors.landing-border');
   border-radius: 14px;

@@ -28,7 +28,7 @@ watch(index, async () => {
         text="Run Buggregator once, on a machine everyone can reach. Each app has its project, people sign in with their work account, and a link opens the very event you mean."
       />
 
-      <div class="story" @pointerdown="stop" @focusin="stop">
+      <div class="story" data-theme="dark" @pointerdown="stop" @focusin="stop">
         <div ref="steps" class="story__steps" role="group" aria-label="The story, step by step">
           <button v-for="(s, i) in STORY" :key="s.label" type="button" :aria-pressed="i === index" @click="go(i)">
             <span aria-hidden="true">{{ i + 1 }}</span>{{ s.label }}
@@ -87,6 +87,7 @@ watch(index, async () => {
 }
 
 .story {
+  color: var(--text);
   overflow: hidden;
   margin-top: 22px;
   border: 1px solid theme('colors.landing-border');

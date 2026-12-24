@@ -108,19 +108,19 @@ const steps: FeatureStep[] = [
 <style scoped>
 .llm-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .llm-page__list-title,
 .llm-page__shot-title {
-  margin-bottom: 14px;
-  font-size: 18px;
+  margin-bottom: 26px;
+  font-size: 27px;
   font-weight: 600;
   line-height: 1.35;
 }
 
 .llm-page__list-title,
 .llm-page__shot-title--under-video {
-  margin-top: 36px;
+  margin-top: 68px;
 }
 </style>

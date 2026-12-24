@@ -19,12 +19,13 @@ const COUNTERS = { src: '/features/webhooks-metrics.webp', width: 446, height: 1
     />
     <div>
       <CodeTabs :tabs="[SELF_CONFIG]" label="Configuration" />
-      <div class="hook-screens__warning">
+      <!-- Both notes on a ground: the beetles of the blue block never stand under text. -->
+      <div class="hook-screens__warning" data-theme="dark">
         <FeatureIcon name="alert" />
         <p>Not with <code>"*"</code><span>The dump is an event too, so it would call itself again and again.</span></p>
       </div>
       <AppShot :wide="COUNTERS" :phone="COUNTERS" alt="The Metrics page of Buggregator counts webhook calls: 6 sent, 0 failed" address="127.0.0.1:8000/metrics" />
-      <p class="hook-screens__note"><CodeWords text="With `metrics.enabled: true` the server counts its calls. Prometheus also gets the dropped ones." /></p>
+      <p class="hook-screens__note" data-theme="dark"><CodeWords text="With `metrics.enabled: true` the server counts its calls. Prometheus also gets the dropped ones." /></p>
     </div>
   </div>
 </template>
@@ -37,13 +38,22 @@ const COUNTERS = { src: '/features/webhooks-metrics.webp', width: 446, height: 1
   align-items: start;
 }
 
+.hook-screens__warning,
+.hook-screens__note {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--text);
+}
+
 .hook-screens__warning {
   --icon-size: 20px;
 
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 10px;
-  margin: 16px 0 28px;
+  margin: 16px 0;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -64,7 +74,7 @@ const COUNTERS = { src: '/features/webhooks-metrics.webp', width: 446, height: 1
 }
 
 .hook-screens__note {
-  margin-top: 12px;
+  margin-top: 16px;
   font-size: 14px;
   line-height: 1.6;
   color: theme('colors.on-dark.secondary');

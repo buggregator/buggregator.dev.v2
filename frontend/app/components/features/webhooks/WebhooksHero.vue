@@ -54,7 +54,7 @@ const hasArrived = computed(() => !flight.value)
         text="Buggregator can send every new event on to an address of yours: an n8n workflow, a script, your own service. You name the type and the address."
       />
 
-      <div class="hooks-hero__stage">
+      <div class="hooks-hero__stage" data-theme="dark">
         <div class="hooks-hero__controls">
           <div><span>An event comes in</span><SegmentedButtons v-model="eventChoice" :options="EVENT_CHOICES" label="Event" /></div>
           <div><span>n8n is</span><SegmentedButtons v-model="receiverChoice" :options="N8N_STATES" label="State of n8n" /></div>
@@ -102,6 +102,7 @@ const hasArrived = computed(() => !flight.value)
 }
 
 .hooks-hero__stage {
+  color: var(--text);
   overflow: hidden;
   margin-top: 24px;
   border: 1px solid theme('colors.landing-border');

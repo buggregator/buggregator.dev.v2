@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import SegmentedButtons from '~/components/ui/SegmentedButtons.vue'
 import { IDE_ICONS } from './ide-icons'
@@ -17,13 +18,16 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
 </script>
 
 <template>
-  <section class="ports" aria-labelledby="trap-ports-title">
-    <div class="ports__words">
-      <h2 id="trap-ports-title">Two projects open? Give Trap two ports</h2>
-      <p class="ports__lead">Dumps of the payment service in the window of the shop: that is one port for two Traps.</p>
-      <SegmentedButtons v-model="hasOwnPorts" :options="PORT_OPTIONS" label="Ports of Trap" />
+  <FeatureSection
+    class="ports"
+    title="Two projects open? Give Trap two ports"
+    lead="Dumps of the payment service in the window of the shop: that is one port for two Traps."
+    split
+  >
+    <template #aside>
+      <SegmentedButtons v-model="hasOwnPorts" class="ports__choice" :options="PORT_OPTIONS" label="Ports of Trap" />
       <p class="ports__hint">Close a window and see who gets the port. For a port of its own, set Port and URL in the settings of that project, and send its dumps there. With a server there is no port to share: all apps send to one server.</p>
-    </div>
+    </template>
     <div class="ports__bench">
       <div v-for="(ide, i) in windows" :key="ide.name" class="window" :class="{ 'window--closed': !ide.isOpen }">
         <p class="window__head">
@@ -46,32 +50,16 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
         <span>{{ verdict.text }}</span>
       </p>
     </div>
-  </section>
+  </FeatureSection>
 </template>
 
 <style scoped>
 .ports {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 44px;
-  align-items: center;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 88px 32px;
+  --split-columns: minmax(0, 5fr) minmax(0, 7fr);
 }
 
-.ports h2 {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.ports__lead {
-  margin: 12px 0 22px;
-  font-size: 17px;
-  line-height: 1.6;
-  color: theme('colors.on-dark.secondary');
+.ports__choice {
+  margin-top: 22px;
 }
 
 .ports__hint {
@@ -207,22 +195,7 @@ const VERDICT_ICONS = { ok: 'check', warn: 'alert', moved: 'refresh' } as const
   color: theme('colors.warn.DEFAULT');
 }
 
-@media (max-width: 999px) {
-  .ports {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-}
-
 @media (max-width: 767px) {
-  .ports {
-    padding: 56px 16px;
-  }
-
-  .ports h2 {
-    font-size: 26px;
-  }
-
   .ports__bench {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;

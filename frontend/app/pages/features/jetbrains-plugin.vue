@@ -92,7 +92,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .jetbrains-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
   background: theme('colors.landing-deepest');
 }
 </style>

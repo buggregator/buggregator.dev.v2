@@ -116,7 +116,7 @@ const steps: FeatureStep[] = [
 <style scoped>
 .ff-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .ff-page__note {

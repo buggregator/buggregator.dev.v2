@@ -22,7 +22,7 @@ const IDE_SHOT = null as (ShotImage & { alt: string, text: string }) | null
     </figure>
     <div class="screens">
       <figure v-for="screen in SCREENS" :key="screen.id">
-        <div class="screens__panel">
+        <div class="screens__panel" data-theme="dark">
           <p class="screens__head" aria-hidden="true">Buggregator<span>Web UI</span></p>
           <img :src="`/features/jetbrains-${screen.id}.webp`" width="860" height="1640" :alt="screen.alt" loading="lazy" decoding="async">
         </div>
@@ -63,9 +63,10 @@ const IDE_SHOT = null as (ShotImage & { alt: string, text: string }) | null
 
 .screens__panel {
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-window);
+  color: var(--text);
 }
 
 .screens__head {
@@ -89,14 +90,16 @@ const IDE_SHOT = null as (ShotImage & { alt: string, text: string }) | null
 }
 
 figcaption {
-  margin-top: 14px;
-  font-size: 15px;
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: 600;
   line-height: 1.5;
 }
 
 .screens figcaption span {
   display: block;
-  font-size: 14px;
+  font-size: 15.5px;
+  font-weight: 400;
   color: theme('colors.on-dark.secondary');
 }
 

@@ -133,8 +133,8 @@ const steps: FeatureStep[] = [
 
 <style scoped>
 .mcp-shot-title {
-  margin: 40px 0 14px;
-  font-size: 18px;
+  margin: 68px 0 26px;
+  font-size: 27px;
   font-weight: 600;
   line-height: 1.35;
 }

@@ -54,13 +54,14 @@ curl http://127.0.0.1:8000/api/events/facets` }]
 
 h3 {
   margin-bottom: 12px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
 }
 
 .filters-code__shot {
-  margin: 40px 0 14px;
+  margin: 68px 0 26px;
+  font-size: 27px;
   scroll-margin-top: 88px;
 }
 

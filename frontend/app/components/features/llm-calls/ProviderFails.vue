@@ -51,7 +51,7 @@ const current = computed(() => FAILURES.find(f => f.id === selected.value)!)
 
 .provider-fails h3 {
   margin-bottom: 12px;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.35;
 }

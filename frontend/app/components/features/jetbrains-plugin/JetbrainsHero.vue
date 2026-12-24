@@ -28,7 +28,7 @@ const CAPTION_ICONS = { plain: 'edit', waiting: 'clock', failed: 'alert', ok: 'c
         text="The plugin puts Buggregator into a panel of PhpStorm, IntelliJ IDEA, WebStorm and the other JetBrains IDEs. Dumps, errors, mails and logs arrive next to the code that made them."
       />
 
-      <div ref="ide" class="ide" role="group" aria-label="A drawn IDE with the Buggregator panel" :style="width ? { '--panel-width': `${width}px` } : undefined">
+      <div ref="ide" class="ide" data-theme="dark" role="group" aria-label="A drawn IDE with the Buggregator panel" :style="width ? { '--panel-width': `${width}px` } : undefined">
         <div class="ide__top">
           <span class="ide__project"><i aria-hidden="true">N</i>shop</span>
           <span class="ide__branch"><FeatureIcon :svg="IDE_ICONS.branch" />fix/payment-timeout</span>

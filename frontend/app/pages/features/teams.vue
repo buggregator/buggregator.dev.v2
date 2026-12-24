@@ -84,6 +84,6 @@ const steps: FeatureStep[] = [
 <style scoped>
 .teams-page {
   font-family: "DM Sans", sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 </style>
