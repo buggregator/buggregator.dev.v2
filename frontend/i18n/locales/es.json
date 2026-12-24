@@ -11,7 +11,7 @@
     "badge": {
       "version": "v{version} · recién lanzada",
       "free": "Gratuito y de código abierto",
-      "release": "v{version}: trazas y todos los logs en un lugar",
+      "release": "v{version}: conversaciones con modelos, métricas y pruebas de API",
       "new": "NUEVO"
     },
     "headline": "Errores, dumps, emails y logs de tu app PHP.",
@@ -341,31 +341,41 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "Novedades en v2.21",
-    "title": "De una petición lenta a sus logs, desde cualquier SDK",
+    "eyebrow": "Novedades en v2.23.0",
+    "title": "Inspecciona llamadas a modelos, prueba fallos de API y sigue tu telemetría",
     "cards": {
-      "traces": {
-        "title": "Encuentra la petición lenta",
-        "desc": "La nueva sección Traces muestra las trazas del SDK de Sentry y de OpenTelemetry en una sola tabla. Filtra por Slower than 500 ms, With errors, servicio y origen, y ordena por Slowest first. La dirección guarda los filtros, así un compañero ve la misma lista. Los spans y los errores se cuentan igual en la lista, en la página de la traza, en la excepción y por MCP. Los scripts y agentes que leían de la lista el estado de la transacción raíz ahora leen root_status. ¿Aún no llega nada? La página vacía te guía hasta tu primera traza. Gracias a roxblnfk por los comentarios que le dieron forma.",
-        "cta": "Cómo funcionan las trazas"
+      "llm": {
+        "title": "Lee una conversación completa con el modelo",
+        "desc": "Envía llamadas al modelo por el proxy HTTP o recibe spans gen_ai. Consulta prompts, respuestas, llamadas a herramientas, tokens, tiempo hasta el primer token y coste estimado; las llamadas relacionadas forman un chat.",
+        "cta": "Inspeccionar llamadas a modelos"
       },
-      "logs": {
-        "title": "Todos los logs en un solo flujo",
-        "desc": "La página Logs reúne ahora los logs de Monolog, Sentry y OpenTelemetry, con una sola escala de niveles de Trace a Fatal. Recuentos por origen, nivel y canal, y un gráfico de líneas por minuto con los errores aparte. La búsqueda encuentra una línea cuando cada palabra está en su mensaje o en los valores de su context y sus atributos. «All lines of this request» muestra las líneas de una traza desde todos los orígenes. Los asistentes de IA leen el mismo flujo con la herramienta MCP logs_list.",
-        "cta": "Ver la página Logs"
+      "metrics": {
+        "title": "Métricas junto a trazas y logs",
+        "desc": "Recibe métricas, trazas y logs de OpenTelemetry mediante OTLP/HTTP u OTLP/gRPC. Abre el gráfico de una métrica, divídelo por atributo y consulta las trazas de un punto.",
+        "cta": "Configurar OpenTelemetry"
       },
-      "spanPanel": {
-        "title": "Haz clic en un span y ve sus errores y logs",
-        "desc": "En el grafo de llamadas de la traza, haz clic en un span: se abre un panel al lado con su duración, tiempo propio, estado, atributos y excepción, y debajo los errores y logs de ese span. El span raíz enlaza a su perfil. El waterfall ahora también muestra el trabajo que siguió a la respuesta, como un job en cola, con una línea discontinua donde terminó la petición.",
-        "cta": "Detalles del span"
+      "proxy": {
+        "title": "Prueba fallos de API y repite solicitudes",
+        "desc": "Las reglas del proxy permiten devolver una respuesta, retrasarla, cortar la conexión o dejarla sin respuesta. Repite una solicitud capturada con cambios o expórtala como cURL, .http o HAR. La exportación puede contener credenciales.",
+        "cta": "Configurar el proxy"
       },
-      "navigation": {
-        "title": "Agrupa el menú a tu manera",
-        "desc": "Abre Settings › Menu › Navigation y elige un diseño. A pone arriba Errors, Traces y Logs con sus recuentos. B agrupa todo el menú por tipo de dato, y Dumps tiene un selector Ray / VarDumper. C ofrece una sola pantalla Observability con pestañas Errors, Traces y Logs y un panel de la traza en pantallas anchas. La elección se guarda en tu navegador y, con el inicio de sesión activado, sigue a tu cuenta.",
-        "cta": "Comparar los diseños"
+      "testing": {
+        "title": "Espera eventos en las pruebas",
+        "desc": "Espera un evento concreto, como un SMS, webhook o línea de log, y comprueba si la aplicación informó de errores durante la prueba.",
+        "cta": "Ver la API de pruebas"
+      },
+      "mcp": {
+        "title": "Da más contexto a tu asistente",
+        "desc": "Al activar MCP, hay 55 herramientas disponibles por defecto. Un asistente puede leer correos, solicitudes HTTP, volcados Ray y SMS, o correlacionar los eventos de una solicitud fallida.",
+        "cta": "Conectar un cliente MCP"
+      },
+      "sms": {
+        "title": "Previsualiza notificaciones SMS",
+        "desc": "Consulta cómo aparece un mensaje capturado en las notificaciones de iPhone y Android, cuántas partes ocupa y si se corta el código de un solo uso.",
+        "cta": "Probar mensajes SMS"
       }
     },
-    "notes": "Más en las notas de la versión:"
+    "notes": "Más información en las notas de la versión:"
   },
   "harnsy": {
     "title": "Un equipo de IA desarrolla Buggregator. Las decisiones las tomamos nosotros.",

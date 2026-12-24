@@ -265,7 +265,7 @@ const worksWithItems = [
     <!-- Highlights -->
     <FeatureHighlights
       title="What your assistant and your scripts can do"
-      subtitle="27 MCP tools, 39 with the Xdebug proxy. The REST API covers the rest."
+      subtitle="55 MCP tools by default when MCP is enabled. The REST API also lets tests wait for events and check for errors."
       :items="highlights"
       :accent-color="accentColor"
     />

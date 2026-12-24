@@ -3,34 +3,16 @@ const { t } = useI18n()
 
 // An `href` starting with http opens in a new tab; others are pages of this site.
 const cards = [
-  {
-    key: 'traces',
-    href: 'https://docs.buggregator.dev/config/traces.html',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h10M8 10h12M6 14h8M10 18h10" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
-  {
-    key: 'logs',
-    href: '/features/logs',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h10M4 18h7" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
-  {
-    key: 'spanPanel',
-    href: 'https://docs.buggregator.dev/config/traces.html#span-details-in-the-call-graph',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h6v4H4zM14 15h6v4h-6zM7 9v4a2 2 0 002 2h5" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
-  {
-    key: 'navigation',
-    href: 'https://docs.buggregator.dev/config/navigation.html',
-    icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>`,
-    links: [] as { key: string, href: string }[],
-  },
+  { key: 'llm', href: 'https://docs.buggregator.dev/config/llm-inspector.html', icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" /></svg>`, links: [] as { key: string, href: string }[] },
+  { key: 'metrics', href: 'https://docs.buggregator.dev/config/opentelemetry.html', icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" /></svg>`, links: [] as { key: string, href: string }[] },
+  { key: 'proxy', href: 'https://docs.buggregator.dev/config/http-proxy.html', icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" /></svg>`, links: [] as { key: string, href: string }[] },
+  { key: 'testing', href: 'https://docs.buggregator.dev/guides/testing.html', icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" /></svg>`, links: [] as { key: string, href: string }[] },
+  { key: 'mcp', href: 'https://docs.buggregator.dev/config/mcp.html', icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" /></svg>`, links: [] as { key: string, href: string }[] },
+  { key: 'sms', href: 'https://docs.buggregator.dev/config/sms.html', icon: `<svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" /></svg>`, links: [] as { key: string, href: string }[] },
 ]
 
 const notes = [
-  { label: 'v2.21.0', href: 'https://github.com/buggregator/server/releases/tag/v2.21.0' },
+  { label: 'v2.23.0', href: 'https://github.com/buggregator/server/releases/tag/v2.23.0' },
 ]
 
 const isExternal = (href: string) => href.startsWith('http')

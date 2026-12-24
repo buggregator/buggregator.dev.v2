@@ -17,6 +17,7 @@ const KNOWN_SIZES: Record<string, [number, number]> = {
   '/features/sentry-call-graph.png': [1600, 900],
   '/features/sentry-service-map.png': [1600, 900],
   '/features/sms.png': [1317, 931],
+  '/features/sms-2-23.png': [1440, 813],
   '/features/broadcast-events.png': [1600, 1000],
   '/features/cron-monitoring.png': [1600, 1000],
   '/features/csp-reports.png': [1600, 1000],
@@ -38,8 +39,8 @@ const size = computed(() => {
   return { width: props.width ?? known?.[0], height: props.height ?? known?.[1] }
 })
 
-// Every PNG shot has a WebP twin next to it.
-const webpSrc = computed(() => (props.src?.endsWith('.png') ? props.src.replace(/\.png$/, '.webp') : undefined))
+// Older PNG shots have a WebP twin next to them.
+const webpSrc = computed(() => (props.src?.endsWith('.png') && props.src !== '/features/sms-2-23.png' ? props.src.replace(/\.png$/, '.webp') : undefined))
 </script>
 
 <template>

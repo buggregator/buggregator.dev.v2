@@ -126,6 +126,7 @@ HTTPS_PROXY=http://127.0.0.1:8080`,
 ]
 
 const highlights = [
+  { icon: '\u{1F50E}', title: "Test failures and replay captured requests", description: "Rules can return a status and body, delay, drop the connection or leave it unanswered. Replay captured requests or export them as cURL, .http or HAR; exported files include captured credentials." },
   {
     icon: '\u{1F504}',
     title: 'Request + Response pairs',

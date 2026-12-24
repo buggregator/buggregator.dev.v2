@@ -109,6 +109,7 @@ $ curl -X POST http://127.0.0.1:8000/sms/twilio \\
 ]
 
 const highlights = [
+  { icon: '\u{1F50E}', title: "Preview phone notifications", description: "Preview captured SMS as iPhone and Android notifications. See the number of parts and whether a notification cuts off a detected one-time code." },
   {
     icon: '\u{1F4F1}',
     title: '40+ providers',
@@ -179,7 +180,7 @@ const worksWithItems = [
     <section class="pb-16 lg:pb-20 bg-section-dark">
       <div class="px-4 sm:px-6 lg:px-8">
         <FeatureScreenshot
-          src="/features/sms.png"
+          src="/features/sms-2-23.png"
           alt="Screenshot: Buggregator SMS view showing captured messages with sender, recipient, and body"
           caption="Captured SMS messages with sender, recipient, body, and detected provider"
         />

@@ -154,6 +154,7 @@ service:
 ]
 
 const highlights = [
+  { icon: '\u{1F50E}', title: "OpenTelemetry metrics", description: "Receive OTLP metrics over HTTP or gRPC. Charts group metrics by service and let you inspect attribute splits and traces behind a point." },
   {
     icon: '\u{1F4DA}',
     title: 'Errors with full context',

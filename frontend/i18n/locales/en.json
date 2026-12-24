@@ -11,7 +11,7 @@
     "badge": {
       "version": "v{version} · just released",
       "free": "Free & Open Source",
-      "release": "v{version}: one view for traces and logs",
+      "release": "v{version}: model conversations, metrics and API testing",
       "new": "NEW"
     },
     "headline": "Errors, dumps, emails and logs from your PHP app.",
@@ -341,28 +341,38 @@
     }
   },
   "whatsNew": {
-    "eyebrow": "New in v2.21",
-    "title": "From a slow request to its logs, from every SDK",
+    "eyebrow": "New in v2.23.0",
+    "title": "Inspect model calls, test API failures, and follow your telemetry",
     "cards": {
-      "traces": {
-        "title": "Find the slow request",
-        "desc": "A new Traces section lists traces from the Sentry SDK and OpenTelemetry in one table. Filter by Slower than 500 ms, With errors, service and source, and sort Slowest first. The address keeps the filters, so a colleague sees the same list. Spans and errors are counted the same way in the list, on the trace page, on the exception and over MCP. Scripts and agents that read the root transaction's status from the trace list now read root_status. Nothing sent yet? The empty page walks you through your first trace. Thanks to roxblnfk for the feedback that shaped it.",
-        "cta": "How traces work"
+      "llm": {
+        "title": "Read a whole model conversation",
+        "desc": "Send model calls through the HTTP proxy or ingest gen_ai spans. See prompts, answers, tool calls, tokens, time to first token and estimated cost; related calls appear together as a chat.",
+        "cta": "Inspect model calls"
       },
-      "logs": {
-        "title": "Every log line in one stream",
-        "desc": "The Logs page now holds Monolog, Sentry and OpenTelemetry logs together, with one set of levels from Trace to Fatal. Counts per source, level and channel, and a lines-per-minute chart with errors apart. Search finds a line when every word is in its message or in its context and attribute values. «All lines of this request» shows the lines of one trace from every source. AI assistants read the same stream with the MCP tool logs_list.",
-        "cta": "See the Logs page"
+      "metrics": {
+        "title": "Metrics alongside traces and logs",
+        "desc": "Receive OpenTelemetry metrics as well as traces and logs over OTLP/HTTP or OTLP/gRPC. Open a metric chart, split it by an attribute and follow the traces behind a point.",
+        "cta": "Configure OpenTelemetry"
       },
-      "spanPanel": {
-        "title": "Click a span, see its errors and logs",
-        "desc": "In the trace call graph, click a span: a panel opens beside it with its duration, self time, status, attributes and exception, then the errors and logs of that span. The root span links to its profile. The waterfall now also shows work that ran after the response, such as a queued job, with a dashed line where the request ended.",
-        "cta": "Span details"
+      "proxy": {
+        "title": "Test API failures and replay requests",
+        "desc": "Use proxy rules to return a response, delay, drop a connection or leave it unanswered. Replay captured requests with changes, or export them as cURL, .http or HAR. Exported files can contain credentials.",
+        "cta": "Configure the proxy"
       },
-      "navigation": {
-        "title": "Group the menu your way",
-        "desc": "Open Settings › Menu › Navigation and pick a layout. A puts Errors, Traces and Logs with their counts on top. B groups the whole menu by kind of data, so Dumps has a Ray / VarDumper switch. C gives one Observability screen with Errors, Traces and Logs tabs and a trace panel on wide screens. The choice is kept in your browser, and follows your account when sign-in is on.",
-        "cta": "Compare the layouts"
+      "testing": {
+        "title": "Wait for events in tests",
+        "desc": "Wait for a matching event such as an SMS, webhook or log, and check whether errors were reported during a test.",
+        "cta": "Explore the testing API"
+      },
+      "mcp": {
+        "title": "Give your assistant more context",
+        "desc": "With MCP enabled, 55 tools are available by default. An assistant can read mail, HTTP requests, Ray dumps and SMS, or correlate the events around a failed request.",
+        "cta": "Connect an MCP client"
+      },
+      "sms": {
+        "title": "Preview SMS notifications",
+        "desc": "See how a captured message appears in iPhone and Android notifications, check its parts and find out whether the notification cuts off its one-time code.",
+        "cta": "Test SMS messages"
       }
     },
     "notes": "More in the release notes:"
