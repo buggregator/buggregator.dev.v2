@@ -309,6 +309,7 @@
       },
       "items": {
         "sentry": "La línea, la petición y los pasos previos",
+        "opentelemetry": "Tu SDK o Collector, con otra dirección",
         "traces": "En qué se fue el tiempo, entre servicios",
         "requestTimeline": "Todo lo que hizo una petición, en orden",
         "csp": "Qué bloqueó el navegador y por qué",

@@ -21,7 +21,7 @@ export function homeFeature(id: HomeFeatureId): HomeFeature {
 
 // Titles: home.features.groups.<id>.
 export const HOME_FEATURE_GROUPS: { id: string, features: HomeFeatureId[] }[] = [
-  { id: 'broke', features: ['sentry', 'traces', 'requestTimeline', 'csp'] },
+  { id: 'broke', features: ['sentry', 'opentelemetry', 'traces', 'requestTimeline', 'csp'] },
   { id: 'slow', features: ['profiler', 'metrics', 'xdebug'] },
   { id: 'talk', features: ['httpDumps', 'proxy', 'mock'] },
   { id: 'send', features: ['email', 'sms', 'broadcast'] },
