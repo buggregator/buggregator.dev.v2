@@ -25,7 +25,7 @@ const headingId = useId()
 </script>
 
 <template>
-  <section class="feature-section" :class="tone && `feature-section--${tone}`" :aria-labelledby="headingId">
+  <section class="feature-section" :class="tone && `feature-section--${tone}`" :data-theme="tone === 'blue' ? 'blue' : undefined" :aria-labelledby="headingId">
     <BrandPattern v-if="tone === 'blue'" name="home-screens" is-alive />
     <div class="feature-section__wrap">
       <div :class="{ 'feature-section__split': split }">
@@ -66,20 +66,6 @@ const headingId = useId()
   --section-ground: var(--bg-soft);
 }
 
-.feature-section--blue {
-  --section-ground: #174bb8;
-  --bg: #174bb8;
-  --bg-soft: #133680;
-  --surface: #133680;
-  --surface-2: #2a5fd0;
-  --line: #4a78db;
-  --line-strong: #93c5fd;
-  --text: #fff;
-  --text-2: #dce7ff;
-  --text-3: #dce7ff;
-  --link: #fff;
-  --focus: #fff;
-}
 
 .feature-section__wrap {
   max-width: var(--page-width);

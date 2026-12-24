@@ -1,17 +1,26 @@
 <script setup lang="ts">
+import { cloneVNode, Comment, type VNode } from 'vue'
 import BrandPattern from '~/components/brand/BrandPattern.vue'
 import { PAGE_PICTURES, type PageId } from '~/data/page-pictures'
 
 // The root of a page: its ground and, behind the first screen, its own picture
 // (app/data/page-pictures.ts). The slot is flat: the hero, then the sections.
 const props = defineProps<{ page: PageId }>()
+const slots = defineSlots<{ default: () => VNode[] }>()
 const { tone, ...picture } = PAGE_PICTURES[props.page] ?? {}
 const hasPicture = props.page in PAGE_PICTURES
+
+// The hero gets the theme of its ground, so that all its roles follow.
+function Content() {
+  const nodes = slots.default()
+  const hero = nodes.findIndex(node => node.type !== Comment)
+  return nodes.map((node, i) => (tone && i === hero ? cloneVNode(node, { 'data-theme': tone }) : node))
+}
 </script>
 
 <template>
   <div class="feature-page" :class="[tone && `feature-page--${tone}`, { 'has-picture': hasPicture }]">
-    <slot />
+    <Content />
     <!-- After the sections: they alternate by their place among the children. -->
     <BrandPattern v-if="hasPicture" :name="`pages/${page}`" v-bind="picture" is-eager />
   </div>
@@ -25,42 +34,29 @@ const hasPicture = props.page in PAGE_PICTURES
   background: var(--bg);
 }
 
+.feature-page > :deep(:first-child) {
+  color: var(--text);
+}
+
 /* The hero lets the pointer through to the beetles beside its content. */
-.feature-page > :slotted(:first-child),
-.feature-page > :slotted(:first-child) > * {
+.feature-page > :deep(:first-child),
+.feature-page > :deep(:first-child) > * {
   pointer-events: none;
 }
 
-.feature-page > :slotted(:first-child) > * > * {
+.feature-page > :deep(:first-child) > * > * {
   pointer-events: auto;
 }
 
 /* The first screen on a ground of its own; the sections after it keep theirs. */
-.feature-page--blue > :slotted(:first-child) {
-  --bg: #174bb8;
-  --surface: #133680;
-  --surface-2: #2a5fd0;
-  --line: #4a78db;
-  --line-strong: #93c5fd;
-  --text: #fff;
-  --text-2: #dce7ff;
-  --text-3: #dce7ff;
-  --link: #fff;
-  --focus: #fff;
-  --action: #fff;
-  --action-hover: #dce7ff;
-  --action-press: #bfd6fe;
-  --on-action: #174bb8;
+.feature-page--blue { background: var(--blue-700); }
+.feature-page--light { background: var(--ink-50); }
 
-  color: var(--text);
-}
-
-.feature-page--blue {
-  background: #174bb8;
-}
-
-.feature-page--light {
-  background: #f4f7ff;
+/* The picture takes the right side: the title ends before it. */
+@media (min-width: 761px) {
+  .feature-page.has-picture > :deep(:first-child) {
+    --title-width: min(17em, calc(50vw + 230px));
+  }
 }
 
 /* On a phone the picture is a strip above the words. */

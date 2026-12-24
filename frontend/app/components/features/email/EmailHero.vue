@@ -55,6 +55,13 @@ const mail = computed(() => props.mails.find(m => m.id === selected.value)!)
   min-width: 0;
 }
 
+/* The flight of letters goes over the demo. */
+@media (min-width: 900px) {
+  .email-hero__right {
+    margin-top: 150px;
+  }
+}
+
 @media (max-width: 1279px) {
   .email-hero__grid {
     grid-template-columns: minmax(0, 1fr);

@@ -86,9 +86,11 @@ test('no text denies OTLP metrics or gRPC, accepted since 2.23.0', () => {
 })
 
 test('the Docker commands of the site publish the OTLP ports, as the docs do', () => {
-  for (const path of ['i18n/locales/en.json', 'i18n/locales/ru.json', 'i18n/locales/es.json', 'app/pages/tips/[slug].vue']) {
+  for (const path of ['i18n/locales/en.json', 'i18n/locales/ru.json', 'i18n/locales/es.json']) {
     assert.match(read(path), /-p 127\.0\.0\.1:4317:4317 -p 127\.0\.0\.1:4318:4318 ghcr\.io/, path)
   }
+  // FeatureSetupSteps makes the command of these ports.
+  assert.match(read('app/pages/tips/[slug].vue'), /:ports="\[[^\]]*4317, 4318\]"/)
 })
 
 test('every path of an icon is a path', () => {

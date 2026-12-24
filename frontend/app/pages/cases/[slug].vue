@@ -114,8 +114,8 @@ useHead({
     </article>
 
     <FeatureSetupSteps
-      start-text="One file, installed with one command. The web UI opens on port 8000. Prefer containers? Use the Docker tab."
-      :ports="[8000, 1025, 9912, 9913, 4317, 4318]"
+      start-text="One file, installed with one command. The web UI and the API open on port 8000, SMTP listens on 1025. Prefer containers? Use the Docker tab."
+      :ports="[8000, 1025]"
       :steps="[]"
       :docs="{ href: 'https://docs.buggregator.dev/getting-started.html', label: 'Full installation guide' }"
     />

@@ -4,7 +4,7 @@ import FooterGroup from '~/components/layout/AppFooter/FooterGroup.vue'
 import FooterLink from '~/components/layout/AppFooter/FooterLink.vue'
 import FooterBottom from '~/components/layout/AppFooter/FooterBottom.vue'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES } from '~/data/features'
-import { FOOTER_RESOURCES, footerCommunity } from '~/data/footer'
+import { FOOTER_RESOURCES, footerCommunity, footerPicture } from '~/data/footer'
 import type { FooterLink as FooterLinkData } from '~/data/footer'
 
 // Site footer (#6758, design #6756 A): brand with install and stars, the
@@ -13,6 +13,8 @@ import type { FooterLink as FooterLinkData } from '~/data/footer'
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { discordUrl } = useRuntimeConfig().public
+const route = useRoute()
+const picture = computed(() => footerPicture(route.path))
 
 const side = computed(() => [
   { id: 'resources', title: t('footer.resources'), links: FOOTER_RESOURCES },
@@ -29,7 +31,7 @@ function linkProps(link: FooterLinkData) {
 
 <template>
   <footer class="ft">
-    <img src="/brand/footer-pattern.svg" alt="" width="1000" height="720" loading="lazy" decoding="async" class="ft__pattern">
+    <img :src="`/brand/footer-${picture}.svg`" alt="" width="2560" height="150" loading="lazy" decoding="async" class="ft__picture">
     <div class="ft__inner">
       <div class="ft__grid">
         <FooterBrand />
@@ -69,25 +71,24 @@ function linkProps(link: FooterLinkData) {
 </template>
 
 <style scoped>
+/* A row of beetles stands on the bottom edge, under the last line. */
 .ft {
   position: relative;
   overflow: hidden;
-  padding: 64px 0 0;
-  border-top: 1px solid theme('colors.landing-border-subtle');
-  background: theme('colors.section-mid');
+  padding: 72px 0 140px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
 }
 
-/* The quiet pattern of the brand book: no orange, it fades where the links are. */
-.ft__pattern {
+.ft__picture {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: auto;
+  bottom: 0;
+  left: 50%;
+  width: 2560px;
   max-width: none;
-  height: 100%;
-  opacity: 0.5;
+  height: 150px;
   pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent 40%, #000);
+  transform: translateX(-50%);
 }
 
 .ft__inner {
@@ -99,7 +100,7 @@ function linkProps(link: FooterLinkData) {
 
 .ft__grid {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 150px;
+  grid-template-columns: 300px minmax(0, 1fr) 150px;
   gap: 40px;
 }
 
@@ -122,13 +123,6 @@ function linkProps(link: FooterLinkData) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .ft__pattern {
-    top: auto;
-    bottom: 0;
-    height: 420px;
-    opacity: 0.35;
-  }
-
   .ft__side {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -145,21 +139,7 @@ function linkProps(link: FooterLinkData) {
     padding-top: 40px;
   }
 
-  /* The quiet pattern of the brand book: no orange, it fades where the links are. */
-.ft__pattern {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: auto;
-  max-width: none;
-  height: 100%;
-  opacity: 0.5;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent 40%, #000);
-}
-
-.ft__inner {
-  position: relative;
+  .ft__inner {
     padding: 0 16px;
   }
 
@@ -169,7 +149,7 @@ function linkProps(link: FooterLinkData) {
 
   .ft__features {
     display: block;
-    border-bottom: 1px solid theme('colors.landing-border-subtle');
+    border-bottom: 1px solid var(--line);
   }
 
   .ft__column > * + * {

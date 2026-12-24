@@ -39,6 +39,28 @@ html {
   --font-mono: var(--mono);
 }
 
+/* The blue ground: the first screen of some pages and the block with the real
+   screens. A demo in it carries data-theme="dark" and stays as it is. */
+[data-theme="blue"] {
+  color-scheme: dark;
+
+  --bg: var(--blue-700);
+  --bg-soft: var(--blue-800);
+  --surface: var(--blue-800);
+  --surface-2: #2a5fd0;
+  --line: #4a78db;
+  --line-strong: var(--blue-300);
+  --text: #fff;
+  --text-2: var(--blue-100);
+  --text-3: var(--blue-100);
+  --link: #fff;
+  --focus: #fff;
+  --action: #fff;
+  --action-hover: var(--blue-100);
+  --action-press: var(--blue-200);
+  --on-action: var(--blue-700);
+}
+
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   *,

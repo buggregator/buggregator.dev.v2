@@ -1,3 +1,5 @@
+import { FEATURE_MENU_COLUMNS, FEATURE_PAGES } from './features.ts'
+
 // Footer links next to the feature groups (#6758, design #6756 A). The groups
 // themselves come from FEATURE_MENU_COLUMNS, so the menu and the footer agree.
 // `to`: a page of this site; `localized`: it has ru/es versions (localePath),
@@ -39,4 +41,17 @@ export function bugCatchToast(count: number): BugCatchToast | null {
   if (count < 1) return null
   if (count < BUG_CATCH_FINAL) return { kind: 'caught', count, line: 40 + count }
   return { kind: 'final', count: BUG_CATCH_FINAL, line: 42 }
+}
+
+// The row of beetles at the bottom edge (public/brand/footer-<name>.svg): one
+// for each part of the site, by the groups of the menu.
+export type FooterPicture = 'peek' | 'ridge' | 'walk' | 'echo' | 'crowd'
+const PICTURE_OF_GROUP: Record<string, FooterPicture> = {
+  errors: 'ridge', perf: 'ridge', http: 'walk', logs: 'walk', mail: 'echo', agents: 'echo', team: 'crowd',
+}
+
+export function footerPicture(path: string): FooterPicture {
+  if (/\/sponsors\/?$/.test(path)) return 'crowd'
+  const group = FEATURE_MENU_COLUMNS.flat().find(g => g.features.some(id => FEATURE_PAGES[id].to === path.replace(/\/$/, '')))
+  return (group && PICTURE_OF_GROUP[group.id]) ?? 'peek'
 }

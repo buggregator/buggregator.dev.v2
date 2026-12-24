@@ -17,7 +17,7 @@ useFeatureHead('sms', { title: '… — Buggregator', description: '…' })
 
 ## FeaturePage
 
-The root of a page: `<FeaturePage page="sms">` with the hero and the sections as its direct children. It draws the ground and, behind the first screen, the picture of the page, by one line in `app/data/page-pictures.ts` (files `public/brand/pages/<page>.svg` and `<page>-phone.svg`). A hero has no ground of its own; its width is `var(--page-width)` with 32 px at the sides (16 on a phone).
+The root of a page: `<FeaturePage page="sms">` with the hero and the sections as its direct children. It draws the ground and, behind the first screen, the picture of the page, by one line in `app/data/page-pictures.ts` (files `public/brand/pages/<page>.svg` and `<page>-phone.svg`). `tone` there puts the first screen on blue or on a light ground: the root of the demo box in it gets `data-theme="dark"`, as in `OtelHero.vue`, or it takes the colours of the ground. A hero has no ground of its own; its width is `var(--page-width)` with 32 px at the sides (16 on a phone).
 
 ## Colours and parts of the brand book
 
