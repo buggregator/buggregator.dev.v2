@@ -21,6 +21,7 @@
     "test:llm-calls": "node --test tests/llm-calls.test.ts",
     "test:traces": "node --test tests/traces.test.ts",
     "test:mcp": "node --test tests/mcp.test.ts",
+    "test:feed-filters": "node --test tests/feed-filters.test.ts",
     "tips:og": "node scripts/tip-og-images.ts"
   },
   "dependencies": {
