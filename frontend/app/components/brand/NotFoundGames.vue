@@ -87,13 +87,6 @@ function onCaught(count: number) {
   }
 }
 
-/* Buttons that nothing would answer. */
-@media (scripting: none) {
-  .games__list {
-    display: none;
-  }
-}
-
 @keyframes games-show {
   to { visibility: visible; }
 }
@@ -147,6 +140,13 @@ function onCaught(count: number) {
 .games__list {
   display: flex;
   gap: 4px;
+}
+
+/* Buttons that nothing would answer. */
+@media (scripting: none) {
+  .games__list {
+    display: none;
+  }
 }
 
 .games__button {
