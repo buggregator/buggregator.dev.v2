@@ -4,6 +4,12 @@ import { escapeAttribute, policyForFrame } from './policy.ts'
 /** What the frame posts: one message per violation, then `end`. */
 export type FrameMessage = { directive: string, blocked: string } | { end: true }
 
+// Chromium judges the payment frame later than the rest, sometimes after the
+// document is ready. Its answer is in when its report comes or its `load` fires
+// (Chromium fires it for a blocked frame too). Firefox gives no `load` when the
+// address does not answer, so the wait has a limit.
+const FRAME_LIMIT = 1500
+
 /**
  * The checkout as a document for a sandboxed frame: the browser itself judges
  * the policy. The listener stands before the `<meta>`, so no policy can stop
@@ -14,10 +20,14 @@ export function checkoutFrame(policy: string): string {
   const { pay, frame, css, img, api, own, ownjs, spy } = CHECKOUT
   return `<!DOCTYPE html><script>
 addEventListener('securitypolicyviolation', e => parent.postMessage({ directive: e.effectiveDirective, blocked: e.blockedURI }, '*'))
-addEventListener('DOMContentLoaded', () => {
-  fetch('${api.url}').catch(() => {})
-  setTimeout(() => parent.postMessage({ end: true }, '*'), 120)
+const isParsed = new Promise(done => addEventListener('DOMContentLoaded', done))
+const isFrameDone = new Promise(done => {
+  document.addEventListener('load', e => e.target.tagName === 'IFRAME' && done(), true)
+  addEventListener('securitypolicyviolation', e => /^(frame|child)-src/.test(e.effectiveDirective) && done())
+  setTimeout(done, ${FRAME_LIMIT})
 })
+isParsed.then(() => fetch('${api.url}')).catch(() => {})
+Promise.all([isParsed, isFrameDone]).then(() => setTimeout(() => parent.postMessage({ end: true }, '*'), 120))
 </script><meta http-equiv="Content-Security-Policy" content="${escapeAttribute(policyForFrame(policy, SHOP_ORIGIN))}">`
     + `<link rel="stylesheet" media="x" href="${own.url}"><link rel="stylesheet" media="x" href="${css.url}">`
     + `<script async src="${ownjs.url}"></script><img src="${img.url}" alt="">`
