@@ -14,6 +14,8 @@ const props = defineProps<{
   label: string
   // Set on install commands: where the copy happened, for the analytics.
   ctaLocation?: string
+  // Long lines break instead of scrolling.
+  isWrapped?: boolean
 }>()
 
 const active = ref(props.tabs[0]!.id)
@@ -64,7 +66,7 @@ async function copyCode() {
       :role="isTabbed ? 'tabpanel' : undefined"
       :aria-labelledby="isTabbed ? `${uid}-tab-${tab.id}` : undefined"
     >
-      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" />
+      <CodeSample v-if="tab.code" :code="tab.code" :lang="tab.lang ?? 'sh'" :is-wrapped="isWrapped" />
       <slot v-else :name="tab.id" />
     </div>
   </div>

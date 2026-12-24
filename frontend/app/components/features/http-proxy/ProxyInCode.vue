@@ -80,7 +80,7 @@ const RULE: CodeTab[] = [
   {
     id: 'yaml',
     label: 'buggregator.yaml',
-    lang: 'rule',
+    lang: 'config',
     code: `# buggregator.yaml: the same faults for the whole team and CI
 proxy_rules:
   - name: Payments are busy

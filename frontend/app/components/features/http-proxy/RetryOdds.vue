@@ -34,7 +34,7 @@ const rule = computed(() => `host: api.payments.example\naction: reset\nprobabil
       <input id="odds-percent" v-model.number="percent" type="range" min="5" max="60" step="5" :aria-valuetext="`${percent} % of the calls`">
       <p class="odds__label">Retries in the app</p>
       <SegmentedButtons v-model="retries" :options="RETRIES" label="Retries in the app" />
-      <CodeBox class="odds__rule" :code="rule" lang="rule" />
+      <CodeBox class="odds__rule" :code="rule" lang="config" />
     </div>
     <div>
       <div class="odds__grid" role="img" :aria-label="`${counts.paid} paid at the first try, ${counts.retried} saved by a retry, ${counts.lost} lost`">

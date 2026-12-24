@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PHONE_ICONS } from '~/components/features/sms/phone-icons'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import { PHONES, type PhoneOs } from '~/shared/lib/sms/phone'
 import { OTHER_SMS, SMS_SENDER, type ListRow } from '~/data/sms-demo'
@@ -18,7 +19,7 @@ const rows = computed<ListRow[]>(() => [
     <div class="list__search" aria-hidden="true"><FeatureIcon name="search" />Search</div>
     <div v-for="(row, i) in rows" :key="row.from" class="list__row" :class="{ 'list__row--current': i === 0 }">
       <span class="list__dot" />
-      <span class="ph-avatar" aria-hidden="true"><template v-if="row.letter">{{ row.letter }}</template><FeatureIcon v-else name="user" /></span>
+      <span class="ph-avatar" aria-hidden="true"><template v-if="row.letter">{{ row.letter }}</template><FeatureIcon v-else :svg="PHONE_ICONS.user" /></span>
       <div class="list__main">
         <div class="list__head"><b>{{ row.from }}</b><span>{{ row.time }}</span></div>
         <div class="ph-text list__text">{{ row.text }}</div>

@@ -19,6 +19,9 @@ test('env, yaml, php, js', () => {
   assert.deepEqual(marked('A=b   # c', 'env'), [['string', 'b'], ['comment', '# c']])
   assert.deepEqual(marked('endpoint: http://a:1', 'yaml'), [['string', 'http://a:1']])
   assert.deepEqual(marked('use A;\nf(\'http://a\'); // x', 'php'), [['keyword', 'use'], ['string', '\'http://a\''], ['comment', '// x']])
+  assert.deepEqual(marked('from a import b\nx=False # c', 'python'), [['keyword', 'from'], ['keyword', 'import'], ['keyword', 'False'], ['comment', '# c']])
+  assert.deepEqual(marked('rules:\n  - name: a: b\n    body: \'{"c": 1}\'', 'rule'), [['keyword', 'rules'], ['keyword', 'name'], ['keyword', 'body']])
+  assert.deepEqual(marked('} catch (E $e) { throw $thrown', 'php'), [['keyword', 'catch'], ['keyword', 'throw']])
   assert.deepEqual(marked('const constant = \'c\'', 'js'), [['keyword', 'const'], ['string', '\'c\'']])
 })
 
@@ -28,8 +31,8 @@ test('plain code is one piece, empty code none; copying drops the prompts', () =
   assert.equal(copyableCode('$ a $ b\n$ c'), 'a $ b\nc')
 })
 
-test('rule: its keys, not the ones inside a value', () => {
-  assert.deepEqual(marked('proxy_rules:\n  - host: "*.a"\n    headers: { Retry-After: "2" } # c', 'rule'), [
+test('config: its keys, not the ones inside a value', () => {
+  assert.deepEqual(marked('proxy_rules:\n  - host: "*.a"\n    headers: { Retry-After: "2" } # c', 'config'), [
     ['keyword', 'proxy_rules'], ['keyword', 'host'], ['string', '"*.a"'], ['keyword', 'headers'], ['string', '"2"'], ['comment', '# c'],
   ])
 })

@@ -7,6 +7,8 @@ const props = defineProps<{
   lang: CodeLang
   // The part to look at; its look is set with --mark-color and --mark-bg.
   mark?: string
+  // Long lines break instead of scrolling: for JSON inside YAML.
+  isWrapped?: boolean
 }>()
 const pieces = computed(() => {
   const all = codePieces(props.code, props.lang)
@@ -20,7 +22,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 </script>
 
 <template>
-  <pre ref="box" class="code-sample" :tabindex="isScrollable ? 0 : undefined"><component :is="piece.isMarked ? 'mark' : 'span'" v-for="(piece, i) in pieces" :key="i" :class="piece.kind && `code-sample__${piece.kind}`">{{ piece.text }}</component></pre>
+  <pre ref="box" class="code-sample" :class="{ 'code-sample--wrapped': isWrapped }" :tabindex="isScrollable ? 0 : undefined"><component :is="piece.isMarked ? 'mark' : 'span'" v-for="(piece, i) in pieces" :key="i" :class="piece.kind && `code-sample__${piece.kind}`">{{ piece.text }}</component></pre>
 </template>
 
 <style scoped>
@@ -33,6 +35,11 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
   font-variant-ligatures: none;
   line-height: 1.7;
   color: theme('colors.code.text');
+}
+
+.code-sample--wrapped {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .code-sample__comment { color: theme('colors.code.comment'); }

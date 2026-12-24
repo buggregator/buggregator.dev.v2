@@ -9,8 +9,11 @@ import FeatureSection from '~/components/features/page/FeatureSection.vue'
 export type FeatureStep = { title: string, text: string, code?: CodeTab | CodeTab[] }
 
 const props = defineProps<{
-  // Under «Start Buggregator».
+  // The first step: «Start Buggregator» with the binary and Docker, unless
+  // the page has a title and samples of its own.
+  startTitle?: string
   startText: string
+  startTabs?: CodeTab[]
   // Ports to publish from Docker.
   ports: number[]
   // Variables the feature needs in the container, for example MCP_ENABLED.
@@ -24,7 +27,7 @@ const options = [
   ...props.ports.map(port => `-p 127.0.0.1:${port}:${port}`),
   ...Object.entries(props.env ?? {}).map(([name, value]) => `-e ${name}=${value}`),
 ].join(' ')
-const startTabs = computed<CodeTab[]>(() => [
+const firstTabs = computed<CodeTab[]>(() => props.startTabs ?? [
   { id: 'binary', label: 'Binary' },
   { id: 'docker', label: 'Docker', code: `$ docker run ${options} ghcr.io/buggregator/server:${imageTag.value}` },
 ])
@@ -36,10 +39,10 @@ const startTabs = computed<CodeTab[]>(() => [
       <li class="feature-steps__step">
         <span class="feature-steps__number" aria-hidden="true">1</span>
         <div class="feature-steps__content">
-          <h3>Start Buggregator</h3>
+          <h3>{{ startTitle ?? 'Start Buggregator' }}</h3>
           <p>{{ startText }}</p>
-          <CodeTabs :tabs="startTabs" label="How to run" cta-location="feature_setup">
-            <template #binary>
+          <CodeTabs :tabs="firstTabs" label="How to run" cta-location="feature_setup">
+            <template v-if="!startTabs" #binary>
               <div class="feature-steps__binary"><BinaryInstall bare cta-location="feature_setup" /></div>
             </template>
           </CodeTabs>

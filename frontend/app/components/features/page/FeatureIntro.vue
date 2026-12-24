@@ -4,7 +4,8 @@ import { FEATURE_PAGES, type FeatureId } from '~/data/features'
 import { featureVideosFor } from '~/data/feature-videos'
 
 // The words of a feature page's hero: menu icon and name, h1, one paragraph,
-// the way to Setup and, once the page has a video, to the guide.
+// the way to Setup and, once the page has a video, to the guide. A longer h1:
+// the parent sets `--title-width` (15em by default).
 const props = defineProps<{
   feature: FeatureId
   title: string
@@ -57,7 +58,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
 }
 
 .feature-intro__title {
-  max-width: 15em;
+  max-width: var(--title-width, 15em);
   margin: var(--intro-title-margin, 16px 0 14px);
   font-size: 44px;
   font-weight: 700;

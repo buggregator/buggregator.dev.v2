@@ -2,7 +2,7 @@
 // strings, keywords and the shell prompt. It needs no library, so the page
 // stays light, and the server renders the same pieces as the browser.
 
-export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'php' | 'js' | 'json' | 'ini' | 'python' | 'go'
+export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'config' | 'php' | 'js' | 'json' | 'ini' | 'python' | 'go'
 export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt'
 export type CodePiece = { text: string, kind?: CodeKind, isMarked?: boolean }
 
@@ -13,9 +13,11 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
   sh: [['comment', HASH], ['prompt', String.raw`(?<![^\n])\$ `], ['string', QUOTED]],
   env: [['comment', HASH], ['string', String.raw`(?<==)[^\s#]+`]],
   yaml: [['comment', HASH], ['string', String.raw`${QUOTED}|https?://\S+`]],
-  // A proxy rule: the keys stand out too.
-  rule: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`(?<=(?:^|\n)\s*(?:- )?)\w+(?=:)`]],
-  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn)\b`]],
+  // YAML whose keys stand out, with its comments and strings.
+  config: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`(?<=(?:^|\n)\s*(?:- )?)\w+(?=:)`]],
+  // A proxy rule: the keys stand out, the JSON inside is plain.
+  rule: [['keyword', String.raw`(?<=^\s*(?:- )?)\w+(?=:)`]],
+  php: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:use|new|return|function|fn|throw|catch|public)\b`]],
   js: [['comment', String.raw`//[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:const|let|import|from|await|new|return)\b`]],
   json: [['string', QUOTED]],
   ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`]],
@@ -26,7 +28,7 @@ const RULES: Record<CodeLang, Array<[CodeKind, string]>> = {
 /** The code in pieces, in order; joined they are the code itself. */
 export function codePieces(code: string, lang: CodeLang): CodePiece[] {
   const rules = RULES[lang]
-  const pattern = new RegExp(rules.map(([kind, source]) => `(?<${kind}>${source})`).join('|'), 'g')
+  const pattern = new RegExp(rules.map(([kind, source]) => `(?<${kind}>${source})`).join('|'), 'gm')
   const pieces: CodePiece[] = []
   let at = 0
   for (const match of code.matchAll(pattern)) {

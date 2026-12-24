@@ -1,13 +1,17 @@
 <script setup lang="ts">
 // One section of a feature page: ground, width, heading and the short text
-// under it (the `lead` slot, when it needs more than text). Every second
-// section is `mid`.
+// under it. Every second section is `mid`. A longer title: set `--title-width`
+// on it (22em by default).
 defineProps<{
   title: string
+  // Plain text; the slot `lead` takes one with code in it.
   lead?: string
   tone?: 'deep' | 'mid'
   // Max width of the content, 1280 by default.
   width?: number
+  // The heading on the left, the content on the right; the slot `below`
+  // takes the whole width under them.
+  split?: boolean
 }>()
 
 const headingId = useId()
@@ -16,11 +20,16 @@ const headingId = useId()
 <template>
   <section class="feature-section" :class="{ 'feature-section--mid': tone === 'mid' }" :aria-labelledby="headingId">
     <div class="feature-section__wrap" :style="width ? { maxWidth: `${width}px` } : undefined">
-      <h2 :id="headingId" class="feature-section__title">{{ title }}</h2>
-      <p v-if="lead || $slots.lead" class="feature-section__lead"><slot name="lead">{{ lead }}</slot></p>
-      <div class="feature-section__body">
-        <slot />
+      <div :class="{ 'feature-section__split': split }">
+        <div>
+          <h2 :id="headingId" class="feature-section__title">{{ title }}</h2>
+          <p v-if="lead || $slots.lead" class="feature-section__lead"><slot name="lead">{{ lead }}</slot></p>
+        </div>
+        <div class="feature-section__body">
+          <slot />
+        </div>
       </div>
+      <slot name="below" />
     </div>
   </section>
 </template>
@@ -45,7 +54,7 @@ const headingId = useId()
 }
 
 .feature-section__title {
-  max-width: 22em;
+  max-width: var(--title-width, 22em);
   font-size: 32px;
   font-weight: 700;
   line-height: 1.2;
@@ -60,8 +69,27 @@ const headingId = useId()
   color: theme('colors.on-dark.secondary');
 }
 
+.feature-section__lead :slotted(code) {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92em;
+  font-weight: 500;
+}
+
 .feature-section__body {
   margin-top: 32px;
+}
+
+@media (min-width: 900px) {
+  .feature-section__split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .feature-section__split .feature-section__body {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 767px) {
