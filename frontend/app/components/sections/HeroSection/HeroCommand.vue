@@ -147,7 +147,7 @@ async function onCopy() {
   user-select: none;
 }
 
-/* Same size and look as the tabs (SegmentedPicker): 32 px, mono 11 px. */
+/* Same size and look as the tabs (SegmentedPicker): 32 px, mono 13 px. */
 .hero-cmd__copy {
   position: relative;
   flex: none;
@@ -160,7 +160,7 @@ async function onCopy() {
   border-radius: 6px;
   color: #8b949e;
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+  font-size: 13px;
   white-space: nowrap;
   transition: color 150ms ease, background-color 150ms ease;
 }

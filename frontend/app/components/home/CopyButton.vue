@@ -27,7 +27,7 @@ const { copied, copy } = useClipboardCopy()
   border: 1px solid var(--code-border);
   border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--code-comment);
 }
 
