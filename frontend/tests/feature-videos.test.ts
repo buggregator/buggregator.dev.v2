@@ -20,8 +20,8 @@ test('a page finds its video by path, with or without a locale prefix or trailin
   assert.deepEqual(names('/features/metrics'), [])
 })
 
-test('a page may have several videos, the first shows first', () => {
-  assert.deepEqual(featureVideosFor('/features/dumps').map(v => v.name), ['var-dumps', 'ray'])
+test('a page gets its videos in the order of the map', () => {
+  for (const [path, names] of Object.entries(FEATURE_VIDEOS)) assert.deepEqual(featureVideosFor(path).map(v => v.name), names)
 })
 
 test('every page in the map exists and names known videos', () => {

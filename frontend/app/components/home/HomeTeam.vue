@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import YamlText from '~/components/home/YamlText.vue'
+import { FEATURE_PAGES } from '~/data/features'
 import { HELM_COMMAND, TEAM_CONFIG, TEAM_NEEDS, type TeamNeed } from '~/data/home-config'
 
 // What a team needs, and the lines of `buggregator.yaml` that give it. Wide:
@@ -30,7 +31,7 @@ const linesOf = (id: TeamNeed) => TEAM_CONFIG.find(c => c.id === id)?.yaml
         <pre v-else class="home-pre home-team__lines" tabindex="0" aria-label="buggregator.yaml"><span v-for="c in TEAM_CONFIG" :key="c.id" :class="{ 'is-lit': need === c.id }"><YamlText :yaml="c.yaml" /></span></pre>
       </div>
     </div>
-    <p class="home-links"><a href="https://docs.buggregator.dev/" target="_blank" rel="noopener" class="home-link">{{ t('home.team.all') }}</a></p>
+    <p class="home-links"><NuxtLink :to="FEATURE_PAGES.teams.to" class="home-link">{{ t('home.team.page') }}</NuxtLink><a href="https://docs.buggregator.dev/" target="_blank" rel="noopener" class="home-link">{{ t('home.team.all') }}</a></p>
   </FeatureSection>
 </template>
 
