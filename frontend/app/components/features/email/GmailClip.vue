@@ -172,7 +172,7 @@ const inputId = useId()
   width: 24px;
   height: 24px;
   margin-top: -9px;
-  border: 3px solid theme('colors.landing-base');
+  border: 3px solid var(--section-ground);
   border-radius: 50%;
   background: theme('colors.accent.DEFAULT');
   appearance: none;
@@ -181,7 +181,7 @@ const inputId = useId()
 .clip input::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  border: 3px solid theme('colors.landing-base');
+  border: 3px solid var(--section-ground);
   border-radius: 50%;
   background: theme('colors.accent.DEFAULT');
 }

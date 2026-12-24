@@ -40,7 +40,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="38 product channels, one row"
       lead="A shop sends stock changes on a channel per product, and the list of channels fills up. From five on, Buggregator folds numbered channels into one row, and your order stays in sight."
-      tone="mid"
     >
       <ChannelFold />
     </FeatureSection>
@@ -55,7 +54,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Two hosts in .env, and they are not the same"
       lead="Only the backend moves to Buggregator. The page keeps its WebSocket to the real server."
-      tone="mid"
     >
       <EnvHosts />
     </FeatureSection>

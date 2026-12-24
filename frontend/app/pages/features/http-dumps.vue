@@ -48,7 +48,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="One request, taken apart"
       lead="A customer sends back a lamp: a form, a photo, two cookies. These are the bytes that arrived, and what Buggregator makes of them. Pick a row to find its bytes."
-      tone="mid"
     >
       <RequestParts />
     </FeatureSection>
@@ -64,7 +63,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Take the request with you"
       lead="The webhook from the top of this page, as Buggregator 2.23.0 exports it. Up to 100 requests go into one file."
-      tone="mid"
     >
       <ExportFormats />
       <p class="dumps-note">All three, cURL, <code>.http</code> and HAR, hold the captured credentials: passwords, tokens and cookies as they came. Look through a file before you share it.</p>
@@ -77,7 +75,7 @@ const steps: FeatureStep[] = [
       <DumpsInCode />
     </FeatureSection>
 
-    <FeatureSection title="Do you need an answer too?" lead="All three keep the request in the same list. They differ in who answers." tone="mid">
+    <FeatureSection title="Do you need an answer too?" lead="All three keep the request in the same list. They differ in who answers.">
       <WhoAnswers />
     </FeatureSection>
 
@@ -105,7 +103,7 @@ const steps: FeatureStep[] = [
       </div>
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="HTTP dumps at work" tone="mid" :width="1100">
+    <FeatureSection v-if="hasVideo" title="HTTP dumps at work" :width="1100">
       <FeatureVideoBlock feature="httpDumps" />
     </FeatureSection>
 

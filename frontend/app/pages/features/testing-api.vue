@@ -44,7 +44,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="sleep(5) is too long today and too short tomorrow"
       lead="A waiting call stays open until the event is there and answers at once. It gives up after 15 seconds, or after as many as you say, up to 60."
-      tone="mid"
     >
       <SleepRace />
     </FeatureSection>
@@ -59,7 +58,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="In your tests: TypeScript, PHP, Go or plain curl"
       lead="The clients are small and have no dependencies. Here they catch the same failed job."
-      tone="mid"
     >
       <TestLanguages />
     </FeatureSection>

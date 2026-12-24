@@ -33,7 +33,7 @@ const track = (text: string) => trackEvent('cta_click', { cta_location: 'communi
 </script>
 
 <template>
-  <FeatureSection id="community" :title="t('home.community.title')" :lead="t('home.community.lead')">
+  <FeatureSection id="community" tone="deep" :title="t('home.community.title')" :lead="t('home.community.lead')">
     <div class="home-community">
       <div>
         <a href="https://github.com/buggregator/server" target="_blank" rel="noopener" class="home-button" @click="track('star_github')">

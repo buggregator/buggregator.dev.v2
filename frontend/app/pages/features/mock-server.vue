@@ -51,7 +51,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="An answer that knows the question"
       lead="A rule can be a template. It copies the id, repeats as many items as were asked for, and makes up names, cities and prices. With a seed they are the same on every run, so a test can check them."
-      tone="mid"
     >
       <MockTemplate />
     </FeatureSection>
@@ -66,7 +65,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Nothing answered? You see which rule was close"
       lead="A call without a rule gets a 404, and Buggregator keeps it. Next to it stand the rules that have the same path and missed by one thing. One click makes a new rule from the call."
-      tone="mid"
     >
       <CloseMisses />
     </FeatureSection>
@@ -81,7 +79,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="In your code, and in CI"
       lead="Your app gets another address, nothing else. The rules live on the screen, in a file or come from a script."
-      tone="mid"
     >
       <MockInCode />
     </FeatureSection>

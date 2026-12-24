@@ -51,7 +51,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="An empty stretch is time without a name"
       lead="The Laravel package reports queries, HTTP calls and views. Your own slow code stays blank until you give it a name."
-      tone="mid"
     >
       <UnnamedStretch :invoice="invoice" />
       <p class="inspector-note">
@@ -66,7 +65,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="The project is part of the address"
       lead="Several apps on one Buggregator? Put a name into the URL. A new project appears with its first event."
-      tone="mid"
     >
       <ProjectAddress />
     </FeatureSection>

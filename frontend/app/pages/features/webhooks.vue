@@ -67,7 +67,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Each address has its own certificate rule"
       lead="By default nobody checks. Turn it on for the public address and leave it off for the machine under your desk. Since 2.23.0 one does not change the other."
-      tone="mid"
     >
       <div class="hooks-page__certificates">
         <CertificateCard v-for="certificate in CERTIFICATES" :key="certificate.id" :certificate="certificate" />
@@ -82,7 +81,6 @@ const steps: FeatureStep[] = [
       id="screen"
       title="Try it without a second service"
       lead="Point the webhook at Buggregator itself. The call comes back as an HTTP dump, with every header and the whole body to open."
-      tone="mid"
     >
       <WebhookScreens />
     </FeatureSection>

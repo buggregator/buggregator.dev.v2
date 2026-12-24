@@ -41,7 +41,7 @@ const steps: FeatureStep[] = [
   <div class="logs-page">
     <LogsHero :lines="lines" />
 
-    <FeatureSection title="Three terminals hide the order of things" lead="Seven lines about one payment, as the services print them." tone="mid">
+    <FeatureSection title="Three terminals hide the order of things" lead="Seven lines about one payment, as the services print them.">
       <LogTerminals :lines="payment" />
     </FeatureSection>
 
@@ -52,7 +52,7 @@ const steps: FeatureStep[] = [
       <LogLevels />
     </FeatureSection>
 
-    <FeatureSection title="Send from any of them, ask from anywhere" lead="Your services keep their loggers. A script or an assistant reads the same stream." tone="mid">
+    <FeatureSection title="Send from any of them, ask from anywhere" lead="Your services keep their loggers. A script or an assistant reads the same stream.">
       <LogsInCode />
     </FeatureSection>
 

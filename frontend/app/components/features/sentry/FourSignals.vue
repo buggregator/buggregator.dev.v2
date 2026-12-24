@@ -71,7 +71,7 @@ const SIGNALS: Signal[] = [
   height: 14px;
   border-radius: 50%;
   background: theme('colors.accent.DEFAULT');
-  box-shadow: 0 0 0 5px theme('colors.landing-deepest');
+  box-shadow: 0 0 0 5px var(--section-ground);
   content: "";
 }
 

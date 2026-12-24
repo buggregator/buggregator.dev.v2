@@ -26,7 +26,6 @@ const number = (n: number) => n.toLocaleString('en-US')
     class="hook-queue"
     title="A dead address loses only its own events"
     lead="Every webhook has its own queue: 8 events in work, 1,024 waiting. What does not fit is dropped for that address only."
-    tone="mid"
     split
   >
     <template #aside>

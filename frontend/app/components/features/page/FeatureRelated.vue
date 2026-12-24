@@ -8,7 +8,7 @@ defineProps<{ links: Array<{ feature: FeatureId, text: string }> }>()
 </script>
 
 <template>
-  <FeatureSection title="Goes well with" tone="mid">
+  <FeatureSection title="Goes well with">
     <ul class="feature-related">
       <li v-for="{ feature, text } in links" :key="feature">
         <NuxtLink :to="FEATURE_PAGES[feature].to" class="feature-related__link">

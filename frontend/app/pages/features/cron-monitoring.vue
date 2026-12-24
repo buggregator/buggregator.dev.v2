@@ -54,7 +54,6 @@ const LIMITS = [
     <FeatureSection
       title="Late is fine. Missed is not. You set the line"
       lead="A job due at 02:00 rarely starts at 02:00 sharp. The margin says how long to wait for it, the max runtime says when a running job counts as stuck. Move the run and see what it becomes."
-      tone="mid"
     >
       <CronLimits />
     </FeatureSection>
@@ -69,7 +68,6 @@ const LIMITS = [
     <FeatureSection
       title="Three lines of curl, or the Sentry SDK you have"
       lead="The first report creates the job. There is nothing to set up in Buggregator."
-      tone="mid"
     >
       <CronInCode />
     </FeatureSection>

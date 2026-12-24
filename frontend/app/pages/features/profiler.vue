@@ -48,7 +48,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="By total time, main() always wins"
       lead="A function’s total includes everything it called, so the outermost ones lead and tell you nothing. Sort by its own time, and the first row is the one to fix."
-      tone="mid"
     >
       <TopFunctions :functions="functions" :total="runs.none.ms" />
     </FeatureSection>
@@ -58,7 +57,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Two runs, side by side"
       lead="Pick two profiles in the feed and compare them. Here is the report as it was, and after both fixes. Each time is the function’s own."
-      tone="mid"
     >
       <RunComparison :functions="comparison" :runs="runs" />
     </FeatureSection>

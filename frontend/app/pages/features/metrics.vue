@@ -60,7 +60,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
   <div class="metrics-page">
     <MetricsHero :set="set" @open="open" />
 
-    <FeatureSection title="The chart fits the metric" lead="Your app says what it measures. Buggregator draws it the way it reads best." tone="mid">
+    <FeatureSection title="The chart fits the metric" lead="Your app says what it measures. Buggregator draws it the way it reads best.">
       <MetricKinds :set="set" />
     </FeatureSection>
 
@@ -82,7 +82,6 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
     <FeatureSection
       title="OpenTelemetry and Sentry, side by side"
       lead="A Go gateway with OpenTelemetry and a PHP storefront with the Sentry SDK land on the same wall."
-      tone="mid"
     >
       <MetricSources />
     </FeatureSection>

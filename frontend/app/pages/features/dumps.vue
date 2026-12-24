@@ -49,7 +49,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="The whole object, and you open what you need"
       lead="A dump is a tree, with types and with the properties that code outside cannot reach. The sign in front tells you who can."
-      tone="mid"
     >
       <DumpExplorer />
     </FeatureSection>
@@ -64,7 +63,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="ray()->pause() holds a worker in the middle of its work"
       lead="Three receipts are about to go out. The script waits for your click before each one. Continue sends it. Stop ends the script, and the rest stays unsent."
-      tone="mid"
     >
       <ReceiptsWorker />
     </FeatureSection>

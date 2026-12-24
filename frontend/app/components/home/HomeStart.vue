@@ -34,7 +34,7 @@ const lit = computed(() => portsOf(stack.value.code))
 </script>
 
 <template>
-  <FeatureSection id="how-it-works" :title="t('home.start.title')" :lead="t('home.start.lead')">
+  <FeatureSection id="how-it-works" tone="deep" :title="t('home.start.title')" :lead="t('home.start.lead')">
     <ol class="home-start">
       <li class="home-start__run">
         <h3><b>1</b>{{ t('home.start.run') }}</h3>

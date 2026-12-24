@@ -47,7 +47,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Two settings decide what you see"
       lead="The plugin is a browser window inside the IDE: it opens one address. Out of the box that is Trap. For your Buggregator server, change two fields."
-      tone="mid"
     >
       <PanelSettings />
     </FeatureSection>
@@ -60,14 +59,13 @@ const steps: FeatureStep[] = [
       id="screen"
       title="The whole UI fits into 430 pixels"
       lead="The panel shows the real pages of Buggregator, not a cut-down list. These are shots of 2.23.0 at the width of a panel."
-      tone="mid"
     >
       <PanelScreens />
     </FeatureSection>
 
     <TrapPorts />
 
-    <FeatureSection title="Good to know" tone="mid">
+    <FeatureSection title="Good to know">
       <GoodToKnow />
     </FeatureSection>
 

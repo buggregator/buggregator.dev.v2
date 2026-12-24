@@ -58,7 +58,7 @@ const steps: FeatureStep[] = [
   <div class="xdebug-page">
     <XdebugHero :session="session" />
 
-    <FeatureSection title="The loop is over. The reference is not" tone="mid">
+    <FeatureSection title="The loop is over. The reference is not">
       <template #lead>
         After <code>foreach ($prices as &amp;$price)</code>, <code>$price</code> is still tied to the last row. The next loop puts every price into it, so the candle first costs as much as the mugs, then as much as the lamp. PHP gives no warning.
       </template>
@@ -76,7 +76,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Your IDE, you, or your agent: one of them steps"
       lead="If your IDE answers, it drives and Buggregator only reads. If it does not, you step on the page, or an AI agent does it over MCP."
-      tone="mid"
     >
       <WhoDrives />
     </FeatureSection>

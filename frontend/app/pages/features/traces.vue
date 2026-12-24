@@ -50,7 +50,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="A timeout is not a failed payment"
       lead="The same request, second by second. Coloured is work, hatched is waiting for someone else. Drag through it and compare what the customer reads with what the bank did."
-      tone="mid"
     >
       <RequestPlayhead :trace="checkout" />
     </FeatureSection>
@@ -65,7 +64,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Both senders, one list"
       lead="Keep the SDK each service already has and give it the address of Buggregator."
-      tone="mid"
     >
       <TracesInCode />
     </FeatureSection>

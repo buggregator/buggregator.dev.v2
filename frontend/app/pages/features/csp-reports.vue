@@ -43,7 +43,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Tighten it step by step, and the list gets short"
       lead="The same checkout in Chromium, five versions of its policy. Allow what you know. What is left at the end is what the policy is for."
-      tone="mid"
     >
       <CspStair />
     </FeatureSection>
@@ -58,7 +57,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="From the report to the line"
       lead="«inline» alone does not help when a page has nine inline scripts. Add 'report-sample' to the policy, and the browser quotes the first 40 characters of the one it blocked."
-      tone="mid"
     >
       <CspInCode />
     </FeatureSection>

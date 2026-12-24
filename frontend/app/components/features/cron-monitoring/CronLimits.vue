@@ -117,7 +117,7 @@ const uid = useId()
   height: 24px;
   margin-top: -9px;
   appearance: none;
-  border: 3px solid theme('colors.landing-base');
+  border: 3px solid var(--section-ground);
   border-radius: 50%;
   background: theme('colors.accent.DEFAULT');
 }
@@ -125,7 +125,7 @@ const uid = useId()
 .limits__range input::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  border: 3px solid theme('colors.landing-base');
+  border: 3px solid var(--section-ground);
   border-radius: 50%;
   background: theme('colors.accent.DEFAULT');
 }

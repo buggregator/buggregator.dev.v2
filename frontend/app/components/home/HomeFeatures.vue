@@ -12,7 +12,7 @@ const NuxtLink = resolveComponent('NuxtLink')
 </script>
 
 <template>
-  <FeatureSection id="features" :title="t('home.features.title')" :lead="t('home.features.lead', { count })">
+  <FeatureSection id="features" tone="deep" :title="t('home.features.title')" :lead="t('home.features.lead', { count })">
     <div v-for="g in groups" :key="g.id" class="home-features__group">
       <h3>{{ t(`home.features.groups.${g.id}`) }}</h3>
       <div class="home-features__row" :style="{ '--n': g.features.length }">

@@ -43,7 +43,7 @@ const steps: FeatureStep[] = [
   <div class="otel-page">
     <OtelHero />
 
-    <FeatureSection title="Who writes the path, you or the SDK?" tone="mid">
+    <FeatureSection title="Who writes the path, you or the SDK?">
       <template #lead>The general variable gets <code>/v1/traces</code> added by the SDK. The variable of one signal is used exactly as you wrote it.</template>
       <PathRules />
     </FeatureSection>
@@ -55,7 +55,7 @@ const steps: FeatureStep[] = [
       <CollectorCopy />
     </FeatureSection>
 
-    <FeatureSection title="Give each service a name" lead="It is the one setting that shows on every screen." tone="mid">
+    <FeatureSection title="Give each service a name" lead="It is the one setting that shows on every screen.">
       <ServiceName />
     </FeatureSection>
 
@@ -63,7 +63,7 @@ const steps: FeatureStep[] = [
       <NotTaken />
     </FeatureSection>
 
-    <FeatureSection title="No line of code to change" lead="The SDKs wrap the app from outside: HTTP, databases and the logger report by themselves." tone="mid">
+    <FeatureSection title="No line of code to change" lead="The SDKs wrap the app from outside: HTTP, databases and the logger report by themselves.">
       <OtelInCode />
     </FeatureSection>
 

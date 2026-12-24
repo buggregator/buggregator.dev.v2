@@ -13,7 +13,7 @@ const linesOf = (id: TeamNeed) => TEAM_CONFIG.find(c => c.id === id)?.yaml
 </script>
 
 <template>
-  <FeatureSection id="team" :title="t('home.team.title')" :lead="t('home.team.lead')">
+  <FeatureSection id="team" tone="deep" :title="t('home.team.title')" :lead="t('home.team.lead')">
     <div class="home-team">
       <ul :aria-label="t('home.team.label')">
         <li v-for="id in TEAM_NEEDS" :key="id">

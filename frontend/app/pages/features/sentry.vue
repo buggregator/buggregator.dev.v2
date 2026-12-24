@@ -46,7 +46,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Thrown on line 64, wrong on line 63"
       lead="A stack trace names the line that gave up. The code around it shows the mistake: a timeout is written down as a refusal."
-      tone="mid"
     >
       <WrongLine />
     </FeatureSection>
@@ -59,7 +58,7 @@ const steps: FeatureStep[] = [
       <ErrorGroups />
     </FeatureSection>
 
-    <FeatureSection title="Change one address" lead="No account and no new package. Your SDK sends the same data, to your own machine." tone="mid">
+    <FeatureSection title="Change one address" lead="No account and no new package. Your SDK sends the same data, to your own machine.">
       <SentryInCode />
     </FeatureSection>
 

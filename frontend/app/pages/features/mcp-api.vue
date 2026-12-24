@@ -72,7 +72,7 @@ const steps: FeatureStep[] = [
   <div>
     <McpHero />
 
-    <FeatureSection title="Give it one error, and it gets everything around it" tone="mid">
+    <FeatureSection title="Give it one error, and it gets everything around it">
       <template #lead>
         The tool <code>debug_correlate</code> puts all signals of one failure on one time line. Each line says how sure the link is, so the assistant does not blame a neighbour.
       </template>
@@ -86,7 +86,7 @@ const steps: FeatureStep[] = [
       <McpTools />
     </FeatureSection>
 
-    <FeatureSection title="Ask in your own words" lead="The assistant picks the tool. Here is what goes out and what comes back." tone="mid">
+    <FeatureSection title="Ask in your own words" lead="The assistant picks the tool. Here is what goes out and what comes back.">
       <McpQuestions />
     </FeatureSection>
 
@@ -106,7 +106,7 @@ const steps: FeatureStep[] = [
       </template>
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="An assistant at work" tone="mid" :width="1100">
+    <FeatureSection v-if="hasVideo" title="An assistant at work" :width="1100">
       <FeatureVideoBlock feature="mcp" />
     </FeatureSection>
 

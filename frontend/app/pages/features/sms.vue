@@ -44,7 +44,6 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
     <FeatureSection
       title="One curly quote turns 1 SMS into 3"
       lead="Providers bill every part. A part holds 160 characters of the basic alphabet, and only 70 as soon as one character is outside it. Buggregator counts the parts and names the character."
-      tone="mid"
     >
       <SmsPartsDemo />
     </FeatureSection>
@@ -59,7 +58,6 @@ http://127.0.0.1:8000/sms/twilio     # also checks the required fields`,
     <FeatureSection
       title="In your code, and in your tests"
       lead="Change the address, keep the payload. A test can wait for the SMS and take the code from it."
-      tone="mid"
     >
       <SmsInCode />
     </FeatureSection>

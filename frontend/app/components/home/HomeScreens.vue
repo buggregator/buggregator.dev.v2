@@ -28,7 +28,7 @@ const file = (id: ScreenId, size = '') => `/features/home/${id === 'tour' ? 'req
 </script>
 
 <template>
-  <FeatureSection id="screens" :title="t('home.screens.title')" :lead="t('home.screens.lead')">
+  <FeatureSection id="screens" tone="deep" :title="t('home.screens.title')" :lead="t('home.screens.lead')">
     <div class="home-screens__tabs" role="tablist" :aria-label="t('home.screens.tabs')" @keydown="onKeydown">
       <button
         v-for="s in screens"

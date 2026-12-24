@@ -1,13 +1,15 @@
 <script setup lang="ts">
 // One section of a feature page: ground, width, heading and the short text
-// under it. Every second section is `mid`. A longer title: set `--title-width`
-// on it (22em by default).
+// under it. The ground follows the place on the page: every second block is
+// lighter, so two neighbours always have an edge. A longer title: set
+// `--title-width` on it (22em by default).
 defineProps<{
   title: string
   // Plain text; the slot `lead` takes one with code in it.
   lead?: string
   // A short line above the heading.
   eyebrow?: string
+  // Only for a page with an order of its own (home): a fixed ground.
   tone?: 'deep' | 'mid'
   // Max width of the content, 1280 by default.
   width?: number
@@ -20,7 +22,7 @@ const headingId = useId()
 </script>
 
 <template>
-  <section class="feature-section" :class="{ 'feature-section--mid': tone === 'mid' }" :aria-labelledby="headingId">
+  <section class="feature-section" :class="tone && `feature-section--${tone}`" :aria-labelledby="headingId">
     <div class="feature-section__wrap" :style="width ? { maxWidth: `${width}px` } : undefined">
       <div :class="{ 'feature-section__split': split }">
         <div>
@@ -40,15 +42,19 @@ const headingId = useId()
 
 <style scoped>
 .feature-section {
+  --section-ground: theme('colors.landing-deepest');
+
   padding: 88px 0;
   scroll-margin-top: 64px;
   font-family: "DM Sans", sans-serif;
   color: #fff;
-  background: theme('colors.landing-deepest');
+  background: var(--section-ground);
 }
 
+/* The hero is the first child of the page, so the even ones are lighter. */
+.feature-section:nth-child(even):not(.feature-section--deep),
 .feature-section--mid {
-  background: theme('colors.landing-base');
+  --section-ground: theme('colors.landing-base');
 }
 
 .feature-section__wrap {

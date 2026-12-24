@@ -41,7 +41,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="An API goes silent. Five of ten clients never give up"
       lead="We gave ten HTTP clients a rule that never answers, each with its default settings. Those with no timeout waited until the proxy hung up, after five minutes. Pick one to see its setting."
-      tone="mid"
     >
       <SilentApi />
     </FeatureSection>
@@ -56,7 +55,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Let one call in five fail, and see what a retry is worth"
       lead="Real APIs are seldom down. They fail now and then. A rule can act on a part of the calls and let the others through to the real API."
-      tone="mid"
     >
       <RetryOdds />
     </FeatureSection>
@@ -71,7 +69,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="In your code, and in your tests"
       lead="The app gets the proxy from its environment. The rule comes from the screen, a file, a test or your AI assistant."
-      tone="mid"
     >
       <ProxyInCode />
     </FeatureSection>

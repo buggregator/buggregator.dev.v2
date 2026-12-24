@@ -50,7 +50,7 @@ const steps: FeatureStep[] = [
   <div class="ff-page">
     <FiltersHero />
 
-    <FeatureSection title="“Only my laptop” hides your mail. “All but the CI” keeps it" tone="mid">
+    <FeatureSection title="“Only my laptop” hides your mail. “All but the CI” keeps it">
       <template #lead>
         A filter can only find what an event carries. A mail names no machine, so <code>host = ada-laptop</code> leaves it out. <code>host ≠ ci-runner-3</code> hides what is from the CI and keeps the rest.
       </template>
@@ -68,7 +68,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Press P, and the feed stands still"
       lead="You read one line while your app writes a hundred more. Pause them, or keep the one event you work on above all others."
-      tone="mid"
     >
       <LiveFeed />
       <dl class="ff-page__keys">
@@ -86,7 +85,7 @@ const steps: FeatureStep[] = [
       <FiltersInCode />
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="From a noisy feed to yours, in one minute" tone="mid" :width="1100">
+    <FeatureSection v-if="hasVideo" title="From a noisy feed to yours, in one minute" :width="1100">
       <FeatureVideoBlock feature="feedFilters" />
     </FeatureSection>
 

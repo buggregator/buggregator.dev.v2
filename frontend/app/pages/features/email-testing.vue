@@ -53,7 +53,6 @@ MAIL_PORT=1025`,
     <FeatureSection
       title="At 102 KB, Gmail hides the rest of your mail"
       lead="Gmail shows the first 102 KB of the HTML and puts the rest behind a link. The unsubscribe link sits at the very end, so it goes first. Add products to this newsletter and see when it happens."
-      tone="mid"
     >
       <GmailClip :newsletter="mailSource.newsletter" />
     </FeatureSection>
@@ -68,7 +67,6 @@ MAIL_PORT=1025`,
     <FeatureSection
       title="One mail, four versions"
       lead="The delivery mail carries a text for old clients, a short note for the Apple Watch, the HTML and an invite. Each mail client picks what it can show. Buggregator shows them all, side by side in tabs."
-      tone="mid"
     >
       <EmailVersions :mail="delivery" />
     </FeatureSection>

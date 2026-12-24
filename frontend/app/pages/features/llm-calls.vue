@@ -52,7 +52,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="“Thanks!” costs more than the question"
       lead="A model remembers nothing, so the app sends the whole chat again with every message. For Anna’s one word it sent 391 tokens, and 182 for her first question. In a long chat this adds up."
-      tone="mid"
     >
       <ChatGrowth :calls="demo.growth" />
     </FeatureSection>
@@ -67,7 +66,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="In your code: a proxy, or the traces you already send"
       lead="The proxy sees any app’s calls without an SDK. If your app sends traces, the calls are picked out of them. Seen both ways, a call is usually one row."
-      tone="mid"
     >
       <LlmInCode />
       <h3 class="llm-page__list-title">And the list shows how each chat began and how it ended</h3>

@@ -43,7 +43,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="When are two queries the same?"
       lead="Numbers, texts and the length of a list do not count. Try your own two: this is the rule the server uses."
-      tone="mid"
     >
       <SameQuery />
     </FeatureSection>
@@ -58,7 +57,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="In Inspector, an N+1 looks like a staircase"
       lead="Your app uses the Inspector SDK instead of Sentry? Point it at Buggregator. The same page of 20 orders, step by step."
-      tone="mid"
     >
       <InspectorStairs />
     </FeatureSection>

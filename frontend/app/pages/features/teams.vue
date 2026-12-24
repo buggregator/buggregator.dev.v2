@@ -33,7 +33,7 @@ const steps: FeatureStep[] = [
   <div class="teams-page">
     <TeamsHero />
 
-    <FeatureSection title="Sign-in is not a lock. The list is" lead="The provider says who somebody is. Who may come in is up to you. Five people try the door; change the rules and watch where they end up." tone="mid">
+    <FeatureSection title="Sign-in is not a lock. The list is" lead="The provider says who somebody is. Who may come in is up to you. Five people try the door; change the rules and watch where they end up.">
       <TeamDoor />
     </FeatureSection>
 
@@ -42,7 +42,7 @@ const steps: FeatureStep[] = [
       <ProjectWord />
     </FeatureSection>
 
-    <FeatureSection title="Restart it. What is left?" lead="A shared server gets updated, moved, rebooted. Two settings decide what your team finds afterwards." tone="mid">
+    <FeatureSection title="Restart it. What is left?" lead="A shared server gets updated, moved, rebooted. Two settings decide what your team finds afterwards.">
       <RestartServer />
     </FeatureSection>
 

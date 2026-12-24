@@ -51,7 +51,6 @@ const steps: FeatureStep[] = [
     <FeatureSection
       title="Your scripts run, and they stay in their box"
       lead="The page gets a frame of its own. It cannot read Buggregator’s cookies, its storage or your sign-in. The page below tries it right now, in your browser."
-      tone="mid"
     >
       <SandboxProof />
       <p class="html-note">Sending events stays open to everybody, scripts too. So do not send a page whose script sends a new page: it would go round in a circle.</p>
@@ -64,7 +63,7 @@ const steps: FeatureStep[] = [
       <PageSearch />
     </FeatureSection>
 
-    <FeatureSection title="Anything that can write a file can send it" tone="mid">
+    <FeatureSection title="Anything that can write a file can send it">
       <template #lead>
         There is no package to install and no template to fill in. The <code>&lt;title&gt;</code> of the page becomes the title of the event.
       </template>
@@ -94,7 +93,7 @@ const steps: FeatureStep[] = [
       </div>
     </FeatureSection>
 
-    <FeatureSection v-if="hasVideo" title="HTML pages at work" tone="mid" :width="1100">
+    <FeatureSection v-if="hasVideo" title="HTML pages at work" :width="1100">
       <FeatureVideoBlock feature="htmlPages" />
     </FeatureSection>
 
