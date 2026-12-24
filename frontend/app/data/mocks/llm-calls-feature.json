@@ -299,7 +299,7 @@
    }
   },
   "cut": {
-   "rule": "proxy_rules:\n  - name: half an answer\n    host: api.openai.com\n    path: /v1/chat/completions\n    headers: { Content-Type: application/json }\n    body: >-\n      {\"id\": \"chatcmpl-1\", \"model\": \"gpt-4o-mini\", \"choices\": [{\"index\": 0,\n      \"finish_reason\": \"length\", \"message\": {\"role\": \"assistant\",\n      \"content\": \"{\\\"category\\\": \\\"jackets\\\", \\\"max_pri\"}}],\n      \"usage\": {\"prompt_tokens\": 61, \"completion_tokens\": 12, \"total_tokens\": 73}}",
+   "rule": "proxy_rules:\n  - name: half an answer\n    host: api.openai.com\n    path: /v1/chat/completions\n    headers: { Content-Type: application/json }\n    body: >-\n      {\"id\": \"chatcmpl-1\", \"model\": \"gpt-4o-mini\", \"choices\": [{\"index\": 0,\n      \"finish_reason\": \"length\", \"message\": {\"role\": \"assistant\",\n      \"content\": \"{\\\"category\\\": \\\"lamps\\\", \\\"max_pri\"}}],\n      \"usage\": {\"prompt_tokens\": 61, \"completion_tokens\": 12, \"total_tokens\": 73}}",
    "scaleSeconds": 0.2,
    "tries": [
     {
@@ -346,8 +346,8 @@
    "unknownTokens": 0
   },
   {
-   "prompt": "I need a tent for two people, for autumn.",
-   "answer": "Have a good trip!",
+   "prompt": "I need a lamp for two rooms, for autumn.",
+   "answer": "Have a lovely day!",
    "calls": 20,
    "errors": 0,
    "provider": "openai",
@@ -360,8 +360,8 @@
    "unknownTokens": 0
   },
   {
-   "prompt": "waterproof hiking boots size 42",
-   "answer": "{\"category\":\"boots\",\"waterproof\":true,\"size\":42}",
+   "prompt": "ceramic coffee mugs set of two",
+   "answer": "{\"category\":\"cups\",\"ceramic\":true,\"quantity\":2}",
    "calls": 1,
    "errors": 0,
    "provider": "openai",
@@ -388,8 +388,8 @@
    "unknownTokens": 0
   },
   {
-   "prompt": "warm rain jacket under 100 euro",
-   "answer": "{\"category\": \"jackets\", \"max_pri",
+   "prompt": "brass lamp under 100 euro",
+   "answer": "{\"category\": \"lamps\", \"max_pri",
    "calls": 1,
    "errors": 0,
    "provider": "openai",
@@ -416,8 +416,8 @@
    "unknownTokens": 1
   },
   {
-   "prompt": "Summarise the 46 reviews of the Fjell 2 tent in three points.",
-   "answer": "Quick to put up. Dry in long rain. Pegs bend in hard ground.",
+   "prompt": "Summarise the 46 reviews of the Northwind brass table lamp in three points.",
+   "answer": "Warm light. Sturdy on the table. Brass finish looks good in any room.",
    "calls": 1,
    "errors": 0,
    "provider": "gemini",

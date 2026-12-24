@@ -9,7 +9,9 @@ export type FeatureId =
   | 'dumps' | 'logs' | 'cron'
   | 'requestTimeline' | 'queues' | 'feedFilters'
   | 'llm' | 'mcp' | 'testing' | 'htmlPages'
+  | 'teams'
   | 'webhooks'
+  | 'jetbrains'
 
 export type FeaturePage = {
   label: string
@@ -41,6 +43,8 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   queues: { label: 'Queue jobs', to: '/features/queue-jobs', icon: 'layers' },
   cron: { label: 'Cron monitoring', to: '/features/cron-monitoring', icon: 'clock' },
   feedFilters: { label: 'Feed filters', to: '/features/feed-filters', icon: 'filter' },
+  jetbrains: { label: 'JetBrains plugin', to: '/features/jetbrains-plugin', icon: 'puzzle' },
+  teams: { label: 'For a team', to: '/features/teams', icon: 'users-group' },
   llm: { label: 'LLM calls', to: '/features/llm-calls', icon: 'llm', isNew: true },
   mcp: { label: 'MCP & API', to: '/features/mcp-api', icon: 'agent', isNew: true },
   testing: { label: 'Testing API', to: '/features/testing-api', icon: 'testing', isNew: true },
@@ -63,7 +67,7 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   [
     { id: 'mail', features: ['email', 'sms', 'broadcast'] },
     { id: 'agents', features: ['llm', 'mcp', 'testing'] },
-    { id: 'team', features: ['feedFilters', 'webhooks'] },
+    { id: 'team', features: ['feedFilters', 'teams', 'webhooks', 'jetbrains'] },
   ],
 ]
 

@@ -170,9 +170,9 @@
   },
   "seo": {
     "home": {
-      "title": "Buggregator — servidor de depuración de código abierto",
-      "description": "Consulta errores, dumps, emails y logs en una ventana. Ejecuta Buggregator en local con Docker o un solo binario. Gratis y de código abierto.",
-      "ogTitle": "Buggregator — depura tu app en local",
+      "title": "Buggregator — servidor de depuración gratuito para PHP",
+      "description": "Depura todo en tu app PHP. Excepciones, dumps, emails, profiling, logs — todo en una sola interfaz. Un solo comando, Docker o un único binario. Funciona con Sentry, VarDumper, Monolog, XHProf. Gratis y de código abierto.",
+      "ogTitle": "Buggregator — depura todo en tu app PHP",
       "ogDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Sin cuenta en la nube. Gratis para siempre.",
       "twitterDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Gratis para siempre."
     },
@@ -332,7 +332,9 @@
         "mcp": "55 herramientas para tu asistente de IA",
         "testing": "Un test que espera el SMS",
         "feedFilters": "Solo tus eventos en un servidor compartido",
-        "webhooks": "Cada error llega a tu n8n o a tu script"
+        "teams": "Un servidor y una lista de quién puede entrar",
+        "webhooks": "Cada error llega a tu n8n o a tu script",
+        "jetbrains": "Los eventos en un panel de tu IDE"
       }
     },
     "screens": {
@@ -439,6 +441,7 @@
     "team": {
       "title": "Una instancia para todo tu equipo",
       "lead": "Un archivo junto al binario. Todas sus líneas son opcionales.",
+      "page": "Un servidor para todo el equipo",
       "all": "Todas las opciones de configuración",
       "label": "Qué necesita el equipo",
       "items": {

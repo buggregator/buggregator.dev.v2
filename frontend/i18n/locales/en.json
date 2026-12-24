@@ -170,9 +170,9 @@
   },
   "seo": {
     "home": {
-      "title": "Buggregator — Open-Source Debugging Server",
-      "description": "See errors, dumps, emails and logs in one window. Run Buggregator locally with Docker or a single binary. Free and open source.",
-      "ogTitle": "Buggregator — Debug Your App Locally",
+      "title": "Buggregator — Free Debugging Server for PHP",
+      "description": "Debug everything in your PHP app. Exceptions, dumps, emails, profiling, logs — all in one UI. One command, Docker or a single binary. Works with Sentry, VarDumper, Monolog, XHProf. Free & open source.",
+      "ogTitle": "Buggregator — Debug Everything in Your PHP App",
       "ogDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. No cloud account. Free forever.",
       "twitterDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. Free forever."
     },
@@ -332,7 +332,9 @@
         "mcp": "55 tools for your AI assistant",
         "testing": "A test that waits for the SMS",
         "feedFilters": "Only your events on a shared server",
-        "webhooks": "Your n8n or script gets each error"
+        "teams": "One server, and a list of who may enter",
+        "webhooks": "Your n8n or script gets each error",
+        "jetbrains": "Events in a panel of your IDE"
       }
     },
     "screens": {
@@ -439,6 +441,7 @@
     "team": {
       "title": "One instance for your team",
       "lead": "One file next to the binary. Every line in it is optional.",
+      "page": "A server for the whole team",
       "all": "All configuration options",
       "label": "What the team needs",
       "items": {
