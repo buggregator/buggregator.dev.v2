@@ -6,10 +6,10 @@ import { DEFAULT_GAME, GAMES, keepGame, readGame } from '../app/shared/lib/brand
 import { gameStage, type GameModule } from '../app/shared/lib/brand/games/stage.ts'
 
 const root = {} as HTMLElement
-const options = () => ({ texts: {}, theme: 'dark' as const, sound: false })
+const options = () => ({ texts: {}, theme: 'dark' as const, sound: false, pageKeys: true })
 
 function fake(name: string, log: string[]): GameModule {
-  return { mount: () => { log.push(`${name} on`); return { stop: () => { log.push(`${name} off`) } } } }
+  return { mount: () => { log.push(`${name} on`); return { stop: () => { log.push(`${name} off`) }, setSound: () => {}, setTheme: () => {}, play: () => {} } } }
 }
 
 test('the game before is stopped when another one is chosen', async () => {

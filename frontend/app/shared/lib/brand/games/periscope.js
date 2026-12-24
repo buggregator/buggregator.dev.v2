@@ -1,23 +1,18 @@
-// The periscope of the 404 page (design #12474): bugs swim over the sea, a torpedo needs time to reach them.
-// One of the games behind the switch (stage.ts): `mount` draws it in `root` and starts it, `stop` leaves nothing behind.
-// Keys act only while the focus is in the game. Words come from periscope.texts.ts, colours of the frame from the page.
-const HTML = `
-<div class="scope" data-el="scope" tabindex="0" role="application">
- <svg class="grip l" viewBox="-111 -200 111 400" aria-hidden="true"><path/></svg>
- <svg class="grip r" viewBox="0 -200 111 400" aria-hidden="true"><path/></svg>
- <canvas data-el="sea" aria-hidden="true"></canvas>
- <div class="end" data-el="end" hidden><b data-el="endT"></b><p data-el="endP"></p><button class="btn" data-el="again" type="button"></button></div>
-</div>
-<div class="desk"><div class="lamps" data-el="lamps" role="img"></div><div class="score" data-el="score"></div></div>
-<p class="hint"><span class="mouse" data-el="mouse"></span><span class="touch" data-el="touch"></span> <span data-el="orange"></span></p>
-<div class="sr" data-el="live" aria-live="polite"></div>`
-
-export function mount(root, { texts, theme = 'dark', sound: isLoud = false }) {
-const box = document.createElement('div'); box.className = 'game-periscope'; box.innerHTML = HTML; root.replaceChildren(box)
-const $ = name => box.querySelector(`[data-el="${name}"]`), off = new AbortController(), on = { signal: off.signal }
-const phrase = (key, values = {}) => texts[key].replace(/\{(\w+)\}/g, (_, name) => values[name])
-const scope = $('scope'), cv = $('sea'), g = cv.getContext('2d')
-scope.setAttribute('aria-label', texts.label); for (const key of ['again', 'mouse', 'touch', 'orange']) $(key).textContent = texts[key]
+// The periscope: a small game for the 404 page. No library, nothing is fetched, nothing runs on import.
+// mount(root, { texts, theme: 'dark' | 'light', sound: false, pageKeys: false }) -> { stop, setTheme, setSound, play }
+// texts: one language of periscope.texts.json. pageKeys: arrows and Space also work while nothing on the page has the focus.
+export function mount(root, { texts, theme = 'dark', sound: loud = false, pageKeys = false }) {
+const say = (key, v = {}) => texts[key].replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m)
+const off = new AbortController(), on = (el, type, f) => el.addEventListener(type, f, { signal: off.signal })
+root.classList.add('game-periscope')
+root.innerHTML = `<div class="machine">
+<div class="scope" tabindex="0" role="application"><svg class="grip l" viewBox="-111 -200 111 400" aria-hidden="true"><path/></svg><svg class="grip r" viewBox="0 -200 111 400" aria-hidden="true"><path/></svg><canvas aria-hidden="true"></canvas><div class="end" hidden><b class="endT"></b><p class="endP"></p><button class="again" type="button"></button></div></div>
+<div class="desk"><div class="lamps" role="img"></div><div class="score"></div></div>
+<p class="hint"><span class="mouse"></span><span class="touch"></span> <span class="hot"></span></p><div class="live" aria-live="polite"></div></div>`
+const $ = c => root.querySelector('.' + c)
+const scope = $('scope'), cv = root.querySelector('canvas'), g = cv.getContext('2d')
+scope.setAttribute('aria-label', say('scope')); $('again').textContent = say('again'); $('mouse').textContent = say('hintMouse'); $('touch').textContent = say('hintTouch'); $('hot').textContent = say('hintHot')
+const look = getComputedStyle(root), SANS = look.fontFamily, MONO = look.getPropertyValue('--mono').trim() || 'ui-monospace,monospace'
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0]
@@ -46,7 +41,7 @@ const ROUND = [
   { spot: [0, 1, 2], many: [3, 3, 1], size: .74, speed: 1.24, dash: true, dive: true },
 ]
 const HOP = .7, DASH = 3.4, DIVE = 4.8
-const NAMES = texts.names.split(', ')
+const NAMES = texts.bugs.split('|')
 // the way of a torpedo: far away it looks slower
 const wayY = t => HORIZON + (BOTTOM - HORIZON) / (1 + SPEED * t) ** 3
 const timeTo = y => (((BOTTOM - HORIZON) / (y - HORIZON)) ** (1 / 3) - 1) / SPEED
@@ -60,8 +55,9 @@ let skin = SKINS.dark
 const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t))})` }
 
 // ---- state
-let ending = 0, D = 600, now = 0, yaw = 0, aim = 0, spin = 0, still = 0
+let D = 600, now = 0, yaw = 0, aim = 0, spin = 0, still = 0
 let bugs = [], shots = [], drops = [], words = [], lamps = [], points = 0, over = false, overAt = 0, started = false, ready = 0, want = 0, flash = 0, hotAt = 5, stage = 0
+let timer = 0
 let best = +store.get('bug404.best2') || 0
 const keys = new Set()
 
@@ -78,11 +74,11 @@ const under = (b, at) => { // a diver: 0 on the water, 1 below it
   return soft(p / .4) * soft((1.6 - p) / .4)
 }
 const wide = b => b.size * .42 * VIEW * 2 + .25
-const fast = (b, at) => b.v * ROUND[stage].speed * pace(b, at)
+const fast = (b, at) => b.v * b.rush * pace(b, at)
 const bugSize = b => SPOTS[b.spot].size * ROUND[stage].size * b.k
 
 function spawn(line, a, hot) {
-  const L = LINES[line], b = { line, hot: !!hot, dir: L.dir, v: rand(...L.v) * (hot ? 1.4 : 1), k: hot ? .95 : rand(.88, 1.12), spot: ROUND[stage].spot[line], a: a ?? -L.dir * (EDGE + rand(0, 8)), ph: rand(0, 6), name: hot ? texts.hot : pick(NAMES), trick: hot ? 'dash' : pick(['dash', 'dive', 'dive', '']), from: 0, hop: 0, sunk: 0 }
+  const L = LINES[line], b = { line, hot: !!hot, dir: L.dir, v: rand(...L.v) * (hot ? 1.4 : 1), k: hot ? .95 : rand(.88, 1.12), spot: ROUND[stage].spot[line], a: a ?? -L.dir * (EDGE + rand(0, 8)), ph: rand(0, 6), name: hot ? say('hot') : pick(NAMES), trick: hot ? 'dash' : pick(['dash', 'dive', 'dive', '']), from: 0, hop: 0, sunk: 0, rush: ROUND[stage].speed }
   b.size = bugSize(b); bugs.push(b); return b
 }
 function fill() {
@@ -97,30 +93,36 @@ function fill() {
 function first() { // some bugs are on the water when a round opens
   bugs = []; spawn(0, -14); spawn(0, 9); spawn(0, -38); spawn(1, 13); spawn(1, 40); spawn(2, -9); spawn(2, -46)
 }
-// a torpedo is on its way to this bug: the bug stays at its distance, a good shot is never spoiled
-const chased = b => shots.some(s => !s.done && s.t < SPOTS[b.spot].t && Math.abs(b.a + b.dir * fast(b, now) * (SPOTS[b.spot].t - s.t) - s.a) < wide(b) + 4)
+// The bugs a new torpedo can reach keep their distance, speed and tricks until it passes: a good shot is never spoiled
+const ahead = (b, t) => { let a = 0; for (let i = 0; i < 40; i++) a += fast(b, now + (i + .5) / 40 * t) * t / 40; return a }
+const prey = a => new Set(bugs.filter(b => !b.sunk && Math.abs(b.a + b.dir * ahead(b, SPOTS[b.spot].t) - a) < wide(b) + 4))
+const chased = b => shots.some(s => !s.done && s.prey.has(b) && !s.past.has(b))
 function swim(b, dt) {
   const R = ROUND[stage]
   b.a += b.dir * fast(b, now) * dt
-  if (!b.from && R[b.trick]) b.from = now + rand(.2, 3)
-  if (!b.hop && b.spot !== R.spot[b.line] && !chased(b)) b.hop = now
+  const free = !chased(b)
+  if (free) {
+    if (!b.from && R[b.trick]) b.from = now + rand(.2, 3)
+    if (!b.hop && b.spot !== R.spot[b.line]) b.hop = now
+    b.rush = R.speed; b.size += (bugSize(b) - b.size) * Math.min(1, dt * 5)
+  }
   if (b.hop) { // goes under a wave and comes up behind it
     if (now - b.hop > HOP / 2 && !b.moved) { b.moved = true; b.spot += Math.sign(R.spot[b.line] - b.spot) }
     if (now - b.hop > HOP) { b.hop = 0; b.moved = false }
   }
-  if (!chased(b)) b.size += (bugSize(b) - b.size) * Math.min(1, dt * 5)
 }
 function restart() {
+  clearTimeout(timer)
   lamps = Array(TORPEDOES).fill(''); points = 0; over = false; started = false; shots = []; words = []; drops = []; ready = want = stage = 0; hotAt = now + 5; first()
-  clearTimeout(ending); $('end').hidden = true; scope.classList.remove('over'); show()
+  $('end').hidden = true; scope.classList.remove('over'); show()
 }
 const hits = () => lamps.filter(l => l === 'hit').length
 function show() {
   $('lamps').innerHTML = lamps.map(l => `<span class="lamp ${l}"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m2 2 6 6m0-6-6 6"/></svg></span>`).join('')
-  $('lamps').setAttribute('aria-label', phrase('left', { n: lamps.filter(l => !l).length }))
-  $('score').innerHTML = `<b>${points}</b> ${texts.points}${best ? ` · ${phrase('best', { n: best })}` : ''}`
+  $('lamps').setAttribute('aria-label', say('left', { n: lamps.filter(l => !l).length }))
+  $('score').textContent = say(best ? 'scoreBest' : 'score', { points, best })
 }
-const say = t => { $('live').textContent = t }
+const tell = t => { $('live').textContent = t }
 
 function fire() {
   if (over) { if (!$('end').hidden && now - overAt > 2) restart(); return }
@@ -128,9 +130,9 @@ function fire() {
   if (i < 0) return
   if (now < ready) { want = now + .4; return } // pressed a moment too early: goes as soon as it is loaded
   want = 0
-  started = true; ready = now + RELOAD; lamps[i] = 'run'; shots.push({ a: yaw, t: 0, i, past: new Set() }); sound('fire'); show()
+  started = true; ready = now + RELOAD; lamps[i] = 'run'; shots.push({ a: yaw, t: 0, i, past: new Set(), prey: prey(yaw) }); sound('fire'); show()
   stage = Math.min(i + 1, ROUND.length - 1)
-  if (i + 1 < TORPEDOES && ROUND[stage].tell) { words.push({ fixed: true, y: .215, text: texts[ROUND[stage].tell], at: now, long: 2.6 }); say(texts[ROUND[stage].tell] + '.') }
+  if (i + 1 < TORPEDOES && ROUND[stage].tell) { words.push({ fixed: true, y: .215, text: say(ROUND[stage].tell), at: now, long: 2.6 }); tell(say(ROUND[stage].tell)) }
 }
 function land(s, b) {
   s.done = true
@@ -139,11 +141,11 @@ function land(s, b) {
     const p = b.hot ? 100 : L.pts
     points += p; lamps[s.i] = 'hit'; b.sunk = now; flash = calm.matches ? 0 : 1
     words.push({ a: b.a, y: L.y - b.size * .5 - .1, text: b.name, more: `+${p}`, at: now, hot: b.hot })
-    splash(b.a, L.y, b.size, 16); sound('hit'); say(phrase('hit', { name: b.name, n: p }))
+    splash(b.a, L.y, b.size, 16); sound('hit'); tell(say('hit', { bug: b.name, points: p }))
   } else {
     lamps[s.i] = 'miss'
-    const near = s.dived ? texts.dived : s.near && Math.abs(s.near.d) < 9 ? (s.near.d > 0 ? texts.behind : texts.ahead) : texts.missed
-    words.push({ a: s.a, y: L.y - .06, text: near, at: now }); splash(s.a, L.y, .07, 6); sound('miss'); say(near)
+    const near = s.dived ? say('missDived') : s.near && Math.abs(s.near.d) < 9 ? (s.near.d > 0 ? say('missAhead') : say('missFar')) : say('miss')
+    words.push({ a: s.a, y: HORIZON - .115, text: near, at: now }); splash(s.a, L.y, .07, 6); sound('miss'); tell(near)
   }
   show()
   if (!lamps.some(l => !l || l === 'run')) finish()
@@ -152,12 +154,12 @@ function finish() {
   over = true; overAt = now
   const n = hits(), record = points > best
   if (record) { best = points; store.set('bug404.best2', best) }
-  ending = setTimeout(() => {
+  timer = setTimeout(() => {
     if (!over) return
-    $('endT').textContent = n === 0 ? texts.endNone : n === TORPEDOES ? texts.endAll : phrase('endSome', { n, all: TORPEDOES })
-    $('endP').textContent = phrase(record && n ? 'endRecord' : 'endBest', { points, best })
+    $('endT').textContent = n === 0 ? say('endNone') : n === TORPEDOES ? say('endAll') : say('endSome', { n, all: TORPEDOES })
+    $('endP').textContent = say(record ? 'endRecord' : 'endBest', { points, best })
     $('end').hidden = false; scope.classList.add('over'); show(); sound('end')
-    say(phrase('over', { n, all: TORPEDOES, points }))
+    tell($('endT').textContent + ' ' + $('endP').textContent)
   }, 1300)
 }
 function splash(a, y, size, n) {
@@ -288,7 +290,7 @@ function sight() {
   for (let i = 2; i <= 16; i += 2) for (const s of [-1, 1]) { const l = i % 4 ? .010 : .020; g.moveTo(c + s * i * u, y - l * D); g.lineTo(c + s * i * u, y + l * D) }
   g.stroke()
   // bearing: the middle of the sea is 404
-  g.font = `500 ${Math.max(10, D * .022)}px "JetBrains Mono",monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'
+  g.font = `500 ${Math.max(10, D * .022)}px ${MONO}`; g.textAlign = 'center'; g.textBaseline = 'middle'
   const ty = .1 * D
   for (let a = -45; a <= 45; a += 1) {
     const x = X(a), e = Math.abs(x - c) / (D * .33); if (e > 1) continue
@@ -300,9 +302,10 @@ function sight() {
 function labels() {
   g.textAlign = 'center'; g.textBaseline = 'middle'
   for (const w of words) {
-    const t = (now - w.at) / (w.long || 1.7), x = w.fixed ? D / 2 : clamp(X(w.a), D * .3, D * .7), y = (w.y - (calm.matches || w.fixed ? 0 : t * .035)) * D, f = Math.max(15, D * .033)
+    const t = (now - w.at) / (w.long || 1.7), x = w.fixed ? D / 2 : clamp(X(w.a), D * .3, D * .7), y = (w.y - (calm.matches || w.fixed ? 0 : t * .035)) * D; let f = Math.max(15, D * .033)
     g.globalAlpha = Math.min(1, (1 - t) * 4)
-    g.font = `600 ${f}px "DM Sans",sans-serif`
+    g.font = `600 ${f}px ${SANS}`
+    const fit = D * .74 / g.measureText(w.text + (w.more ? ' ' + w.more : '')).width; if (fit < 1) { f *= fit; g.font = `600 ${f}px ${SANS}` }
     const tw = g.measureText(w.text).width, mw = w.more ? g.measureText(' ' + w.more).width : 0, all = tw + mw
     g.fillStyle = `rgba(${skin.shade},.82)`; g.beginPath(); g.roundRect(x - all / 2 - f * .6, y - f * .85, all + f * 1.2, f * 1.7, f * .4); g.fill()
     g.textAlign = 'left'; g.fillStyle = '#fff'; g.fillText(w.text, x - all / 2, y + f * .06); if (w.more) { g.fillStyle = w.hot ? '#FF875D' : '#93C5FD'; g.fillText(' ' + w.more, x - all / 2 + tw, y + f * .06) }
@@ -321,7 +324,7 @@ function size() {
 }
 
 // ---- clock: nothing runs in a hidden tab or when the eyepiece is off the screen
-let raf = 0, last = 0, seen = true, isGone = false
+let raf = 0, last = 0, seen = true
 const grips = [...scope.querySelectorAll('.grip')]
 function frame(t) {
   raf = requestAnimationFrame(frame)
@@ -329,47 +332,43 @@ function frame(t) {
   step(dt); paint()
   const tilt = calm.matches ? 0 : clamp(spin * .09, -5, 5); grips.forEach(e => e.style.transform = `translateY(-50%) rotate(${tilt.toFixed(2)}deg)`)
 }
-function run() { const isOn = !document.hidden && seen && !isGone; if (isOn && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) } else if (!isOn && raf) { cancelAnimationFrame(raf); raf = 0; keys.clear() } }
-document.addEventListener('visibilitychange', run, on)
-const watch = new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; run() }); watch.observe(scope)
-const ruler = new ResizeObserver(size); ruler.observe(scope)
+function run() { const go = !document.hidden && seen; if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; keys.clear() } }
+on(document, 'visibilitychange', run)
+const eyes = new IntersectionObserver(e => { seen = e[0].isIntersecting; run() }), tape = new ResizeObserver(size); eyes.observe(scope); tape.observe(scope)
 
 // ---- hands
 let drag = null
-cv.addEventListener('pointermove', e => {
+on(cv, 'pointermove', e => {
   if (e.pointerType === 'mouse') { const r = cv.getBoundingClientRect(); aim = clamp((e.clientX - r.left - r.width / 2) / (r.width * .42), -1, 1) * TURN; return }
   if (!drag || drag.id !== e.pointerId) return
   const dx = e.clientX - drag.x; if (Math.abs(dx) > 7) drag.moved = true
   if (drag.moved) aim = clamp(drag.aim - dx / (D / 2) * VIEW, -TURN, TURN)
 })
-cv.addEventListener('pointerdown', e => {
+on(cv, 'pointerdown', e => {
   if (e.button) return
   if (e.pointerType === 'mouse') { fire(); return }
   drag = { id: e.pointerId, x: e.clientX, aim, moved: false }; try { cv.setPointerCapture(e.pointerId) } catch {}
 })
-cv.addEventListener('pointerup', e => { if (drag && drag.id === e.pointerId) { if (!drag.moved) fire(); drag = null } })
-cv.addEventListener('pointercancel', () => { drag = null })
+on(cv, 'pointerup', e => { if (drag && drag.id === e.pointerId) { if (!drag.moved) fire(); drag = null } })
+on(cv, 'pointercancel', () => { drag = null })
 const KEY = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' }
-box.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return
+const mine = e => root.contains(e.target) || pageKeys && e.target === document.body
+on(document, 'keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || !mine(e)) return
   if (KEY[e.code]) { keys.add(KEY[e.code]); e.preventDefault(); return }
   if (e.code !== 'Space' || e.target.closest('a,button')) return
   e.preventDefault(); if (!e.repeat) fire()
 })
-box.addEventListener('keyup', e => { if (KEY[e.code]) keys.delete(KEY[e.code]) })
-box.addEventListener('focusout', () => keys.clear())
-addEventListener('blur', () => keys.clear(), on)
-$('again').addEventListener('click', () => { restart(); scope.focus({ preventScroll: true }) })
-
+on(document, 'keyup', e => { if (KEY[e.code]) keys.delete(KEY[e.code]) })
+on(window, 'blur', () => keys.clear()); on(root, 'focusout', () => keys.clear())
+const play = () => { restart(); started = true; scope.focus({ preventScroll: true }) }
+on($('again'), 'click', play)
 
 // ---- sound: made here, off until asked for
-let au = null, loud = false
-function setSound(value) {
-  loud = value
-  if (loud) try { au ||= new (window.AudioContext || window.webkitAudioContext)(); au.resume() } catch { loud = false }
-}
+let au = null
 function sound(kind) {
-  if (!loud || !au) return
+  if (!loud) return
+  try { au = au || new (window.AudioContext || window.webkitAudioContext)(); au.resume() } catch { return }
   const t = au.currentTime, out = au.createGain(); out.connect(au.destination)
   const tone = (type, f0, f1, len, vol, at = 0) => { const o = au.createOscillator(), v = au.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t + at); o.frequency.exponentialRampToValueAtTime(f1, t + at + len); v.gain.setValueAtTime(vol, t + at); v.gain.exponentialRampToValueAtTime(.001, t + at + len); o.connect(v).connect(out); o.start(t + at); o.stop(t + at + len) }
   const noise = (len, vol, f0, f1) => { const b = au.createBuffer(1, au.sampleRate * len, au.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = au.createBufferSource(), f = au.createBiquadFilter(), v = au.createGain(); s.buffer = b; f.type = 'lowpass'; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len); v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(f).connect(v).connect(out); s.start(t) }
@@ -379,16 +378,16 @@ function sound(kind) {
   if (kind === 'end') { tone('sine', 880, 870, .9, .14); tone('sine', 660, 655, 1.2, .14, .22) }
   if (kind === 'on') tone('sine', 920, 910, .9, .16)
 }
-function setTheme(name) { theme = name; dress(); paint() }
-
 const BRACE = 'M-111-200C-67-188-54-158-54-109V-68Q-54-6 0 0Q-54 6-54 68V109C-54 158-67 188-111 200'
 grips.forEach((e, i) => { const p = e.firstElementChild; p.setAttribute('d', BRACE); if (!i) p.setAttribute('transform', 'translate(-111 0) scale(-1 1)'); for (const [k, v] of Object.entries({ fill: 'none', stroke: 'currentColor', 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) p.setAttribute(k, v); if (i) p.setAttribute('transform', 'translate(111 0)'); e.style.transform = 'translateY(-50%)' })
-restart(); size(); setSound(isLoud)
-document.fonts.ready.then(() => { if (!isGone) paint() })
+restart(); size()
+let alive = true
+document.fonts && document.fonts.ready.then(() => alive && paint())
 run()
 return {
-  setTheme,
-  setSound(value) { const was = loud; setSound(value); if (!was) sound('on') },
-  stop() { isGone = true; run(); clearTimeout(ending); off.abort(); watch.disconnect(); ruler.disconnect(); au?.close(); box.remove() },
+  play,
+  setTheme(t) { theme = t; dress(); paint() },
+  setSound(v) { loud = !!v; if (loud) sound('on') },
+  stop() { alive = false; off.abort(); cancelAnimationFrame(raf); clearTimeout(timer); eyes.disconnect(); tape.disconnect(); if (au) au.close(); root.classList.remove('game-periscope'); root.textContent = '' },
 }
 }

@@ -27,12 +27,13 @@ onMounted(async () => {
         texts: words[locale.value] ?? words.en!,
         theme: place.closest<HTMLElement>('[data-theme]')?.dataset.theme === 'light' ? 'light' : 'dark',
         sound: props.hasSound,
+        pageKeys: true,
       }),
     )
     if (!isPlaying) return
     state.value = 'playing'
     // Chosen with a pointer: the keys belong to the game at once.
-    if (props.isFocused) place.querySelector<HTMLElement>('[tabindex="0"]')?.focus({ preventScroll: true })
+    if (props.isFocused) stage.begin()
   }
   catch { state.value = 'failed' }
 })
@@ -56,7 +57,7 @@ onBeforeUnmount(stage.stop)
 <style scoped>
 .game-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 40px;
   align-items: center;
   max-width: 1520px;
@@ -74,12 +75,13 @@ onBeforeUnmount(stage.stop)
   position: relative;
   display: grid;
   justify-items: center;
-  min-width: min(45vw, 640px);
+  min-width: 0;
 }
 
 .game-stage__root {
-  display: grid;
-  justify-items: center;
+  /* The site's `--brace` is a picture, a game wants a colour. */
+  --brace: var(--action);
+
   width: 100%;
 }
 
@@ -115,8 +117,9 @@ onBeforeUnmount(stage.stop)
     padding: 8px 20px 24px;
   }
 
-  .game-stage__side {
-    min-width: 0;
+  .game-stage__root {
+    --bleed: 20px;
+    --max: 56dvh;
   }
 
   .game-stage__text :deep(h1) {
