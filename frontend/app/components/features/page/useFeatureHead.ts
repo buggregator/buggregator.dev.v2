@@ -17,7 +17,7 @@ export function useFeatureHead(feature: FeatureId, { title, description, fonts =
   const { siteUrl } = useRuntimeConfig().public
   const { label, to } = FEATURE_PAGES[feature]
   const url = `${siteUrl}${to}`
-  const image = `${siteUrl}/buggregator.png`
+  const image = useSharePicture(title)
   const organization = { '@type': 'Organization', 'name': 'Buggregator', 'url': `${siteUrl}/` }
 
   useSeoMeta({
@@ -25,9 +25,7 @@ export function useFeatureHead(feature: FeatureId, { title, description, fonts =
     description,
     ogTitle: title,
     ogDescription: description,
-    ogImage: image,
     ogType: 'article',
-    twitterCard: 'summary_large_image',
     twitterTitle: title,
     twitterDescription: description,
   })

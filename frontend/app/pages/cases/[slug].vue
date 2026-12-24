@@ -35,10 +35,10 @@ useSeoMeta({
   ogType: 'article',
   articlePublishedTime: () => page.value!.published,
   articleModifiedTime: () => page.value!.modified,
-  twitterCard: 'summary',
   twitterTitle: pageTitle,
   twitterDescription: () => page.value!.description,
 })
+useSharePicture(pageTitle)
 
 useHead({
   link: [{ rel: 'canonical', href: url }],

@@ -45,7 +45,9 @@
     "test:dumps": "node --test tests/dumps.test.ts",
     "test:webhooks": "node --test tests/webhooks.test.ts",
     "test:queue-jobs": "node --test tests/queue-jobs.test.ts",
-    "tips:og": "node scripts/tip-og-images.ts"
+    "test:share": "node --test tests/share-pictures.test.ts",
+    "share": "node scripts/share/share.ts",
+    "share:docs-list": "node scripts/share/docs-list.ts"
   },
   "dependencies": {
     "@dagrejs/dagre": "^1.1.8",

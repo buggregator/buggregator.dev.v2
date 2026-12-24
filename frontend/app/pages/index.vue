@@ -25,19 +25,12 @@ useSeoMeta({
   description: () => t('seo.home.description'),
   ogTitle: () => t('seo.home.ogTitle'),
   ogDescription: () => t('seo.home.ogDescription'),
-  // public/og/home.jpg: drawn by scripts/home-og-image.ts.
-  ogImage: `${siteUrl}/og/home.jpg`,
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
-  ogImageAlt: () => t('seo.home.imageAlt'),
   ogType: 'website',
   ogSiteName: 'Buggregator',
-  twitterCard: 'summary_large_image',
   twitterTitle: () => t('seo.home.title'),
   twitterDescription: () => t('seo.home.twitterDescription'),
-  twitterImage: `${siteUrl}/og/home.jpg`,
-  twitterImageAlt: () => t('seo.home.imageAlt'),
 })
+useSharePicture(() => t('seo.home.imageAlt'))
 
 // What the page shows, for search engines: no ratings or reviews (there are none).
 useHead({
