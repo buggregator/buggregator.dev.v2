@@ -9,12 +9,14 @@ const props = defineProps<{
   ctaLocation: string
   // Inside a tab panel that already draws the code background.
   bare?: boolean
-  // Flags for the run line, for example a database file.
+  // Added to the run line: variables, besides the 127.0.0.1 addresses or
+  // instead of one, and flags.
+  env?: Record<string, string>
   args?: string
 }>()
 
 const { t } = useI18n()
-const { os, commands, prompt, copyText } = useBinaryPlatform(props.args)
+const { os, commands, prompt, copyText } = useBinaryPlatform({ env: props.env, args: props.args })
 const { copied, copy } = useClipboardCopy()
 const { trackEvent } = useGtag()
 
