@@ -87,7 +87,7 @@ const S = {
   inspector: (t, s) => {
     const n = 13; let d = ''
     for (let i = 0; i < n; i++) d += LONG(24 + Math.sin(i * 1.1) * 5, -72 + i * 30, 640 + i * 86, 150 - i * 5, i ? (i % 3 ? t.brace : t.bug) : t.hotBrace, i ? 3 : 8, { fill: t.bg, cls: 'hill', o: i ? .95 - i * .05 : 1 }).replace('class="hill"', `class="hill" style="animation-delay:${n1(i * .22)}s"`)
-    return `<g mask="url(#in)">${d}</g>` + B(24, -122, 86, t.hot, t, 0)
+    return at(0, s.ph ? 44 : 0, 1, `<g mask="url(#in)">${d}</g>` + B(24, -122, 86, t.hot, t, 0))
   },
 
   // A chart whose columns are counted out in beetles.
