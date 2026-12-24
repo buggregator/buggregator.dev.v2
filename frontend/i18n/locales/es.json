@@ -220,7 +220,11 @@
       "shelves": "Cazabugs",
       "sound": "Sonido",
       "loading": "El juego se está cargando",
-      "failed": "El juego no se cargó. Los enlaces funcionan."
+      "failed": "El juego no se cargó. Los enlaces funcionan.",
+      "again": "Jugar otra vez",
+      "star": "Dar una estrella a Buggregator en GitHub",
+      "ten": "¡Diez escarabajos derribados!",
+      "close": "Cerrar"
     }
   },
   "home": {

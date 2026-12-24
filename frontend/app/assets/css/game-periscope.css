@@ -12,13 +12,6 @@
 .game-periscope .grip{display:block;position:absolute;top:50%;height:104%;width:auto;max-width:none;color:var(--brace,#2563EB);pointer-events:none;overflow:visible}
 .game-periscope .grip.l{right:calc(100% - var(--d)*.115)}
 .game-periscope .grip.r{left:calc(100% - var(--d)*.115)}
-.game-periscope .end{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;border-radius:50%;padding:0 14%;background:color-mix(in srgb,var(--bg) 78%,transparent)}
-.game-periscope .end[hidden]{display:none}
-.game-periscope .endT{font-size:clamp(26px,calc(var(--d)*.07),44px);line-height:1.08;letter-spacing:-.035em;font-weight:700;color:var(--text)}
-.game-periscope .endP{margin:0;font-size:17px;line-height:26px;color:var(--text-2)}
-.game-periscope .again{margin-top:14px;min-height:48px;padding:0 22px;border:0;border-radius:10px;font-family:inherit;font-size:16px;font-weight:600;line-height:1;color:#fff;background:#2563EB;cursor:pointer;transition:background .15s}
-.game-periscope .again:hover{background:#174BB8}
-.game-periscope .again:active{background:#133680}
 .game-periscope .desk{display:flex;justify-content:space-between;align-items:center;gap:16px;width:calc(var(--d)*1.02);margin-top:26px}
 .game-periscope .lamps{display:grid;grid-template-columns:repeat(10,auto);gap:5px}
 .game-periscope .lamp{width:15px;height:26px;border-radius:3px 3px 8px 8px;background:var(--link);display:grid;place-items:center;transition:background .2s}

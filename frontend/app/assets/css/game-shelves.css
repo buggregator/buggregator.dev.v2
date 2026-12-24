@@ -37,10 +37,6 @@
 .game-shelves .gs-btn{min-height:48px;padding:0 24px;border-radius:10px;background:#2563EB;color:#fff;font-weight:600;font-size:16px;line-height:1}
 .game-shelves .gs-btn:hover{background:#174BB8}
 .game-shelves .gs-btn:focus-visible{outline:3px solid #0C1A3A;outline-offset:3px}
-.game-shelves .gs-end{position:absolute;inset:12px;border-radius:8px;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;padding:0 8%;color:#0C1A3A;background:color-mix(in srgb,var(--lcd) 90%,transparent)}
-.game-shelves .gs-end b{font-size:clamp(22px,3vw,34px);line-height:1.1;letter-spacing:-.035em}
-.game-shelves .gs-end p{margin:0;font-size:16px;line-height:24px}
-.game-shelves .gs-end .gs-btn{margin-top:10px}
 .game-shelves .gs-hint{margin:26px 0 0;font-size:14px;line-height:20px;font-weight:500;text-align:center;color:var(--text-3)}
 .game-shelves .gs-touch{display:none}
 @media (hover:none){.game-shelves .gs-touch{display:inline}.game-shelves .gs-mouse{display:none}}
@@ -49,7 +45,7 @@
  .game-shelves .gs-case{grid-template-columns:1fr 1fr;border-radius:30px;padding:0 10px 14px}
  .game-shelves .gs-plate{grid-column:1/-1;padding:10px 26px 8px}
  .game-shelves .gs-plate b{font-size:16px}.game-shelves .gs-plate span,.game-shelves .gs-best{font-size:13px}
- .game-shelves .gs-screen{grid-column:1/-1;padding:7px;border-radius:14px}.game-shelves .gs-end{inset:7px}
+ .game-shelves .gs-screen{grid-column:1/-1;padding:7px;border-radius:14px}
  .game-shelves .gs-key{grid-row:3;width:92px;margin-top:22px}.game-shelves .gs-l{grid-column:1}.game-shelves .gs-r{grid-column:2}
  .game-shelves .gs-foot{position:absolute;left:0;right:0;bottom:16px;display:block;text-align:center;padding:0;min-height:0}.game-shelves .gs-foot i{display:none}
  .game-shelves .gs-screw{width:14px;height:14px}.game-shelves .gs-screw:nth-of-type(1){left:14px;top:14px}.game-shelves .gs-screw:nth-of-type(2){right:14px;top:14px}.game-shelves .gs-screw:nth-of-type(3){left:14px;bottom:14px}.game-shelves .gs-screw:nth-of-type(4){right:14px;bottom:14px}

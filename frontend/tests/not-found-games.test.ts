@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-// The switch of the games on the 404 page: one game at a time, the choice is kept.
-import { DEFAULT_GAME, GAMES, keepGame, readGame } from '../app/shared/lib/brand/games/choice.ts'
+// The switch of the games on the 404 page: a random game on a visit, one game at a time.
+import { GAMES, randomGame } from '../app/shared/lib/brand/games/choice.ts'
 import { gameStage, type GameModule } from '../app/shared/lib/brand/games/stage.ts'
 
 const root = {} as HTMLElement
-const options = () => ({ texts: {}, theme: 'dark' as const, sound: false, pageKeys: true })
+const options = () => ({ texts: {}, theme: 'dark' as const, sound: false, pageKeys: true, onOver: () => {}, onPlay: () => {} })
 
 function fake(name: string, log: string[]): GameModule {
   return { mount: () => { log.push(`${name} on`); return { stop: () => { log.push(`${name} off`) }, setSound: () => {}, setTheme: () => {}, play: () => {} } } }
@@ -36,17 +36,8 @@ test('a game that comes after another choice or after the page is gone never sta
   assert.deepEqual(log, ['b on', 'b off'])
 })
 
-test('the choice is kept; an unknown one or a closed storage gives the first game', () => {
-  const kept = new Map<string, string>()
-  const storage = () => ({ getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { kept.set(k, v) } })
-  assert.equal(readGame(storage), DEFAULT_GAME)
-  keepGame(storage, 'periscope')
-  assert.equal(readGame(storage), 'periscope')
-  kept.forEach((_, key) => kept.set(key, 'chess'))
-  assert.equal(readGame(storage), DEFAULT_GAME)
-  const closed = () => { throw new Error('SecurityError') }
-  assert.equal(readGame(closed), DEFAULT_GAME)
-  assert.doesNotThrow(() => keepGame(closed, 'plane'))
+test('a visit opens any of the three games, each as often as the others', () => {
+  assert.deepEqual([0, 0.33, 0.34, 0.66, 0.67, 0.9999].map(n => randomGame(() => n)), ['plane', 'plane', 'periscope', 'periscope', 'shelves', 'shelves'])
 })
 
 test('every game has its name, and the words of a game are the same set, in three languages', () => {

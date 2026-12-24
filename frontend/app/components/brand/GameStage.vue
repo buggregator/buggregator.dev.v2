@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import RoundOver from '~/components/brand/RoundOver.vue'
 import type { StageGame } from '~/data/not-found-games'
-import { gameStage } from '~/shared/lib/brand/games/stage'
+import { gameStage, type RoundEnd } from '~/shared/lib/brand/games/stage'
 
 // One game of the 404 page beside its text (the slot). The game is a module: it
 // comes when this component is mounted and leaves nothing when it goes. The
-// component owns the place, the loading and failed states and nothing of the game.
-const props = defineProps<{ source: StageGame, name: string, hasSound: boolean, isStarted?: boolean }>()
+// component owns the place, the loading and failed states and the end of a round.
+const props = defineProps<{ source: StageGame, name: string, place: string, hasSound: boolean, isStarted?: boolean }>()
 const { t, locale } = useI18n()
 
 const root = ref<HTMLElement | null>(null)
 const state = ref<'loading' | 'playing' | 'failed'>('loading')
+const end = ref<RoundEnd | null>(null)
 const stage = gameStage()
 
 onMounted(async () => {
@@ -28,6 +30,8 @@ onMounted(async () => {
         theme: place.closest<HTMLElement>('[data-theme]')?.dataset.theme === 'light' ? 'light' : 'dark',
         sound: props.hasSound,
         pageKeys: true,
+        onOver: (result) => { end.value = result },
+        onPlay: () => { end.value = null },
       }),
     )
     if (!isPlaying) return
@@ -48,6 +52,7 @@ onBeforeUnmount(stage.stop)
     </div>
     <div class="game-stage__side" role="group" :aria-label="name">
       <div ref="root" class="game-stage__root" />
+      <RoundOver v-if="end" :end="end" :place="place" @again="stage.begin" />
       <p v-if="state !== 'playing'" class="game-stage__note" role="status">{{ t(`notFound.games.${state}`) }}</p>
     </div>
   </section>

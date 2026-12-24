@@ -220,7 +220,11 @@
       "shelves": "Bug catcher",
       "sound": "Sound",
       "loading": "The game is loading",
-      "failed": "The game did not load. The links work."
+      "failed": "The game did not load. The links work.",
+      "again": "Play again",
+      "star": "Star Buggregator on GitHub",
+      "ten": "Ten beetles down!",
+      "close": "Close"
     }
   },
   "home": {

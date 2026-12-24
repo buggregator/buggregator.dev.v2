@@ -1,17 +1,18 @@
 // The periscope: a small game for the 404 page. No library, nothing is fetched, nothing runs on import.
-// mount(root, { texts, theme: 'dark' | 'light', sound: false, pageKeys: false }) -> { stop, setTheme, setSound, play }
+// mount(root, { texts, theme: 'dark' | 'light', sound: false, pageKeys: false, onOver, onPlay }) -> { stop, setTheme, setSound, play }
 // texts: one language of periscope.texts.json. pageKeys: arrows and Space also work while nothing on the page has the focus.
-export function mount(root, { texts, theme = 'dark', sound: loud = false, pageKeys = false }) {
+// onOver({ title, result }): the round is over and the page shows it; onPlay(): a new round, however it was started.
+export function mount(root, { texts, theme = 'dark', sound: loud = false, pageKeys = false, onOver, onPlay }) {
 const say = (key, v = {}) => texts[key].replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m)
 const off = new AbortController(), on = (el, type, f) => el.addEventListener(type, f, { signal: off.signal })
 root.classList.add('game-periscope')
 root.innerHTML = `<div class="machine">
-<div class="scope" tabindex="0" role="application"><svg class="grip l" viewBox="-111 -200 111 400" aria-hidden="true"><path/></svg><svg class="grip r" viewBox="0 -200 111 400" aria-hidden="true"><path/></svg><canvas aria-hidden="true"></canvas><div class="end" hidden><b class="endT"></b><p class="endP"></p><button class="again" type="button"></button></div></div>
+<div class="scope" tabindex="0" role="application"><svg class="grip l" viewBox="-111 -200 111 400" aria-hidden="true"><path/></svg><svg class="grip r" viewBox="0 -200 111 400" aria-hidden="true"><path/></svg><canvas aria-hidden="true"></canvas></div>
 <div class="desk"><div class="lamps" role="img"></div><div class="score"></div></div>
 <p class="hint"><span class="mouse"></span><span class="touch"></span> <span class="hot"></span></p><div class="live" aria-live="polite"></div></div>`
 const $ = c => root.querySelector('.' + c)
 const scope = $('scope'), cv = root.querySelector('canvas'), g = cv.getContext('2d')
-scope.setAttribute('aria-label', say('scope')); $('again').textContent = say('again'); $('mouse').textContent = say('hintMouse'); $('touch').textContent = say('hintTouch'); $('hot').textContent = say('hintHot')
+scope.setAttribute('aria-label', say('scope')); $('mouse').textContent = say('hintMouse'); $('touch').textContent = say('hintTouch'); $('hot').textContent = say('hintHot')
 const look = getComputedStyle(root), SANS = look.fontFamily, MONO = look.getPropertyValue('--mono').trim() || 'ui-monospace,monospace'
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } }
@@ -56,7 +57,7 @@ const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i,
 
 // ---- state
 let D = 600, now = 0, yaw = 0, aim = 0, spin = 0, still = 0
-let bugs = [], shots = [], drops = [], words = [], lamps = [], points = 0, over = false, overAt = 0, started = false, ready = 0, want = 0, flash = 0, hotAt = 5, stage = 0
+let bugs = [], shots = [], drops = [], words = [], lamps = [], points = 0, over = false, ended = false, overAt = 0, started = false, ready = 0, want = 0, flash = 0, hotAt = 5, stage = 0
 let timer = 0
 let best = +store.get('bug404.best2') || 0
 const keys = new Set()
@@ -113,8 +114,8 @@ function swim(b, dt) {
 }
 function restart() {
   clearTimeout(timer)
-  lamps = Array(TORPEDOES).fill(''); points = 0; over = false; started = false; shots = []; words = []; drops = []; ready = want = stage = 0; hotAt = now + 5; first()
-  $('end').hidden = true; scope.classList.remove('over'); show()
+  lamps = Array(TORPEDOES).fill(''); points = 0; over = ended = false; started = false; shots = []; words = []; drops = []; ready = want = stage = 0; hotAt = now + 5; first()
+  scope.classList.remove('over'); show(); onPlay?.()
 }
 const hits = () => lamps.filter(l => l === 'hit').length
 function show() {
@@ -125,7 +126,7 @@ function show() {
 const tell = t => { $('live').textContent = t }
 
 function fire() {
-  if (over) { if (!$('end').hidden && now - overAt > 2) restart(); return }
+  if (over) { if (ended && now - overAt > 2) restart(); return }
   const i = lamps.indexOf('')
   if (i < 0) return
   if (now < ready) { want = now + .4; return } // pressed a moment too early: goes as soon as it is loaded
@@ -156,10 +157,10 @@ function finish() {
   if (record) { best = points; store.set('bug404.best2', best) }
   timer = setTimeout(() => {
     if (!over) return
-    $('endT').textContent = n === 0 ? say('endNone') : n === TORPEDOES ? say('endAll') : say('endSome', { n, all: TORPEDOES })
-    $('endP').textContent = say(record ? 'endRecord' : 'endBest', { points, best })
-    $('end').hidden = false; scope.classList.add('over'); show(); sound('end')
-    tell($('endT').textContent + ' ' + $('endP').textContent)
+    const title = n === 0 ? say('endNone') : n === TORPEDOES ? say('endAll') : say('endSome', { n, all: TORPEDOES })
+    const result = say(record ? 'endRecord' : 'endBest', { points, best })
+    ended = true; scope.classList.add('over'); show(); sound('end')
+    tell(title + ' ' + result); onOver?.({ title, result })
   }, 1300)
 }
 function splash(a, y, size, n) {
@@ -362,7 +363,6 @@ on(document, 'keydown', e => {
 on(document, 'keyup', e => { if (KEY[e.code]) keys.delete(KEY[e.code]) })
 on(window, 'blur', () => keys.clear()); on(root, 'focusout', () => keys.clear())
 const play = () => { restart(); started = true; scope.focus({ preventScroll: true }) }
-on($('again'), 'click', play)
 
 // ---- sound: made here, off until asked for
 let au = null

@@ -143,7 +143,7 @@ function drawing(exit) {
   return `<svg class="gs-lcd" viewBox="0 0 ${W} ${H}" aria-hidden="true">${shelf(1, 0)}${shelf(1, 1)}${shelf(0, 0)}${shelf(0, 1)}<path class="gs-floor" d="M68 438H572"/>${[36, W - 36].map(x => `<path class="gs-code" d="M${x - 20} 440V396a20 20 0 0 1 40 0V440Z"/><text class="gs-exit" x="${x}" y="364">${exit}</text>`).join('')}<g class="gs-shade" transform="translate(4 5)">${live}</g><g>${live}</g></svg>`
 }
 
-export function mount(root, { texts: T, theme = 'dark', sound = false } = {}) {
+export function mount(root, { texts: T, theme = 'dark', sound = false, onOver, onPlay } = {}) {
   const say = (k, v = {}) => (T[k] ?? '').replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '')
   const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
   const KEY = 'bug404.shelves.best', calm = matchMedia('(prefers-reduced-motion: reduce)'), off = new AbortController(), sig = { signal: off.signal }
@@ -154,12 +154,12 @@ export function mount(root, { texts: T, theme = 'dark', sound = false } = {}) {
   box.innerHTML = `<div class="gs-case" tabindex="0" role="application" aria-label="${esc(say('label'))}">${screw.repeat(4)}
 <div class="gs-plate"><b>${esc(say('name'))}</b><span>${esc(say('model'))}</span></div>
 <button class="gs-key gs-l" type="button" tabindex="-1" aria-label="${esc(say('left'))}">${arrow(-1)}</button>
-<div class="gs-screen">${drawing(esc(say('exit')))}<div class="gs-start"><button class="gs-btn" type="button">${esc(say('play'))}</button></div><div class="gs-end" hidden><b></b><p></p><button class="gs-btn" type="button">${esc(say('again'))}</button></div></div>
+<div class="gs-screen">${drawing(esc(say('exit')))}<div class="gs-start"><button class="gs-btn" type="button">${esc(say('play'))}</button></div></div>
 <button class="gs-key gs-r" type="button" tabindex="-1" aria-label="${esc(say('right'))}">${arrow(1)}</button>
 <div class="gs-foot"><span class="gs-best"></span><i></i></div></div>
 <p class="gs-hint"><span class="gs-mouse">${esc(say('hintKeys'))}</span><span class="gs-touch">${esc(say('hintTouch'))}</span> ${esc(say('hintHot'))}</p><div class="gs-sr" aria-live="polite"></div>`
   root.append(box)
-  const $ = q => box.querySelector(q), unit = $('.gs-case'), end = $('.gs-end'), start = $('.gs-start'), live = $('.gs-sr')
+  const $ = q => box.querySelector(q), unit = $('.gs-case'), start = $('.gs-start'), live = $('.gs-sr')
   const segs = {}; box.querySelectorAll('[data-k]').forEach(e => { (segs[e.dataset.k] ||= []).push(e) }) // a figure and its shade on the back of the glass
   let lit = new Set(), overAt = 0
 
@@ -175,11 +175,10 @@ export function mount(root, { texts: T, theme = 'dark', sound = false } = {}) {
     const record = x.points > best
     if (record) { best = x.points; try { localStorage.setItem(KEY, best) } catch {} }
     overAt = performance.now(); showBest(); beep('over')
-    end.children[0].textContent = say(x.won ? 'won' : 'over')
-    end.children[1].textContent = say(record ? 'resultBest' : 'result', { points: x.points, best })
-    end.hidden = false; live.textContent = `${end.children[0].textContent} ${end.children[1].textContent}`
+    const title = say(x.won ? 'won' : 'over'), result = say(record ? 'resultBest' : 'result', { points: x.points, best })
+    live.textContent = `${title} ${result}`; onOver?.({ title, result }) // the page shows it
   }
-  function play() { end.hidden = start.hidden = true; live.textContent = ''; game.start(); unit.focus({ preventScroll: true }); run() }
+  function play() { onPlay?.(); start.hidden = true; live.textContent = ''; game.start(); unit.focus({ preventScroll: true }); run() }
 
   function draw() {
     const s = game.s, now = new Set(), text = s.mode === 'idle' ? '404' : String(s.points).padStart(3)
@@ -210,7 +209,7 @@ export function mount(root, { texts: T, theme = 'dark', sound = false } = {}) {
   const cap = { [-1]: $('.gs-l'), 1: $('.gs-r') }
   function step(d) {
     if (game.s.mode === 'idle') play()
-    else if (game.s.mode === 'over') { if (performance.now() - overAt > 1200) play(); return }
+    else if (game.s.mode === 'over') return // a hand still on the arrows must not take the result away
     game.move(d); draw()
   }
   function press(d) { release(); held = d; heldAt = performance.now() + 300; cap[d].classList.add('down'); step(d) }
@@ -221,7 +220,7 @@ export function mount(root, { texts: T, theme = 'dark', sound = false } = {}) {
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || !mine()) return
     if (ARROW[e.code]) { e.preventDefault(); if (!e.repeat) press(ARROW[e.code]); return }
-    if ((e.code === 'Space' || e.code === 'Enter') && document.activeElement === unit) { e.preventDefault(); if (!e.repeat && (game.s.mode === 'idle' || game.s.mode === 'over')) play() }
+    if ((e.code === 'Space' || e.code === 'Enter') && document.activeElement === unit) { e.preventDefault(); if (!e.repeat && (game.s.mode === 'idle' || game.s.mode === 'over' && performance.now() - overAt > 1200)) play() }
   }, sig)
   document.addEventListener('keyup', e => release(ARROW[e.code] || 9), sig)
   addEventListener('blur', () => release(), sig)
