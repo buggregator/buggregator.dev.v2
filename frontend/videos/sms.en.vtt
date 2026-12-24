@@ -1,75 +1,71 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:04.057
-This is the SMS page.
-Texts your app sends to a
+00:00:00.000 --> 00:00:05.392
+Every text your app sends lands
+here, and no real phone gets it.
 
 2
-00:00:04.057 --> 00:00:06.855
-gateway, like Twilio or Vonage,
+00:00:05.392 --> 00:00:07.807
+Each one arrives as
+a notification,
 
 3
-00:00:06.855 --> 00:00:12.610
-land here instead, live,
-and no phone ever gets them.
+00:00:07.807 --> 00:00:11.535
+with badges for codes,
+links and parts.
 
 4
-00:00:13.111 --> 00:00:18.068
-Each card shows the sender,
-the number the text goes to,
+00:00:11.630 --> 00:00:14.735
+Open one, and you see
+it on a phone,
 
 5
-00:00:18.068 --> 00:00:22.767
-the gateway, and the
-start of the message.
+00:00:14.735 --> 00:00:18.103
+from the notification
+to the open message.
 
 6
-00:00:23.270 --> 00:00:25.488
-When a request leaves
-out a field the gateway
+00:00:18.201 --> 00:00:24.371
+Locked, an iPhone usually shows
+the text only after unlocking.
 
 7
-00:00:25.488 --> 00:00:29.458
-needs, the card says so.
-This shipping update
+00:00:24.371 --> 00:00:28.389
+Android 16 hides a
+text with a code.
 
 8
-00:00:29.458 --> 00:00:32.786
-went out with no
-number to send it to.
+00:00:28.492 --> 00:00:30.808
+Buggregator finds the code,
 
 9
-00:00:33.290 --> 00:00:37.702
-Open it, and Validation
-Warnings lists each missing
+00:00:30.808 --> 00:00:33.757
+and checks that the preview
+still shows it.
 
 10
-00:00:37.702 --> 00:00:43.039
-field. Under Details,
-the To row is empty.
+00:00:34.151 --> 00:00:36.742
+Links are checked too.
 
 11
-00:00:43.541 --> 00:00:47.279
-Details shows From,
-To, the gateway and the
+00:00:36.742 --> 00:00:39.645
+Here, the preview cuts
+the link off.
 
 12
-00:00:47.279 --> 00:00:51.111
-date. Message shows the
-text exactly as your
+00:00:40.041 --> 00:00:43.955
+Long texts go out in paid parts.
 
 13
-00:00:51.111 --> 00:00:55.194
-app wrote it: here,
-a sign-in code.
+00:00:43.955 --> 00:00:46.371
+This one needs two.
 
 14
-00:00:55.691 --> 00:00:58.129
-Check every text
-your app would send,
+00:00:46.770 --> 00:00:50.835
+Leave out a field, and
+you see it at once:
 
 15
-00:00:58.129 --> 00:01:00.935
-before a gateway charges for it.
-
+00:00:50.835 --> 00:00:53.796
+Vonage would refuse this SMS.

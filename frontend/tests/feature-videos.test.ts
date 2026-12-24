@@ -13,6 +13,7 @@ test('a page finds its video by path, with or without a locale prefix or trailin
   // Any page of the map will do: its line may change with its video.
   const [page, videos] = Object.entries(FEATURE_VIDEOS)[0]!
   for (const path of [page, `${page}/`, `/ru${page}`, `${page}?x=1#setup`]) assert.deepEqual(names(path), videos)
+  assert.deepEqual(names('/features/sms'), ['sms'])
   assert.deepEqual(names('/features/xdebug'), ['xdebug'])
   assert.deepEqual(names('/features/mcp-api'), ['ai-agents'])
   assert.deepEqual(names('/features/ide-integration'), [])
