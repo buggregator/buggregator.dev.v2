@@ -54,6 +54,9 @@ test('a breakpoint moves to the next line with code, inside its function only', 
   assert.deepEqual([click(8).breakpoints.size, click(8).note], [0, 'No code runs on line 8, so nothing can stop there.'])
   // The closing brace of total() is code, but `return` leaves before it.
   assert.deepEqual([click(21).breakpoints.size, click(21).note], [0, 'The recorded session does not pass line 21.'])
+  // PHP comes to line 11 of index.php before the recording starts.
+  for (const line of [4, 11]) assert.equal(click(line, new Set(), '/app/public/index.php').breakpoints.size, 0)
+  assert.match(click(11, new Set(), '/app/public/index.php').note, /already passed line 11/)
   const before = new Set([place(CART, 15)])
   assert.equal(click(15, before).breakpoints.size, 0)
   assert.equal(before.size, 1)
@@ -68,7 +71,7 @@ test('every breakpoint that can be set is reached', () => {
   }
 })
 
-test('«changed» marks what a step changed, in the same call only', () => {
+test('«changed» marks what a step changed, in the same function only', () => {
   const changed = (from: number, to: number) => [...changedVariables(pauses[from]!, pauses[to]!)]
   assert.deepEqual(changed(atSum, atSum + 1), ['$total'])
   assert.deepEqual(changed(atSum + 1, atSum + 2), ['$price', '$prices["Beeswax candle"]'])

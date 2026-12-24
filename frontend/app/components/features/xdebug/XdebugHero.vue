@@ -20,7 +20,7 @@ const props = defineProps<{ session: Session }>()
 const { pauses, sources } = props.session
 
 const {
-  at, pause, frame, frameIndex, ending, note, isStepped, moves, breakpoints, openVariables, changed, secondsLeft,
+  at, pause, frame, frameIndex, ending, note, isStepped, isAsking, moves, breakpoints, openVariables, changed, secondsLeft,
   step, end, start, toggleLine, toggleVariable,
 } = useDebugger(props.session)
 
@@ -49,6 +49,7 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
         <div class="window" :class="{ 'window--ended': ending }">
           <div class="window__code">
             <DebugBar
+              v-model:is-asking="isAsking"
               :is-ended="Boolean(ending)"
               :is-stepped="isStepped"
               :seconds-left="secondsLeft"

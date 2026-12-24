@@ -9,8 +9,14 @@ import { clockTime, type Step } from './debugger'
 const props = defineProps<{ isEnded: boolean, isStepped: boolean, secondsLeft: number }>()
 const emit = defineEmits<{ step: [Step], release: [], stop: [] }>()
 
-const isAsking = ref(false)
+const isAsking = defineModel<boolean>('isAsking', { required: true })
 const bar = ref<HTMLElement | null>(null)
+
+// Runs before the dialog leaves the page: a focus inside it goes to Stop,
+// also when the time has run out.
+watch(isAsking, (isOpen) => {
+  if (!isOpen && document.activeElement?.closest('[role="alertdialog"]')) bar.value?.querySelector<HTMLElement>('[data-command="stop"]')?.focus()
+})
 
 function press(command: (typeof CONTROLS)[number]['command']) {
   if (props.isEnded) return
@@ -21,7 +27,6 @@ function press(command: (typeof CONTROLS)[number]['command']) {
 
 function answer(choice: 'cancel' | 'release' | 'stop') {
   isAsking.value = false
-  bar.value?.querySelector<HTMLElement>('[data-command="stop"]')?.focus()
   if (choice === 'release') emit('release')
   else if (choice === 'stop') emit('stop')
 }

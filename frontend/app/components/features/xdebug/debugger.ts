@@ -40,6 +40,9 @@ export function firstPause(pauses: Pause[], breakpoints: Breakpoints): number | 
   return first < 0 ? null : first
 }
 
+// The recording starts inside the call on line 11: this file has run before it.
+const ENTRY_FILE = '/app/public/index.php'
+
 /**
  * A click on a line number. Xdebug moves a breakpoint to the next line with
  * code, but not out of its function. `line` is where it ended up, `note`
@@ -51,6 +54,7 @@ export function toggleBreakpoint({ pauses, sources }: Session, breakpoints: Brea
 
   const target = sources[file]![line - 1]!.stopsAt
   if (target === null) return { breakpoints: changed, line, note: `No code runs on line ${line}, so nothing can stop there.` }
+  if (file === ENTRY_FILE) return { breakpoints: changed, line, note: `This recording starts later: PHP has already passed line ${target}.` }
   if (!pauses.some(p => p.file === file && p.line === target)) {
     return { breakpoints: changed, line, note: `The recorded session does not pass line ${target}.` }
   }
@@ -70,10 +74,10 @@ function flatValues(variables: Variable[], into = new Map<string, string>()) {
   return into
 }
 
-/** Full names of the variables that differ from the pause before, in the same call only. */
+/** Full names of the variables that differ from the pause before, in the same function only (as the app: another call of it counts too). */
 export function changedVariables(before: Pause | null, now: Pause): Set<string> {
-  const isSameCall = before?.frames.length === now.frames.length && before.frames[0]!.where === now.frames[0]!.where
-  if (!before || !isSameCall) return new Set()
+  const isSameFunction = before?.frames.length === now.frames.length && before.frames[0]!.where === now.frames[0]!.where
+  if (!before || !isSameFunction) return new Set()
   const old = flatValues(before.frames[0]!.variables)
   return new Set([...flatValues(now.frames[0]!.variables)].filter(([name, value]) => old.get(name) !== value).map(([name]) => name))
 }

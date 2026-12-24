@@ -6,7 +6,7 @@ import type { Ending } from './story'
 // says the same to a screen reader.
 defineProps<{ ending: Ending }>()
 
-const ANSWER = '{"order":"NW-20418","charged":11650}'
+const ANSWER = '{"order":"NW-20418","charged":11650,"payment":"pay_NW-20418"}'
 const ENDS: Record<Ending, { title: string, text: string, answer?: string, isGood?: boolean }> = {
   'finished': { title: 'Finished.', text: 'The script ran to the end.', answer: ANSWER, isGood: true },
   'released': { title: 'Released.', text: 'The script runs on to the end without pausing again.', answer: ANSWER, isGood: true },

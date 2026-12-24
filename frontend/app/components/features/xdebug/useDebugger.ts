@@ -18,6 +18,8 @@ export function useDebugger(session: Session) {
   const ending = ref<Ending | null>(null)
   const note = ref('')
   const isStepped = ref(false)
+  // «Stop this request?» is open. It never outlives its session.
+  const isAsking = ref(false)
   const openVariables = ref(new Set(['$prices']))
   // Goes up with every command: the code window shows the paused line anew.
   const moves = ref(0)
@@ -36,11 +38,14 @@ export function useDebugger(session: Session) {
   }
 
   function end(how: Ending) {
+    isAsking.value = false
+    if (ending.value) return
     note.value = ''
     ending.value = how
   }
 
   function step(command: Step) {
+    isAsking.value = false
     if (ending.value) return
     note.value = ''
     isStepped.value = true
@@ -52,6 +57,7 @@ export function useDebugger(session: Session) {
   }
 
   function start() {
+    isAsking.value = false
     const first = firstPause(pauses, breakpoints.value)
     note.value = ''
     previous.value = null
@@ -74,7 +80,7 @@ export function useDebugger(session: Session) {
     if (!openVariables.value.delete(fullName)) openVariables.value.add(fullName)
   }
 
-  return { at, pause, frame, frameIndex, ending, note, isStepped, moves, breakpoints, openVariables, changed, secondsLeft, step, end, start, toggleLine, toggleVariable }
+  return { at, pause, frame, frameIndex, ending, note, isStepped, isAsking, moves, breakpoints, openVariables, changed, secondsLeft, step, end, start, toggleLine, toggleVariable }
 }
 
 /** Counts whole seconds down to `onEnd` while `isRunning` says so and the tab is visible. */
