@@ -48,7 +48,6 @@ function fix(change: Partial<Address>) {
 <style scoped>
 .otel-hero {
   --title-width: none;
-  --intro-title-gap: 10px;
 
   padding: var(--feature-hero-top) 0 72px;
 }
