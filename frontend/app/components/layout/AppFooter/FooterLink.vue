@@ -2,7 +2,7 @@
 import EnMarker from '~/components/ui/EnMarker.vue'
 
 // One footer link: a page of this site (`to`) or another site (`href`, new
-// tab, «↗»). `enOnly`: the page has no ru/es version, «EN» on those sites.
+// tab). `enOnly`: the page has no ru/es version, «EN» on those sites.
 defineProps<{
   label: string
   to?: string
@@ -18,7 +18,6 @@ const { t } = useI18n()
   <li>
     <a v-if="href" :href="href" target="_blank" rel="noopener" class="ft-link">
       <span class="ft-link__text">{{ label }}</span>
-      <span class="ft-link__ext" aria-hidden="true">↗</span>
       <span class="sr-only">({{ t('footer.newTab') }})</span>
     </a>
     <NuxtLink v-else :to="to" class="ft-link">
@@ -56,11 +55,6 @@ const { t } = useI18n()
   outline: 3px solid var(--focus);
   outline-offset: 3px;
   color: theme('colors.on-dark.primary');
-}
-
-.ft-link__ext {
-  font-size: 11px;
-  opacity: 0.7;
 }
 
 

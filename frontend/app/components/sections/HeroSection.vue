@@ -39,7 +39,7 @@ const watchTour = () => {
           {{ t('hero.install.otherWays') }}<FeatureIcon name="chevron-down" />
         </a>
         <a :href="AGENT_SETUP_URL" target="_blank" rel="noopener" class="link" @click="trackEvent('cta_click', { cta_location: 'hero', cta_text: 'agent_setup' })">
-          {{ t('hero.aiAgent') }}<FeatureIcon name="arrow-up-right" />
+          {{ t('hero.aiAgent') }}
         </a>
       </div>
       <p class="trust">{{ t('hero.trustLine') }}</p>

@@ -13,7 +13,7 @@
     },
     "headline": "Errors, dumps, emails and logs from your app.",
     "headlineSub": "In one window.",
-    "subheadline": "A free, open-source debugging server. Run one command, point your app at it, and watch events arrive live.",
+    "subheadline": "A free, open-source debugging server. Run one command, connect your app, and watch events arrive live.",
     "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
     "cta": {
       "copy": "Copy command",
@@ -28,7 +28,7 @@
       "os": "Operating system"
     },
     "languages": "PHP, Node.js, browser JavaScript, Python, Go and Java send errors through their Sentry SDK.",
-    "aiAgent": "Let an AI agent set it up",
+    "aiAgent": "Let an AI agent set up Buggregator",
     "tour": "Watch the tour",
     "tourClose": "Close the video",
     "trustLine": "Free and open source, MIT · No account · Windows, macOS, Linux",
@@ -196,7 +196,7 @@
     "new": "NEW",
     "current": "you are here",
     "allTips": "All tips",
-    "docs": "Documentation ↗",
+    "docs": "Documentation",
     "whatsNew": "What's new in v{version}",
     "enMarker": "EN",
     "enMarkerLabel": "(page in English)",
@@ -253,7 +253,7 @@
         "trace": {
           "name": "Trace",
           "answer": "Wait: one call was still running.",
-          "title": "The call to the provider went on without it",
+          "title": "The call to the provider went on without the shop",
           "text": "Checkout stopped listening at 5.05 s. The provider answered at 6.25 s, with 200."
         },
         "logs": {
@@ -332,10 +332,47 @@
         "teams": "One server, and a list of who may enter",
         "webhooks": "Your n8n or script gets each error",
         "jetbrains": "Events in a panel of your IDE"
+      },
+      "about": {
+        "sentry": "Catches the errors your app sends through its Sentry SDK. You see the line of code, the request and the steps before the error. The SDK stays, only its address changes, and the errors stay on your machine.",
+        "opentelemetry": "Takes traces, logs and metrics from the OpenTelemetry SDK or Collector you already run. Your code stays as it is: you only set another address. It works over gRPC and HTTP.",
+        "traces": "Puts every request of every service in one list, from OpenTelemetry and the Sentry SDK. Open a slow one and see which step took the time. The same trace can be read as a waterfall, a call graph, a sequence or a flame graph.",
+        "requestTimeline": "Shows everything one request did on one scale: queries, cache, calls, logs and jobs, each at its moment. You see at once when one line of code turns into 200 queries.",
+        "csp": "Collects the reports a browser sends when your Content Security Policy blocks something. You see the page, the rule and what was blocked. So you can fix the policy before it breaks the site for a customer.",
+        "profiler": "Shows what every PHP function of a request cost: time, CPU, memory and number of calls. Find the slow one on the flame chart or the call graph. After a fix, compare two runs to prove that it helped.",
+        "inspector": "Shows the time and memory of PHP requests, commands and jobs. The data comes from the Inspector SDK for Laravel and PHP. You see which run took too much and what it was doing.",
+        "metrics": "Draws a chart for every metric your services send through OpenTelemetry or a Sentry SDK. The charts appear by themselves, grouped by service. Open one and split it by attribute, for example by payment method.",
+        "xdebug": "Pauses PHP on the line you choose and lets you step on, right in the browser. You see the variables and the call stack, with no IDE to set up. It can also record a request as a call tree.",
+        "httpDumps": "Catches webhooks and any other HTTP request exactly as it came: headers, body, cookies and files. Send it again to your code as often as you need. Or export it as cURL, .http or HAR.",
+        "proxy": "Stands between your app and a real API and keeps every call with its answer. With one rule the API becomes slow, returns an error or goes silent. So you see how your code behaves when the other side fails.",
+        "mock": "Answers in place of an API that is not ready yet. You write down which answer belongs to which request, or import an OpenAPI file. Every call is kept, and for one without an answer you see which rule was close.",
+        "email": "Catches every email your app sends, and none reaches a real address. You see it as a customer would, on a computer and on a phone. Point your app at port 1025.",
+        "sms": "Takes text messages in place of Twilio or Vonage, so no real SMS goes out. You see the text on an iPhone and on Android. The one-time code and the number of paid parts stand next to it.",
+        "broadcast": "Shows the live events your backend sends through Laravel Reverb, Pusher or soketi: the channel, the name and the data. You see at once whether an event was sent at all. It can go on to your real server.",
+        "dumps": "Takes the output of dump(), dd() and ray() to a window of its own. Your page and your JSON answer stay whole. Next to each value stand the file and the line it came from.",
+        "htmlPages": "Shows HTML you send it as a real page: a nightly report, a test run, the result of an import. One POST request is enough. The page keeps its styles and scripts and runs in a frame of its own, apart from Buggregator.",
+        "logs": "Puts the logs of all your services in one list, from Monolog, Sentry and OpenTelemetry. Search and filter it. One click opens all lines of a single request.",
+        "queues": "Shows every job of your Laravel queue: how long it waited, how long it ran and how often it was tried. A failed attempt has its error. You also see which request sent the job.",
+        "cron": "Watches scheduled jobs: each one reports when it starts and when it ends. Buggregator knows the schedule, so it also sees a run that never came. A curl call or the Sentry SDK is enough to report.",
+        "llm": "Keeps every call your app makes to OpenAI, Anthropic, Gemini or Ollama. The calls of one chat stand together: prompts, tools, errors, tokens and cost. You see what the bot did, not only what it said.",
+        "mcp": "Lets your AI assistant, such as Claude Code or Cursor, read Buggregator itself: errors, logs, traces, mail and HTTP calls. No more pasting stack traces into a chat. Access can be read-only, and the same data is there over HTTP.",
+        "testing": "Lets an end-to-end test wait for an SMS, an email or a webhook and read what is in it. At the end the test checks that no job failed on the way. It works from TypeScript, PHP, Go or curl.",
+        "feedFilters": "Leaves only your events in the feed of a shared server. Filter by machine, environment, user, level or tag. Your colleagues still see theirs, and a filtered view can be shared by link.",
+        "teams": "Runs Buggregator once for the whole team, on a machine everyone can reach. Each app has its own project, and people sign in with their work account. You decide who may come in, and a link opens the very event you mean.",
+        "webhooks": "Sends every new event on to your address: an n8n workflow, a script or your own service. You choose the type of event and the address. A failed delivery is tried again.",
+        "jetbrains": "Puts Buggregator into a panel of PhpStorm, IntelliJ IDEA, WebStorm and other JetBrains IDEs. Dumps, errors, mail and logs arrive next to the code that made them. It shows your Buggregator server or Trap."
+      },
+      "window": {
+        "docs": "Documentation",
+        "page": "Feature page",
+        "previous": "Previous: {name}",
+        "next": "Next: {name}",
+        "close": "Close",
+        "shot": "{name} in Buggregator"
       }
     },
     "screens": {
-      "title": "See it in action",
+      "title": "See Buggregator in action",
       "lead": "The same payment in the real interface, version 2.23.0.",
       "tabs": "Screens",
       "alt": "{name} in Buggregator 2.23.0: the payment of order NW-20418"
@@ -343,10 +380,10 @@
     "replaces": {
       "title": "Nine things you can stop running",
       "lead": "Close a tab: Buggregator takes over its job.",
-      "closeAll": "Close them all",
-      "reopen": "Open them again",
+      "closeAll": "Close all tabs",
+      "reopen": "Open the tabs again",
       "close": "Close {name}",
-      "done": "All of this. One command. Free.",
+      "done": "Nine jobs. One command. Free.",
       "next": "Works next to Laravel Telescope and Debugbar.",
       "before": {
         "email": "Mailpit · MailHog · Mailtrap’s email sandbox",
@@ -372,7 +409,7 @@
       }
     },
     "start": {
-      "title": "Run it, then point your app at it",
+      "title": "Run Buggregator, then point your app at it",
       "lead": "No registration, no package in your project. Your app does not know that we exist.",
       "run": "Run one command",
       "pick": "Pick your stack",
@@ -381,7 +418,7 @@
       "file": "One file, about 40 MB, for Intel/AMD and ARM. On Windows, VarDumper (port 9912) is not available.",
       "guide": "Full installation guide",
       "downloads": "All downloads",
-      "agent": "Your AI agent can set it up",
+      "agent": "Your AI agent can set up Buggregator",
       "also": "Also WordPress, Yii3 and Drupal. On RoadRunner, FrankenPHP, Swoole and Laravel Octane.",
       "stack": "Stack",
       "port": {
@@ -417,7 +454,7 @@
           "result": "500 at once. The provider never got the request."
         },
         "drop": {
-          "name": "Drop it",
+          "name": "Drop the call",
           "result": "Connection reset. Do you retry?"
         },
         "hang": {
@@ -434,7 +471,7 @@
       }
     },
     "team": {
-      "title": "One instance for your team",
+      "title": "One Buggregator for your team",
       "lead": "One file next to the binary. Every line in it is optional.",
       "page": "A server for the whole team",
       "all": "All configuration options",
@@ -471,7 +508,7 @@
       }
     },
     "ecosystem": {
-      "title": "Made by us and our partners",
+      "title": "Tools by the Buggregator team and partners",
       "trap": "dump() and dd() that you can chain. Call tr() twice to see the time and memory between.",
       "plugin": "Dumps, logs and debug data inside PhpStorm.",
       "testo": "A PHP testing framework: classes, functions or attributes, no TestCase. PHP 8.2+, open beta.",
