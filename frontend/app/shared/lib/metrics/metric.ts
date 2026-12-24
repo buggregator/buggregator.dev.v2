@@ -31,10 +31,14 @@ export const stepClock = (set: MetricSet, step: number) => clock(set.startMinute
 const PHYSICAL = new Set(['ms', 'MiB', '%'])
 const rounded = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : String(Number(v.toFixed(1))))
 
+/** «650 ms», «1,234»: a count goes without its unit. */
+export const withUnit = (metric: Metric, value: number) =>
+  PHYSICAL.has(metric.unit) ? `${rounded(value)} ${metric.unit}` : rounded(value)
+
 /** The value of the last full step and what it is: «650 ms», «p95». */
 export function latestValue(metric: Metric, stepMinutes: number): { value: string, note: string } {
   const last = mainValues(metric).findLast(v => v !== null) ?? 0
-  const value = PHYSICAL.has(metric.unit) ? `${rounded(last)} ${metric.unit}` : rounded(last)
+  const value = withUnit(metric, last)
   if (metric.type === 'distribution') return { value, note: 'p95' }
   if (metric.type === 'counter') return { value, note: `${metric.unit || 'item'}s in ${stepMinutes} minutes` }
   return { value, note: PHYSICAL.has(metric.unit) ? 'average' : `${metric.unit}s` }
