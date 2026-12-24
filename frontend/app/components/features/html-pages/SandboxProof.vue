@@ -70,7 +70,7 @@ const tryCount = ref(0)
 }
 
 .proof__frame {
-  flex: 1 0 492px;
+  flex: 1 0 508px;
 }
 
 .proof__code {
