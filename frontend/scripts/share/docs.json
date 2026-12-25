@@ -14,6 +14,7 @@
   {"path":"/config/inspector.html","title":"Inspector","sub":"Application Monitoring","section":"Integrations"},
   {"path":"/config/llm-inspector.html","title":"LLM Inspector","sub":"Calls to Language Models","section":"Integrations"},
   {"path":"/config/logs.html","title":"Logs Screen","section":"Integrations"},
+  {"path":"/config/looks.html","title":"Looks: Classic, Calm, Desk","section":"Configuration"},
   {"path":"/config/mcp.html","title":"MCP (Model Context Protocol)","section":"Configuration"},
   {"path":"/config/metrics.html","title":"Metrics","section":"Configuration"},
   {"path":"/config/mock-server.html","title":"Mock Server","sub":"Fake API Responses","section":"Integrations"},
