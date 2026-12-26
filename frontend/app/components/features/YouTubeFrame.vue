@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ANSWER_TIMEOUT, GREETING, playerNews, playerUrl, STALL_TIMEOUT, YOUTUBE_ORIGIN } from '~/shared/lib/youtube/player'
+import { ANSWER_TIMEOUT, GREETING, LOAD_TIMEOUT, playerNews, playerUrl, STALL_TIMEOUT, YOUTUBE_ORIGIN } from '~/shared/lib/youtube/player'
 
 // The YouTube player of one video (#13216). Put on the page only by a click:
 // from then on the browser talks to YouTube, never before. `answer`: the
@@ -26,6 +26,8 @@ const failAfter = (ms: number) => {
 // The words hold no secret, and a blocked frame has no origin to name.
 const greet = () => GREETING.forEach(m => frame.value?.contentWindow?.postMessage(m, '*'))
 const onLoad = () => {
+  if (hasAnswered) return
+  failAfter(ANSWER_TIMEOUT)
   greet()
   clearInterval(hello)
   hello = setInterval(greet, 250)
@@ -54,7 +56,7 @@ const onMessage = (e: MessageEvent) => {
 
 onMounted(() => {
   window.addEventListener('message', onMessage)
-  failAfter(ANSWER_TIMEOUT)
+  failAfter(LOAD_TIMEOUT)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('message', onMessage)

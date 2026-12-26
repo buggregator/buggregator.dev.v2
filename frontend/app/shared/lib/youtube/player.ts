@@ -2,8 +2,10 @@
 // the frame and the messages it exchanges with the page (#13216).
 export const YOUTUBE_ORIGIN = 'https://www.youtube-nocookie.com'
 
-/** No word from the player in this time: YouTube is blocked or down. */
-export const ANSWER_TIMEOUT = 6000
+/** The frame has not loaded in this time: no way to YouTube. A slow network gets its time. */
+export const LOAD_TIMEOUT = 10000
+/** The frame has loaded, but not a word from the player: it is an error page. */
+export const ANSWER_TIMEOUT = 4000
 /** The first picture still loading after this time: YouTube is too slow here. */
 export const STALL_TIMEOUT = 8000
 
