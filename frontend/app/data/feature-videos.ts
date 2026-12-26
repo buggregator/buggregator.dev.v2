@@ -20,7 +20,7 @@ export type FeatureVideo = {
 }
 
 // Our YouTube channel, for the footer and the links under a video. Empty: no links.
-export const YOUTUBE_CHANNEL: string = ''
+export const YOUTUBE_CHANNEL: string = 'https://www.youtube.com/@buggregator'
 
 const PUBLISHED = '2026-12-11'
 
@@ -32,6 +32,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to the Errors page: errors as they arrive, repeats in one group, what the customer wrote, the line that threw, the steps before it, tags, and the whole request across three services.',
     seconds: 65,
     published: '2026-12-24',
+    youtube: 'OYSaKacbaCE',
     isCurrent: true,
   },
   'traces': {
@@ -48,6 +49,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to LLM calls: the calls of one chat together, with tokens and an estimated cost, a tool call and its answer, a failed call and its retry, all that a call sent, and its trace.',
     seconds: 70,
     published: '2026-12-24',
+    youtube: 'WCtxVA8oSOk',
     isCurrent: true,
   },
   'logs': {
@@ -56,6 +58,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to the Logs page: Monolog, Sentry and OpenTelemetry in one list, the errors per minute, search by an order number, all lines of one request, and the way to its trace.',
     seconds: 65,
     published: '2026-12-24',
+    youtube: '_LoF204NMIE',
     isCurrent: true,
   },
   'mail': {
@@ -64,6 +67,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to catching email locally: every mail in one inbox, how it looks on a phone, a check of its links, the attached invoice, and a rule that makes the mail server refuse the next one.',
     seconds: 65,
     published: '2026-12-24',
+    youtube: 'YxHPP7k6gno',
     isCurrent: true,
   },
   'http-dumps': {
@@ -72,6 +76,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to HTTP dumps: a payment webhook as it arrives, its body and signature, sent again to your handler until it answers 200, with a changed amount it gets 401, and the export as cURL, .http and HAR.',
     seconds: 67,
     published: '2026-12-24',
+    youtube: 'kiLLMHMC19M',
     isCurrent: true,
   },
   'mock-server': {
@@ -80,6 +85,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to the mock server: rules, matching a request, the response to send, every call it got, requests with no match and importing an OpenAPI spec.',
     seconds: 95,
     published: PUBLISHED,
+    youtube: 'RbcpdeIpli0',
   },
   'var-dumps': {
     name: 'var-dumps',
@@ -101,6 +107,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to Inspector transactions in Buggregator: the request list, the request summary, the timeline, and host, headers and URL, on your machine.',
     seconds: 60,
     published: '2026-12-11',
+    youtube: 'uqoJTRx2bX4',
   },
   'sms': {
     name: 'sms',
@@ -116,6 +123,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to metric charts: the numbers your services send on one wall, a chart opened and split by route, the slow traces behind a spike, from Sentry SDKs and OpenTelemetry.',
     seconds: 64,
     published: '2026-12-24',
+    youtube: 's_g3tlwjHnE',
     isCurrent: true,
   },
   'xdebug': {
@@ -131,6 +139,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to the built-in MCP server: a coding agent asked in plain words reads the last error through read-only tools, and its answer matches the same event, request and stack trace in the UI.',
     seconds: 77,
     published: '2026-12-11',
+    youtube: 'pWsPaOo1mwg',
   },
   'overview': {
     name: 'overview',
@@ -138,6 +147,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short tour of Buggregator: one local server for errors, traces, logs, mail and dumps, sections with counts, full event detail, the trace waterfall, logs, caught mail and Ctrl+K to jump anywhere.',
     seconds: 82,
     published: '2026-12-11',
+    youtube: 'qaEzpVCfe9w',
   },
   'ray': {
     name: 'ray',
