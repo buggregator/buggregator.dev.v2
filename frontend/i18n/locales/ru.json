@@ -129,6 +129,10 @@
       }
     }
   },
+  "video": {
+    "onYoutube": "Смотреть на YouTube",
+    "channel": "Все ролики на нашем канале"
+  },
   "footer": {
     "tagline": "Ошибки, дампы, письма и логи вашего приложения в одном окне. Бесплатно и с открытым кодом.",
     "community": "Сообщество",
@@ -140,6 +144,7 @@
       "gettingStarted": "Быстрый старт",
       "github": "GitHub",
       "discord": "Discord",
+      "youtube": "YouTube",
       "contributing": "Участие в разработке",
       "bugs": "Баг-репорты",
       "changelog": "Журнал изменений",

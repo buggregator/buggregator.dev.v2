@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { YOUTUBE_CHANNEL } from '~/data/feature-videos'
 import HeroSection from '~/components/sections/HeroSection.vue'
 import HomeCommunity from '~/components/home/HomeCommunity.vue'
 import HomeEcosystem from '~/components/home/HomeEcosystem.vue'
@@ -48,7 +49,7 @@ useHead({
         description: t('hero.subheadline'),
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         softwareHelp: { '@type': 'CreativeWork', url: 'https://docs.buggregator.dev/' },
-        sameAs: ['https://github.com/buggregator/server'],
+        sameAs: ['https://github.com/buggregator/server', ...(YOUTUBE_CHANNEL ? [YOUTUBE_CHANNEL] : [])],
       },
     ]),
   }],

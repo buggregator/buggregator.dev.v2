@@ -129,6 +129,10 @@
       }
     }
   },
+  "video": {
+    "onYoutube": "Ver en YouTube",
+    "channel": "Todos los vídeos en nuestro canal"
+  },
   "footer": {
     "tagline": "Errores, dumps, emails y logs de tu app en una sola ventana. Gratis y de código abierto.",
     "community": "Comunidad",
@@ -140,6 +144,7 @@
       "gettingStarted": "Empezar",
       "github": "GitHub",
       "discord": "Discord",
+      "youtube": "YouTube",
       "contributing": "Contribuir",
       "bugs": "Reportar bugs",
       "changelog": "Registro de cambios",

@@ -4,6 +4,7 @@ import FooterGroup from '~/components/layout/AppFooter/FooterGroup.vue'
 import FooterLink from '~/components/layout/AppFooter/FooterLink.vue'
 import FooterSea from '~/components/layout/AppFooter/FooterSea.vue'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES } from '~/data/features'
+import { YOUTUBE_CHANNEL } from '~/data/feature-videos'
 import { FOOTER_RESOURCES, footerCommunity } from '~/data/footer'
 import type { FooterLink as FooterLinkData } from '~/data/footer'
 
@@ -17,7 +18,7 @@ const { discordUrl } = useRuntimeConfig().public
 
 const side = computed(() => [
   { id: 'resources', title: t('footer.resources'), links: FOOTER_RESOURCES },
-  { id: 'community', title: t('footer.community'), links: footerCommunity(discordUrl as string) },
+  { id: 'community', title: t('footer.community'), links: footerCommunity(discordUrl as string, YOUTUBE_CHANNEL) },
 ])
 
 function linkProps(link: FooterLinkData) {

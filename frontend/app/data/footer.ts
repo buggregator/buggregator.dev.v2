@@ -17,11 +17,12 @@ export const FOOTER_RESOURCES: FooterLink[] = [
   { label: 'footer.links.plugin', href: 'https://plugins.jetbrains.com/plugin/26344-buggregator' },
 ]
 
-// Discord's invite lives in runtime config.
-export function footerCommunity(discordUrl: string): FooterLink[] {
+// Discord's invite lives in runtime config; no channel address yet: no link.
+export function footerCommunity(discordUrl: string, youtubeUrl = ''): FooterLink[] {
   return [
     { label: 'footer.links.github', href: 'https://github.com/buggregator/server' },
     { label: 'footer.links.discord', href: discordUrl },
+    ...(youtubeUrl ? [{ label: 'footer.links.youtube', href: youtubeUrl }] : []),
     { label: 'footer.links.bugs', href: 'https://github.com/buggregator/server/issues' },
     { label: 'footer.links.sponsors', to: '/sponsors', localized: true },
   ]

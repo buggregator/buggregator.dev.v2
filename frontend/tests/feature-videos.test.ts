@@ -62,3 +62,16 @@ test('the schema gives absolute links and an ISO duration', () => {
   assert.equal(schema.thumbnailUrl, 'https://buggregator.dev/videos/errors-poster.jpg')
   assert.equal(schema.duration, 'PT1M5S')
 })
+
+test('the schema names the player of a video on YouTube, beside our file', () => {
+  const schema = videoSchema({ ...VIDEOS.errors!, youtube: 'abc_DEF-123' }, 'https://buggregator.dev')
+  assert.equal(schema.embedUrl, 'https://www.youtube.com/embed/abc_DEF-123')
+  assert.equal(schema.contentUrl, 'https://buggregator.dev/videos/errors.mp4')
+  assert.ok(!('embedUrl' in videoSchema({ ...VIDEOS.errors!, youtube: undefined }, 'https://buggregator.dev')))
+})
+
+test('YouTube ids are whole and each stands once', () => {
+  const ids = Object.values(VIDEOS).flatMap(v => v.youtube ?? [])
+  for (const id of ids) assert.match(id, /^[\w-]{11}$/)
+  assert.equal(new Set(ids).size, ids.length)
+})

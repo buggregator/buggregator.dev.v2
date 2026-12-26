@@ -27,3 +27,9 @@ test('Tips, Cases and Releases sit in Resources; Sponsors is a page of this site
   const sponsors = footerCommunity('https://discord.gg/x').find(l => l.label === 'footer.links.sponsors')
   assert.deepEqual(sponsors, { label: 'footer.links.sponsors', to: '/sponsors', localized: true })
 })
+
+test('YouTube stands in Community once the channel has an address', () => {
+  const youtube = (url?: string) => footerCommunity('https://discord.gg/x', url).filter(l => l.label === 'footer.links.youtube')
+  assert.deepEqual(youtube(), [])
+  assert.deepEqual(youtube('https://www.youtube.com/@x'), [{ label: 'footer.links.youtube', href: 'https://www.youtube.com/@x' }])
+})

@@ -13,9 +13,14 @@ export type FeatureVideo = {
   seconds: number
   /** When the video went on the site, YYYY-MM-DD. */
   published: string
+  /** Id of the video on our YouTube channel: it plays there. None: our file plays. */
+  youtube?: string
   /** Made on the shop Northwind and server 2.23.0; the home page shows these only. */
   isCurrent?: boolean
 }
+
+// Our YouTube channel, for the footer and the links under a video. Empty: no links.
+export const YOUTUBE_CHANNEL: string = ''
 
 const PUBLISHED = '2026-12-11'
 
@@ -194,6 +199,9 @@ export function videoFiles(name: string) {
   }
 }
 
+// The video's own page on YouTube.
+export const youtubeUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`
+
 // schema.org VideoObject for the page, so search engines list the video.
 export function videoSchema(video: FeatureVideo, origin: string) {
   const files = videoFiles(video.name)
@@ -204,6 +212,7 @@ export function videoSchema(video: FeatureVideo, origin: string) {
     description: video.description,
     thumbnailUrl: `${origin}${files.poster}`,
     contentUrl: `${origin}${files.mp4}`,
+    ...(video.youtube && { embedUrl: `https://www.youtube.com/embed/${video.youtube}` }),
     uploadDate: video.published,
     duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
   }
