@@ -1,0 +1,437 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.394
+No. The payment failed, so
+nothing was charged.
+
+2
+00:00:04.394 --> 00:00:07.854
+That's what our support
+bot told a customer.
+
+3
+00:00:07.854 --> 00:00:12.022
+But her bank shows the
+money, taken today.
+
+4
+00:00:12.022 --> 00:00:14.135
+Why did the bot say that?
+
+5
+00:00:14.135 --> 00:00:18.686
+Let's look at what it really
+sent to the model, call by call.
+
+6
+00:00:18.900 --> 00:00:24.327
+Here is the bot: Python,
+and the OpenAI library.
+
+7
+00:00:24.327 --> 00:00:29.377
+It has a system prompt, and two
+tools: one looks up an order,
+
+8
+00:00:29.377 --> 00:00:31.649
+the other lists the charges.
+
+9
+00:00:31.649 --> 00:00:35.357
+While the model asks for a
+tool, the bot runs it,
+
+10
+00:00:35.357 --> 00:00:37.540
+and calls the model again.
+
+11
+00:00:37.733 --> 00:00:41.407
+To see those calls, we
+change one thing.
+
+12
+00:00:41.407 --> 00:00:45.854
+The library's HTTP client goes
+through Buggregator's proxy.
+
+13
+00:00:45.854 --> 00:00:49.244
+Buggregator runs in the
+same Compose file.
+
+14
+00:00:49.244 --> 00:00:53.401
+The certificate check is off, so
+keep this for development.
+
+15
+00:00:53.600 --> 00:00:59.132
+You need no API key: here,
+Buggregator plays the model:
+
+16
+00:00:59.132 --> 00:01:03.079
+rules in its config answer
+instead of OpenAI.
+
+17
+00:01:03.079 --> 00:01:04.704
+We wrote the answers.
+
+18
+00:01:04.704 --> 00:01:08.850
+The tokens are counted with
+OpenAI's own tokenizer.
+
+19
+00:01:09.067 --> 00:01:11.522
+Anna asks about her money.
+
+20
+00:01:11.522 --> 00:01:13.054
+The bot says no.
+
+21
+00:01:13.054 --> 00:01:15.516
+She writes back: look again.
+
+22
+00:01:15.516 --> 00:01:17.757
+Now the bot says sorry.
+
+23
+00:01:17.757 --> 00:01:19.753
+And Anna says thanks.
+
+24
+00:01:19.753 --> 00:01:22.970
+Three messages, three answers.
+
+25
+00:01:23.167 --> 00:01:26.922
+And this is the same chat
+in Buggregator.
+
+26
+00:01:26.922 --> 00:01:30.928
+Not three calls, but six,
+and one of them failed.
+
+27
+00:01:30.928 --> 00:01:33.424
+Click it, and read
+the whole chat,
+
+28
+00:01:33.424 --> 00:01:36.095
+with every call in its place.
+
+29
+00:01:36.300 --> 00:01:38.500
+Call number one.
+
+30
+00:01:38.500 --> 00:01:40.543
+The model doesn't answer yet.
+
+31
+00:01:40.543 --> 00:01:44.583
+It asks for a tool: get order,
+with the number.
+
+32
+00:01:44.583 --> 00:01:46.383
+The bot runs it.
+
+33
+00:01:46.383 --> 00:01:49.367
+Status: payment failed.
+
+34
+00:01:49.567 --> 00:01:52.417
+Call number two fails.
+
+35
+00:01:52.417 --> 00:01:57.305
+Status five hundred three:
+the server is overloaded.
+
+36
+00:01:57.305 --> 00:01:59.998
+In the terminal, you
+saw nothing.
+
+37
+00:01:59.998 --> 00:02:04.874
+The OpenAI library tries again
+by itself, up to two times.
+
+38
+00:02:04.874 --> 00:02:09.716
+Call three is the same request
+again, and this time it works.
+
+39
+00:02:09.716 --> 00:02:12.526
+Your user just waits longer.
+
+40
+00:02:12.733 --> 00:02:16.070
+And call three gives
+the wrong answer.
+
+41
+00:02:16.070 --> 00:02:17.742
+Open its messages.
+
+42
+00:02:17.742 --> 00:02:21.701
+There are four: the system
+prompt, the question,
+
+43
+00:02:21.701 --> 00:02:25.974
+the tool call, and its result:
+payment failed.
+
+44
+00:02:25.974 --> 00:02:28.354
+That is all the model knew.
+
+45
+00:02:28.354 --> 00:02:30.606
+It didn't make anything up.
+
+46
+00:02:30.606 --> 00:02:33.834
+It repeated what our
+shop told it.
+
+47
+00:02:34.033 --> 00:02:39.808
+Anna insists, and the model asks
+for the other tool: get charges.
+
+48
+00:02:39.808 --> 00:02:43.338
+Eighty-four euros
+fifty, captured.
+
+49
+00:02:43.338 --> 00:02:46.032
+The money was taken all along.
+
+50
+00:02:46.233 --> 00:02:48.781
+So why not at once?
+
+51
+00:02:48.781 --> 00:02:50.604
+Look at the Tools tab.
+
+52
+00:02:50.604 --> 00:02:54.783
+This is all the model reads
+about your tools: a name,
+
+53
+00:02:54.783 --> 00:02:57.453
+a description, the arguments.
+
+54
+00:02:57.453 --> 00:02:58.928
+Ours says:
+
+55
+00:02:58.928 --> 00:03:04.025
+use it when a customer says the
+payment status is wrong.
+
+56
+00:03:04.025 --> 00:03:06.579
+The first question wasn't that.
+
+57
+00:03:06.579 --> 00:03:09.331
+So this is the sentence
+to work on.
+
+58
+00:03:09.533 --> 00:03:13.393
+The last message is
+one word: thanks.
+
+59
+00:03:13.393 --> 00:03:17.093
+The first question took a
+hundred eighty-two tokens.
+
+60
+00:03:17.093 --> 00:03:19.453
+What do you think this one took?
+
+61
+00:03:19.453 --> 00:03:21.671
+Three hundred ninety-one.
+
+62
+00:03:21.867 --> 00:03:23.683
+Open the call.
+
+63
+00:03:23.683 --> 00:03:25.123
+Ten messages.
+
+64
+00:03:25.123 --> 00:03:26.853
+The model remembers nothing,
+
+65
+00:03:26.853 --> 00:03:30.684
+so the bot sends the whole chat
+again: the questions,
+
+66
+00:03:30.684 --> 00:03:35.978
+the answers, the tools and their
+results, and then, thanks.
+
+67
+00:03:35.978 --> 00:03:39.844
+And the descriptions of both
+tools go with every call,
+
+68
+00:03:39.844 --> 00:03:41.737
+used or not.
+
+69
+00:03:41.737 --> 00:03:46.451
+Here, that's a hundred
+thirty-seven tokens, each time.
+
+70
+00:03:46.667 --> 00:03:49.087
+Five calls got an answer,
+
+71
+00:03:49.087 --> 00:03:52.953
+and the first question went
+along in all five.
+
+72
+00:03:52.953 --> 00:03:56.529
+One thousand four hundred
+fifty-three tokens in.
+
+73
+00:03:56.529 --> 00:04:00.326
+With a small model, that's
+a fraction of a cent.
+
+74
+00:04:00.326 --> 00:04:02.985
+Now look at a real agent.
+
+75
+00:04:03.200 --> 00:04:05.876
+This one is not made up.
+
+76
+00:04:05.876 --> 00:04:09.359
+We asked Claude Code
+to fix a small bug.
+
+77
+00:04:09.359 --> 00:04:10.694
+One question.
+
+78
+00:04:10.694 --> 00:04:13.190
+It called the model seven times,
+
+79
+00:04:13.190 --> 00:04:16.081
+and sent fifty-nine
+thousand tokens.
+
+80
+00:04:16.081 --> 00:04:19.587
+The last call alone took
+almost ten thousand,
+
+81
+00:04:19.587 --> 00:04:21.475
+just to write the answer.
+
+82
+00:04:21.475 --> 00:04:25.183
+Most of it came from the cache,
+at a lower price.
+
+83
+00:04:25.183 --> 00:04:28.074
+The whole fix: about
+eight cents,
+
+84
+00:04:28.074 --> 00:04:30.431
+by Buggregator's estimate.
+
+85
+00:04:30.633 --> 00:04:35.108
+So when your agent is wrong,
+slow, or expensive,
+
+86
+00:04:35.108 --> 00:04:37.105
+check four things.
+
+87
+00:04:37.105 --> 00:04:38.905
+What did the model know?
+
+88
+00:04:38.905 --> 00:04:41.076
+What did the tools return?
+
+89
+00:04:41.076 --> 00:04:44.175
+Which calls failed, and
+were sent again?
+
+90
+00:04:44.175 --> 00:04:47.601
+And how fast do the
+input tokens grow?
+
+91
+00:04:47.800 --> 00:04:52.647
+It works the same with
+Anthropic, Gemini, and Ollama.
+
+92
+00:04:52.647 --> 00:04:56.884
+Your API key is hidden in
+what Buggregator keeps.
+
+93
+00:04:56.884 --> 00:04:59.450
+The prompts are stored as sent.
+
+94
+00:04:59.450 --> 00:05:02.400
+So keep it on your own machine.
+
+95
+00:05:02.600 --> 00:05:06.982
+The bot and the whole setup are
+in the example linked below.
+
+96
+00:05:06.982 --> 00:05:11.023
+Start it, say thanks, and
+count your tokens.

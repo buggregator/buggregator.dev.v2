@@ -1,0 +1,341 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.915
+No signatures found matching the
+expected signature for payload.
+
+2
+00:00:05.915 --> 00:00:07.505
+The customer has paid,
+
+3
+00:00:07.505 --> 00:00:10.977
+and your order still waits
+for the payment.
+
+4
+00:00:10.977 --> 00:00:14.657
+To test a fix, do you
+have to pay again?
+
+5
+00:00:14.657 --> 00:00:17.223
+No. Catch the webhook once,
+
+6
+00:00:17.223 --> 00:00:20.962
+and send it again until
+your code is right.
+
+7
+00:00:21.167 --> 00:00:24.017
+Here is a small shop.
+
+8
+00:00:24.017 --> 00:00:27.047
+An oak table was bought
+with Stripe Checkout,
+
+9
+00:00:27.047 --> 00:00:31.795
+and Stripe calls our webhook:
+checkout session completed.
+
+10
+00:00:31.795 --> 00:00:34.373
+The handler checks
+the signature,
+
+11
+00:00:34.373 --> 00:00:38.600
+marks the order as paid,
+and sends a parcel.
+
+12
+00:00:38.800 --> 00:00:43.345
+On your computer, the Stripe
+CLI brings you the events.
+
+13
+00:00:43.345 --> 00:00:45.992
+Usually, it forwards
+them to your app.
+
+14
+00:00:45.992 --> 00:00:49.266
+We forward them to Buggregator,
+and add one header,
+
+15
+00:00:49.266 --> 00:00:51.635
+so that it keeps the request.
+
+16
+00:00:51.833 --> 00:00:55.739
+In this video, a small
+script plays Stripe,
+
+17
+00:00:55.739 --> 00:00:58.665
+so you can follow without
+an account.
+
+18
+00:00:58.665 --> 00:01:00.673
+The event has Stripe's format,
+
+19
+00:01:00.673 --> 00:01:03.646
+and Stripe's own library
+signs it.
+
+20
+00:01:03.833 --> 00:01:08.981
+And here it is, in Buggregator:
+the order number, the amount,
+
+21
+00:01:08.981 --> 00:01:11.048
+and the status, paid.
+
+22
+00:01:11.048 --> 00:01:14.369
+In the headers, there
+is Stripe-Signature.
+
+23
+00:01:14.369 --> 00:01:17.027
+T is the time of signing.
+
+24
+00:01:17.027 --> 00:01:21.927
+V1 is the signature, made from
+that time, the body,
+
+25
+00:01:21.927 --> 00:01:23.680
+and your secret.
+
+26
+00:01:23.867 --> 00:01:28.342
+Now click Replay, and type the
+address of your webhook.
+
+27
+00:01:28.342 --> 00:01:31.529
+Here, Buggregator runs in
+Docker next to the shop,
+
+28
+00:01:31.529 --> 00:01:34.704
+so the address is the
+name of the service.
+
+29
+00:01:34.704 --> 00:01:40.231
+Send. Status four hundred:
+the signature doesn't match.
+
+30
+00:01:40.433 --> 00:01:42.307
+Look at our code.
+
+31
+00:01:42.307 --> 00:01:45.129
+Express has already
+parsed the JSON,
+
+32
+00:01:45.129 --> 00:01:47.694
+and we turn it back into text.
+
+33
+00:01:47.694 --> 00:01:50.910
+The event came with seven
+hundred twenty-three bytes,
+
+34
+00:01:50.910 --> 00:01:53.488
+with spaces and line breaks.
+
+35
+00:01:53.488 --> 00:01:56.460
+Our text has five hundred
+thirty-seven.
+
+36
+00:01:56.460 --> 00:01:59.757
+The same data, but not
+the same bytes.
+
+37
+00:01:59.757 --> 00:02:02.742
+And the signature
+is about bytes.
+
+38
+00:02:02.933 --> 00:02:06.061
+So this route gets the raw body,
+
+39
+00:02:06.061 --> 00:02:09.150
+and it stands before
+the JSON parser.
+
+40
+00:02:09.150 --> 00:02:12.239
+And we check exactly
+what came in.
+
+41
+00:02:12.433 --> 00:02:16.014
+Restart the shop, and
+click Send again.
+
+42
+00:02:16.014 --> 00:02:18.731
+The same event, the
+same signature,
+
+43
+00:02:18.731 --> 00:02:20.530
+and nobody had to pay.
+
+44
+00:02:20.530 --> 00:02:22.179
+Status two hundred.
+
+45
+00:02:22.179 --> 00:02:25.593
+The order is paid, and
+there is one parcel.
+
+46
+00:02:25.800 --> 00:02:27.883
+But we are not done.
+
+47
+00:02:27.883 --> 00:02:32.005
+Stripe's docs say that the same
+event may arrive more than once.
+
+48
+00:02:32.005 --> 00:02:35.035
+So let's try it: send again.
+
+49
+00:02:35.035 --> 00:02:38.135
+Status two hundred,
+all looks fine.
+
+50
+00:02:38.135 --> 00:02:40.759
+But now there are two parcels.
+
+51
+00:02:40.759 --> 00:02:44.626
+The customer paid for one
+table, and gets two.
+
+52
+00:02:44.833 --> 00:02:47.160
+Every event has an ID,
+
+53
+00:02:47.160 --> 00:02:50.353
+and a repeated delivery
+has the same one.
+
+54
+00:02:50.353 --> 00:02:54.730
+So remember it, and skip what
+you have already seen.
+
+55
+00:02:54.730 --> 00:02:57.493
+Here, it's a set in memory.
+
+56
+00:02:57.493 --> 00:03:01.151
+In a real app, keep it
+in your database.
+
+57
+00:03:01.367 --> 00:03:04.902
+Restart the shop, and send
+the event twice.
+
+58
+00:03:04.902 --> 00:03:07.676
+The first answer: received.
+
+59
+00:03:07.676 --> 00:03:09.824
+The second: duplicate.
+
+60
+00:03:09.824 --> 00:03:13.320
+And still, there is
+just one parcel.
+
+61
+00:03:13.533 --> 00:03:15.233
+One more thing.
+
+62
+00:03:15.233 --> 00:03:19.285
+Stripe's library accepts a
+signature for five minutes.
+
+63
+00:03:19.285 --> 00:03:23.012
+Come back after lunch, and
+the same replay fails:
+
+64
+00:03:23.012 --> 00:03:26.147
+timestamp outside the
+tolerance zone.
+
+65
+00:03:26.147 --> 00:03:30.326
+Then ask for a fresh delivery:
+stripe events resend,
+
+66
+00:03:30.326 --> 00:03:32.532
+with the ID of the event.
+
+67
+00:03:32.532 --> 00:03:34.913
+No new payment here, either.
+
+68
+00:03:35.100 --> 00:03:39.482
+And remember: a replay
+is a real request.
+
+69
+00:03:39.482 --> 00:03:42.617
+On your own machine, that's
+what you want.
+
+70
+00:03:42.617 --> 00:03:46.635
+Look twice before you send
+it to a live server.
+
+71
+00:03:46.833 --> 00:03:49.358
+The shop, both bugs,
+
+72
+00:03:49.358 --> 00:03:53.224
+and the script are in the
+example linked below.
+
+73
+00:03:53.224 --> 00:03:57.021
+Break it, catch it,
+and send it again.

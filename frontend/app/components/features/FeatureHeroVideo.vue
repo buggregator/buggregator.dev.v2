@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
+import YouTubeFrame from '~/components/features/YouTubeFrame.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
-import { type FeatureVideo, videoFiles, videoLength, videoSchema } from '~/data/feature-videos'
+import SiteLink from '~/components/ui/SiteLink.vue'
+import { type FeatureVideo, videoFiles, videoLength, videoSchema, YOUTUBE_CHANNEL, youtubeUrl } from '~/data/feature-videos'
 
 // A video guide in a feature page's hero (#9501): the poster first, the video
 // loads only after a click and then plays with sound and its controls. Nothing
 // plays by itself, so reduced motion is respected as is. The 16:9 box is
 // there from the server render on, so nothing below it moves. A page with
 // several videos gets a switcher above the frame; the first shows first.
+// A video on YouTube plays there (#13216), so the view counts for the channel;
+// without an id, or when YouTube does not answer, our own file plays.
 const props = defineProps<{
   videos: FeatureVideo[]
   // Hidden until opened (the home tour dialog): the poster waits until shown.
@@ -17,34 +21,55 @@ const props = defineProps<{
 }>()
 
 const current = ref(0)
-const video = computed(() => props.videos[current.value] ?? props.videos[0])
+const video = computed(() => props.videos[current.value] ?? props.videos[0]!)
 const files = computed(() => videoFiles(video.value.name))
 const length = computed(() => videoLength(video.value.seconds))
-const playing = ref(false)
+// `connecting`: the cover stays until the YouTube player answers.
+const state = ref<'cover' | 'connecting' | 'youtube' | 'file'>('cover')
 const player = ref<HTMLVideoElement | null>(null)
+const youtube = ref<InstanceType<typeof YouTubeFrame> | null>(null)
+const frame = ref<HTMLElement | null>(null)
+const { t } = useI18n()
 
 // Another video: its poster, nothing plays until the next click.
 const choose = (index: number) => {
   current.value = index
-  playing.value = false
+  state.value = 'cover'
 }
 
 // «Errors in Buggregator» → «Errors», for the switcher.
 const shortTitle = (v: FeatureVideo) => v.title.replace(/ in Buggregator$/, '')
 
-const play = async () => {
-  playing.value = true
+const play = () => {
+  if (state.value !== 'cover') return
+  if (video.value.youtube) state.value = 'connecting'
+  else playFile()
+}
+
+const playFile = async (takesFocus = true) => {
+  state.value = 'file'
   await nextTick()
-  player.value?.focus()
+  if (takesFocus) player.value?.focus()
   // A click started it, so the browser lets it play with sound; if it still
   // refuses, the controls are there.
   player.value?.play().catch(() => {})
 }
 
+// The cover goes; the keyboard moves on to the player only from the cover or
+// the player: seconds have passed, the visitor may be elsewhere on the page.
+const hasFocus = () => !!frame.value?.contains(document.activeElement)
+const onFail = () => playFile(hasFocus())
+const onAnswer = async () => {
+  const hadFocus = hasFocus()
+  state.value = 'youtube'
+  await nextTick()
+  if (hadFocus) youtube.value?.focus()
+}
+
 // Back to the poster (a dialog closing): the video stops and unloads.
 const stop = () => {
   player.value?.pause()
-  playing.value = false
+  state.value = 'cover'
 }
 
 defineExpose({ play, stop })
@@ -80,9 +105,9 @@ useHead({
         {{ shortTitle(v) }} <span class="feature-video__length">{{ videoLength(v.seconds) }}</span>
       </button>
     </div>
-    <div class="feature-video__frame">
+    <div ref="frame" class="feature-video__frame">
       <video
-        v-if="playing"
+        v-if="state === 'file'"
         :key="video.name"
         ref="player"
         class="feature-video__media"
@@ -97,10 +122,22 @@ useHead({
         <track kind="captions" :src="files.captions" srclang="en" label="English" default>
         <track kind="chapters" :src="files.chapters" srclang="en" label="Chapters">
       </video>
+      <YouTubeFrame
+        v-if="video.youtube && (state === 'connecting' || state === 'youtube')"
+        :id="video.youtube"
+        :key="video.name"
+        ref="youtube"
+        class="feature-video__media"
+        :title="`${video.title}, video guide`"
+        @answer="onAnswer"
+        @fail="onFail"
+      />
       <button
-        v-else
+        v-if="state === 'cover' || state === 'connecting'"
         type="button"
         class="feature-video__poster"
+        :class="{ 'is-connecting': state === 'connecting' }"
+        :aria-busy="state === 'connecting'"
         data-test="feature-video-play"
         @click="play"
       >
@@ -122,6 +159,10 @@ useHead({
         </span>
       </button>
     </div>
+    <figcaption v-if="video.youtube && !isRepeated" class="feature-video__links">
+      <SiteLink :href="youtubeUrl(video.youtube)">{{ t('video.onYoutube') }}</SiteLink>
+      <SiteLink v-if="YOUTUBE_CHANNEL" :href="YOUTUBE_CHANNEL">{{ t('video.channel') }}</SiteLink>
+    </figcaption>
   </figure>
 </template>
 
@@ -219,6 +260,24 @@ useHead({
 
 .feature-video__poster:hover .feature-video__play {
   scale: 1.06;
+}
+
+/* The player loads: the button breathes, slowly enough to be calm. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-connecting .feature-video__play {
+    animation: feature-video-wait 1.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes feature-video-wait {
+    to { opacity: 0.55; }
+  }
+}
+
+.feature-video__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: 14px;
 }
 
 .feature-video__label {

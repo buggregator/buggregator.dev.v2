@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.140
+Could not connect to
+debugging client.
+
+2
+00:00:03.140 --> 00:00:07.459
+If you gave up on Xdebug in
+Docker, you know this line.
+
+3
+00:00:07.459 --> 00:00:12.149
+It means one thing: at the
+address Xdebug tried,
+
+4
+00:00:12.149 --> 00:00:13.775
+nobody answered.
+
+5
+00:00:13.775 --> 00:00:18.012
+Let's set it up from zero,
+and stop PHP on a line,
+
+6
+00:00:18.012 --> 00:00:20.033
+right in the browser.
+
+7
+00:00:20.233 --> 00:00:23.129
+Here is a small booking page.
+
+8
+00:00:23.129 --> 00:00:26.601
+From Friday to Monday,
+that is three nights.
+
+9
+00:00:26.601 --> 00:00:28.748
+The page says two.
+
+10
+00:00:28.748 --> 00:00:33.149
+The app runs in one container,
+from the official PHP image,
+
+11
+00:00:33.149 --> 00:00:36.597
+and Xdebug is not in that image.
+
+12
+00:00:36.800 --> 00:00:40.126
+Step one: the Dockerfile.
+
+13
+00:00:40.126 --> 00:00:42.146
+pecl installs Xdebug,
+
+14
+00:00:42.146 --> 00:00:45.211
+and docker-php-ext-enable
+turns it on.
+
+15
+00:00:45.211 --> 00:00:49.646
+We pin the version, so the next
+build gives the same result.
+
+16
+00:00:49.646 --> 00:00:52.886
+The last line copies
+our settings.
+
+17
+00:00:53.100 --> 00:00:56.426
+Step two: the settings file.
+
+18
+00:00:56.426 --> 00:00:59.758
+Mode debug turns on
+step debugging.
+
+19
+00:00:59.758 --> 00:01:02.219
+Start with request, trigger,
+
+20
+00:01:02.219 --> 00:01:06.225
+means that Xdebug starts only
+when a request asks for it.
+
+21
+00:01:06.225 --> 00:01:09.604
+All other requests run as usual.
+
+22
+00:01:09.800 --> 00:01:14.484
+Build it, start it, and ask
+PHP for its version.
+
+23
+00:01:14.484 --> 00:01:17.341
+With Xdebug: it's there.
+
+24
+00:01:18.800 --> 00:01:23.914
+Now a request that asks for the
+debugger: XDEBUG_TRIGGER,
+
+25
+00:01:23.914 --> 00:01:25.411
+in the address.
+
+26
+00:01:25.411 --> 00:01:28.367
+The page comes back as
+if nothing happened.
+
+27
+00:01:28.367 --> 00:01:31.054
+But look in the log
+of the container.
+
+28
+00:01:31.054 --> 00:01:38.183
+Xdebug tried localhost, port
+9003, and could not connect.
+
+29
+00:01:38.367 --> 00:01:40.868
+We never set that address.
+
+30
+00:01:40.868 --> 00:01:44.920
+It is the default, and
+here is the catch.
+
+31
+00:01:44.920 --> 00:01:48.554
+Xdebug makes this call from
+inside the container.
+
+32
+00:01:48.554 --> 00:01:52.653
+And in there, localhost is
+the container itself,
+
+33
+00:01:52.653 --> 00:01:54.871
+not your computer.
+
+34
+00:01:55.067 --> 00:02:00.366
+The advice you will find is
+host.docker.internal.
+
+35
+00:02:00.366 --> 00:02:02.967
+That name means your computer.
+
+36
+00:02:02.967 --> 00:02:04.825
+Docker Desktop knows it.
+
+37
+00:02:04.825 --> 00:02:10.386
+Plain Linux does not, until you
+add these two lines to Compose.
+
+38
+00:02:10.386 --> 00:02:15.471
+And then an IDE on your computer
+has to listen on that port.
+
+39
+00:02:15.471 --> 00:02:19.651
+If you work with an IDE,
+that is your way.
+
+40
+00:02:19.867 --> 00:02:22.136
+There is a shorter way:
+
+41
+00:02:22.136 --> 00:02:26.037
+run the debugger in the
+same Compose file.
+
+42
+00:02:26.037 --> 00:02:28.661
+Buggregator is one container.
+
+43
+00:02:28.661 --> 00:02:31.749
+This line turns on
+its Xdebug proxy.
+
+44
+00:02:31.749 --> 00:02:35.639
+And this one matters: listen
+on all addresses.
+
+45
+00:02:35.639 --> 00:02:38.401
+By default it listens on
+its own localhost,
+
+46
+00:02:38.401 --> 00:02:41.758
+and that is the same mistake
+from the other side.
+
+47
+00:02:41.967 --> 00:02:46.500
+Now the address is just the name
+of the service: buggregator.
+
+48
+00:02:46.500 --> 00:02:48.555
+One more line in the settings.
+
+49
+00:02:48.555 --> 00:02:50.866
+It says nothing about
+your computer,
+
+50
+00:02:50.866 --> 00:02:54.338
+so the whole team can
+use the same file.
+
+51
+00:02:54.533 --> 00:02:57.685
+Build again, send the
+same request,
+
+52
+00:02:57.685 --> 00:03:01.144
+and open the Xdebug page
+in Buggregator.
+
+53
+00:03:01.144 --> 00:03:03.478
+There it is: a session.
+
+54
+00:03:03.478 --> 00:03:05.405
+The connection works.
+
+55
+00:03:05.405 --> 00:03:07.994
+But it says Finished.
+
+56
+00:03:07.994 --> 00:03:13.219
+PHP ran to the end, because
+nobody told it where to stop.
+
+57
+00:03:13.433 --> 00:03:16.039
+So let's set a breakpoint.
+
+58
+00:03:16.039 --> 00:03:20.486
+One thing to know: the path
+is the one PHP sees,
+
+59
+00:03:20.486 --> 00:03:22.273
+inside the container.
+
+60
+00:03:22.273 --> 00:03:28.415
+So it starts with
+/var/www/html,
+
+61
+00:03:28.415 --> 00:03:30.795
+not with a folder on
+your computer.
+
+62
+00:03:30.795 --> 00:03:33.791
+Then a colon, and
+the line number.
+
+63
+00:03:34.000 --> 00:03:38.649
+Send the request once more,
+and PHP stops on our line.
+
+64
+00:03:38.649 --> 00:03:41.645
+Here is the code, here
+are the variables,
+
+65
+00:03:41.645 --> 00:03:43.943
+and here is the call stack.
+
+66
+00:03:43.943 --> 00:03:46.464
+The request waits for us.
+
+67
+00:03:46.667 --> 00:03:49.610
+Step over runs one
+line at a time.
+
+68
+00:03:49.610 --> 00:03:51.398
+The check-in, as a number.
+
+69
+00:03:51.398 --> 00:03:52.675
+The check-out.
+
+70
+00:03:52.675 --> 00:03:57.853
+Between them:
+255,600 seconds.
+
+71
+00:03:57.853 --> 00:04:02.218
+Divided by a day, that is 2.958.
+
+72
+00:04:02.218 --> 00:04:03.728
+Not three.
+
+73
+00:04:03.933 --> 00:04:06.098
+One hour is missing.
+
+74
+00:04:06.098 --> 00:04:08.246
+That weekend the clocks
+go forward,
+
+75
+00:04:08.246 --> 00:04:11.810
+so Sunday has only 23 hours.
+
+76
+00:04:11.810 --> 00:04:16.129
+And the last line cuts off
+everything after the point.
+
+77
+00:04:16.129 --> 00:04:19.554
+So the guest pays
+for two nights.
+
+78
+00:04:19.767 --> 00:04:25.809
+The fix: let PHP count the days,
+with its own date objects.
+
+79
+00:04:25.809 --> 00:04:30.744
+Release the old request, load
+the page again: three nights,
+
+80
+00:04:30.744 --> 00:04:33.438
+360 euros.
+
+81
+00:04:33.633 --> 00:04:37.470
+If yours doesn't stop,
+check four things.
+
+82
+00:04:37.470 --> 00:04:40.488
+Does php -v show Xdebug?
+
+83
+00:04:40.488 --> 00:04:43.031
+Does the request carry
+the trigger?
+
+84
+00:04:43.031 --> 00:04:47.727
+In the log, which address comes
+after the word Tried?
+
+85
+00:04:47.727 --> 00:04:50.078
+And is the path of
+the breakpoint
+
+86
+00:04:50.078 --> 00:04:52.505
+the one inside the container?
+
+87
+00:04:52.700 --> 00:04:55.689
+Keep this on your own machine.
+
+88
+00:04:55.689 --> 00:05:00.237
+Everyone who can open this page
+can step through your requests.
+
+89
+00:05:00.237 --> 00:05:03.259
+And if you walk away
+from a paused one,
+
+90
+00:05:03.259 --> 00:05:06.835
+Buggregator lets it go
+after ten minutes.
+
+91
+00:05:07.033 --> 00:05:11.218
+The whole setup is in the
+example linked below:
+
+92
+00:05:11.218 --> 00:05:14.736
+three small files and the
+page with the bug.
+
+93
+00:05:14.736 --> 00:05:18.196
+Start it, and set your
+first breakpoint.

@@ -14,9 +14,15 @@ test('a page finds its video by path, with or without a locale prefix or trailin
   const [page, videos] = Object.entries(FEATURE_VIDEOS)[0]!
   for (const path of [page, `${page}/`, `/ru${page}`, `${page}?x=1#setup`]) assert.deepEqual(names(path), videos)
   assert.deepEqual(names('/features/sms'), ['sms'])
-  assert.deepEqual(names('/features/xdebug'), ['xdebug'])
-  assert.deepEqual(names('/features/http-dumps'), ['http-dumps'])
-  assert.deepEqual(names('/features/mcp-api'), ['ai-agents'])
+  // The short guide of the page first, a long video after it.
+  assert.deepEqual(names('/features/xdebug'), ['xdebug', 'xdebug-docker'])
+  assert.deepEqual(names('/features/http-dumps'), ['http-dumps', 'stripe-webhooks'])
+  assert.deepEqual(names('/features/mcp-api'), ['ai-agents', 'claude-code-xdebug'])
+  assert.deepEqual(names('/features/llm-calls'), ['llm-calls', 'ai-agent-calls'])
+  assert.deepEqual(names('/features/traces'), ['traces', 'opentelemetry-php-go'])
+  assert.deepEqual(names('/features/dumps'), ['var-dumps', 'ray'])
+  assert.deepEqual(names('/features/inspector'), ['inspector'])
+  assert.deepEqual(names('/features/profiler'), ['profiler'])
   assert.deepEqual(names('/features/ide-integration'), [])
   assert.deepEqual(names(`${page}-old`), [])
   assert.deepEqual(names('/features/metrics'), ['metrics'])
@@ -61,4 +67,27 @@ test('the schema gives absolute links and an ISO duration', () => {
   assert.equal(schema.contentUrl, 'https://buggregator.dev/videos/errors.mp4')
   assert.equal(schema.thumbnailUrl, 'https://buggregator.dev/videos/errors-poster.jpg')
   assert.equal(schema.duration, 'PT1M5S')
+  // With a time zone: without one Google takes that of its own robot.
+  assert.equal(schema.uploadDate, '2026-12-24T12:00:00+04:00')
+})
+
+test('the schema names the player of a video on YouTube, beside our file', () => {
+  const schema = videoSchema({ ...VIDEOS.errors!, youtube: 'abc_DEF-123' }, 'https://buggregator.dev')
+  assert.equal(schema.embedUrl, 'https://www.youtube.com/embed/abc_DEF-123')
+  assert.equal(schema.contentUrl, 'https://buggregator.dev/videos/errors.mp4')
+  assert.ok(!('embedUrl' in videoSchema({ ...VIDEOS.errors!, youtube: undefined }, 'https://buggregator.dev')))
+})
+
+// Not uploaded yet: YouTube takes a few videos a day. Empty this list with their ids.
+const WAITS_FOR_YOUTUBE = ['xdebug', 'profiler']
+
+test('every video a visitor can open plays on YouTube, but those that wait for the upload', () => {
+  const shown = [HOME_VIDEO, ...Object.values(FEATURE_VIDEOS).flat()]
+  assert.deepEqual(shown.filter(name => !VIDEOS[name]!.youtube).sort(), [...WAITS_FOR_YOUTUBE].sort())
+})
+
+test('YouTube ids are whole and each stands once', () => {
+  const ids = Object.values(VIDEOS).flatMap(v => v.youtube ?? [])
+  for (const id of ids) assert.match(id, /^[\w-]{11}$/)
+  assert.equal(new Set(ids).size, ids.length)
 })

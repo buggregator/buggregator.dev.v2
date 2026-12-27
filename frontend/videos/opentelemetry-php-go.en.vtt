@@ -1,0 +1,383 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.244
+This order takes more
+than a second.
+
+2
+00:00:03.244 --> 00:00:06.635
+Two services work on
+it: a shop in PHP,
+
+3
+00:00:06.635 --> 00:00:08.922
+and a stock service in Go.
+
+4
+00:00:08.922 --> 00:00:10.536
+Which one is slow?
+
+5
+00:00:10.536 --> 00:00:13.625
+One picture tells you: a trace.
+
+6
+00:00:13.833 --> 00:00:17.449
+The shop sends the basket
+to the stock service.
+
+7
+00:00:17.449 --> 00:00:21.222
+And the stock service asks
+Postgres, for every item,
+
+8
+00:00:21.222 --> 00:00:23.046
+how many are left.
+
+9
+00:00:23.233 --> 00:00:26.756
+OpenTelemetry can measure
+all of this.
+
+10
+00:00:26.756 --> 00:00:31.388
+On your own machine, one
+container is enough to see it:
+
+11
+00:00:31.388 --> 00:00:32.828
+Buggregator.
+
+12
+00:00:32.828 --> 00:00:35.243
+It listens on the two
+standard ports:
+
+13
+00:00:35.243 --> 00:00:38.378
+4317 for gRPC,
+
+14
+00:00:38.378 --> 00:00:42.105
+and 4318 for HTTP.
+
+15
+00:00:42.300 --> 00:00:44.883
+First, PHP.
+
+16
+00:00:44.883 --> 00:00:47.808
+Install the OpenTelemetry
+extension.
+
+17
+00:00:47.808 --> 00:00:52.464
+Then, with Composer, the
+SDK, the exporter,
+
+18
+00:00:52.464 --> 00:00:55.750
+and one package for each
+library you use.
+
+19
+00:00:55.750 --> 00:00:59.035
+Here, that's Slim and Guzzle.
+
+20
+00:00:59.035 --> 00:01:02.473
+Laravel and Symfony
+have theirs, too.
+
+21
+00:01:02.667 --> 00:01:07.235
+Now four variables: turn it
+on, name the service,
+
+22
+00:01:07.235 --> 00:01:09.870
+and set the address
+and the protocol.
+
+23
+00:01:09.870 --> 00:01:11.124
+That's all.
+
+24
+00:01:11.124 --> 00:01:15.688
+In the code of the shop, there
+is not one line about tracing.
+
+25
+00:01:15.900 --> 00:01:18.761
+In Go, you write it in the code.
+
+26
+00:01:18.761 --> 00:01:23.405
+An exporter, that takes its
+address from the same variable.
+
+27
+00:01:23.405 --> 00:01:24.915
+A provider.
+
+28
+00:01:24.915 --> 00:01:27.817
+Then a wrapper around
+the HTTP handler,
+
+29
+00:01:27.817 --> 00:01:30.639
+and a tracer for the
+Postgres driver.
+
+30
+00:01:30.833 --> 00:01:34.820
+Start it, place an order,
+and open Traces.
+
+31
+00:01:34.820 --> 00:01:39.476
+But look: we placed one order,
+and got two traces.
+
+32
+00:01:39.476 --> 00:01:42.738
+One from the shop, one from
+the stock service.
+
+33
+00:01:42.738 --> 00:01:45.851
+And neither of them knows
+about the other.
+
+34
+00:01:46.067 --> 00:01:48.058
+Here is why.
+
+35
+00:01:48.058 --> 00:01:53.398
+When PHP calls Go, it sends
+a header: traceparent.
+
+36
+00:01:53.398 --> 00:01:56.939
+In it is the ID of the trace.
+
+37
+00:01:56.939 --> 00:02:02.303
+But the Go SDK doesn't read this
+header, until you tell it to.
+
+38
+00:02:02.303 --> 00:02:05.822
+And you get no error,
+and no warning.
+
+39
+00:02:06.033 --> 00:02:11.344
+It's one line: set text map
+propagator, with trace context.
+
+40
+00:02:11.344 --> 00:02:15.199
+Build the service again, and
+place another order.
+
+41
+00:02:15.400 --> 00:02:19.387
+And now, it's one row:
+from shop to stock.
+
+42
+00:02:19.387 --> 00:02:20.908
+Is your list long?
+
+43
+00:02:20.908 --> 00:02:24.566
+Sort by the slowest first,
+and open our order.
+
+44
+00:02:24.767 --> 00:02:28.093
+The waterfall reads
+from the top down.
+
+45
+00:02:28.093 --> 00:02:29.881
+The whole order.
+
+46
+00:02:29.881 --> 00:02:34.559
+In it, the call to the stock
+service: it's just as long.
+
+47
+00:02:34.559 --> 00:02:38.019
+So PHP does almost nothing,
+it waits.
+
+48
+00:02:38.019 --> 00:02:39.169
+And Go?
+
+49
+00:02:39.169 --> 00:02:40.806
+It waits, too.
+
+50
+00:02:40.806 --> 00:02:45.415
+Here is the time: six queries,
+one after the other,
+
+51
+00:02:45.415 --> 00:02:49.305
+and each takes about two
+hundred milliseconds.
+
+52
+00:02:49.500 --> 00:02:52.048
+The flame graph adds it up.
+
+53
+00:02:52.048 --> 00:02:54.358
+The shop: a few milliseconds.
+
+54
+00:02:54.358 --> 00:02:56.622
+The stock service: all the rest.
+
+55
+00:02:56.622 --> 00:02:59.316
+And there, it's the queries.
+
+56
+00:02:59.500 --> 00:03:03.313
+Click one of them, and
+there is the SQL.
+
+57
+00:03:03.313 --> 00:03:06.506
+It adds up all the movements
+of one item.
+
+58
+00:03:06.506 --> 00:03:09.536
+Now ask Postgres how
+it does that.
+
+59
+00:03:09.536 --> 00:03:11.394
+It reads the whole table,
+
+60
+00:03:11.394 --> 00:03:14.235
+and throws away almost
+five million rows,
+
+61
+00:03:14.235 --> 00:03:16.595
+to keep two and a half thousand.
+
+62
+00:03:16.595 --> 00:03:18.790
+Six times per order.
+
+63
+00:03:19.000 --> 00:03:22.163
+There is no index on
+the item number.
+
+64
+00:03:22.163 --> 00:03:26.402
+So we add one, and place
+the same order again.
+
+65
+00:03:26.600 --> 00:03:31.029
+From more than a second, to
+a hundredth of a second.
+
+66
+00:03:31.029 --> 00:03:34.047
+The same six queries
+are still there,
+
+67
+00:03:34.047 --> 00:03:39.423
+but now they only take a few
+milliseconds, all together.
+
+68
+00:03:39.423 --> 00:03:41.571
+And we didn't have to guess.
+
+69
+00:03:41.767 --> 00:03:44.234
+You don't see any traces?
+
+70
+00:03:44.234 --> 00:03:46.161
+Check three things.
+
+71
+00:03:46.161 --> 00:03:50.155
+Inside Docker, the address is
+the name of the service,
+
+72
+00:03:50.155 --> 00:03:52.024
+not localhost.
+
+73
+00:03:52.024 --> 00:03:55.170
+The port and the protocol
+belong together.
+
+74
+00:03:55.170 --> 00:03:57.933
+And wait a moment: by default,
+
+75
+00:03:57.933 --> 00:04:01.940
+Go sends its spans every
+five seconds.
+
+76
+00:04:02.133 --> 00:04:06.945
+This setup is for your own
+machine: restart Buggregator,
+
+77
+00:04:06.945 --> 00:04:08.733
+and the traces are gone.
+
+78
+00:04:08.733 --> 00:04:11.272
+For production, you change
+the address,
+
+79
+00:04:11.272 --> 00:04:13.632
+and send them to your
+own backend.
+
+80
+00:04:13.632 --> 00:04:15.990
+The rest of the setup stays.
+
+81
+00:04:16.200 --> 00:04:18.678
+The shop, the stock service,
+
+82
+00:04:18.678 --> 00:04:22.231
+and both faults are in the
+example linked below.
+
+83
+00:04:22.231 --> 00:04:26.759
+Start it, and find the
+slow call yourself.

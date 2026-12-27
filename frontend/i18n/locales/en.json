@@ -129,6 +129,10 @@
       }
     }
   },
+  "video": {
+    "onYoutube": "Watch on YouTube",
+    "channel": "All videos on our channel"
+  },
   "footer": {
     "tagline": "Errors, dumps, emails and logs from your app in one window. Free and open source.",
     "community": "Community",
@@ -140,6 +144,7 @@
       "gettingStarted": "Getting Started",
       "github": "GitHub",
       "discord": "Discord",
+      "youtube": "YouTube",
       "contributing": "Contributing",
       "bugs": "Bug Reports",
       "changelog": "Changelog",
@@ -545,6 +550,7 @@
       "issues": "Issues",
       "contribute": "Contribution guide",
       "discord": "Discord",
+      "youtube": "YouTube",
       "stars": "GitHub stars",
       "downloads": "downloads",
       "people": "contributors",

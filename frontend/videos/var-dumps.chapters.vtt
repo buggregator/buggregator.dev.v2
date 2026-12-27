@@ -1,26 +1,33 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.970
-Dumps in one place
+00:00:00.000 --> 00:00:07.870
+Every dump lands here
 
 2
-00:00:09.970 --> 00:00:20.311
-The value tree
+00:00:07.870 --> 00:00:16.020
+The value as a tree
 
 3
-00:00:20.311 --> 00:00:30.051
-File and line
+00:00:16.020 --> 00:00:23.141
+Open what you need
 
 4
-00:00:30.051 --> 00:00:39.930
-From a request
+00:00:23.141 --> 00:00:32.961
+Types and access
 
 5
-00:00:39.930 --> 00:00:48.971
-From a command
+00:00:32.961 --> 00:00:39.900
+File and line
 
 6
-00:00:48.971 --> 00:00:55.550
-Clean output
+00:00:39.900 --> 00:00:47.080
+The request behind it
 
+7
+00:00:47.080 --> 00:00:54.870
+A dump from a worker
+
+8
+00:00:54.870 --> 00:01:02.382
+The command behind it

@@ -1,26 +1,33 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.899
-Inspector in one place
+00:00:00.000 --> 00:00:09.070
+Every run lands here
 
 2
-00:00:10.899 --> 00:00:20.029
-The request list
+00:00:09.070 --> 00:00:17.599
+The failed run
 
 3
-00:00:20.029 --> 00:00:29.539
-Request summary
+00:00:17.599 --> 00:00:25.559
+What filled the memory
 
 4
-00:00:29.539 --> 00:00:45.590
-The timeline
+00:00:25.559 --> 00:00:33.068
+The same export again
 
 5
-00:00:45.590 --> 00:00:55.139
-Host, headers, URL
+00:00:33.068 --> 00:00:41.045
+Short queries, less memory
 
 6
-00:00:55.139 --> 00:01:00.140
-On your machine
+00:00:41.045 --> 00:00:48.358
+A web request
 
+7
+00:00:48.358 --> 00:00:54.689
+Time without a name
+
+8
+00:00:54.689 --> 00:01:05.270
+Give it a name

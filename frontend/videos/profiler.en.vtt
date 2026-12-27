@@ -1,102 +1,82 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.337
-This is the Profiler
-in Buggregator.
+00:00:00.000 --> 00:00:05.474
+The Profiler shows what every
+PHP function of a request costs.
 
 2
-00:00:03.337 --> 00:00:07.830
-Each XHProf profile from
-your PHP app lands here
+00:00:05.474 --> 00:00:09.259
+Here comes a slow page,
+the December report.
 
 3
-00:00:07.830 --> 00:00:13.725
-as a card, with CPU time,
-wall time and memory.
+00:00:09.363 --> 00:00:14.528
+Open it for the call graph: who
+calls whom, and how often.
 
 4
-00:00:14.220 --> 00:00:18.690
-Tags show the app,
-the route and the build.
+00:00:14.528 --> 00:00:17.768
+The queries ran 800 times.
 
 5
-00:00:18.690 --> 00:00:22.390
-This catalogue
-search is too slow.
+00:00:17.870 --> 00:00:21.883
+Hottest path follows the
+most expensive branch.
 
 6
-00:00:22.891 --> 00:00:26.862
-Open it for the call graph:
-each box is a function,
+00:00:21.883 --> 00:00:27.143
+It ends in a constructor,
+called 4,015 times.
 
 7
-00:00:26.862 --> 00:00:31.061
-with its call count and
-its share of the time.
+00:00:27.241 --> 00:00:31.034
+In the flame chart,
+width is time.
 
 8
-00:00:31.560 --> 00:00:34.730
-Hottest path follows the
-most expensive branch,
+00:00:31.034 --> 00:00:33.565
+This wide block is
+the constructor.
 
 9
-00:00:34.730 --> 00:00:39.405
-down to the discount
-rules, read sixty times.
+00:00:33.565 --> 00:00:36.236
+The queries are far narrower.
 
 10
-00:00:39.911 --> 00:00:43.766
-The flame chart shows the
-same calls by wall time.
+00:00:36.330 --> 00:00:38.730
+Now Top functions.
 
 11
-00:00:43.766 --> 00:00:48.870
-Switch to CPU, and the wait
-for the database drops away.
+00:00:38.730 --> 00:00:44.303
+By total time, main comes first:
+it holds all the rest.
 
 12
-00:00:49.371 --> 00:00:53.806
-Top functions ranks every
-function by its own wall time,
+00:00:44.401 --> 00:00:49.599
+Sort by own time, and the first
+row is the one to fix:
 
 13
-00:00:53.806 --> 00:01:00.048
-with calls, CPU and memory.
-The discount rules lead.
+00:00:49.599 --> 00:00:53.071
+a new number formatter
+for every price.
 
 14
-00:01:00.551 --> 00:01:04.313
-Now fix the code and
-send the request again.
+00:00:53.170 --> 00:00:56.266
+Now the code keeps
+one formatter.
 
 15
-00:01:04.313 --> 00:01:07.262
-Click Compare on
-the old profile,
+00:00:56.266 --> 00:01:00.539
+Load the page again and pick
+both profiles to compare.
 
 16
-00:01:07.262 --> 00:01:10.764
-then Compare with
-this on the new one.
+00:01:00.640 --> 00:01:03.834
+The constructor runs once now.
 
 17
-00:01:11.260 --> 00:01:16.984
-The comparison lists each
-function before and after.
-
-18
-00:01:16.984 --> 00:01:20.827
-Green is faster: the discount
-rules take a fraction of
-
-19
-00:01:20.827 --> 00:01:25.281
-the time, and the
-query per book is gone.
-
-20
-00:01:25.780 --> 00:01:31.117
-Find the slow function, then
-prove the fix made it faster.
-
+00:01:03.834 --> 00:01:08.224
+The report is fast, with all
+800 queries still there.

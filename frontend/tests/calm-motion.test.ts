@@ -29,6 +29,7 @@ test('an endless animation is only a state that ends, or the game of 404', () =>
     'app/components/features/dumps/ShopPhone.vue', // the shop waits for an answer
     'app/components/features/http-proxy/ShopPage.vue', // the same
     'app/components/features/http-proxy/PaymentWire.vue', // a call held at the gate
+    'app/components/features/FeatureHeroVideo.vue', // the YouTube player loads, ten seconds at most
   ]
   const endless = files('app', /\.(vue|css)$/).filter(f => /animation[^;}]*\binfinite\b/.test(read(f)))
   assert.deepEqual(endless.filter(f => !ALLOWED.includes(f)), [])
