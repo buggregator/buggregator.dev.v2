@@ -86,7 +86,7 @@ A real screen in a window frame; under 640 px the phone gets its own shot. Files
 
 ## FeatureVideoBlock
 
-The page's video from `app/data/feature-videos.ts`; without one, the slot (a shot) or nothing.
+The page's video from `app/data/feature-videos.ts`; without one, the slot (a shot) or nothing. Under the video stand the links to tips with a long video (`VIDEO_TIPS`); a page without a guide puts `VideoTipLinks` itself.
 
 ```vue
 <FeatureVideoBlock feature="sms"><AppShot … /></FeatureVideoBlock>

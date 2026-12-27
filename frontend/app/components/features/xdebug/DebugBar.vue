@@ -123,4 +123,12 @@ function answer(choice: 'cancel' | 'release' | 'stop') {
     display: none;
   }
 }
+
+/* 320 px: six buttons take the whole line, the countdown goes under them. */
+@media (max-width: 359px) {
+  .debug-bar {
+    flex-wrap: wrap;
+    padding-bottom: 6px;
+  }
+}
 </style>

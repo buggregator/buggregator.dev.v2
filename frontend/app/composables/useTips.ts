@@ -1,9 +1,11 @@
+import type { VideoChapter } from '../data/feature-videos'
 import type { Tip, TipFeature, TipSummary } from '../../server/lib/tips'
 
 export type { TipFeature, TipSummary }
 
-// A tip page's data: the tip with its related tips already resolved.
-export type TipPage = Omit<Tip, 'related'> & { related: TipSummary[] }
+// A tip page's data: the tip with its related tips already resolved, and the
+// chapters of its video (none: no video).
+export type TipPage = Omit<Tip, 'related'> & { related: TipSummary[], chapters: VideoChapter[] }
 
 // Index filter order and each feature's dot colour (the navbar's feature colours).
 export const TIP_FEATURE_META: Record<TipFeature, { color: string }> = {
@@ -21,6 +23,7 @@ export const TIP_FEATURE_META: Record<TipFeature, { color: string }> = {
   'Crons': { color: '#eab308' },
   'CSP': { color: '#84cc16' },
   'OpenTelemetry': { color: '#6366f1' },
+  'LLM calls': { color: '#06b6d4' },
 }
 
 export const TIP_FEATURES = Object.keys(TIP_FEATURE_META) as TipFeature[]

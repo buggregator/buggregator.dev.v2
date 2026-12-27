@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { globSync, readFileSync } from 'node:fs'
-import { GREETING, playerNews, playerUrl } from '../app/shared/lib/youtube/player.ts'
+import { GREETING, playerNews, playerUrl, seekWords } from '../app/shared/lib/youtube/player.ts'
 
 const root = new URL('../', import.meta.url)
 
@@ -15,6 +15,15 @@ test('the player starts at once, without cookies, in the language of the page', 
     { autoplay, rel, hl, cc_lang_pref, cc_load_policy, enablejsapi, origin },
     { autoplay: '1', rel: '0', hl: 'ru', cc_lang_pref: 'ru', cc_load_policy: '1', enablejsapi: '1', origin: 'https://buggregator.dev' },
   )
+})
+
+test('the player starts at a second, and goes to another one', () => {
+  assert.equal(new URL(playerUrl('abc_DEF-123', 'en', 'https://buggregator.dev', 25)).searchParams.get('start'), '25')
+  assert.equal(new URL(playerUrl('abc_DEF-123', 'en', 'https://buggregator.dev')).searchParams.has('start'), false)
+  assert.deepEqual(seekWords(39).map(m => JSON.parse(m)).map(m => [m.event, m.func, m.args]), [
+    ['command', 'seekTo', [39, true]],
+    ['command', 'playVideo', []],
+  ])
 })
 
 test('the page listens first, then asks for errors and states', () => {
@@ -30,6 +39,7 @@ test('the messages of the player', () => {
   assert.equal(news({ event: 'infoDelivery', info: { playerState: 1 } }), 'playing')
   assert.equal(news({ event: 'infoDelivery', info: { currentTime: 2 } }), 'answer')
   assert.equal(news({ event: 'onStateChange', info: 3 }), 'buffering')
+  assert.equal(news({ event: 'onStateChange', info: 2 }), 'paused')
   assert.equal(news({ event: 'onError', info: 150 }), 'error')
 })
 

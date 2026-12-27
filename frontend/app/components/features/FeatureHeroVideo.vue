@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import YouTubeFrame from '~/components/features/YouTubeFrame.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import SiteLink from '~/components/ui/SiteLink.vue'
-import { type FeatureVideo, videoFiles, videoLength, videoSchema, YOUTUBE_CHANNEL, youtubeUrl } from '~/data/feature-videos'
+import { type FeatureVideo, videoFiles, videoLength, videoSchema, type WatchPage, YOUTUBE_CHANNEL, youtubeUrl } from '~/data/feature-videos'
 
 // A video guide in a feature page's hero (#9501): the poster first, the video
 // loads only after a click and then plays with sound and its controls. Nothing
@@ -18,6 +18,11 @@ const props = defineProps<{
   lazyPoster?: boolean
   // The video stands on its feature page too: that page tells search engines.
   isRepeated?: boolean
+  // The page is about this one video (a tip): the cover is a real <video>,
+  // search engines look for one, and the marks name the page and its chapters.
+  page?: WatchPage
+  // The second a click starts from.
+  start?: number
 }>()
 
 const current = ref(0)
@@ -27,6 +32,8 @@ const length = computed(() => videoLength(video.value.seconds))
 // `connecting`: the cover stays until the YouTube player answers.
 const state = ref<'cover' | 'connecting' | 'youtube' | 'file'>('cover')
 const player = ref<HTMLVideoElement | null>(null)
+const from = ref(props.start ?? 0)
+watch(() => props.start, (second) => { from.value = second ?? 0 })
 const youtube = ref<InstanceType<typeof YouTubeFrame> | null>(null)
 const frame = ref<HTMLElement | null>(null)
 const { t } = useI18n()
@@ -46,10 +53,20 @@ const play = () => {
   else playFile()
 }
 
+// Safari forgets a second set before the file's length is known.
+const seekFile = () => {
+  const el = player.value
+  if (!el) return
+  const seek = () => { el.currentTime = from.value }
+  if (el.readyState) seek()
+  else el.addEventListener('loadedmetadata', seek, { once: true })
+}
+
 const playFile = async (takesFocus = true) => {
   state.value = 'file'
   await nextTick()
   if (takesFocus) player.value?.focus()
+  if (from.value) seekFile()
   // A click started it, so the browser lets it play with sound; if it still
   // refuses, the controls are there.
   player.value?.play().catch(() => {})
@@ -66,13 +83,23 @@ const onAnswer = async () => {
   if (hadFocus) youtube.value?.focus()
 }
 
+// A chapter: from its second at once, whatever shows now.
+const playFrom = (second: number) => {
+  from.value = second
+  frame.value?.scrollIntoView({ block: 'nearest' })
+  if (state.value === 'cover') return play()
+  if (state.value !== 'file') return youtube.value?.seek(second)
+  seekFile()
+  player.value?.play().catch(() => {})
+}
+
 // Back to the poster (a dialog closing): the video stops and unloads.
 const stop = () => {
   player.value?.pause()
   state.value = 'cover'
 }
 
-defineExpose({ play, stop })
+defineExpose({ play, playFrom, stop })
 
 const { public: { siteUrl } } = useRuntimeConfig()
 useHead({
@@ -80,7 +107,7 @@ useHead({
     ? []
     : [{
         type: 'application/ld+json',
-        innerHTML: JSON.stringify(props.videos.map(v => videoSchema(v, siteUrl))),
+        innerHTML: JSON.stringify(props.videos.map(v => videoSchema(v, siteUrl, props.page))),
       }],
 })
 </script>
@@ -129,9 +156,23 @@ useHead({
         ref="youtube"
         class="feature-video__media"
         :title="`${video.title}, video guide`"
+        :start="from"
         @answer="onAnswer"
         @fail="onFail"
       />
+      <video
+        v-if="page && (state === 'cover' || state === 'connecting')"
+        class="feature-video__media feature-video__cover"
+        playsinline
+        preload="none"
+        width="1280"
+        height="720"
+        :poster="files.poster"
+        :aria-label="`${video.title}, video guide`"
+      >
+        <source :src="files.webm" type="video/webm">
+        <source :src="files.mp4" type="video/mp4">
+      </video>
       <button
         v-if="state === 'cover' || state === 'connecting'"
         type="button"
@@ -142,6 +183,7 @@ useHead({
         @click="play"
       >
         <img
+          v-if="!page"
           :src="files.poster"
           :alt="`${video.title}: first frame of the video guide`"
           class="feature-video__media"
@@ -208,6 +250,7 @@ useHead({
 .feature-video__frame {
   position: relative;
   aspect-ratio: 16 / 9;
+  scroll-margin-top: 88px;
   overflow: hidden;
   border-radius: 14px;
   background: #0c0e14;
@@ -219,6 +262,11 @@ useHead({
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.feature-video__cover {
+  position: absolute;
+  inset: 0;
 }
 
 .feature-video__poster {

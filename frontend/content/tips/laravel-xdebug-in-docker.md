@@ -7,7 +7,7 @@ feature: Xdebug
 feature_page: /features/xdebug
 docs: https://docs.buggregator.dev/config/xdebug.html#docker
 requires: "v2.7.0"
-related: [xdebug-only-when-you-ask, claude-code-steps-through-php, laravel-sail-one-service, xdebug-trace-find-slow-call]
+related: [xdebug-only-when-you-ask, claude-code-steps-through-php, laravel-sail-one-service, xdebug-trace-find-slow-call, xdebug-could-not-connect-docker]
 checked: { date: 2026-11-22, version: v2.13.0 }
 ---
 When Laravel runs in Docker, point Xdebug at a Buggregator container instead of your IDE. Buggregator then drives the session itself, and you step through the request on its **Xdebug** page in the browser. There is no IDE, so there are no path mappings to set: you write breakpoints with the paths PHP sees inside the container.
@@ -66,3 +66,5 @@ A session paused with no command for 10 minutes is released on its own, so a PHP
 
 ## Why it works
 Xdebug connects out to the host and port in `php.ini`. Here that is the Buggregator container on port 9003, reached by its service name. With no IDE to pass the session to, Buggregator sends the step commands itself and shows the paused state on the Xdebug page. The proxy has no login of its own, so keep its port inside your Docker network.
+
+Hitting `Could not connect to debugging client` in a plain Docker Compose PHP setup? See [how to wire Xdebug in Docker from scratch and step in the browser](/tips/xdebug-could-not-connect-docker) (video, 5:18).

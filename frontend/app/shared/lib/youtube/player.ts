@@ -13,7 +13,7 @@ export const STALL_TIMEOUT = 8000
  * Starts at once (the visitor has clicked), with the captions of the page's
  * language where the video has them, and offers only our videos at the end.
  */
-export function playerUrl(id: string, language: string, pageOrigin: string): string {
+export function playerUrl(id: string, language: string, pageOrigin: string, start = 0): string {
   const query = new URLSearchParams({
     autoplay: '1',
     rel: '0',
@@ -23,6 +23,7 @@ export function playerUrl(id: string, language: string, pageOrigin: string): str
     cc_lang_pref: language,
     enablejsapi: '1',
     origin: pageOrigin,
+    ...(start && { start: String(start) }),
   })
   return `${YOUTUBE_ORIGIN}/embed/${id}?${query}`
 }
@@ -33,9 +34,14 @@ export const GREETING: string[] = [
   ...['onError', 'onStateChange'].map(name => ({ event: 'command', func: 'addEventListener', args: [name] })),
 ].map(message => JSON.stringify({ id: 1, channel: 'widget', ...message }))
 
-export type PlayerNews = 'answer' | 'playing' | 'buffering' | 'error'
+/** «Go to this second and play». */
+export const seekWords = (second: number): string[] =>
+  [{ func: 'seekTo', args: [second, true] }, { func: 'playVideo', args: [] }]
+    .map(command => JSON.stringify({ id: 1, channel: 'widget', event: 'command', ...command }))
 
-const STATES: Record<number, PlayerNews> = { 1: 'playing', 3: 'buffering' }
+export type PlayerNews = 'answer' | 'playing' | 'paused' | 'buffering' | 'error'
+
+const STATES: Record<number, PlayerNews> = { 1: 'playing', 2: 'paused', 3: 'buffering' }
 
 /** What a message of the player means for us; null: it is not one. */
 export function playerNews(data: unknown): PlayerNews | null {

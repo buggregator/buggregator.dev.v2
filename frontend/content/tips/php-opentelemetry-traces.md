@@ -7,7 +7,7 @@ feature: OpenTelemetry
 feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
-related: [sentry-traces-as-waterfall, laravel-opentelemetry-traces, otel-collector-one-more-exporter, node-opentelemetry-traces]
+related: [sentry-traces-as-waterfall, laravel-opentelemetry-traces, otel-collector-one-more-exporter, node-opentelemetry-traces, one-opentelemetry-trace-php-go]
 checked: { date: 2026-11-22, version: v2.13.0 }
 ---
 Set `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:8000` and `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf` for your PHP app, with the OpenTelemetry PHP SDK and the OTLP exporter installed. Your traces then show up in Buggregator as a waterfall of spans, with the service name on each span. You need no Jaeger, no Collector and no cloud account.
@@ -67,3 +67,5 @@ Load a few pages, then open the Sentry page and pick **Traces**. Each trace carr
 
 ## Why it works
 OTLP is the protocol OpenTelemetry uses to send data. Buggregator takes it on its main port at the standard paths `/v1/traces` and `/v1/logs`, so the SDK sends to it like to any OTLP backend. The traces land on the Sentry page next to errors from Sentry SDKs. `OTEL_SERVICE_NAME` becomes the service in the UI.
+
+Tracing a request that leaves PHP for a Go service? See [how to join PHP and Go into one OpenTelemetry trace](/tips/one-opentelemetry-trace-php-go) (video, 4:27).

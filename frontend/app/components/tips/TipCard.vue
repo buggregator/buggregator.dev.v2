@@ -16,6 +16,7 @@ defineProps<{
     :published="tip.published"
     :title="tip.title"
     :text="tip.description"
+    :video-length="tip.video?.length"
     :heading-level="headingLevel"
   />
 </template>

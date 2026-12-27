@@ -3,6 +3,7 @@ slug: claude-code-steps-through-php
 title: Claude Code sets a breakpoint and steps through PHP
 description: Turn on Buggregator's Xdebug proxy and MCP. With no IDE attached, Claude Code sets a breakpoint, waits for the request, reads variables and steps.
 query: claude code debugging
+video: claude-code-xdebug
 feature: Xdebug
 feature_page: /features/xdebug
 docs: https://docs.buggregator.dev/config/xdebug.html#mcp-tools

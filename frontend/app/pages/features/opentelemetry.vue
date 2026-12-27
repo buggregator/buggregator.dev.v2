@@ -4,6 +4,7 @@ import FeaturePage from '~/components/features/page/FeaturePage.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
 import FeatureSetupSteps, { type FeatureStep } from '~/components/features/page/FeatureSetupSteps.vue'
 import FeatureVideoBlock from '~/components/features/page/FeatureVideoBlock.vue'
+import VideoTipLinks from '~/components/features/page/VideoTipLinks.vue'
 import { useFeatureHead } from '~/components/features/page/useFeatureHead'
 import CollectorCopy from '~/components/features/opentelemetry/CollectorCopy.vue'
 import NotTaken from '~/components/features/opentelemetry/NotTaken.vue'
@@ -74,6 +75,7 @@ const steps: FeatureStep[] = [
         <h3>OpenTelemetry in one minute</h3>
         <FeatureVideoBlock feature="opentelemetry" />
       </div>
+      <VideoTipLinks v-else feature="opentelemetry" />
     </FeatureSection>
 
     <FeatureSetupSteps

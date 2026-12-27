@@ -7,7 +7,7 @@ feature: HTTP
 feature_page: /features/http-dumps
 docs: https://docs.buggregator.dev/config/http-dumps.html#what-you-see-in-the-ui
 requires: null
-related: [webhook-payload-before-the-handler, python-requests-through-debug-proxy, mock-api-with-fake-data]
+related: [webhook-payload-before-the-handler, python-requests-through-debug-proxy, mock-api-with-fake-data, stripe-no-signatures-found-localhost]
 checked: { date: 2026-11-10, version: v2.8.0 }
 ---
 Buggregator gives every captured HTTP request a copy as cURL button: the URL, headers and body written as one `curl` command. Paste it in a terminal and the same request arrives again. You do not need the original sender to trigger the webhook or callback again.
@@ -37,3 +37,5 @@ The copied command targets Buggregator, so running it as is captures the same re
 
 ## Why it works
 Buggregator stores the whole request it received, then writes it back out as a `curl` command. Running that command sends the same method, URL, headers and body again. Uploaded files are the one part it does not carry.
+
+For a full walkthrough of catching and replaying a signed Stripe webhook from the UI, see [fixing Stripe signature errors and duplicate deliveries on localhost](/tips/stripe-no-signatures-found-localhost) (video, 3:57).
