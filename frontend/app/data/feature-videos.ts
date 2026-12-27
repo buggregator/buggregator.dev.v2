@@ -41,6 +41,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to traces: every request of your services in one list, the slowest first, what it did by time, the waterfall, the flame graph and the calls in order, from OpenTelemetry and the Sentry SDK.',
     seconds: 74,
     published: '2026-12-24',
+    youtube: 'qt_VHpyhnKI',
     isCurrent: true,
   },
   'llm-calls': {
@@ -90,24 +91,28 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   'var-dumps': {
     name: 'var-dumps',
     title: 'Dumps in Buggregator',
-    description: 'A short guide to dump() in Buggregator: dumps in one place, the value tree, the file and line, dumps from a request and from a command, and clean output.',
-    seconds: 56,
-    published: PUBLISHED,
+    description: 'A short guide to dump() in Buggregator: an order as a tree with types and access signs, the file and line of the dump, the request it came from, and a dump from a queue worker with its command.',
+    seconds: 62,
+    published: '2026-12-27',
+    youtube: 'jdv2blwzY8E',
+    isCurrent: true,
   },
   'profiler': {
     name: 'profiler',
     title: 'Profiler in Buggregator',
-    description: 'A short guide to the profiler: profiles as they arrive, the call graph and its hottest path, the flame chart, top functions, and comparing two profiles to prove a fix.',
-    seconds: 91,
-    published: PUBLISHED,
+    description: 'A short guide to the profiler: a slow report, who calls whom, the hottest path, the flame chart, the functions sorted by their own time, and both profiles compared after the fix.',
+    seconds: 69,
+    published: '2026-12-27',
+    isCurrent: true,
   },
   'inspector': {
     name: 'inspector',
     title: 'Inspector in Buggregator',
-    description: 'A short guide to Inspector transactions in Buggregator: the request list, the request summary, the timeline, and host, headers and URL, on your machine.',
-    seconds: 60,
-    published: '2026-12-11',
-    youtube: 'uqoJTRx2bX4',
+    description: 'A short guide to Inspector in Buggregator: an export that ran out of memory, the query that filled it, the same export in parts at 30 megabytes, and a gap in a web request that gets a name.',
+    seconds: 65,
+    published: '2026-12-27',
+    youtube: 'Ra7YU7lGwQY',
+    isCurrent: true,
   },
   'sms': {
     name: 'sms',
@@ -115,6 +120,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to the SMS page: every text your app sends, shown as an iPhone or Android phone shows it, with its one-time code, link check, paid parts and missing fields. No real phone gets it.',
     seconds: 55,
     published: '2026-12-24',
+    youtube: '9nZ4oyJPm9Y',
     isCurrent: true,
   },
   'metrics': {
@@ -129,9 +135,10 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   'xdebug': {
     name: 'xdebug',
     title: 'Xdebug in Buggregator',
-    description: 'A short guide to debugging PHP in the browser: a breakpoint by file and line, the paused line, variables, the call stack, stepping line by line, continue, and function traces with the slowest functions.',
-    seconds: 89,
-    published: '2026-12-11',
+    description: 'A short guide to debugging PHP in the browser: a receipt with a wrong total, a breakpoint in the cart, the paused line, step over until a price changes by itself, and the right total after the fix.',
+    seconds: 68,
+    published: '2026-12-27',
+    isCurrent: true,
   },
   'ai-agents': {
     name: 'ai-agents',
@@ -152,31 +159,75 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   'ray': {
     name: 'ray',
     title: 'Ray in Buggregator',
-    description: 'A short guide to ray() in Buggregator: text and arrays, tables and queries, timing and errors, pause and continue.',
-    seconds: 68,
-    published: PUBLISHED,
+    description: 'A short guide to ray() in Buggregator: an array and a table from a failed checkout, the payment call measured at five seconds, the exception, and a worker that waits for your click.',
+    seconds: 64,
+    published: '2026-12-27',
+    youtube: 'qqhbZxIbz-k',
+    isCurrent: true,
+  },
+
+  // Long videos, each on one problem with an example to run (examples repository).
+  'claude-code-xdebug': {
+    name: 'claude-code-xdebug',
+    title: 'Claude Code and Xdebug',
+    description: 'Claude Code finds a wrong cart total with a real PHP debugger over MCP: it sets a breakpoint, reads the stored value, fixes the code and sends the same request again.',
+    seconds: 229,
+    published: '2026-12-27',
+    youtube: '-wvS0voh83Y',
+  },
+  'stripe-webhooks': {
+    name: 'stripe-webhooks',
+    title: 'Stripe webhooks on localhost',
+    description: 'Catch a Stripe webhook once and send it to your local app again until the code is right: why the signature check fails when Express parses the body first, a repeated event, and a signature that is too old.',
+    seconds: 237,
+    published: '2026-12-27',
+    youtube: 'E8IstIJPx6M',
+  },
+  'xdebug-docker': {
+    name: 'xdebug-docker',
+    title: 'Xdebug in Docker',
+    description: 'Set up Xdebug in Docker Compose from zero, see why localhost:9003 is the wrong address, stop PHP on a line in the browser without an IDE, and find out why three nights are billed as two.',
+    seconds: 318,
+    published: '2026-12-27',
+    youtube: 'vSh-XR1QliM',
+  },
+  'ai-agent-calls': {
+    name: 'ai-agent-calls',
+    title: 'What your AI agent really sends',
+    description: 'Every call a support bot makes to the model: the prompt, the tools and their results, a 503 retried without a word, and the tokens. Then the same look at a real Claude Code session.',
+    seconds: 311,
+    published: '2026-12-27',
+    youtube: 'MkOQo2XYVYg',
+  },
+  'opentelemetry-php-go': {
+    name: 'opentelemetry-php-go',
+    title: 'One trace across PHP and Go',
+    description: 'The OpenTelemetry traces of a PHP shop and a Go service in one container: why one order shows up as two traces, how to read the waterfall and the flame graph, and the SQL query without an index.',
+    seconds: 267,
+    published: '2026-12-27',
+    youtube: 'SGn-y8eAHBE',
   },
 }
 
-// Page path → its videos; the first one shows first, the others are a click
-// away. One line per page; a page without a line shows no video block.
+// Page path → its videos: the short guide first, a long video after it, a
+// click away. One line per page; a page without a line shows no video block.
 // HTTP proxy has none: the `http-dumps` video says nothing of rules.
-// Profiler too, the `profiler` video is of the old screen: '/features/profiler': ['profiler'].
-// Dumps too, `var-dumps` and `ray` are of the old screen and another shop: '/features/dumps': ['var-dumps', 'ray'].
-// Mock server too, its video shows the old screen: '/features/mock-server': ['mock-server'].
-// Request timeline too: its `inspector` video shows the old screen.
-// Inspector too, the `inspector` video is of the old screen: '/features/inspector': ['inspector'].
+// Mock server has none either, its video shows the old screen: '/features/mock-server': ['mock-server'].
+// Request timeline too: the `inspector` video is about memory and gaps, not about it.
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/sms': ['sms'],
   '/features/metrics': ['metrics'],
-  '/features/traces': ['traces'],
-  '/features/llm-calls': ['llm-calls'],
+  '/features/traces': ['traces', 'opentelemetry-php-go'],
+  '/features/llm-calls': ['llm-calls', 'ai-agent-calls'],
   '/features/logs': ['logs'],
   '/features/sentry': ['errors'],
   '/features/email-testing': ['mail'],
-  '/features/http-dumps': ['http-dumps'],
-  '/features/xdebug': ['xdebug'],
-  '/features/mcp-api': ['ai-agents'],
+  '/features/http-dumps': ['http-dumps', 'stripe-webhooks'],
+  '/features/xdebug': ['xdebug', 'xdebug-docker'],
+  '/features/mcp-api': ['ai-agents', 'claude-code-xdebug'],
+  '/features/dumps': ['var-dumps', 'ray'],
+  '/features/inspector': ['inspector'],
+  '/features/profiler': ['profiler'],
 }
 
 // The tour in the home page hero (HeroTourVideo), not on any feature page.
@@ -187,7 +238,7 @@ const LOCALE_PREFIX = /^\/(ru|es)(?=\/|$)/
 // The videos of a page, by its path; a locale prefix or a trailing slash
 // does not matter. None: an empty list.
 export function featureVideosFor(path: string): FeatureVideo[] {
-  const clean = path.split(/[?#]/)[0].replace(LOCALE_PREFIX, '').replace(/\/+$/, '') || '/'
+  const clean = path.split(/[?#]/)[0]!.replace(LOCALE_PREFIX, '').replace(/\/+$/, '') || '/'
   return (FEATURE_VIDEOS[clean] ?? []).map(name => VIDEOS[name]).filter((v): v is FeatureVideo => !!v)
 }
 
@@ -223,7 +274,7 @@ export function videoSchema(video: FeatureVideo, origin: string) {
     thumbnailUrl: `${origin}${files.poster}`,
     contentUrl: `${origin}${files.mp4}`,
     ...(video.youtube && { embedUrl: `https://www.youtube.com/embed/${video.youtube}` }),
-    uploadDate: video.published,
+    uploadDate: `${video.published}T12:00:00+04:00`,
     duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
   }
 }

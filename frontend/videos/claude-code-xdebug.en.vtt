@@ -1,0 +1,292 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.749
+The table alone costs 1,299
+euros, but this cart says 399.
+
+2
+00:00:07.749 --> 00:00:12.881
+Let's have Claude Code find the
+bug, with a real PHP debugger.
+
+3
+00:00:13.067 --> 00:00:16.590
+There is no exception, and
+nothing in the log.
+
+4
+00:00:16.590 --> 00:00:20.781
+The code looks fine too: each
+price becomes a number,
+
+5
+00:00:20.781 --> 00:00:24.834
+the number becomes cents, and
+the cents are added up.
+
+6
+00:00:25.033 --> 00:00:27.534
+An agent can guess from here.
+
+7
+00:00:27.534 --> 00:00:31.853
+We gave this bug to Claude Code
+six times without a debugger.
+
+8
+00:00:31.853 --> 00:00:35.696
+Six times, its first fix was
+for the wrong price format.
+
+9
+00:00:35.696 --> 00:00:38.704
+The real value is
+not in the code.
+
+10
+00:00:38.900 --> 00:00:41.216
+So let's show it the value.
+
+11
+00:00:41.216 --> 00:00:43.433
+Xdebug is the debugger.
+
+12
+00:00:43.433 --> 00:00:46.173
+Buggregator takes the connection
+from Xdebug
+
+13
+00:00:46.173 --> 00:00:49.401
+and gives it to the
+agent over MCP.
+
+14
+00:00:49.401 --> 00:00:53.127
+In Docker Compose that
+is one container,
+
+15
+00:00:53.127 --> 00:00:57.633
+with MCP and the Xdebug
+proxy turned on.
+
+16
+00:00:57.833 --> 00:01:02.459
+In the PHP settings, Xdebug
+needs one address:
+
+17
+00:01:02.459 --> 00:01:06.473
+the Buggregator container,
+port 9003.
+
+18
+00:01:06.473 --> 00:01:10.006
+It starts only for a request
+that asks for it,
+
+19
+00:01:10.006 --> 00:01:13.362
+so the rest of the shop
+runs as usual.
+
+20
+00:01:13.567 --> 00:01:18.866
+Then one small file tells Claude
+Code where Buggregator is.
+
+21
+00:01:18.866 --> 00:01:23.232
+Cursor takes the same address
+in its own MCP settings.
+
+22
+00:01:23.232 --> 00:01:27.887
+We also allowed three things in
+advance: the Buggregator tools,
+
+23
+00:01:27.887 --> 00:01:30.628
+editing files, and curl.
+
+24
+00:01:30.833 --> 00:01:33.195
+Now the task.
+
+25
+00:01:33.195 --> 00:01:37.421
+The total we see, the total we
+expect, and how to work:
+
+26
+00:01:37.421 --> 00:01:41.485
+set a breakpoint, step,
+read the variables.
+
+27
+00:01:41.700 --> 00:01:46.372
+It reads the code and picks a
+suspect: the cast to float,
+
+28
+00:01:46.372 --> 00:01:48.764
+on line 20 of the cart.
+
+29
+00:01:48.764 --> 00:01:50.587
+It sets a breakpoint there.
+
+30
+00:01:50.587 --> 00:01:54.743
+Then it requests the page
+itself, with Xdebug switched on,
+
+31
+00:01:54.743 --> 00:01:56.253
+and waits.
+
+32
+00:01:56.467 --> 00:02:00.524
+PHP stops in the middle
+of that request.
+
+33
+00:02:00.524 --> 00:02:03.873
+This is the same moment in
+Buggregator: the code,
+
+34
+00:02:03.873 --> 00:02:07.014
+the line it stopped on,
+and on the right,
+
+35
+00:02:07.014 --> 00:02:10.417
+the calls the agent makes
+in this session.
+
+36
+00:02:10.600 --> 00:02:13.067
+And here is the value.
+
+37
+00:02:13.067 --> 00:02:17.385
+The price of the table is
+a string: one, space,
+
+38
+00:02:17.385 --> 00:02:22.064
+two nine nine, comma, zero zero.
+
+39
+00:02:22.064 --> 00:02:27.475
+PHP stops reading at the space,
+so the price becomes 1.
+
+40
+00:02:27.667 --> 00:02:29.878
+It does not stop there.
+
+41
+00:02:29.878 --> 00:02:34.127
+It reads the other two prices
+in the same paused request.
+
+42
+00:02:34.127 --> 00:02:36.310
+The chair is 89.
+
+43
+00:02:36.310 --> 00:02:38.249
+The lamp is 42.
+
+44
+00:02:38.249 --> 00:02:41.245
+Only the table is written
+differently.
+
+45
+00:02:41.433 --> 00:02:44.434
+You can also take over yourself.
+
+46
+00:02:44.434 --> 00:02:48.510
+These buttons step and continue
+the same request.
+
+47
+00:02:48.700 --> 00:02:51.991
+So the shop sold the
+table for one euro.
+
+48
+00:02:51.991 --> 00:02:59.131
+One, plus 356 for the chairs,
+plus 42 for the lamp: 399.
+
+49
+00:02:59.131 --> 00:03:03.300
+The page looked right because
+it prints a separate label.
+
+50
+00:03:03.500 --> 00:03:05.806
+The fix reads both formats.
+
+51
+00:03:05.806 --> 00:03:09.529
+And if a price makes no sense,
+it throws an error,
+
+52
+00:03:09.529 --> 00:03:12.305
+instead of adding up
+a wrong total.
+
+53
+00:03:12.367 --> 00:03:18.154
+Then the agent sends the same
+request again: 1,697 euros.
+
+54
+00:03:18.154 --> 00:03:21.301
+The whole run took 30 seconds.
+
+55
+00:03:21.500 --> 00:03:23.618
+Two things to know.
+
+56
+00:03:23.618 --> 00:03:27.368
+The agent sends real requests
+to your app,
+
+57
+00:03:27.368 --> 00:03:31.095
+so do this on your own machine,
+not in production.
+
+58
+00:03:31.095 --> 00:03:35.298
+And when your IDE is connected,
+the IDE drives,
+
+59
+00:03:35.298 --> 00:03:37.957
+and the agent only reads.
+
+60
+00:03:38.167 --> 00:03:41.942
+The shop, the bug
+and all the settings are
+
+61
+00:03:41.942 --> 00:03:43.954
+in the example linked below.
+
+62
+00:03:43.954 --> 00:03:48.959
+Start it, paste the prompt, and
+see where your agent stops.

@@ -1,71 +1,84 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.316
-This is the Var dumps page.
+00:00:00.000 --> 00:00:04.196
+Every dump in your PHP
+code lands here.
 
 2
-00:00:02.316 --> 00:00:04.661
-Symfony VarDumper
-sends every dump call
+00:00:04.196 --> 00:00:07.866
+Somebody left one in the code
+that shows an order.
 
 3
-00:00:04.661 --> 00:00:09.870
-from your PHP app here,
-live, newest on top.
+00:00:07.870 --> 00:00:10.882
+The shop still gets
+its clean JSON.
 
 4
-00:00:10.370 --> 00:00:13.609
-Objects and arrays
-come as a tree.
+00:00:10.882 --> 00:00:16.015
+The order comes here as a tree,
+and it says: payment failed.
 
 5
-00:00:13.609 --> 00:00:16.686
-Open a branch to
-see what is inside:
+00:00:16.020 --> 00:00:19.903
+Open the customer, and then
+the lines: two mugs,
 
 6
-00:00:16.686 --> 00:00:20.212
-here, the books in
-a shopping cart.
+00:00:19.903 --> 00:00:23.141
+a brass lamp and a
+beeswax candle.
 
 7
-00:00:20.711 --> 00:00:25.088
-Above the value: the class,
-and the file and line of the
+00:00:23.141 --> 00:00:26.246
+Objects and arrays
+name their type.
 
 8
-00:00:25.088 --> 00:00:29.949
-dump call, as a link that
-opens in your editor.
+00:00:26.246 --> 00:00:31.227
+The sign in front is the access:
+plus public, hash protected,
 
 9
-00:00:30.451 --> 00:00:34.770
-Open a dump for the detail.
-A dump made during a web
+00:00:31.227 --> 00:00:32.957
+minus private.
 
 10
-00:00:34.770 --> 00:00:39.828
-request shows the method
-and the URL it came from.
+00:00:32.961 --> 00:00:37.297
+Above the value is the file
+and line of the dump.
 
 11
-00:00:40.330 --> 00:00:44.126
-A dump from a console command
-shows the command that
+00:00:37.297 --> 00:00:39.898
+The link opens your
+editor there.
 
 12
-00:00:44.126 --> 00:00:48.871
-ran instead: here,
-the catalog import.
+00:00:39.900 --> 00:00:44.355
+Open the dump to see where it
+came from: the request,
 
 13
-00:00:49.371 --> 00:00:52.065
-Dumps no longer break
-your page or your command
+00:00:44.355 --> 00:00:47.080
+with its method and its address.
 
 14
-00:00:52.065 --> 00:00:55.451
-output. They all
-wait for you here.
+00:00:47.080 --> 00:00:50.548
+A queue worker has no
+page to print to.
 
+15
+00:00:50.548 --> 00:00:54.867
+Its dump comes here too: this
+payment was captured.
+
+16
+00:00:54.870 --> 00:00:58.164
+This one shows the
+command that ran.
+
+17
+00:00:58.164 --> 00:01:01.775
+The money came, and the order
+never heard of it.

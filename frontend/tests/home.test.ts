@@ -113,6 +113,11 @@ test('from tool to tool: every one once, then the first again', () => {
   assert.equal(neighbour('sentry', -1), 'jetbrains')
 })
 
+test('the community block links to the YouTube channel, beside Discord', () => {
+  const block = read('app/components/home/HomeCommunity.vue')
+  assert.match(block, /id: 'discord'.*\n\s*\{ id: 'youtube', event: 'youtube', href: YOUTUBE_CHANNEL \}/)
+})
+
 test('every tab of «See it in action» has a current video or a shot of its own', () => {
   for (const { id, shot } of HOME_SCREENS) {
     assert.ok(screenVideo(id) || shot, id)
@@ -120,7 +125,7 @@ test('every tab of «See it in action» has a current video or a shot of its own
   }
   assert.equal(screenVideo('metrics')?.name, 'metrics')
   // On its page, but of the old app.
-  assert.equal(screenVideo('xdebug'), undefined)
+  assert.equal(screenVideo('mcp'), undefined)
 })
 
 test('closing a tab moves the focus on, after the last one there is none', () => {

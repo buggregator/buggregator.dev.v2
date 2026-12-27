@@ -1,77 +1,84 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.757
-This is the Inspector page.
+00:00:00.000 --> 00:00:05.090
+Each request, command and job
+of your PHP app lands here,
 
 2
-00:00:02.757 --> 00:00:04.823
-Every request your
-app records with the
+00:00:05.090 --> 00:00:07.238
+with its time and result.
 
 3
-00:00:04.823 --> 00:00:10.799
-Inspector client shows up here,
-live, on your own machine.
+00:00:07.238 --> 00:00:09.070
+This one failed.
 
 4
-00:00:11.299 --> 00:00:14.271
-Each card shows when
-the request ran,
+00:00:09.070 --> 00:00:12.305
+It is the export of all orders.
 
 5
-00:00:14.271 --> 00:00:16.883
-how long it took,
-and its result,
+00:00:12.305 --> 00:00:17.599
+The memory went over 126
+megabytes, and the run died.
 
 6
-00:00:16.883 --> 00:00:19.933
-with the host that served it.
+00:00:17.599 --> 00:00:20.066
+The timeline shows why.
 
 7
-00:00:20.429 --> 00:00:23.111
-Open a request for its summary:
+00:00:20.066 --> 00:00:22.875
+One query loads every
+order at once.
 
 8
-00:00:23.111 --> 00:00:29.435
-the duration, the result and the
-type, then the method and URL.
+00:00:22.875 --> 00:00:25.558
+Then the memory runs out.
 
 9
-00:00:29.939 --> 00:00:32.319
-The timeline draws
-every segment of the
+00:00:25.559 --> 00:00:29.131
+Now the code reads the
+orders in parts.
 
 10
-00:00:32.319 --> 00:00:34.885
-request on one time scale:
+00:00:29.131 --> 00:00:33.068
+The same export runs again,
+and it succeeds.
 
 11
-00:00:34.885 --> 00:00:37.242
-the database queries,
-the call to the
+00:00:33.068 --> 00:00:36.652
+One long query became
+many short ones.
 
 12
-00:00:37.242 --> 00:00:40.272
-payment API, and the view.
+00:00:36.652 --> 00:00:40.437
+The memory peak is down
+to 30 megabytes.
 
 13
-00:00:40.272 --> 00:00:45.493
-Point at a bar for what it
-ran and how long it took.
+00:00:41.045 --> 00:00:43.851
+Web pages report here too.
 
 14
-00:00:45.990 --> 00:00:49.554
-Below are the host that
-served the request,
+00:00:43.851 --> 00:00:48.358
+This one makes an invoice, with
+two queries and a view.
 
 15
-00:00:49.554 --> 00:00:55.042
-its headers, and the URL
-broken into its parts.
+00:00:48.358 --> 00:00:51.649
+The empty stretch is
+your own code.
 
 16
-00:00:55.539 --> 00:01:00.040
-Inspector's request timeline,
-right on your machine.
+00:00:51.649 --> 00:00:54.689
+It ran, but it has no name.
 
+17
+00:00:54.689 --> 00:00:59.585
+Name that step in the code, and
+ask for the invoice again.
+
+18
+00:00:59.585 --> 00:01:04.473
+Now the gap is a bar: the PDF
+takes most of the time.

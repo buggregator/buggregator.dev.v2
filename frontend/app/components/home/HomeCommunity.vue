@@ -3,6 +3,7 @@ import HomeHead from '~/components/home/HomeHead.vue'
 import SiteLink from '~/components/ui/SiteLink.vue'
 import SponsorCard from '~/components/sections/SponsorsSection/SponsorCard.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import { YOUTUBE_CHANNEL } from '~/data/feature-videos'
 import { sponsors } from '~/data/sponsors'
 import { useGitHubStore } from '~/stores/github'
 
@@ -29,6 +30,7 @@ const LINKS = [
   { id: 'issues', event: 'browse_issues', href: 'https://github.com/buggregator/server/issues' },
   { id: 'contribute', event: 'contribute', href: 'https://docs.buggregator.dev/contributing.html' },
   { id: 'discord', event: 'discord', href: discordUrl as string },
+  { id: 'youtube', event: 'youtube', href: YOUTUBE_CHANNEL },
 ]
 const track = (text: string) => trackEvent('cta_click', { cta_location: 'community', cta_text: text })
 </script>

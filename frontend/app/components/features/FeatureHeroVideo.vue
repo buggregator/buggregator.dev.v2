@@ -21,7 +21,7 @@ const props = defineProps<{
 }>()
 
 const current = ref(0)
-const video = computed(() => props.videos[current.value] ?? props.videos[0])
+const video = computed(() => props.videos[current.value] ?? props.videos[0]!)
 const files = computed(() => videoFiles(video.value.name))
 const length = computed(() => videoLength(video.value.seconds))
 // `connecting`: the cover stays until the YouTube player answers.

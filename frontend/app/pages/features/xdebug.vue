@@ -107,7 +107,7 @@ const steps: FeatureStep[] = [
         address="127.0.0.1:8000/xdebug-trace"
       />
       <template v-if="hasVideo">
-        <h3>Xdebug in a minute and a half</h3>
+        <h3>Xdebug at work</h3>
         <FeatureVideoBlock feature="xdebug" />
       </template>
     </FeatureSection>

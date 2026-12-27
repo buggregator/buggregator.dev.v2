@@ -72,7 +72,7 @@ const steps: FeatureStep[] = [
     <FeatureSection id="screen" tone="blue" title="The same request in Buggregator">
       <TracesShots />
       <div v-if="hasVideo" class="traces-page__video">
-        <h3>Traces in one minute</h3>
+        <h3>Traces at work</h3>
         <FeatureVideoBlock feature="traces" />
       </div>
     </FeatureSection>

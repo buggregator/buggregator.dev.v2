@@ -1,26 +1,33 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.270
-Ray in Buggregator
+00:00:00.000 --> 00:00:07.260
+Your code reports here
 
 2
-00:00:09.270 --> 00:00:19.660
-Text and arrays
+00:00:07.260 --> 00:00:15.220
+A value and its line
 
 3
-00:00:19.660 --> 00:00:33.810
-Tables and queries
+00:00:15.220 --> 00:00:22.760
+A table
 
 4
-00:00:33.810 --> 00:00:47.909
-Timing and errors
+00:00:22.760 --> 00:00:30.770
+Measure the payment
 
 5
-00:00:47.909 --> 00:01:01.643
-Pause and continue
+00:00:30.770 --> 00:00:37.898
+Five seconds
 
 6
-00:01:01.643 --> 00:01:08.450
-Readable cards
+00:00:37.898 --> 00:00:45.668
+The exception
 
+7
+00:00:45.668 --> 00:00:53.500
+Pause a script
+
+8
+00:00:53.500 --> 00:01:03.890
+Continue
