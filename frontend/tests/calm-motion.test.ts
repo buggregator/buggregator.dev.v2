@@ -17,7 +17,7 @@ test('the pictures of the brand stand still', () => {
 
 // The owner's words: decoration does not move by itself, from the first moment.
 test('the drawings of the page stand still too', () => {
-  const DRAWINGS = ['brand/BrandPattern', 'layout/AppFooter/FooterSea', 'features/broadcast/PassOn', 'features/csp-reports/CspLanes', 'features/opentelemetry/CollectorDrawing', 'features/opentelemetry/OtelWire']
+  const DRAWINGS = ['brand/BrandPattern', 'brand/BrandBug', 'layout/AppFooter/FooterSea', 'features/broadcast/PassOn', 'features/csp-reports/CspLanes', 'features/opentelemetry/CollectorDrawing', 'features/opentelemetry/OtelWire']
   assert.deepEqual(DRAWINGS.filter(f => /animation|@keyframes|useFrameLoop|requestAnimationFrame/.test(read(`app/components/${f}.vue`))), [])
 })
 

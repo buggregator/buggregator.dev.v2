@@ -2,7 +2,7 @@
 import BrandBug from '~/components/brand/BrandBug.vue'
 
 // The end of every page (#12368): a sea of braces. The languages are floats (the
-// orange one is the language you read), a beetle swims by, the license lies under
+// orange one is the language you read), a beetle is among them, the license lies under
 // the last waves. The wave tiles come from scripts/brand/scenes.cjs.
 const { t } = useI18n()
 const languages = useLanguageLinks()

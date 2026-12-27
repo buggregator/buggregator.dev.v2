@@ -289,7 +289,7 @@ const FOOT = {
   'wave-2': [SEA.w, SEA.h, t => wave(t.bug, .5)],
 }
 
-// Home: one pair of braces holds the words, its echo goes out to the edges and breathes; the beetle stands on top.
+// Home: one pair of braces holds the words, its echo goes out to the edges; the beetle stands on top.
 const echo = (t, y, h, dx, n, step) => range(n).map(i => n - 1 - i).map(i => g(P(0, y, h * (1 + i * .024), dx + i * step, i > n * .58 ? t.brace : t.bug, i ? 4.8 * h / 725 + .6 : 12.6 * h / 725 + 1.4), `stroke-opacity="${n1(1 - i / n)}"`)).join('')
 const homeHero = t => echo(t, 442, 860, 604, 17, 16) + B(0, 84, 108, t.hot, t)
 // The share picture of home, 1200 x 630.

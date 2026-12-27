@@ -7,7 +7,7 @@ import { WIRE_WIDTH, wireDots, wireLanes } from './wire'
 const props = defineProps<{ address: Address, isArriving: boolean }>()
 
 // The moment of the way that is drawn; the picture stands still.
-const MOMENT = 0.45
+const MOMENT = 0.5
 
 const box = ref<HTMLElement | null>(null)
 const height = ref(488)
