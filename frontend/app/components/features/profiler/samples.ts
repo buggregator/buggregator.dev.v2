@@ -25,7 +25,7 @@ use Symfony\\Component\\HttpClient\\NativeHttpClient;
 
 $profiler = new Profiler(
     storage: new WebStorage(new NativeHttpClient(), 'http://127.0.0.1:8000/api/profiler/store'),
-    driver: DriverFactory::detect(),
+    driver: DriverFactory::detect(), // leaves PHP's own functions out
     appName: 'northwind',
     tags: ['env' => 'local'],
 );
