@@ -90,6 +90,16 @@ async function onClick(e: MouseEvent) {
 .tip-prose :deep(ol) { list-style: decimal; }
 .tip-prose :deep(li + li) { margin-top: 6px; }
 
+/* What somebody else said: an agent's answer. */
+.tip-prose :deep(blockquote) {
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.tip-prose :deep(blockquote > * + *) { margin-top: 12px; }
+
 .tip-prose :deep(:not(pre) > code) {
   padding: 0.12em 0.4em;
   border-radius: 5px;

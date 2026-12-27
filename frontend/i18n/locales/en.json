@@ -145,7 +145,8 @@
       "changelog": "Changelog",
       "releases": "Releases",
       "sponsors": "Sponsors",
-      "tips": "Tips"
+      "tips": "Tips",
+      "cases": "Cases"
     },
     "install": "Install command",
     "copy": "Copy",

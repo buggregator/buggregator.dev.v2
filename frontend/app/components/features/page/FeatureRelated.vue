@@ -2,17 +2,19 @@
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 import SiteLink from '~/components/ui/SiteLink.vue'
 import FeatureSection from '~/components/features/page/FeatureSection.vue'
+import { FEATURE_CASES } from '~/data/feature-cases'
 import { countTips, tipsLinkFor } from '~/data/feature-tips'
 import { FEATURE_PAGES, type FeatureId } from '~/data/features'
 
 // «Goes well with»: four other feature pages, each with a few words on why,
-// and a line to the tips of this page, where there are any.
+// and a line to the tips and to the case of this page, where there are any.
 defineProps<{ links: Array<{ feature: FeatureId, text: string }> }>()
 
 const path = useRoute().path.replace(/\/+$/, '')
 // Only the counts go into the page, not the list of all tips.
 const { data: counts } = useFetch('/api/tips', { key: 'tip-counts', transform: countTips, default: () => ({}) })
 const tips = computed(() => tipsLinkFor(path, counts.value))
+const caseLink = Object.entries(FEATURE_CASES).find(([id]) => FEATURE_PAGES[id as FeatureId].to === path)?.[1]
 </script>
 
 <template>
@@ -26,7 +28,10 @@ const tips = computed(() => tipsLinkFor(path, counts.value))
         </NuxtLink>
       </li>
     </ul>
-    <SiteLink v-if="tips" :to="tips.to" class="feature-related__tips">{{ tips.text }}</SiteLink>
+    <div v-if="tips || caseLink" class="feature-related__more">
+      <SiteLink v-if="tips" :to="tips.to">{{ tips.text }}</SiteLink>
+      <SiteLink v-if="caseLink" :to="caseLink.to">{{ caseLink.text }}</SiteLink>
+    </div>
   </FeatureSection>
 </template>
 
@@ -109,7 +114,10 @@ const tips = computed(() => tipsLinkFor(path, counts.value))
   color: var(--text-2);
 }
 
-.feature-related__tips {
+.feature-related__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
   margin-top: 18px;
 }
 

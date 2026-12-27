@@ -106,6 +106,7 @@ export function cards(): Card[] {
     { path: '/', site: 'site', file: 'og/home.jpg', kind: 'home', title: 'Errors, dumps, emails, logs', promise: 'In one window', drawing: 'home', tone: 'dark' },
     ...features(),
     { path: '/tips', site: 'site', file: 'og/tips.jpg', kind: 'plain', title: 'Local debugging tips', promise: 'One task each: the answer first, then the steps', drawing: 'tips', tone: 'dark' },
+    { path: '/cases', site: 'site', file: 'og/cases.jpg', kind: 'plain', title: 'Debugging cases', promise: 'One real problem each, from the report to the cause', drawing: 'code', tone: 'dark' },
     { path: '/sponsors', site: 'site', file: 'og/sponsors.jpg', kind: 'plain', title: 'Support Buggregator', promise: 'Buggregator is free. Sponsors help fund new features', drawing: 'sponsors', tone: 'dark' },
     ...articles('tips', 'Tips'),
     ...articles('cases', 'Cases'),

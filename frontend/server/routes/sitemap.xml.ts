@@ -31,6 +31,7 @@ export const SITEMAP_PAGES = [
   '/features/csp-reports',
   '/features/jetbrains-plugin',
   '/tips',
+  '/cases',
   '/sponsors',
   '/ru',
   '/ru/sponsors',

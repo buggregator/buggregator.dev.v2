@@ -16,7 +16,7 @@ export type PagePicture = {
   isWideOnly?: boolean
 }
 
-export type PageId = FeatureId | 'tips' | 'sponsors'
+export type PageId = FeatureId | 'tips' | 'cases' | 'sponsors'
 
 // Every page has its own: neighbours in the menu are never alike. Drawn by
 // scripts/brand/scenes.cjs, which keeps the same list.

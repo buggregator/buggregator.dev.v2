@@ -5,6 +5,7 @@ description: Capture a test email, follow its confirmation link and verify the a
 checked:
   date: 2026-12-11
   version: 2.21.0
+feature_page: /features/email-testing
 related:
   - wait-for-email-in-e2e-tests
   - grab-otp-code-from-test-email
@@ -29,6 +30,8 @@ The Playwright example uses `@playwright/test` 1.57.0 and a small Node applicati
 
 Point the app's SMTP host at the receiver. In the Docker examples, both apps use `buggregator:1025`; the HTTP API is at `http://buggregator:8000`. Those names work on their shared Docker network. A browser on a different host needs an app URL it can actually reach; configure the URL used to build links accordingly.
 
+If you see `Connection could not be established with host mailhog`, check where the app runs. Laravel 13 prints it as `Connection could not be established with host "mailhog:1025": stream_socket_client(): php_network_getaddresses: getaddrinfo for mailhog failed: Name does not resolve`. Inside Compose, use the mail server's service name; outside the Compose network, that name does not resolve, so use `127.0.0.1` and the published SMTP port when connecting from the host.
+
 Each suite uses its own project (`e2e` or `e2e-dusk`) as the SMTP username, and passes that project to the API. Do not treat that project name as an access-control boundary.
 
 ## Take a cursor before the registration
@@ -36,6 +39,10 @@ Each suite uses its own project (`e2e` or `e2e-dusk`) as the SMTP username, and 
 Call `GET /api/smtp/cursor` before the browser submits the form. Pass the returned value as `since`, with the unique test recipient and project, to `GET /api/smtp/messages/wait`. The wait endpoint also searches already stored mail, so the cursor matters: without it an earlier message can satisfy a later test.
 
 The helper uses a 10-second wait. An HTTP 408 means no matching mail arrived before that timeout. The server defaults to 30 seconds and caps a single wait at 60 seconds; configure your HTTP client timeout above the server wait. The examples use 65 seconds for the client.
+
+### A code instead of a link
+
+For a password reset email with a six-digit code, call `/codes` with the pattern `\b\d{6}\b`. The default matches numbers of four to eight digits, so it can also match a year in the footer. See [how to grab an OTP code from a test email](/tips/grab-otp-code-from-test-email).
 
 ## Playwright: follow the link
 

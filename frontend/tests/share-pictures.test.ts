@@ -33,6 +33,7 @@ test('a page finds its picture by its path; /ru and /es take the English one', (
   assert.equal(sharePicture('/es/sponsors/'), '/og/sponsors.jpg')
   assert.equal(sharePicture('/features/sms'), '/og/features/sms.jpg')
   assert.equal(sharePicture('/tips/local-request-bin/'), '/og/tips/local-request-bin.jpg')
+  assert.equal(sharePicture('/cases'), '/og/cases.jpg')
   assert.equal(sharePicture('/a-new-page'), '/og/common.jpg')
 })
 
