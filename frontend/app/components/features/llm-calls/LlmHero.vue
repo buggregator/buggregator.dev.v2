@@ -30,7 +30,7 @@ watch([selected, openCall], measure, { flush: 'post' })
         feature="llm"
         layout="row"
         title="See what your AI bot did, not only what it said"
-        text="Buggregator keeps every call your app makes to OpenAI, Anthropic, Gemini or Ollama and puts the calls of one chat together: prompts, tools, errors, tokens and cost."
+        text="It keeps the calls to OpenAI, Anthropic, Gemini or Ollama and puts those of one chat together: prompts, tools, errors, tokens and cost."
       />
 
       <div ref="stage" class="llm-hero__stage">

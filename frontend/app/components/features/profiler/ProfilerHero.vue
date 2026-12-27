@@ -27,7 +27,7 @@ const SCALES = [{ value: false, label: 'Same scale' }, { value: true, label: 'Fi
         feature="profiler"
         layout="row"
         title="Find the slow function. Fix&nbsp;it. Prove&nbsp;it"
-        text="Buggregator draws what every PHP function of a request cost: time, CPU, memory, calls."
+        text="It draws what every function of a request cost: time, CPU, memory, calls."
       />
 
       <div class="report">

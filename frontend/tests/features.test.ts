@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { FEATURE_MENU_COLUMNS, FEATURE_PAGES, type FeatureId } from '../app/data/features.ts'
 import { FEATURE_ICONS, SITE_ICONS } from '../app/data/feature-icons.ts'
+import { FEATURE_LINES } from '../app/data/feature-lines.ts'
 import { featureVideosFor } from '../app/data/feature-videos.ts'
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -51,14 +52,25 @@ test('the menu has the agreed groups and order', () => {
   assert.equal(AGREED_MENU.flat().flatMap(([, ...labels]) => labels).length, 27)
 })
 
-test('every feature page is in the menu, the sitemap and llms.txt', () => {
+test('every feature page is in the menu and the sitemap', () => {
   const files = readdirSync(new URL('../app/pages/features', import.meta.url)).map(f => `/features/${f.replace('.vue', '')}`)
   assert.deepEqual(files.sort(), pages.map(p => p.to).sort())
   const sitemap = read('server/routes/sitemap.xml.ts')
-  const llms = read('public/llms.txt')
   for (const { to } of pages) {
     assert.ok(sitemap.includes(`'${to}'`), `sitemap: ${to}`)
-    assert.ok(llms.includes(`https://buggregator.dev${to})`), `llms.txt: ${to}`)
+  }
+})
+
+test('every feature page says in a line of its own what Buggregator is (#13606)', () => {
+  assert.deepEqual(Object.keys(FEATURE_LINES).sort(), Object.keys(FEATURE_PAGES).sort())
+  const lines = Object.values(FEATURE_LINES)
+  assert.equal(new Set(lines).size, lines.length)
+  for (const line of lines) {
+    assert.match(line, /Buggregator/)
+    assert.match(line, /\bfree\b/i, line)
+    assert.match(line, /open[ -]source/i, line)
+    assert.doesNotMatch(line, / [—–] /, line)
+    assert.ok(line.length <= 135, `${line.length}: ${line}`)
   }
 })
 

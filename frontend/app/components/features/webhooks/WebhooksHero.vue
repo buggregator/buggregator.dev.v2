@@ -51,7 +51,7 @@ const hasArrived = computed(() => !flight.value)
         feature="webhooks"
         layout="row"
         title="Nobody watches a debugger all night. Let it call you"
-        text="Buggregator can send every new event on to an address of yours: an n8n workflow, a script, your own service. You name the type and the address."
+        text="It sends every new event on to an address of yours: an n8n workflow, a script, your own service. You name the type and the address."
       />
 
       <div class="hooks-hero__stage" data-theme="dark">

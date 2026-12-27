@@ -14,6 +14,7 @@
     "test:picture": "node --test tests/site-picture.test.ts tests/runaway-yard.test.ts tests/not-found-games.test.ts",
     "test:videos": "node --test tests/feature-videos.test.ts tests/youtube-player.test.ts tests/byte-range.test.ts",
     "test:features": "node --test tests/features.test.ts tests/code-pieces.test.ts",
+    "test:llms": "node --test tests/llms.test.ts",
     "test:feature-tips": "node --test tests/feature-tips.test.ts",
     "test:home": "node --test tests/home.test.ts",
     "test:scroll": "node --test tests/router-scroll.test.ts",

@@ -23,7 +23,7 @@ const rows = computed(() => factRows(facts.value, cuts.value, SMS_SENDER))
           class="sms-hero__intro"
           feature="sms"
           title="See your SMS on a phone before a customer does"
-          text="Your app sends the text to Buggregator instead of Twilio or Vonage. You see it on an iPhone and on Android, and no real message goes out."
+          text="Your app sends the text here instead of Twilio or Vonage. You see it on an iPhone and on Android, and no real message goes out."
         />
         <SmsPhones
           v-model:os="os"

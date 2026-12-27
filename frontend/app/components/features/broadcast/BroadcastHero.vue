@@ -20,7 +20,7 @@ const verdict = computed(() => isSent.value ? caseOf(caseId.value).verdict : 'Th
         feature="broadcast"
         layout="row"
         title="The page did not update. Was the event even sent?"
-        text="Laravel Reverb, Pusher, soketi: your backend sends, the browser listens, and nobody sees what went by. Buggregator stands in between and shows it."
+        text="Laravel Reverb, Pusher, soketi: your backend sends, the browser listens, and nobody sees what went by. It stands in between and shows it."
       />
 
       <div class="lab" data-theme="dark">

@@ -35,7 +35,7 @@ async function choose(step: number) {
         feature="metrics"
         layout="row"
         title="Every metric of every service, on one wall"
-        text="Point OpenTelemetry or a Sentry SDK at Buggregator. Each metric gets its chart by itself, grouped by service. There are no dashboards to build."
+        text="Point OpenTelemetry or a Sentry SDK at it. Each metric gets its chart by itself, grouped by service. There are no dashboards to build."
       />
 
       <div data-theme="dark" class="story">
