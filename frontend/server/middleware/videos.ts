@@ -1,24 +1,13 @@
 import { createReadStream, existsSync, statSync } from 'node:fs'
-import { basename, extname, join, resolve } from 'node:path'
+import { basename, extname, join } from 'node:path'
 import { sendStream } from 'h3'
 import { parseByteRange, VIDEO_TYPES } from '../utils/byte-range'
+import { findVideoDir } from '../utils/video-files'
 
 // Video guides (frontend/videos, #9501) served with byte ranges: Safari plays
 // a video only from a server that answers Range with 206, and seeking in every
 // browser needs it. Nitro's static files (public/) answer 200 with the whole
-// file and are served before any handler, so the videos live outside public/;
-// the image copies them to /app/videos (.docker/Dockerfile).
-const VIDEO_DIRS = [
-  process.env.VIDEO_DIR,
-  resolve(process.cwd(), 'videos'),
-].filter((dir): dir is string => !!dir)
-
-let videoDir: string | null | undefined
-const findVideoDir = () => {
-  if (videoDir === undefined) videoDir = VIDEO_DIRS.find(dir => existsSync(dir)) ?? null
-  return videoDir
-}
-
+// file and are served before any handler, so the videos live outside public/.
 export default defineEventHandler((event) => {
   const method = event.method
   if (method !== 'GET' && method !== 'HEAD') return

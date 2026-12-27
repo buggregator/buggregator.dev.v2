@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { FEATURE_VIDEOS, HOME_VIDEO, VIDEOS, featureVideosFor, videoFiles, videoLength, videoSchema } from '../app/data/feature-videos.ts'
+import { FEATURE_VIDEOS, HOME_VIDEO, VIDEO_TIPS, VIDEOS, featureVideosFor, videoFiles, videoLength, videoSchema } from '../app/data/feature-videos.ts'
 
 const siteDir = fileURLToPath(new URL('..', import.meta.url))
 const pagesDir = fileURLToPath(new URL('../app/pages', import.meta.url))
@@ -14,12 +14,11 @@ test('a page finds its video by path, with or without a locale prefix or trailin
   const [page, videos] = Object.entries(FEATURE_VIDEOS)[0]!
   for (const path of [page, `${page}/`, `/ru${page}`, `${page}?x=1#setup`]) assert.deepEqual(names(path), videos)
   assert.deepEqual(names('/features/sms'), ['sms'])
-  // The short guide of the page first, a long video after it.
-  assert.deepEqual(names('/features/xdebug'), ['xdebug', 'xdebug-docker'])
-  assert.deepEqual(names('/features/http-dumps'), ['http-dumps', 'stripe-webhooks'])
-  assert.deepEqual(names('/features/mcp-api'), ['ai-agents', 'claude-code-xdebug'])
-  assert.deepEqual(names('/features/llm-calls'), ['llm-calls', 'ai-agent-calls'])
-  assert.deepEqual(names('/features/traces'), ['traces', 'opentelemetry-php-go'])
+  assert.deepEqual(names('/features/xdebug'), ['xdebug'])
+  assert.deepEqual(names('/features/http-dumps'), ['http-dumps'])
+  assert.deepEqual(names('/features/mcp-api'), ['ai-agents'])
+  assert.deepEqual(names('/features/llm-calls'), ['llm-calls'])
+  assert.deepEqual(names('/features/traces'), ['traces'])
   assert.deepEqual(names('/features/dumps'), ['var-dumps', 'ray'])
   assert.deepEqual(names('/features/inspector'), ['inspector'])
   assert.deepEqual(names('/features/profiler'), ['profiler'])
@@ -82,7 +81,7 @@ test('the schema names the player of a video on YouTube, beside our file', () =>
 const WAITS_FOR_YOUTUBE = ['xdebug', 'profiler']
 
 test('every video a visitor can open plays on YouTube, but those that wait for the upload', () => {
-  const shown = [HOME_VIDEO, ...Object.values(FEATURE_VIDEOS).flat()]
+  const shown = [HOME_VIDEO, ...Object.values(FEATURE_VIDEOS).flat(), ...new Set(Object.values(VIDEO_TIPS).flat().map(l => l.video))]
   assert.deepEqual(shown.filter(name => !VIDEOS[name]!.youtube).sort(), [...WAITS_FOR_YOUTUBE].sort())
 })
 

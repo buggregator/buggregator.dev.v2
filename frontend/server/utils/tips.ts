@@ -1,3 +1,7 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { videoFiles, type VideoChapter } from '../../app/data/feature-videos'
+import { videoChapters } from '../lib/captions'
 import { parseTip, checkRelated, sortNewestFirst, type Tip } from '../lib/tips'
 
 // Tip files are bundled as Nitro server assets (nuxt.config: nitro.serverAssets,
@@ -23,4 +27,14 @@ export function loadTips(): Promise<Tip[]> {
     cache.catch(() => { cache = null })
   }
   return cache
+}
+
+// The chapters of a tip's video with their words, from its .vtt files.
+export async function loadChapters(tip: Tip): Promise<VideoChapter[]> {
+  if (!tip.video) return []
+  const dir = findVideoDir()
+  if (!dir) throw new Error('no folder with the videos')
+  const { chapters, captions } = videoFiles(tip.video.name)
+  const read = (file: string) => readFile(join(dir, file.replace('/videos/', '')), 'utf8')
+  return videoChapters(await read(chapters), await read(captions))
 }

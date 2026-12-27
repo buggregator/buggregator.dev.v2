@@ -7,7 +7,7 @@ feature: OpenTelemetry
 feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
-related: [sentry-traces-as-waterfall, php-opentelemetry-traces, otel-collector-one-more-exporter, laravel-profiler-in-two-commands]
+related: [sentry-traces-as-waterfall, php-opentelemetry-traces, otel-collector-one-more-exporter, laravel-profiler-in-two-commands, one-opentelemetry-trace-php-go]
 checked: { date: 2026-11-22, version: v2.13.0 }
 ---
 Install the OpenTelemetry PHP extension and the Laravel auto-instrumentation package, then set `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:8000`. Each Laravel request then shows up in Buggregator as a trace: the request, its database queries and its HTTP client calls as spans on one timeline. No Jaeger, no Grafana, no account.
@@ -64,3 +64,5 @@ Load a page of your app. In Buggregator, open the **Sentry** page and pick **Tra
 
 ## Why it works
 The Laravel package hooks into the HTTP kernel, the database and the HTTP client, and creates spans without code changes. The OTLP exporter sends them to `/v1/traces` on the endpoint you set. Buggregator accepts OTLP on port 8000 and shows OTel traces on the Sentry page, next to traces from Sentry SDKs. `OTEL_SERVICE_NAME` is what you see as the service.
+
+Calling a Go service from PHP and getting split traces? See [how to connect PHP and Go into one OpenTelemetry trace](/tips/one-opentelemetry-trace-php-go) (video, 4:27).

@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import FeatureSetupSteps from '~/components/features/page/FeatureSetupSteps.vue'
 import TipCard from '~/components/tips/TipCard.vue'
+import TipChapters from '~/components/tips/TipChapters.vue'
 import TipProse from '~/components/tips/TipProse.vue'
+import TipTranscript from '~/components/tips/TipTranscript.vue'
+import TipVideo from '~/components/tips/TipVideo.vue'
 import { formatTipDate, tipFeatureKey, type TipPage } from '~/composables/useTips'
+import { startSecond, VIDEOS } from '~/data/feature-videos'
 
 definePageMeta({ layout: 'landing' })
 // English only, like the feature pages.
@@ -32,6 +36,12 @@ useSeoMeta({
   twitterTitle: pageTitle,
   twitterDescription: () => tip.value!.description,
 })
+
+// A tip about a video: the video first, the text after it is short (#13617).
+const video = computed(() => tip.value!.video && VIDEOS[tip.value!.video.name]!)
+const watchPage = computed(() => ({ title: tip.value!.title, path: `/tips/${tip.value!.slug}`, chapters: tip.value!.chapters }))
+const start = computed(() => video.value ? startSecond(route.query.t, video.value.seconds) : 0)
+const player = ref<InstanceType<typeof TipVideo> | null>(null)
 
 // TechArticle, not HowTo: Google no longer shows HowTo rich results (proposal #4748 §1).
 useHead({
@@ -76,11 +86,20 @@ useHead({
 
         <h1>{{ tip.title }}</h1>
 
+        <TipVideo v-if="video" ref="player" :video="video" :page="watchPage" :start="start" />
+
         <TipProse :html="tip.answerHtml" lead />
+
+        <TipChapters v-if="video" :chapters="tip.chapters" @pick="player?.playFrom($event)" />
 
         <section v-for="section in tip.sections" :key="section.title">
           <h2>{{ section.title }}</h2>
           <TipProse :html="section.html" />
+        </section>
+
+        <section v-if="video" aria-labelledby="transcript">
+          <h2 id="transcript">Transcript</h2>
+          <TipTranscript :chapters="tip.chapters" />
         </section>
 
         <div class="article__more">

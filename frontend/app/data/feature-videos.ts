@@ -19,6 +19,12 @@ export type FeatureVideo = {
   isCurrent?: boolean
 }
 
+/** A chapter of a video, in whole seconds, with the words spoken in it. */
+export type VideoChapter = { title: string, start: number, end: number, text: string }
+
+/** The page whose main thing is one video: its tip. */
+export type WatchPage = { title: string, path: string, chapters: VideoChapter[] }
+
 // Our YouTube channel, for the footer and the links under a video. Empty: no links.
 export const YOUTUBE_CHANNEL: string = 'https://www.youtube.com/@buggregator'
 
@@ -167,6 +173,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   },
 
   // Long videos, each on one problem with an example to run (examples repository).
+  // Each lives in its tip (content/tips, `video:`), VIDEO_TIPS leads there.
   'claude-code-xdebug': {
     name: 'claude-code-xdebug',
     title: 'Claude Code and Xdebug',
@@ -209,26 +216,40 @@ export const VIDEOS: Record<string, FeatureVideo> = {
   },
 }
 
-// Page path → its videos: the short guide first, a long video after it, a
-// click away. One line per page; a page without a line shows no video block.
-// HTTP proxy has none: the `http-dumps` video says nothing of rules.
-// Mock server has none either, its video shows the old screen: '/features/mock-server': ['mock-server'].
-// Request timeline too: the `inspector` video is about memory and gaps, not about it.
+// Page path → its videos, the short guides. One line per page; a page without a line shows no video block.
+// HTTP proxy has none: the `http-dumps` video says nothing of rules. Mock server:
+// its video shows the old screen. Request timeline: `inspector` is not about it.
 export const FEATURE_VIDEOS: Record<string, string[]> = {
   '/features/sms': ['sms'],
   '/features/metrics': ['metrics'],
-  '/features/traces': ['traces', 'opentelemetry-php-go'],
-  '/features/llm-calls': ['llm-calls', 'ai-agent-calls'],
+  '/features/traces': ['traces'],
+  '/features/llm-calls': ['llm-calls'],
   '/features/logs': ['logs'],
   '/features/sentry': ['errors'],
   '/features/email-testing': ['mail'],
-  '/features/http-dumps': ['http-dumps', 'stripe-webhooks'],
-  '/features/xdebug': ['xdebug', 'xdebug-docker'],
-  '/features/mcp-api': ['ai-agents', 'claude-code-xdebug'],
+  '/features/http-dumps': ['http-dumps'],
+  '/features/xdebug': ['xdebug'],
+  '/features/mcp-api': ['ai-agents'],
   '/features/dumps': ['var-dumps', 'ray'],
   '/features/inspector': ['inspector'],
   '/features/profiler': ['profiler'],
 }
+
+// Page path → the tips with a long video about it, linked under the guide.
+type VideoTip = { tip: string, video: string, text: string }
+const CLAUDE_CODE: VideoTip = { tip: 'claude-code-steps-through-php', video: 'claude-code-xdebug', text: 'Claude Code sets a breakpoint and steps through PHP' }
+const PHP_AND_GO: VideoTip = { tip: 'one-opentelemetry-trace-php-go', video: 'opentelemetry-php-go', text: 'One OpenTelemetry trace across PHP and Go' }
+export const VIDEO_TIPS: Record<string, VideoTip[]> = {
+  '/features/mcp-api': [CLAUDE_CODE],
+  '/features/xdebug': [{ tip: 'xdebug-could-not-connect-docker', video: 'xdebug-docker', text: 'Fix Xdebug "could not connect" in Docker without an IDE' }, CLAUDE_CODE],
+  '/features/http-dumps': [{ tip: 'stripe-no-signatures-found-localhost', video: 'stripe-webhooks', text: 'Fix Stripe "no signatures found" and replay webhooks locally' }],
+  '/features/llm-calls': [{ tip: 'what-your-ai-agent-sends', video: 'ai-agent-calls', text: 'What your AI agent really sends to the model' }],
+  '/features/opentelemetry': [PHP_AND_GO],
+  '/features/traces': [PHP_AND_GO],
+}
+
+export const videoTipsFor = (path: string) => (VIDEO_TIPS[path] ?? [])
+  .map(({ tip, video, text }) => ({ to: `/tips/${tip}`, text: `Video, ${videoLength(VIDEOS[video]!.seconds)}: ${text}` }))
 
 // The tour in the home page hero (HeroTourVideo), not on any feature page.
 export const HOME_VIDEO = 'overview'
@@ -248,6 +269,12 @@ export function videoLength(seconds: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
+/** `?t=25` of an address: a whole second of the video; anything else is its beginning. */
+export function startSecond(t: unknown, length: number): number {
+  const second = typeof t === 'string' && /^\d+$/.test(t) ? Number(t) : 0
+  return second < length ? second : 0
+}
+
 // The files of a video, as served at /videos/.
 export function videoFiles(name: string) {
   const base = `/videos/${name}`
@@ -263,18 +290,28 @@ export function videoFiles(name: string) {
 // The video's own page on YouTube.
 export const youtubeUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`
 
-// schema.org VideoObject for the page, so search engines list the video.
-export function videoSchema(video: FeatureVideo, origin: string) {
+// schema.org VideoObject for the page, so search engines list the video. On its
+// own page the video has the page's name, and each chapter an address.
+export function videoSchema(video: FeatureVideo, origin: string, watch?: WatchPage) {
   const files = videoFiles(video.name)
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    name: video.title,
+    name: watch?.title ?? video.title,
     description: video.description,
     thumbnailUrl: `${origin}${files.poster}`,
     contentUrl: `${origin}${files.mp4}`,
     ...(video.youtube && { embedUrl: `https://www.youtube.com/embed/${video.youtube}` }),
     uploadDate: `${video.published}T12:00:00+04:00`,
     duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
+    ...(watch && {
+      hasPart: watch.chapters.map(({ title, start, end }) => ({
+        '@type': 'Clip',
+        name: title,
+        startOffset: start,
+        endOffset: end,
+        url: `${origin}${watch.path}?t=${start}`,
+      })),
+    }),
   }
 }

@@ -7,7 +7,7 @@ feature: OpenTelemetry
 feature_page: /features/opentelemetry
 docs: https://docs.buggregator.dev/config/opentelemetry.html#otel-sdk
 requires: "v2.12.0"
-related: [go-errors-on-your-machine, otel-collector-one-more-exporter, node-opentelemetry-traces, python-opentelemetry-fastapi]
+related: [go-errors-on-your-machine, otel-collector-one-more-exporter, node-opentelemetry-traces, python-opentelemetry-fastapi, one-opentelemetry-trace-php-go]
 checked: { date: 2026-11-22, version: v2.13.0 }
 ---
 Use the OTLP/HTTP exporter in your Go service and set `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:8000`. Buggregator then shows each trace as a waterfall of spans, with the service name, and logs that link to their trace. One Buggregator container is all you run.
@@ -88,3 +88,5 @@ Open the Sentry page at http://127.0.0.1:8000 and pick **Traces**. The trace is 
 
 ## Why it works
 Buggregator answers the standard OTLP paths `/v1/traces` and `/v1/logs` on port 8000, in protobuf or JSON. `service.name` becomes the service in the UI, and a span with status `ERROR` is marked as an error. The data sits next to your Sentry errors, dumps and emails.
+
+If a PHP caller and your Go service show up as two separate traces, see [how to propagate `traceparent` into one OpenTelemetry trace across PHP and Go](/tips/one-opentelemetry-trace-php-go) (video, 4:27).

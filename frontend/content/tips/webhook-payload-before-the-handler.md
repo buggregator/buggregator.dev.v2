@@ -7,7 +7,7 @@ feature: HTTP
 feature_page: /features/http-dumps
 docs: https://docs.buggregator.dev/config/http-dumps.html#using-http-auth
 requires: null
-related: [replay-a-captured-request, laravel-see-outgoing-api-calls, python-requests-through-debug-proxy]
+related: [replay-a-captured-request, laravel-see-outgoing-api-calls, python-requests-through-debug-proxy, stripe-no-signatures-found-localhost]
 checked: { date: 2026-11-10, version: v2.8.0 }
 ---
 Set the webhook URL to Buggregator with `http-dump` as the user name, for example `http://http-dump@127.0.0.1:8000/webhooks/orders`. Each delivery shows the full webhook payload: method, URL, headers, cookies, form data, uploaded files, and a cURL command to send it again. You see exactly what arrives before you write the handler.
@@ -41,3 +41,5 @@ Open `http://127.0.0.1:8000`. The request shows its method, full URI, query para
 
 ## Why it works
 Buggregator treats any HTTP request marked with `http-dump`, by user name or header, as a dump and stores it whole. A third-party service on the internet can only reach Buggregator at a public address, so a service in the cloud cannot call your laptop's 127.0.0.1. When you need the response from a real server too, use the HTTP proxy instead.
+
+Working with signed Stripe webhooks? See [how to catch one once, fix raw-body verification, and replay it locally](/tips/stripe-no-signatures-found-localhost) (video, 3:57).

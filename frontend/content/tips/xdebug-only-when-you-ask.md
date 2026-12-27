@@ -7,7 +7,7 @@ feature: Xdebug
 feature_page: /features/xdebug
 docs: https://docs.buggregator.dev/config/xdebug.html#_3-point-xdebug-at-buggregator
 requires: "v2.6.0"
-related: [claude-code-steps-through-php, xdebug-trace-find-slow-call, claude-code-sees-your-errors]
+related: [claude-code-steps-through-php, xdebug-trace-find-slow-call, claude-code-sees-your-errors, xdebug-could-not-connect-docker]
 checked: { date: 2026-11-10, version: v2.8.0 }
 ---
 Set `xdebug.start_with_request=trigger` in `php.ini`. Xdebug then starts only for a request that carries `XDEBUG_TRIGGER` as a GET or POST parameter, a cookie, or an environment variable, and that one session goes to Buggregator's Xdebug proxy. Every other request runs without the debugger.
@@ -47,6 +47,8 @@ By default the proxy listens on `127.0.0.1:9003` inside its container, so PHP in
 ```
 
 Then set `xdebug.client_host` to the Buggregator service name, for example `buggregator`. Here the IDE can stay on port 9003. PHP on your machine needs a different layout; see the Docker section of the Xdebug docs.
+
+For a complete Docker Compose example with `XDEBUG_TRIGGER` and browser stepping, see [fixing Xdebug "could not connect" in Docker](/tips/xdebug-could-not-connect-docker) (video, 5:18).
 
 ### 4. Send the trigger
 Add `XDEBUG_TRIGGER` to the one request you want to debug: as a GET or POST variable, or as a cookie. For a CLI script, set the `XDEBUG_TRIGGER` environment variable. Xdebug does not look at the value, unless you set `xdebug.trigger_value`; then only a matching value starts it.

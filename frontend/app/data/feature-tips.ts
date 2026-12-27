@@ -19,6 +19,7 @@ export const FEATURE_TIPS: Partial<Record<FeatureId, TipFeature>> = {
   logs: 'Logs',
   cron: 'Crons',
   mcp: 'MCP',
+  llm: 'LLM calls',
 }
 
 export type TipCounts = Partial<Record<TipFeature, number>>

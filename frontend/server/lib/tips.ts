@@ -5,17 +5,19 @@
 //   ---
 //   slug, title (≤60), description (≤155), query (SEO only, not shown; may be null),
 //   feature (index filter), feature_page (may be null), docs, requires (null | "v2.6.0"),
+//   video (optional: a name of VIDEOS, the main thing of the page),
 //   related (slugs), checked: { date, version }, published (optional date)
 //   ---
 //   Answer paragraph(s), then `## Steps` (### 1. … + fenced code),
 //   then `## Why it works`.
 import MarkdownIt from 'markdown-it'
 import { parse as parseYaml } from 'yaml'
+import { videoLength, VIDEOS } from '../../app/data/feature-videos.ts'
 import { type CodeKind, codePieces, type CodeLang } from '../../app/shared/lib/code/code-pieces.ts'
 
 export const TIP_FEATURES = [
   'Mail', 'Sentry', 'Dumps', 'Logs', 'Xdebug', 'Mock server', 'HTTP', 'Profiler', 'MCP', 'SMS',
-  'Broadcast', 'Crons', 'CSP', 'OpenTelemetry',
+  'Broadcast', 'Crons', 'CSP', 'OpenTelemetry', 'LLM calls',
 ] as const
 
 export type TipFeature = typeof TIP_FEATURES[number]
@@ -31,6 +33,8 @@ export interface TipSummary {
   // ISO dates (YYYY-MM-DD). published falls back to checked.date.
   published: string
   modified: string
+  // The page is about this video; its text is short.
+  video: { name: string, length: string } | null
 }
 
 export interface TipSection {
@@ -244,6 +248,10 @@ export function parseTip(fileSlug: string, source: string): Tip {
   const requires = str(data, 'requires', errors, false) || null
   if (requires && !/^v\d+\.\d+\.\d+$/.test(requires)) errors.push(`requires: «${requires}» is not like v2.6.0`)
 
+  const videoName = str(data, 'video', errors, false)
+  const video = Object.hasOwn(VIDEOS, videoName) ? { name: videoName, length: videoLength(VIDEOS[videoName]!.seconds) } : null
+  if (videoName && !video) errors.push(`video: «${videoName}» is not in VIDEOS`)
+
   const relatedRaw = data.related ?? []
   const related = Array.isArray(relatedRaw) ? relatedRaw.map(String) : []
   if (!Array.isArray(relatedRaw)) errors.push('related: must be a list of slugs')
@@ -280,6 +288,7 @@ export function parseTip(fileSlug: string, source: string): Tip {
     published,
     // Re-checking a tip is the edit that counts as a modification.
     modified: checked.date > published ? checked.date : published,
+    video,
     answerHtml: md.render(answer),
     sections: sections.map(s => ({ title: s.title, html: md.render(s.markdown) })),
     wordCount: countWords(body),
@@ -287,8 +296,8 @@ export function parseTip(fileSlug: string, source: string): Tip {
 }
 
 export function toSummary(tip: Tip): TipSummary {
-  const { slug, title, description, feature, featurePage, requires, published, modified } = tip
-  return { slug, title, description, feature, featurePage, requires, published, modified }
+  const { slug, title, description, feature, featurePage, requires, published, modified, video } = tip
+  return { slug, title, description, feature, featurePage, requires, published, modified, video }
 }
 
 // Newest first; same day → by title, so the order is stable.

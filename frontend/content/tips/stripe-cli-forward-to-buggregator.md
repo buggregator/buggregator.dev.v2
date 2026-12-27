@@ -7,7 +7,7 @@ feature: HTTP
 feature_page: /features/http-dumps
 docs: https://docs.buggregator.dev/guides/node.html#webhooks-stripe-github
 requires: null
-related: [webhook-payload-before-the-handler, replay-a-captured-request, laravel-see-outgoing-api-calls]
+related: [webhook-payload-before-the-handler, replay-a-captured-request, laravel-see-outgoing-api-calls, stripe-no-signatures-found-localhost]
 checked: { date: 2026-11-22, version: v2.13.0 }
 ---
 Run `stripe listen --forward-to http://127.0.0.1:8000/stripe`. The Stripe CLI then sends every test webhook to Buggregator instead of your app. You see the JSON payload, every header including `Stripe-Signature`, and a cURL command to send the same request again. Your handler does not run until you point it there.
@@ -53,3 +53,5 @@ The signature includes a timestamp. Stripe's libraries reject an old one by defa
 
 ## Why it works
 Buggregator treats a `POST` it does not recognise as an HTTP dump and stores it whole. The Stripe CLI receives events from Stripe over its own connection and posts them to the local URL you give it, so Stripe never needs to reach your machine.
+
+If Stripe rejects your replayed webhook with `No signatures found matching the expected signature for payload`, see [how to fix raw-body checks and duplicate deliveries on localhost](/tips/stripe-no-signatures-found-localhost) (video, 3:57).
