@@ -161,29 +161,6 @@ const LANES = [
   color: theme('colors.code.string');
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .csp-lanes__wire i {
-    animation: csp-arrive 3s linear infinite;
-  }
-
-  .csp-lanes--silent .csp-lanes__wire i {
-    animation-name: csp-stop;
-  }
-}
-
-@keyframes csp-arrive {
-  0% { left: var(--from); opacity: 0; }
-  8%, 92% { opacity: 1; }
-  100% { left: calc(100% - 12px); opacity: 0; }
-}
-
-@keyframes csp-stop {
-  0% { left: var(--from); opacity: 0; }
-  8% { opacity: 1; }
-  55%, 80% { left: calc(var(--stop) - 14px); opacity: 1; }
-  100% { left: calc(var(--stop) - 14px); opacity: 0; }
-}
-
 @media (max-width: 1279px) {
   .csp-lanes > li {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 190px;

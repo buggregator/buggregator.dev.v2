@@ -57,7 +57,6 @@ defineProps<{ drawing: Drawing, copied: Signal[] }>()
   fill: none;
   stroke-width: 2;
   stroke-dasharray: 5 7;
-  animation: flow 1.1s linear infinite;
 }
 
 .is-traces { stroke: var(--blue-400); }
@@ -66,18 +65,5 @@ defineProps<{ drawing: Drawing, copied: Signal[] }>()
 
 .drawing .is-off {
   opacity: 0.18;
-  animation: none;
-}
-
-@keyframes flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .drawing path {
-    animation: none;
-  }
 }
 </style>

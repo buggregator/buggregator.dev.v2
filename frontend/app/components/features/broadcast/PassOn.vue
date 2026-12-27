@@ -30,7 +30,6 @@ const ORDER_STEPS = 4
           <span v-if="node.progress" class="node__steps" aria-hidden="true"><i v-for="n in ORDER_STEPS" :key="n" :class="{ 'is-done': n <= node.progress }" /></span>
           <small :class="node.tone && `node__note--${node.tone}`">{{ node.note }}</small>
         </div>
-        <span v-if="node.line === 'go'" class="node__event" aria-hidden="true" />
         <FeatureIcon v-if="node.line === 'stop'" class="node__stop" :svg="BROADCAST_ICONS.times" />
       </li>
     </ol>
@@ -188,24 +187,6 @@ const ORDER_STEPS = 4
   border-color: theme('colors.err.DEFAULT');
 }
 
-.node__event {
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 10px);
-  width: 12px;
-  height: 12px;
-  margin-top: -5px;
-  border-radius: 50%;
-  background: theme('colors.ok.DEFAULT');
-  animation: pass-on-run 1.8s linear infinite;
-}
-
-@keyframes pass-on-run {
-  0% { opacity: 0; transform: translateX(0); }
-  15%, 85% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(calc(var(--gap) - 32px)); }
-}
-
 .node__stop {
   --icon-size: 24px;
 
@@ -298,19 +279,6 @@ const ORDER_STEPS = 4
     border-color: theme('colors.err.DEFAULT');
   }
 
-  .node__event {
-    top: calc(100% + 4px);
-    left: 23px;
-    margin: 0;
-    animation-name: pass-on-drop;
-  }
-
-  @keyframes pass-on-drop {
-    0% { opacity: 0; transform: translateY(0); }
-    15%, 85% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(24px); }
-  }
-
   .node__stop {
     top: calc(100% + 10px);
     left: 17px;
@@ -330,12 +298,6 @@ const ORDER_STEPS = 4
 @media (max-width: 767px) {
   .pass-on__bar p {
     min-height: 72px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .node__event {
-    display: none;
   }
 }
 </style>

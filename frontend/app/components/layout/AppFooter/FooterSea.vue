@@ -2,7 +2,7 @@
 import BrandBug from '~/components/brand/BrandBug.vue'
 
 // The end of every page (#12368): a sea of braces. The languages are floats (the
-// orange one is the language you read), a beetle swims by, the license lies under
+// orange one is the language you read), a beetle is among them, the license lies under
 // the last waves. The wave tiles come from scripts/brand/scenes.cjs.
 const { t } = useI18n()
 const languages = useLanguageLinks()
@@ -63,27 +63,22 @@ const year = new Date().getFullYear()
   height: 160px;
   background: url("/brand/footer-wave.svg") calc(50% + var(--x, 0px)) 0 / var(--p) 160px repeat-x;
   pointer-events: none;
-  animation: sea-swell var(--t, 11s) ease-in-out infinite alternate;
+  transform: translate(12px, -3px);
 }
 
 .sea__wave--pale {
   background-image: url("/brand/footer-wave-2.svg");
 }
 
-.sea__wave--1 { top: 44px; --t: 15s; }
-.sea__wave--2 { top: 70px; --x: calc(var(--p) / 2); --t: 12s; animation-direction: alternate-reverse; }
-.sea__wave--3 { top: 98px; --t: 14s; }
-.sea__wave--4 { top: 136px; --x: calc(var(--p) / 2 - 78px); --t: 10s; animation-direction: alternate-reverse; }
-.sea__wave--5 { top: 164px; --x: -36px; --t: 12s; }
-.sea__wave--6 { top: 192px; --x: calc(var(--p) / 2); --t: 11s; animation-direction: alternate-reverse; }
-.sea__wave--7 { top: 220px; --t: 13s; }
+.sea__wave--1 { top: 44px; }
+.sea__wave--2 { top: 70px; --x: calc(var(--p) / 2); transform: translate(-12px, 2px); }
+.sea__wave--3 { top: 98px; }
+.sea__wave--4 { top: 136px; --x: calc(var(--p) / 2 - 78px); transform: translate(-12px, 2px); }
+.sea__wave--5 { top: 164px; --x: -36px; }
+.sea__wave--6 { top: 192px; --x: calc(var(--p) / 2); transform: translate(-12px, 2px); }
+.sea__wave--7 { top: 220px; }
 
-@keyframes sea-swell {
-  from { transform: translate(-12px, 2px); }
-  to { transform: translate(12px, -3px); }
-}
-
-/* A beetle swims by between the waves, once in a minute and a half. */
+/* A beetle between the waves. */
 .sea__swim {
   position: absolute;
   top: 74px;
@@ -91,7 +86,6 @@ const year = new Date().getFullYear()
   width: 100%;
   pointer-events: none;
   transform: translateX(20%);
-  animation: sea-swim 90s linear -32s infinite;
 }
 
 .sea__bug {
@@ -100,17 +94,7 @@ const year = new Date().getFullYear()
   display: block;
   width: 54px;
   height: 54px;
-  animation: sea-stroke 2.6s ease-in-out infinite alternate;
-}
-
-@keyframes sea-swim {
-  from { transform: translateX(-80px); }
-  to { transform: translateX(calc(100% + 20px)); }
-}
-
-@keyframes sea-stroke {
-  from { transform: translateY(5px) rotate(4deg); }
-  to { transform: translateY(-3px) rotate(12deg); }
+  transform: translateY(5px) rotate(4deg);
 }
 
 .sea__langs {
@@ -158,7 +142,7 @@ const year = new Date().getFullYear()
   text-align: center;
   color: var(--text);
   transition: transform 180ms ease, border-color 180ms ease;
-  animation: sea-float 4.4s ease-in-out infinite alternate;
+  translate: 0 -3px;
 }
 
 .sea__float::before,
@@ -176,13 +160,7 @@ const year = new Date().getFullYear()
 .sea__lang:hover .sea__float::before,
 .sea__lang:hover .sea__float::after { background: var(--link); }
 
-.sea__lang:nth-child(2) .sea__float { animation-duration: 5.2s; animation-direction: alternate-reverse; }
-.sea__lang:nth-child(3) .sea__float { animation-duration: 4.8s; animation-delay: -2s; }
-
-@keyframes sea-float {
-  from { translate: 0 2px; }
-  to { translate: 0 -3px; }
-}
+.sea__lang:nth-child(2) .sea__float { translate: 0 2px; }
 
 .sea__lang:hover .sea__float {
   border-color: var(--link);
@@ -255,7 +233,6 @@ const year = new Date().getFullYear()
   .sea *,
   .sea *::before,
   .sea *::after {
-    animation: none;
     transition: none;
   }
 }

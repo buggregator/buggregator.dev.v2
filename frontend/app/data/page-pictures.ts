@@ -6,7 +6,7 @@ import type { FeatureId } from './features'
 export type PagePicture = {
   // The ground of the first screen, dark without it. A demo in it stays dark.
   tone?: 'blue' | 'light'
-  // Beetles of the picture can be clicked. Not for a file that moves by itself.
+  // Beetles of the picture can be clicked.
   isAlive?: boolean
   // Where they fly to, away from the text.
   away?: 'left' | 'right' | ''
