@@ -34,7 +34,7 @@ const INVOICE = [
       Paid by card.
     </div>
     <p v-else class="email-files__invite">
-      An invite. Buggregator shows it as a card above the mail, with the time in your time zone. The card is further down on this page.
+      An invite. Buggregator shows it in a calendar, with the time in your time zone. The calendar is further down on this page.
     </p>
   </div>
 </template>

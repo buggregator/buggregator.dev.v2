@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
-import { NEWSLETTER_PRODUCTS, PRODUCTS, SMTP_CASES, demoMails, talkPause, type MailSource } from '../app/data/email-demo.ts'
+import { DELIVERY_INVITE, DELIVERY_WATCH, NEWSLETTER_PRODUCTS, PRODUCTS, SMTP_CASES, demoMails, talkPause, type MailSource } from '../app/data/email-demo.ts'
 import { clipNewsletter, htmlPieces, newsletterHtml, previewDocument } from '../app/shared/lib/email/mail-html.ts'
 
 const source: MailSource = JSON.parse(readFileSync(new URL('../app/data/mocks/email-feature.json', import.meta.url), 'utf8'))
@@ -65,4 +65,19 @@ test('a slow answer comes late, the greeting fast', () => {
   assert.equal(talkPause(slow, 6), 45)
   assert.equal(talkPause(slow, 7), 150)
   assert.equal(talkPause(slow, 13), 150)
+})
+
+test('the invite in the calendar is a real week, and says what the mail says', () => {
+  const { week, month, from, to, time, when, where, title } = DELIVERY_INVITE
+  const show = (day: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', ...options }).format(day)
+  // 09:00 in Berlin, in winter.
+  const days = week.map((_, i) => new Date(Date.UTC(2026, 11, 28 + i, 8)))
+  assert.deepEqual(week, days.map(d => [show(d, { weekday: 'short' }), Number(show(d, { day: 'numeric' }))]))
+  assert.equal(month, show(days[0]!, { month: 'long', year: 'numeric' }))
+  assert.match(show(days[0]!, { hour: 'numeric', timeZoneName: 'short' }), new RegExp(`^0${from}.* ${DELIVERY_INVITE.zone}$`))
+  assert.equal(time, [from, to].map(h => `${String(h).padStart(2, '0')}:00`).join(' – '))
+  assert.equal(when, `Mon, 28 Dec 2026, ${time} (CET)`)
+
+  const { text } = mails.find(m => m.id === 'slot')!
+  for (const words of [where, DELIVERY_WATCH.where, DELIVERY_WATCH.link, title.split(' ').at(-1)!]) assert.ok(text.includes(words), words)
 })
