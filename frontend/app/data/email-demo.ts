@@ -75,6 +75,32 @@ export function demoMails({ mails, newsletter }: MailSource): DemoMail[] {
   })
 }
 
+// The delivery mail (`slot`) on a watch and in a calendar: what its
+// text/watch-html and its invite say, on Anna's clock.
+export const DELIVERY_WATCH = {
+  from: 'Northwind',
+  title: 'Parcel on Monday',
+  when: '28 Dec, 09:00 to 11:00',
+  where: '8 Harbour Street, flat 3',
+  link: 'Pick another time',
+}
+
+export const DELIVERY_INVITE = {
+  title: 'Delivery of order NW-20418',
+  month: 'December 2026',
+  zone: 'CET',
+  // The week of the event, which is on its first day.
+  week: [['Mon', 28], ['Tue', 29], ['Wed', 30], ['Thu', 31], ['Fri', 1], ['Sat', 2], ['Sun', 3]],
+  from: 9,
+  to: 11,
+  time: '09:00 – 11:00',
+  when: 'Mon, 28 Dec 2026, 09:00 – 11:00 (CET)',
+  where: '8 Harbour Street, flat 3',
+  organizer: { name: 'Northwind Delivery', email: 'delivery@northwind.example' },
+  guests: [{ name: 'Anna', hasAccepted: true }, { name: 'Leo', hasAccepted: false }],
+  note: 'The courier calls 30 minutes before. Two boxes, 14 kg.',
+} as const
+
 export type TalkLine = {
   // C: the app, S: Buggregator, none: neither, the line went dead.
   from: 'C' | 'S' | ''
