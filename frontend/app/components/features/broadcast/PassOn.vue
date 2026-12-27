@@ -13,9 +13,6 @@ const pipe = computed(() => PIPES[mode.value])
 const MODES = [{ value: 'off', label: 'Take only' }, { value: 'on', label: 'Pass on' }, { value: 'down', label: 'Reverb is down' }] as const
 const ICONS = { backend: SITE_ICONS.terminal, buggregator: FEATURE_ICONS.broadcast, reverb: BROADCAST_ICONS.bolt, browser: BROADCAST_ICONS.desktop }
 const ORDER_STEPS = 4
-
-const pipeBox = ref<HTMLElement | null>(null)
-const isOnScreen = useOnScreen(pipeBox)
 </script>
 
 <template>
@@ -24,7 +21,7 @@ const isOnScreen = useOnScreen(pipeBox)
       <SegmentedButtons v-model="mode" :options="MODES" label="What happens to the event" />
       <p aria-live="polite">{{ pipe.summary }}</p>
     </div>
-    <ol ref="pipeBox" class="pass-on__pipe" :class="{ 'is-away': !isOnScreen }">
+    <ol class="pass-on__pipe">
       <li v-for="node in pipe.nodes" :key="node.id" class="node" :class="[node.line && `node--${node.line}`, node.look && `node--${node.look}`]">
         <h3><FeatureIcon :svg="ICONS[node.id]" />{{ node.title }}</h3>
         <p>{{ node.text }}</p>
@@ -33,7 +30,6 @@ const isOnScreen = useOnScreen(pipeBox)
           <span v-if="node.progress" class="node__steps" aria-hidden="true"><i v-for="n in ORDER_STEPS" :key="n" :class="{ 'is-done': n <= node.progress }" /></span>
           <small :class="node.tone && `node__note--${node.tone}`">{{ node.note }}</small>
         </div>
-        <span v-if="node.line === 'go'" class="node__event" aria-hidden="true" />
         <FeatureIcon v-if="node.line === 'stop'" class="node__stop" :svg="BROADCAST_ICONS.times" />
       </li>
     </ol>
@@ -191,24 +187,6 @@ const isOnScreen = useOnScreen(pipeBox)
   border-color: theme('colors.err.DEFAULT');
 }
 
-.node__event {
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 10px);
-  width: 12px;
-  height: 12px;
-  margin-top: -5px;
-  border-radius: 50%;
-  background: theme('colors.ok.DEFAULT');
-  animation: pass-on-run 1.8s linear 6 both;
-}
-
-@keyframes pass-on-run {
-  0% { opacity: 0; transform: translateX(0); }
-  15%, 85% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(calc(var(--gap) - 32px)); }
-}
-
 .node__stop {
   --icon-size: 24px;
 
@@ -301,19 +279,6 @@ const isOnScreen = useOnScreen(pipeBox)
     border-color: theme('colors.err.DEFAULT');
   }
 
-  .node__event {
-    top: calc(100% + 4px);
-    left: 23px;
-    margin: 0;
-    animation-name: pass-on-drop;
-  }
-
-  @keyframes pass-on-drop {
-    0% { opacity: 0; transform: translateY(0); }
-    15%, 85% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(24px); }
-  }
-
   .node__stop {
     top: calc(100% + 10px);
     left: 17px;
@@ -333,12 +298,6 @@ const isOnScreen = useOnScreen(pipeBox)
 @media (max-width: 767px) {
   .pass-on__bar p {
     min-height: 72px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .node__event {
-    display: none;
   }
 }
 </style>

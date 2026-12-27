@@ -2,45 +2,27 @@
 import { portOf, type Address } from './otlp-setup'
 import { WIRE_WIDTH, wireDots, wireLanes } from './wire'
 
-// Between the app and Buggregator: three signals run to the port, or fade out
-// before it. A picture; the words are in the live line of OtelArrivals.
+// Between the app and Buggregator: three signals on their way to the port, or
+// fading out before it. A picture; the words are in the live line of OtelArrivals.
 const props = defineProps<{ address: Address, isArriving: boolean }>()
 
-const ROUND_SECONDS = 2.6
-// Then the signals stand still, where they began; another address sends them again.
-const ROUNDS = 5
-// The picture of the server, and the only one with reduced motion.
-const STILL = 0.45
+// The moment of the way that is drawn; the picture stands still.
+const MOMENT = 0.45
 
 const box = ref<HTMLElement | null>(null)
 const height = ref(488)
-const time = ref(STILL)
 const lanes = computed(() => wireLanes(height.value))
-const dots = computed(() => wireDots(time.value, height.value, props.isArriving))
+const dots = computed(() => wireDots(MOMENT, height.value, props.isArriving))
 const said = computed(() => {
   if (!props.isArriving) return 'refused'
   return props.address.protocol === 'grpc' ? 'gRPC' : 'HTTP'
 })
-
-const loop = useFrameLoop(box, (seconds) => {
-  const isOver = seconds >= ROUNDS * ROUND_SECONDS
-  time.value = isOver ? STILL : (STILL + seconds / ROUND_SECONDS) % 1
-  if (isOver) loop.stop()
-})
-
-function run() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  loop.reset()
-  loop.start()
-}
-watch(() => [props.address, props.isArriving], run)
 
 // The drawing is as high as the two sides next to it. 0: it is not shown.
 let observer: ResizeObserver | null = null
 onMounted(() => {
   observer = new ResizeObserver(() => { height.value = box.value?.clientHeight || height.value })
   observer.observe(box.value!)
-  run()
 })
 onBeforeUnmount(() => observer?.disconnect())
 </script>

@@ -10,14 +10,11 @@ const LANES = [
   { title: 'report-to', code: 'Reporting-Endpoints: buggregator="http://localhost:8000/…"\nreport-to buggregator', reports: 0, text: 'The console does not say so.' },
   { title: 'Both', code: 'report-uri http://localhost:8000/csp/shop;\nreport-to buggregator', reports: 0, text: 'Worse than report-uri alone.' },
 ]
-
-const lanes = ref<HTMLElement | null>(null)
-const isOnScreen = useOnScreen(lanes)
 </script>
 
 <template>
   <div>
-    <ul ref="lanes" class="csp-lanes" :class="{ 'is-away': !isOnScreen }">
+    <ul class="csp-lanes">
       <li v-for="lane in LANES" :key="lane.title" :class="{ 'csp-lanes--silent': !lane.reports }">
         <div>
           <h3>{{ lane.title }}</h3>
@@ -162,29 +159,6 @@ const isOnScreen = useOnScreen(lanes)
   font-family: "JetBrains Mono", monospace;
   font-size: 13.5px;
   color: theme('colors.code.string');
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .csp-lanes__wire i {
-    animation: csp-arrive 3s linear 4;
-  }
-
-  .csp-lanes--silent .csp-lanes__wire i {
-    animation-name: csp-stop;
-  }
-}
-
-@keyframes csp-arrive {
-  0% { left: var(--from); opacity: 0; }
-  8%, 92% { opacity: 1; }
-  100% { left: calc(100% - 12px); opacity: 0; }
-}
-
-@keyframes csp-stop {
-  0% { left: var(--from); opacity: 0; }
-  8% { opacity: 1; }
-  55%, 80% { left: calc(var(--stop) - 14px); opacity: 1; }
-  100% { left: calc(var(--stop) - 14px); opacity: 0; }
 }
 
 @media (max-width: 1279px) {

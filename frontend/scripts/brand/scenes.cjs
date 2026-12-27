@@ -20,12 +20,12 @@ const cell = (x, y, size, t, hot, a = 0) => g(at(x, y, size / 200, braces(208, .
 // A beetle in the air or with its shell ajar. Written so that beetles.js leaves it alone.
 const F = (x, y, size, c, t, a, pose = {}) => at(x, y, size / 200, beetle(c, t.bg, { open: 1, out: 1, beat: .8, tuck: 1, dark: t !== TONES.light, ...pose }).replace(/M-52-52A/g, 'M-52 -52A'), a)
 // The outline of a beetle that is not there.
-const ghost = (x, y, size, c, w, a = 0, cls = '') => at(x, y, size / 200, `<path${cls ? ` class="${cls}"` : ''} d="M-52-58A52 52 0 0 1 52-58M-68-38H68V-11Q68 97 0 97Q-68 97-68-11ZM-78 7h-24M78 7h24M-75-47l-24-25M75-47l24-25M-59 67l-22 23M59 67l22 23" fill="none" stroke="${c}" stroke-width="${n1(w * 200 / size)}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${n1(.1)} ${n1(w * 2.1 * 200 / size)}"/>`, a)
+const ghost = (x, y, size, c, w, a = 0) => at(x, y, size / 200, `<path d="M-52-58A52 52 0 0 1 52-58M-68-38H68V-11Q68 97 0 97Q-68 97-68-11ZM-78 7h-24M78 7h24M-75-47l-24-25M75-47l24-25M-59 67l-22 23M59 67l22 23" fill="none" stroke="${c}" stroke-width="${n1(w * 200 / size)}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${n1(.1)} ${n1(w * 2.1 * 200 / size)}"/>`, a)
 // The brace itself stretched to any length and depth with a line of one weight; the tip looks up at a = 0.
-const LONG = (x, y, len, deep, c, w, { a = 0, fill = 'none', cls = '', o = 1 } = {}) => {
+const LONG = (x, y, len, deep, c, w, { a = 0, fill = 'none', o = 1 } = {}) => {
   let i = 0, vertical = false
   const d = BRACE.replace(/([MCVQ])([^MCVQ]*)/g, (_, cmd, nums) => cmd + (nums.match(/-?[\d.]+/g) || []).map((v, k) => cmd === 'V' ? n1(+v * len / 400) : n1(k % 2 ? +v * len / 400 : +v * deep / 111)).join(' '))
-  return `<path${cls ? ` class="${cls}"` : ''} transform="translate(${n1(x)} ${n1(y)}) rotate(${a - 90})" d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o < 1 ? ` stroke-opacity="${n1(o)}"` : ''}/>`
+  return `<path transform="translate(${n1(x)} ${n1(y)}) rotate(${a - 90})" d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o < 1 ? ` stroke-opacity="${n1(o)}"` : ''}/>`
 }
 // How strong a thing is by its place: it goes out before the text and gets paler to the far right.
 const near = (s, x, wide = 70) => (s.ph ? 1 : smooth((x - s.L) / wide)) * (1 - .55 * smooth((x - 120) / 700))
@@ -41,7 +41,7 @@ const S = {
     ;[-250, 20, 300].forEach((y, k) => range(7).forEach(i => {
       const y0 = y + i * 17 - 51, y1 = (k - 1) * 40 + (i - 3) * 5, p = `M${s.R} ${y0}C${s.ph ? 330 : 430} ${y0} ${s.ph ? 200 : 170} ${n1(y1)} 14 ${n1(y1)}`
       d += line(p, i === 3 ? t.bug : t.brace, i === 3 ? 4 : 2.2, `stroke-opacity="${n1(1 - Math.abs(i - 3) * .17)}"`)
-      if (i % 3 === 0) run += line(p, t.fg, 5, `class="run" style="animation-delay:${-(k * 1.3 + i * .9)}s" stroke-dasharray=".1 260"`)
+      if (i % 3 === 0) run += line(p, t.fg, 5, 'stroke-dasharray=".1 260"')
     }))
     return d + run + P(-112, 0, 214, 116, t.hotBrace, 13) + B(-112, 0, 112, t.hot, t, 90)
   },
@@ -57,7 +57,7 @@ const S = {
     const n = 11, x = i => -186 + i * 98 - (s.ph ? 150 : 0), y = i => i < 3 ? 96 : 100 - 240 * smooth((i - 1.2) / 5), hot = 3
     const pose = [{}, { open: .12, out: 0 }, { open: .5, out: .1 }, { open: .95, out: .7, beat: .3 }, { beat: 1 }, { beat: .1 }, { beat: .8 }, { beat: .2 }, { beat: 1 }, { beat: .4 }, { beat: .9 }]
     return line(`M${x(0) - 30} 158H${s.R}`, t.brace, 3) + range(60).map(i => x(0) - 30 + i * 18.4).filter(q => q < s.R).map((q, i) => line(`M${n1(q)} 158v${i % 5 ? 7 : 15}`, t.brace, 3)).join('') +
-      range(n).map(i => x(i) > s.R + 60 ? '' : op(i === hot ? 1 : .3 + .5 * smooth(1 - Math.abs(i - hot) / 6), line(`M${n1(x(i))} ${n1(y(i) + 62)}V150`, t.brace, 2, 'stroke-dasharray=".1 9"') + F(x(i), y(i), 76 + (i > 2 ? 22 : 0), i === hot ? t.hot : t.bug, t, 34 + Math.min(i, 5) * 5, i > 2 ? pose[i] : { ...pose[i], tuck: 0 }), `class="moment" style="animation-delay:${n1(i * .28)}s"`)).join('')
+      range(n).map(i => x(i) > s.R + 60 ? '' : op(i === hot ? 1 : .3 + .5 * smooth(1 - Math.abs(i - hot) / 6), line(`M${n1(x(i))} ${n1(y(i) + 62)}V150`, t.brace, 2, 'stroke-dasharray=".1 9"') + F(x(i), y(i), 76 + (i > 2 ? 22 : 0), i === hot ? t.hot : t.bug, t, 34 + Math.min(i, 5) * 5, i > 2 ? pose[i] : { ...pose[i], tuck: 0 }))).join('')
   },
 
   // A wall of shells; one stays outside.
@@ -86,7 +86,7 @@ const S = {
   // Memory climbs to its peak: braces laid down are hills.
   inspector: (t, s) => {
     const n = 13; let d = ''
-    for (let i = 0; i < n; i++) d += LONG(24 + Math.sin(i * 1.1) * 5, -72 + i * 30, 640 + i * 86, 150 - i * 5, i ? (i % 3 ? t.brace : t.bug) : t.hotBrace, i ? 3 : 8, { fill: t.bg, cls: 'hill', o: i ? .95 - i * .05 : 1 }).replace('class="hill"', `class="hill" style="animation-delay:${n1(i * .22)}s"`)
+    for (let i = 0; i < n; i++) d += LONG(24 + Math.sin(i * 1.1) * 5, -72 + i * 30, 640 + i * 86, 150 - i * 5, i ? (i % 3 ? t.brace : t.bug) : t.hotBrace, i ? 3 : 8, { fill: t.bg, o: i ? .95 - i * .05 : 1 })
     return at(0, s.ph ? 44 : 0, 1, `<g mask="url(#in)">${d}</g>` + B(24, -122, 86, t.hot, t, 0))
   },
 
@@ -126,7 +126,7 @@ const S = {
     y.forEach((q, i) => {
       const step = [170, 230, 0, 200][i]
       d += i === 2 ? line(`M${L} ${q}H-10`, t.hotBrace, 6) + line(`M70 ${q}H${s.R}`, t.brace, 6, 'stroke-dasharray=".1 18"') : line(`M${L} ${q}H${s.R}`, t.brace, 6)
-      if (step) d += g(range(Math.ceil((s.R - L) / step) + 1).map(k => at(L + k * step + i * 30, q, .27, bug(t.bug, t.bg), 90)).join(''), `class="walk w${step}"`)
+      if (step) d += g(range(Math.ceil((s.R - L) / step) + 1).map(k => at(L + k * step + i * 30, q, .27, bug(t.bug, t.bg), 90)).join(''))
     })
     return `<g mask="url(#in)">${d}</g>` + P(30, 0, 340, 152, t.hotBrace, 16) + B(30, 42, 78, t.hot, t, 90)
   },
@@ -137,13 +137,13 @@ const S = {
     for (let i = -1; i <= 1; i++) for (let j = s.ph ? -3 : -1; j <= 5; j++) {
       const x = j * 158 + 2, y = i * 124
       if (x > s.R + 60) continue
-      d += !i && !j ? cell(x, y, 84, t, 1) : op(near(s, x + 90) * .95, at(x, y, 84 / 200, braces(208, .647, t.brace, 22)) + ghost(x, y, 84, t.bug, 3.4, 0, 'dash'))
+      d += !i && !j ? cell(x, y, 84, t, 1) : op(near(s, x + 90) * .95, at(x, y, 84 / 200, braces(208, .647, t.brace, 22)) + ghost(x, y, 84, t.bug, 3.4))
     }
     return d
   },
 
   // A value inside a value inside a value.
-  dumps: (t, s) => at(s.ph ? 0 : 26, 0, 1, [[960, 560, 40], [700, 408, 32], [470, 282, 25], [300, 186, 18], [178, 112, 13]].map(([h, dx, w], i) => g(P(0, 0, h, dx, [t.brace, t.bug, t.brace, t.bug, t.hotBrace][i], w), `class="nest" style="animation-delay:${n1((4 - i) * .18)}s"${i < 2 && !s.ph ? ' mask="url(#in)"' : ''}`)).join('') + B(0, 0, 104, t.hot, t)),
+  dumps: (t, s) => at(s.ph ? 0 : 26, 0, 1, [[960, 560, 40], [700, 408, 32], [470, 282, 25], [300, 186, 18], [178, 112, 13]].map(([h, dx, w], i) => g(P(0, 0, h, dx, [t.brace, t.bug, t.brace, t.bug, t.hotBrace][i], w), i < 2 && !s.ph ? 'mask="url(#in)"' : '')).join('') + B(0, 0, 104, t.hot, t)),
 
   // Sheets of paper, the beetle is on the top one.
   htmlPages: (t, s) => {
@@ -172,7 +172,7 @@ const S = {
     const c = 8, r = 146
     return at(c, 2, 1, range(60).map(i => { const a = i * Math.PI / 30, q = i % 5 ? 196 : 192; return dot(Math.sin(a) * q, -Math.cos(a) * q, i % 5 ? 2.4 : 5, i % 5 ? t.brace : t.bug) }).join('') +
       range(12).map(i => { const a = i * 30, x = Math.sin(a / 57.296) * r, y = -Math.cos(a / 57.296) * r; return i === 2 ? ghost(x, y, 58, t.hotBrace, 3.6, a) : B(x, y, i === 3 ? 66 : 56, i === 3 ? t.hot : t.bug, t, a) }).join('') +
-      line('M0 0L-46 27', t.hotBrace, 13) + g(line('M0 0V-88', t.hotBrace, 7), 'class="hand"') + dot(0, 0, 11, t.hotBrace)) +
+      line('M0 0L-46 27', t.hotBrace, 13) + g(line('M0 0V-88', t.hotBrace, 7)) + dot(0, 0, 11, t.hotBrace)) +
       [1, 2, 3].map(k => op(.5 - k * .12, `<circle cx="${c}" cy="2" r="${196 + k * 74}" fill="none" stroke="${t.brace}" stroke-width="3" ${s.ph ? '' : 'mask="url(#in)"'}/>`)).join('')
   },
 
@@ -180,17 +180,17 @@ const S = {
   email: (t, s) => {
     const fly = [[96, -112, 78, -58], [190, 40, 92, -78], [330, -90, 66, -64], [330, 96, 58, -92], [470, 10, 60, -70], [600, -110, 50, -60], [640, 90, 46, -84], ...(s.ph ? [[-250, -90, 62, -100], [-330, 70, 72, -76]] : [])]
     const way = (x, y, a, n) => { const q = (a + 90) / 57.296, k = 150; return line(`M${x} ${y}q${n1(Math.cos(q) * k * .5 + 20 * n)} ${n1(Math.sin(q) * k * .5 - 26 * n)} ${n1(Math.cos(q) * k)} ${n1(Math.sin(q) * k)}`, t.brace, 4, 'stroke-dasharray=".1 13" stroke-opacity=".7"') }
-    return fly.map(([x, y, z, a], i) => op(1 - i * .08, way(x, y, a, i % 2 ? 1 : -1) + F(x, y, z, i % 2 ? t.brace : t.bug, t, a, { beat: [.9, .2, .6][i % 3] }), `class="bob" style="animation-delay:${-i * .7}s"`)).join('') +
-      g(way(-70, 24, -64, -1.6) + F(-70, 24, 168, t.hot, t, -64, { beat: .85 }), 'class="bob"')
+    return fly.map(([x, y, z, a], i) => op(1 - i * .08, way(x, y, a, i % 2 ? 1 : -1) + F(x, y, z, i % 2 ? t.brace : t.bug, t, a, { beat: [.9, .2, .6][i % 3] }))).join('') +
+      g(way(-70, 24, -64, -1.6) + F(-70, 24, 168, t.hot, t, -64, { beat: .85 }))
   },
 
   // Braces hold the phones, their echo runs to the edge. Wide: in px of the page, y from the top.
   sms: (t, s) => {
     if (!s.ph) {
-      const side = (m, x, n, flat) => range(n).map(i => n - 1 - i).map(i => g(LONG(x + m * (71 * flat * 2 + i * 14), 429, 540 * (1 + i * .02), 74 * flat * 2, i > 8 ? t.brace : t.bug, i ? 2.4 : 9, { a: 90 * m }), `stroke-opacity="${n1(1 - i / n)}" class="echo" style="animation-delay:${n1(i * .12)}s"`)).join('')
+      const side = (m, x, n, flat) => range(n).map(i => n - 1 - i).map(i => g(LONG(x + m * (71 * flat * 2 + i * 14), 429, 540 * (1 + i * .02), 74 * flat * 2, i > 8 ? t.brace : t.bug, i ? 2.4 : 9, { a: 90 * m }), `stroke-opacity="${n1(1 - i / n)}"`)).join('')
       return side(-1, -196, 1, .3) + side(1, 632, 15, .5) + B(690, 132, 58, t.hot, t, 38)
     }
-    return at(20, 0, 1, range(15).map(i => 14 - i).map(i => g(P(0, 0, 300 + i * 9, 150 + i * 15, i > 8 ? t.brace : t.bug, i ? 2.6 : 9), `stroke-opacity="${n1(1 - i / 15)}" class="echo" style="animation-delay:${n1(i * .12)}s"`)).join('') + B(0, 0, 150, t.hot, t))
+    return at(20, 0, 1, range(15).map(i => 14 - i).map(i => g(P(0, 0, 300 + i * 9, 150 + i * 15, i > 8 ? t.brace : t.bug, i ? 2.6 : 9), `stroke-opacity="${n1(1 - i / 15)}"`)).join('') + B(0, 0, 150, t.hot, t))
   },
 
   // One calls, everybody hears.
@@ -199,7 +199,7 @@ const S = {
     for (let k = 1; k <= 7; k++) {
       const r = 46 + k * 57, n = Math.round(r * 2 * Math.PI / 58); let ring = ''
       for (let i = 0; i < n; i++) { const a = i / n * 360 + k * 11, x = Math.sin(a / 57.296) * r, y = -Math.cos(a / 57.296) * r; if (x < s.L + 20 || x > s.R || y > 330 || y < -230) continue; ring += op(near(s, x), at(x, y, .15 + .012 * k, bug(k % 2 ? t.bug : t.hotBrace, t.bg), a)) }
-      d += g(op(1 - k * .09, ring), `class="ring" style="animation-delay:${n1(k * .3)}s"`)
+      d += g(op(1 - k * .09, ring))
     }
     return at(6, 0, 1, d + B(0, 0, 112, t.hot, t))
   },
@@ -207,7 +207,7 @@ const S = {
   // Question, answer.
   llm: (t, s) => {
     const say = (x, y, w, h, side, c, fill = 'none', lw = 9) => at(x, y, 1, `<path transform="scale(${side} 1)" d="M${-w / 2} ${-h / 2}H${w / 2}V${h * .12}Q${w / 2} ${h / 2} ${w / 2 - h * .5} ${h / 2}H${-w / 2 + 66}L${-w / 2 + 18} ${h / 2 + 46}V${h / 2 - 8}Q${-w / 2} ${h * .4} ${-w / 2} ${h * .1}Z" fill="${fill}" stroke="${c}" stroke-width="${lw}" stroke-linejoin="round"/>`)
-    const typing = (x, y, z, c) => [0, 1, 2].map(i => g(at(x + (i - 1) * z * 1.45, y, z / 200, bug(c, t.brace)), `class="type" style="animation-delay:${n1(i * .22)}s"`)).join('')
+    const typing = (x, y, z, c) => [0, 1, 2].map(i => g(at(x + (i - 1) * z * 1.45, y, z / 200, bug(c, t.brace)))).join('')
     const far = s.ph ? op(.45, say(-350, 40, 190, 120, 1, t.brace) + say(370, -40, 200, 130, -1, t.brace)) : op(.45, say(430, -96, 200, 120, 1, t.brace) + say(520, 66, 250, 120, -1, t.brace))
     return far + say(-70, -62, 262, 176, 1, t.hotBrace) + B(-70, -66, 122, t.hot, t, -8) + say(112, 88, 250, 112, -1, t.brace, t.brace) + typing(112, 84, 46, t.fg)
   },
@@ -216,7 +216,7 @@ const S = {
   mcp: (t, s) => {
     const far = s.ph ? 170 : 0, legs = [['M-46-34C-90-60-100-110-150-112H' + (-190 - far), -190 - far, -112], ['M-52 6H' + (-196 - far), -196 - far, 6], ['M-40 46C-80 70-96 124-150 124H' + (-190 - far), -190 - far, 124], ['M46-34C90-60 90-128 130-128H' + (184 + far), 184 + far, -128], ['M52 6H' + (196 + far), 196 + far, 6], ['M40 46C80 70 90 134 130 134H' + (184 + far), 184 + far, 134]]
     const more = [[-128, 290], [6, 310], [134, 290]].map(([y, x]) => s.ph ? '' : op(.5, line(`M${x} ${y}H${s.R}`, t.brace, 8) + line(`M${x} ${y}h.1`, t.bug, 26))).join('')
-    return more + legs.map(([p, x, y], i) => line(p, t.hot, 13) + line(p, t.fg, 6, `class="run" style="animation-delay:${-i * .8}s" stroke-dasharray=".1 260"`) + P(x + (x < 0 ? -2 : 2), y, 64, 36, t.hotBrace, 7) + dot(x, y, 12, t.hotBrace)).join('') + B(0, 0, 190, t.hot, t)
+    return more + legs.map(([p, x, y], i) => line(p, t.hot, 13) + line(p, t.fg, 6, 'stroke-dasharray=".1 260"') + P(x + (x < 0 ? -2 : 2), y, 64, 36, t.hotBrace, 7) + dot(x, y, 12, t.hotBrace)).join('') + B(0, 0, 190, t.hot, t)
   },
 
   // The run of the tests: dots, and one that failed.
@@ -226,7 +226,7 @@ const S = {
       const x = s.L + 26 + j * p, y = i * p, k = (i + 4) * cols + j, done = i < 1 || (i === 1 && x < 60)
       const hot = i === 0 && Math.abs(x - 28) < p / 2
       if (!s.ph && x > 520 && r() < .3) continue
-      d += hot ? B(x, y, 52, t.hot, t) : done ? op(near(s, x + 60) * (.45 + r() * .55), B(x, y, 25, r() < .3 ? t.bug : t.brace, t), `class="tick" style="animation-delay:${n1((j + i * 3) * .09 + 2)}s"`) : op(near(s, x + 60) * .8, dot(x, y, 3.6, t.brace))
+      d += hot ? B(x, y, 52, t.hot, t) : done ? op(near(s, x + 60) * (.45 + r() * .55), B(x, y, 25, r() < .3 ? t.bug : t.brace, t)) : op(near(s, x + 60) * .8, dot(x, y, 3.6, t.brace))
     }
     return d
   },
@@ -253,9 +253,9 @@ const S = {
   // Off they go, the first one leads.
   webhooks: (t, s) => {
     const a = 62, q = (a - 90) / 57.296, dir = [Math.cos(q), Math.sin(q)], side = [-dir[1], dir[0]], X = s.ph ? 60 : 78, Y = -34; let d = ''
-    for (let k = 1; k <= 4; k++) for (const m of [-1, 1]) { const x = X - dir[0] * k * 84 + side[0] * m * k * 66, y = Y - dir[1] * k * 84 + side[1] * m * k * 66; if (!s.ph && x < s.L + 30) continue; d += op(1 - k * .15, F(x, y, 88 - k * 8, t.bug, t, a, { beat: k % 2 ? .3 : .9 }), `class="bob" style="animation-delay:${-(k * .5 + (m > 0 ? .2 : 0))}s"`) }
+    for (let k = 1; k <= 4; k++) for (const m of [-1, 1]) { const x = X - dir[0] * k * 84 + side[0] * m * k * 66, y = Y - dir[1] * k * 84 + side[1] * m * k * 66; if (!s.ph && x < s.L + 30) continue; d += op(1 - k * .15, F(x, y, 88 - k * 8, t.bug, t, a, { beat: k % 2 ? .3 : .9 })) }
     const wind = [[-60, 250], [40, 330], [120, 420]].map(([y, x]) => line(`M${x} ${y - 90}h${s.R - x > 180 ? 180 : 60}`, t.brace, 7, 'stroke-dasharray="90 34 20 400"')).join('')
-    return wind + d + g(F(X, Y, 128, t.hot, t, a, { beat: .9 }), 'class="bob"')
+    return wind + d + g(F(X, Y, 128, t.hot, t, a, { beat: .9 }))
   },
 
   // Looking over the edge of the window.
@@ -290,7 +290,7 @@ const FOOT = {
 }
 
 // Home: one pair of braces holds the words, its echo goes out to the edges and breathes; the beetle stands on top.
-const echo = (t, y, h, dx, n, step) => range(n).map(i => n - 1 - i).map(i => g(P(0, y, h * (1 + i * .024), dx + i * step, i > n * .58 ? t.brace : t.bug, i ? 4.8 * h / 725 + .6 : 12.6 * h / 725 + 1.4), `stroke-opacity="${n1(1 - i / n)}" class="breath" style="animation-delay:${n1(i * .14)}s"`)).join('')
+const echo = (t, y, h, dx, n, step) => range(n).map(i => n - 1 - i).map(i => g(P(0, y, h * (1 + i * .024), dx + i * step, i > n * .58 ? t.brace : t.bug, i ? 4.8 * h / 725 + .6 : 12.6 * h / 725 + 1.4), `stroke-opacity="${n1(1 - i / n)}"`)).join('')
 const homeHero = t => echo(t, 442, 860, 604, 17, 16) + B(0, 84, 108, t.hot, t)
 // The share picture of home, 1200 x 630.
 const homeShare = t => echo(t, 315, 560, 486, 15, 12) + B(0, 104, 112, t.hot, t)
