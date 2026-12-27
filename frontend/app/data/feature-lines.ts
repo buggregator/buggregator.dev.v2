@@ -25,7 +25,7 @@ export const FEATURE_LINES: Record<FeatureId, string> = {
   queues: 'Buggregator is a free, open-source server on your machine. It reads your Laravel queue jobs from Sentry traces.',
   cron: 'Buggregator monitors cron jobs locally: a free, open-source server for Sentry check-ins and pings.',
   feedFilters: 'Filter live debug events by host, env, user or tag in Buggregator: free, open source, self-hosted.',
-  jetbrains: 'The Buggregator server is free and open source locally; the JetBrains plugin is paid after a 30-day trial.',
+  jetbrains: 'The Buggregator server is free and open source. The JetBrains plugin has a paid part, with a 30-day trial.',
   teams: 'Buggregator is free and open source, and you host it yourself: on one server or in Kubernetes with Helm.',
   llm: 'Buggregator is free, open source and runs on your own machine. It shows the calls your AI agent makes to a model.',
   mcp: 'Connect AI coding agents to Buggregator’s local MCP server and REST API, free and open source.',
