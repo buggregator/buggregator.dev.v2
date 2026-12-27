@@ -116,14 +116,20 @@ function createRenderer(): MarkdownIt {
       + `<pre><code>${colourCode(code, lang)}</code></pre></div>\n`
   }
 
-  // Screenshots (all TIP_SHOT_SIZE): fixed box so the page does not jump,
-  // lazy, and a click opens the full-size file.
+  // Screenshots (TIP_SHOT_SIZE unless they name their own): fixed box so the
+  // page does not jump, lazy, and a click opens the full-size file.
   r.renderer.rules.image = (tokens, idx) => {
     const token = tokens[idx]!
     const src = escapeHtml(token.attrGet('src') ?? '')
     const alt = escapeHtml(token.content)
+    const [wide = `${TIP_SHOT_SIZE.width}x${TIP_SHOT_SIZE.height}`, phone] = shotSizes(token.attrGet('title'))
+    const box = (size: string) => size.replace(/^(\d+)x(\d+)$/, 'width="$1" height="$2"')
+    const source = phone
+      ? `<source media="(max-width: 639px)" srcset="${src.replace(/\.webp$/, '-390.webp')}" ${box(phone)}>`
+      : ''
+    const img = `<img src="${src}" alt="${alt}" ${box(wide)} loading="lazy" decoding="async">`
     return `<a class="tip-shot" href="${src}" target="_blank" rel="noopener">`
-      + `<img src="${src}" alt="${alt}" width="${TIP_SHOT_SIZE.width}" height="${TIP_SHOT_SIZE.height}" loading="lazy" decoding="async">`
+      + (source ? `<picture>${source}${img}</picture>` : img)
       + '<span class="tip-shot-hint" aria-hidden="true">Tap to enlarge</span></a>'
   }
 
@@ -142,13 +148,19 @@ function createRenderer(): MarkdownIt {
   return r
 }
 
+// The title of an image holds its sizes: "1440x900", and with a second one,
+// "1440x900 780x1500", a phone gets <name>-390.webp of that size.
+function shotSizes(title: string | null): string[] {
+  return title?.match(/\b\d+x\d+\b/g) ?? []
+}
+
 // Images in a tip's body, in order (for the content check).
-export function tipImages(source: string): Array<{ src: string, alt: string }> {
+export function tipImages(source: string): Array<{ src: string, alt: string, sizes: string[] }> {
   const { body } = splitFrontmatter(source)
   return md.parse(body, {})
     .flatMap(t => t.children ?? [])
     .filter(t => t.type === 'image')
-    .map(t => ({ src: t.attrGet('src') ?? '', alt: t.content }))
+    .map(t => ({ src: t.attrGet('src') ?? '', alt: t.content, sizes: shotSizes(t.attrGet('title')) }))
 }
 
 export function splitFrontmatter(source: string): { data: Record<string, unknown>, body: string } {

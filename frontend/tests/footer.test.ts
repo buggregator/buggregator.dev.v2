@@ -19,9 +19,10 @@ test('the third catch ends the joke and stays there', () => {
   assert.deepEqual(bugCatchToast(7), { kind: 'final', count: 3, line: 42 })
 })
 
-test('Tips and Releases sit in Resources; Sponsors is a page of this site in every language', () => {
+test('Tips, Cases and Releases sit in Resources; Sponsors is a page of this site in every language', () => {
   const labels = FOOTER_RESOURCES.map(l => l.label)
   assert.ok(labels.includes('footer.links.tips'))
+  assert.deepEqual(FOOTER_RESOURCES.find(l => l.label === 'footer.links.cases'), { label: 'footer.links.cases', to: '/cases' })
   assert.ok(labels.includes('footer.links.releases'))
   const sponsors = footerCommunity('https://discord.gg/x').find(l => l.label === 'footer.links.sponsors')
   assert.deepEqual(sponsors, { label: 'footer.links.sponsors', to: '/sponsors', localized: true })

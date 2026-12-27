@@ -1,7 +1,7 @@
 import { canonicalPath } from './useSiteHead.ts'
 
 // Pages with a picture of their own beside those of features, tips and cases.
-const OWN: Record<string, string> = { '/': 'home', '/tips': 'tips', '/sponsors': 'sponsors' }
+const OWN: Record<string, string> = { '/': 'home', '/tips': 'tips', '/cases': 'cases', '/sponsors': 'sponsors' }
 
 /**
  * The file of public/og/ a chat shows for a link to this page. /ru and /es take the English one.

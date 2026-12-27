@@ -67,6 +67,8 @@ curl -X POST http://127.0.0.1:8000/api/mocks \
   -d '{"method": "POST", "path": "/v1/refunds", "status": 429, "body": "{\"error\": \"rate limited\"}", "delay_ms": 2000}'
 ```
 
+To give one path several answers, by a header or a body field, see [how to test declined cards and slow payment APIs](/cases/test-declined-card-slow-payment-api).
+
 ### 5. Read what your app sent
 Open http://127.0.0.1:8000, then **Mock server**. On the left are the rules in match order, on the right the calls, live. Click a call to see the request and the response that was sent. A call with no rule gets `404` with `{"error": "no mock rule matched ..."}`, and its details list the rules that almost matched and why.
 

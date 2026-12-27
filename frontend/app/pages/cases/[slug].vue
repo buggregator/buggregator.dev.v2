@@ -69,8 +69,8 @@ useHead({
       <div class="article__wrap">
         <nav aria-label="Breadcrumb">
           <ol class="article__crumbs">
-            <li><NuxtLink to="/features/email-testing">Email testing</NuxtLink></li>
-            <li>Case</li>
+            <li><NuxtLink to="/cases">Cases</NuxtLink></li>
+            <li><NuxtLink :to="page.feature.to">{{ page.feature.label }}</NuxtLink></li>
           </ol>
         </nav>
 

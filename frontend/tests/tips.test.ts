@@ -57,9 +57,16 @@ test('a screenshot opens full size, loads lazily and keeps its box (no layout sh
   const html = parseTip('laravel-mail-to-local-inbox', src).sections[0]!.html
   assert.match(html, /<a class="tip-shot" href="\/img\/tips\/laravel-mail-to-local-inbox.webp" target="_blank" rel="noopener">/)
   assert.match(html, /<img src="\/img\/tips\/laravel-mail-to-local-inbox.webp" alt="The mail view" width="1280" height="760" loading="lazy" decoding="async">/)
-  assert.deepEqual(tipImages(src), [{ src: '/img/tips/laravel-mail-to-local-inbox.webp', alt: 'The mail view' }])
+  assert.deepEqual(tipImages(src), [{ src: '/img/tips/laravel-mail-to-local-inbox.webp', alt: 'The mail view', sizes: [] }])
   // On a phone the shot is small: a hint (hidden from screen readers, the alt names the link).
   assert.match(html, /<span class="tip-shot-hint" aria-hidden="true">Tap to enlarge<\/span><\/a>/)
+})
+
+test('a screenshot may name its own size, and one of a phone screen', () => {
+  const src = fixture.replace('## Why it works', '![The job](/img/cases/job.webp "1440x900 780x1500")\n\n## Why it works')
+  const html = parseTip('laravel-mail-to-local-inbox', src).sections[0]!.html
+  assert.match(html, /<source media="\(max-width: 639px\)" srcset="\/img\/cases\/job-390.webp" width="780" height="1500">/)
+  assert.match(html, /<img src="\/img\/cases\/job.webp" alt="The job" width="1440" height="900"/)
 })
 
 test('an image without alt text is refused', () => {

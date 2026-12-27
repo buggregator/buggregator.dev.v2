@@ -11,6 +11,7 @@ export const FOOTER_RESOURCES: FooterLink[] = [
   { label: 'footer.links.docs', href: 'https://docs.buggregator.dev' },
   { label: 'footer.links.gettingStarted', href: 'https://docs.buggregator.dev/getting-started.html' },
   { label: 'footer.links.tips', to: '/tips' },
+  { label: 'footer.links.cases', to: '/cases' },
   { label: 'footer.links.releases', href: 'https://github.com/buggregator/server/releases' },
   { label: 'footer.links.trap', href: 'https://github.com/buggregator/trap' },
   { label: 'footer.links.plugin', href: 'https://plugins.jetbrains.com/plugin/26344-buggregator' },

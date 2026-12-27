@@ -5,12 +5,15 @@
 // File format (copywriter, #9858):
 //   ---
 //   slug, title (≤ 70), description (≤ 160), related (tip slugs),
+//   feature_page (the feature it is about, for the breadcrumb and the card),
 //   checked: { date, version }, published (optional date), docs (optional URL)
 //   ---
 //   Lead paragraph(s), then `## ` sections in any order.
 //   Fenced code: ```ts title="tests/a.spec.ts" — the file name heads the box.
 //   Consecutive fences with the same group="…" render as tabs, labelled by
 //   tab="…" (else the title, else the language).
+//   Screenshots: ![alt](/img/cases/x.webp "1440x900 780x1500"), see tipImages.
+import { FEATURE_PAGES } from '../../app/data/features.ts'
 import { countWords, fenceAttrs, splitBody, splitFrontmatter, tipImages, tipMarkdown } from './tips.ts'
 
 type Token = ReturnType<ReturnType<typeof tipMarkdown>['parse']>[number]
@@ -30,6 +33,7 @@ export interface CaseSummary {
   slug: string
   title: string
   description: string
+  feature: { label: string, to: string }
   published: string
   modified: string
 }
@@ -115,6 +119,10 @@ export function parseCase(fileSlug: string, source: string): Case {
   const docs = str(data, 'docs', errors, false) || null
   if (docs && !/^https:\/\//.test(docs)) errors.push('docs: an https URL')
 
+  const featurePage = str(data, 'feature_page', errors)
+  const feature = Object.values(FEATURE_PAGES).find(f => f.to === featurePage)
+  if (featurePage && !feature) errors.push(`feature_page: «${featurePage}» is no feature page`)
+
   const relatedRaw = data.related ?? []
   const related = Array.isArray(relatedRaw) ? relatedRaw.map(String) : []
   if (!Array.isArray(relatedRaw)) errors.push('related: must be a list of tip slugs')
@@ -139,6 +147,7 @@ export function parseCase(fileSlug: string, source: string): Case {
     slug,
     title,
     description,
+    feature: { label: feature!.label, to: feature!.to },
     docs,
     related,
     checked,
@@ -148,6 +157,11 @@ export function parseCase(fileSlug: string, source: string): Case {
     sections: sections.map((s, i) => ({ title: s.title, id: ids[i]!, blocks: sectionBlocks(s.markdown) })),
     wordCount: countWords(body),
   }
+}
+
+export function toCaseSummary(c: Case): CaseSummary {
+  const { slug, title, description, feature, published, modified } = c
+  return { slug, title, description, feature, published, modified }
 }
 
 // Related tips must exist.
