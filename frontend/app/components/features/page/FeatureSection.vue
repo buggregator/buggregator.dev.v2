@@ -174,4 +174,11 @@ const headingId = useId()
     margin-top: 28px;
   }
 }
+
+/* 320 px: a long name in a title («ConnectException») fits the line. */
+@media (max-width: 359px) {
+  .feature-section__title {
+    font-size: 32px;
+  }
+}
 </style>
