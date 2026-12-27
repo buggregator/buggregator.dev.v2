@@ -201,3 +201,11 @@ a[target="_blank"]:where(:not(:has(img), [data-icon-only]))::after {
 @media (max-width: 767px) {
   .site-limits > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Off the screen nothing moves (useOnScreen); back on it the movement begins anew. */
+.is-away,
+.is-away *,
+.is-away *::before,
+.is-away *::after {
+  animation: none !important;
+}

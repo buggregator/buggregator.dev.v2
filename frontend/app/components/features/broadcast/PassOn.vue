@@ -13,6 +13,9 @@ const pipe = computed(() => PIPES[mode.value])
 const MODES = [{ value: 'off', label: 'Take only' }, { value: 'on', label: 'Pass on' }, { value: 'down', label: 'Reverb is down' }] as const
 const ICONS = { backend: SITE_ICONS.terminal, buggregator: FEATURE_ICONS.broadcast, reverb: BROADCAST_ICONS.bolt, browser: BROADCAST_ICONS.desktop }
 const ORDER_STEPS = 4
+
+const pipeBox = ref<HTMLElement | null>(null)
+const isOnScreen = useOnScreen(pipeBox)
 </script>
 
 <template>
@@ -21,7 +24,7 @@ const ORDER_STEPS = 4
       <SegmentedButtons v-model="mode" :options="MODES" label="What happens to the event" />
       <p aria-live="polite">{{ pipe.summary }}</p>
     </div>
-    <ol class="pass-on__pipe">
+    <ol ref="pipeBox" class="pass-on__pipe" :class="{ 'is-away': !isOnScreen }">
       <li v-for="node in pipe.nodes" :key="node.id" class="node" :class="[node.line && `node--${node.line}`, node.look && `node--${node.look}`]">
         <h3><FeatureIcon :svg="ICONS[node.id]" />{{ node.title }}</h3>
         <p>{{ node.text }}</p>
@@ -197,7 +200,7 @@ const ORDER_STEPS = 4
   margin-top: -5px;
   border-radius: 50%;
   background: theme('colors.ok.DEFAULT');
-  animation: pass-on-run 1.8s linear infinite;
+  animation: pass-on-run 1.8s linear 6 both;
 }
 
 @keyframes pass-on-run {

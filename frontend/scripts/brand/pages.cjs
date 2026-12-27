@@ -3,26 +3,27 @@
 //   node scripts/brand/pages.cjs
 const fs = require('fs'), path = require('path'), { S, FOOT, PAGES, homeHero, homeHeroPhone, TONES } = require('./scenes.cjs')
 const out = path.join(__dirname, '../../public'), W = 2560
+// Every movement ends, where it began: about ten seconds after the load the picture stands still and costs nothing (#13536, tests/calm-motion.test.ts).
 // Life of its own; <file>.svg#still shows the same picture without it (an <img> does not always learn of reduced motion). Names carry the id: an inlined picture never touches another.
 const LIFE = {
-  run: 'stroke-dashoffset:0;animation:run 5.2s linear infinite|to{stroke-dashoffset:-260px}',
-  moment: 'animation:moment 5s ease-in-out infinite|0%,30%,to{opacity:var(--o)}8%{opacity:1}',
-  hill: 'animation:hill 6s ease-in-out infinite|50%{translate:0 5px}',
-  hand: 'animation:hand 24s steps(24) infinite|to{transform:rotate(360deg)}',
-  bob: 'animation:bob 3.4s ease-in-out infinite|50%{translate:0 -9px}',
-  echo: 'animation:echo 4.2s ease-in-out infinite|0%,40%,to{opacity:1}14%{opacity:.35}',
-  breath: 'animation:breath 7s ease-in-out infinite|0%,64%,to{opacity:1}26%{opacity:.5}',
-  nest: 'animation:nest 4.6s ease-in-out infinite|0%,44%,to{transform:none}14%{transform:scaleX(1.03)}',
-  ring: 'animation:ring 4.4s ease-in-out infinite|0%,50%,to{opacity:1}16%{opacity:.3}',
-  type: 'animation:type 1.7s ease-in-out infinite|0%,50%,to{translate:0 0}22%{translate:0 -13px}',
-  tick: 'animation:tick 5.5s ease-in-out infinite|0%,30%,to{opacity:var(--o)}8%{opacity:1}',
-  dash: 'animation:dash 9s linear infinite|to{stroke-dashoffset:-102px}',
+  run: 'stroke-dashoffset:0;animation:run 5.2s linear 2|to{stroke-dashoffset:-260px}',
+  moment: 'animation:moment 5s ease-in-out 2|0%,30%,to{opacity:var(--o)}8%{opacity:1}',
+  hill: 'animation:hill 6s ease-in-out 2|50%{translate:0 5px}',
+  hand: 'animation:hand 24s steps(24) 1|to{transform:rotate(360deg)}',
+  bob: 'animation:bob 3.4s ease-in-out 3|50%{translate:0 -9px}',
+  echo: 'animation:echo 4.2s ease-in-out 2|0%,40%,to{opacity:1}14%{opacity:.35}',
+  breath: 'animation:breath 7s ease-in-out 1|0%,64%,to{opacity:1}26%{opacity:.5}',
+  nest: 'animation:nest 4.6s ease-in-out 2|0%,44%,to{transform:none}14%{transform:scaleX(1.03)}',
+  ring: 'animation:ring 4.4s ease-in-out 2|0%,50%,to{opacity:1}16%{opacity:.3}',
+  type: 'animation:type 1.7s ease-in-out 6|0%,50%,to{translate:0 0}22%{translate:0 -13px}',
+  tick: 'animation:tick 5.5s ease-in-out 2|0%,30%,to{opacity:var(--o)}8%{opacity:1}',
+  dash: 'animation:dash 9s linear 1|to{stroke-dashoffset:-102px}',
   walk: '',
 }
 function live(id, body) {
   let css = ''
   for (const k in LIFE) if (LIFE[k] && new RegExp(`class="${k}"`).test(body)) { const [rule, frames] = LIFE[k].split('|'), name = `${id}-${k}`; css += `.${name}{${rule.replace(`animation:${k}`, `animation:${name}`)}}@keyframes ${name}{${frames}}`; body = body.replaceAll(`class="${k}"`, `class="${name}"`) }
-  body = body.replace(/class="walk w(\d+)"/g, (_, n) => { const name = `${id}-w${n}`; if (!css.includes(name + '{')) css += `.${name}{animation:${name} ${(n / 26).toFixed(1)}s linear infinite}@keyframes ${name}{to{translate:${n}px 0}}`; return `class="${name}"` })
+  body = body.replace(/class="walk w(\d+)"/g, (_, n) => { const name = `${id}-w${n}`; if (!css.includes(name + '{')) css += `.${name}{animation:${name} ${(n / 26).toFixed(1)}s linear 1}@keyframes ${name}{to{translate:${n}px 0}}`; return `class="${name}"` })
   // a flicker goes back to the strength of its own thing
   body = body.replace(/opacity="([\d.]+)" class="([\w-]+-(?:moment|tick))" style="/g, 'opacity="$1" class="$2" style="--o:$1;')
   return css ? `<style>@media (prefers-reduced-motion:no-preference){${css}}#still:target *{animation:none!important}</style><g id="still">${body}</g>` : body

@@ -10,11 +10,14 @@ const LANES = [
   { title: 'report-to', code: 'Reporting-Endpoints: buggregator="http://localhost:8000/…"\nreport-to buggregator', reports: 0, text: 'The console does not say so.' },
   { title: 'Both', code: 'report-uri http://localhost:8000/csp/shop;\nreport-to buggregator', reports: 0, text: 'Worse than report-uri alone.' },
 ]
+
+const lanes = ref<HTMLElement | null>(null)
+const isOnScreen = useOnScreen(lanes)
 </script>
 
 <template>
   <div>
-    <ul class="csp-lanes">
+    <ul ref="lanes" class="csp-lanes" :class="{ 'is-away': !isOnScreen }">
       <li v-for="lane in LANES" :key="lane.title" :class="{ 'csp-lanes--silent': !lane.reports }">
         <div>
           <h3>{{ lane.title }}</h3>
@@ -163,7 +166,7 @@ const LANES = [
 
 @media (prefers-reduced-motion: no-preference) {
   .csp-lanes__wire i {
-    animation: csp-arrive 3s linear infinite;
+    animation: csp-arrive 3s linear 4;
   }
 
   .csp-lanes--silent .csp-lanes__wire i {

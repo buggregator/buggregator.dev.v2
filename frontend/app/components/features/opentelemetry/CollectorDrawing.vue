@@ -5,10 +5,13 @@ import type { Signal } from './otlp-path'
 // Services, the Collector and its two receivers. A signal the copy does not
 // carry stays as a pale line.
 defineProps<{ drawing: Drawing, copied: Signal[] }>()
+
+const box = ref<HTMLElement | null>(null)
+const isOnScreen = useOnScreen(box)
 </script>
 
 <template>
-  <svg class="drawing" :viewBox="drawing.viewBox" role="img" aria-label="Services send to the Collector. The Collector sends to your backend and a copy to Buggregator.">
+  <svg ref="box" class="drawing" :class="{ 'is-away': !isOnScreen }" :viewBox="drawing.viewBox" role="img" aria-label="Services send to the Collector. The Collector sends to your backend and a copy to Buggregator.">
     <g v-for="box in drawing.boxes" :key="box.title">
       <rect :class="{ 'is-ours': box.isOurs }" :x="box.x" :y="box.y" :width="box.width" :height="box.height" rx="12" />
       <text :x="box.x + 16" :y="box.y + 28">{{ box.title }}</text>
@@ -57,7 +60,7 @@ defineProps<{ drawing: Drawing, copied: Signal[] }>()
   fill: none;
   stroke-width: 2;
   stroke-dasharray: 5 7;
-  animation: flow 1.1s linear infinite;
+  animation: flow 1.1s linear 10;
 }
 
 .is-traces { stroke: var(--blue-400); }

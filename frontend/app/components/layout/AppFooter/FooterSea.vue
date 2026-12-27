@@ -7,10 +7,14 @@ import BrandBug from '~/components/brand/BrandBug.vue'
 const { t } = useI18n()
 const languages = useLanguageLinks()
 const year = new Date().getFullYear()
+
+// It moves when you come to it and calms down in a quarter of a minute.
+const sea = ref<HTMLElement | null>(null)
+const isOnScreen = useOnScreen(sea)
 </script>
 
 <template>
-  <div class="sea">
+  <div ref="sea" class="sea" :class="{ 'is-away': !isOnScreen }">
     <i class="sea__wave sea__wave--1" />
     <i class="sea__wave sea__wave--2 sea__wave--pale" />
     <div class="sea__swim" aria-hidden="true"><BrandBug class="sea__bug" /></div>
@@ -63,7 +67,7 @@ const year = new Date().getFullYear()
   height: 160px;
   background: url("/brand/footer-wave.svg") calc(50% + var(--x, 0px)) 0 / var(--p) 160px repeat-x;
   pointer-events: none;
-  animation: sea-swell var(--t, 11s) ease-in-out infinite alternate;
+  animation: sea-swell var(--t, 11s) ease-in-out both;
 }
 
 .sea__wave--pale {
@@ -71,11 +75,11 @@ const year = new Date().getFullYear()
 }
 
 .sea__wave--1 { top: 44px; --t: 15s; }
-.sea__wave--2 { top: 70px; --x: calc(var(--p) / 2); --t: 12s; animation-direction: alternate-reverse; }
+.sea__wave--2 { top: 70px; --x: calc(var(--p) / 2); --t: 12s; animation-direction: reverse; }
 .sea__wave--3 { top: 98px; --t: 14s; }
-.sea__wave--4 { top: 136px; --x: calc(var(--p) / 2 - 78px); --t: 10s; animation-direction: alternate-reverse; }
+.sea__wave--4 { top: 136px; --x: calc(var(--p) / 2 - 78px); --t: 10s; animation-direction: reverse; }
 .sea__wave--5 { top: 164px; --x: -36px; --t: 12s; }
-.sea__wave--6 { top: 192px; --x: calc(var(--p) / 2); --t: 11s; animation-direction: alternate-reverse; }
+.sea__wave--6 { top: 192px; --x: calc(var(--p) / 2); --t: 11s; animation-direction: reverse; }
 .sea__wave--7 { top: 220px; --t: 13s; }
 
 @keyframes sea-swell {
@@ -83,7 +87,7 @@ const year = new Date().getFullYear()
   to { transform: translate(12px, -3px); }
 }
 
-/* A beetle swims by between the waves, once in a minute and a half. */
+/* A beetle swims in between the waves and stays there. */
 .sea__swim {
   position: absolute;
   top: 74px;
@@ -91,7 +95,7 @@ const year = new Date().getFullYear()
   width: 100%;
   pointer-events: none;
   transform: translateX(20%);
-  animation: sea-swim 90s linear -32s infinite;
+  animation: sea-swim 15s ease-out;
 }
 
 .sea__bug {
@@ -100,12 +104,11 @@ const year = new Date().getFullYear()
   display: block;
   width: 54px;
   height: 54px;
-  animation: sea-stroke 2.6s ease-in-out infinite alternate;
+  animation: sea-stroke 2.6s ease-in-out 6 alternate both;
 }
 
 @keyframes sea-swim {
   from { transform: translateX(-80px); }
-  to { transform: translateX(calc(100% + 20px)); }
 }
 
 @keyframes sea-stroke {
@@ -158,7 +161,7 @@ const year = new Date().getFullYear()
   text-align: center;
   color: var(--text);
   transition: transform 180ms ease, border-color 180ms ease;
-  animation: sea-float 4.4s ease-in-out infinite alternate;
+  animation: sea-float 4.4s ease-in-out 3 alternate both;
 }
 
 .sea__float::before,

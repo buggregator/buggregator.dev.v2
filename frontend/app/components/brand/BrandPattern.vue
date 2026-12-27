@@ -42,6 +42,7 @@ async function wake() {
   if (el) stop = beetles(el, { away: isPhone ? 'bottom' : props.away ?? 'left' })
 }
 
+const isOnScreen = useOnScreen(box)
 const { start } = useSeenOnce(box, () => {
   phone?.addEventListener('change', wake)
   wake()
@@ -59,7 +60,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="box" class="pattern" :class="{ 'pattern--wide': isWideOnly, 'pattern--fading': isFading }" aria-hidden="true">
+  <div ref="box" class="pattern" :class="{ 'pattern--wide': isWideOnly, 'pattern--fading': isFading, 'is-away': !isOnScreen }" aria-hidden="true">
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div v-if="drawing" class="pattern__live" v-html="drawing" />
     <!-- `#still`: a picture that moves by itself, without its movement. -->
