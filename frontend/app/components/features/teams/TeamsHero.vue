@@ -25,7 +25,7 @@ watch(index, async () => {
         feature="teams"
         layout="row"
         title="One server, and the whole team sees the same error"
-        text="Run Buggregator once, on a machine everyone can reach. Each app has its project, people sign in with their work account, and a link opens the very event you mean."
+        text="Each app has its project, people sign in with their work account, and a link opens the very event you mean."
       />
 
       <div class="story" data-theme="dark" @pointerdown="stop" @focusin="stop">

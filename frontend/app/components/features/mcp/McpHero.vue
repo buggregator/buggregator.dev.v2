@@ -34,7 +34,7 @@ async function show(id: EvidenceId) {
         feature="mcp"
         layout="row"
         title="Stop pasting stack traces into your AI assistant"
-        text="Over MCP, Claude Code, Cursor and others read Buggregator themselves: errors, logs, traces, mail, HTTP calls. Ask what happened, and check every claim against the events."
+        text="Claude Code, Cursor and others read it themselves: errors, logs, traces, mail, HTTP calls. Ask what happened, and check every claim against the events."
       />
       <div class="mcp-hero__stage">
         <McpTerminal v-model:has-events="hasEvents" :run="run" :evidence="evidence" @show="show" />

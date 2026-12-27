@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
+import RichLine from '~/components/features/page/RichLine.vue'
+import { FEATURE_LINES } from '~/data/feature-lines'
 import { FEATURE_PAGES, type FeatureId } from '~/data/features'
 import { featureVideosFor } from '~/data/feature-videos'
 
-// The words of a feature page's hero: menu icon and name, h1, one paragraph
-// and two buttons, the same on every page: Setup, then the video guide or,
-// until the page has one, the real screens (its block has the id `screen`).
+// The words of a feature page's hero: menu icon and name, h1, the line
+// that says what Buggregator is, one paragraph and two buttons, the same on
+// every page: Setup, then the video guide or, until the page has one, the real
+// screens (its block has the id `screen`).
 // A longer h1: the parent sets `--title-width` (15em by default).
 const props = defineProps<{
   feature: FeatureId
   title: string
-  // Plain text; the slot `text` takes one with code in it.
-  text?: string
+  // Goes on from the page's line (FEATURE_LINES), which names Buggregator.
+  text: string
   // `row`: one wide block over the demo, `stack`: a column beside it.
   layout?: 'stack' | 'row'
 }>()
@@ -25,7 +28,8 @@ const hasVideo = featureVideosFor(page.to).length > 0
     <div>
       <p class="feature-intro__name"><FeatureIcon :name="page.icon" />{{ page.label }}</p>
       <h1 class="feature-intro__title">{{ title }}</h1>
-      <p class="feature-intro__text"><slot name="text">{{ text }}</slot></p>
+      <p class="feature-intro__line"><RichLine :text="FEATURE_LINES[feature]" /></p>
+      <p class="feature-intro__text">{{ text }}</p>
     </div>
     <div class="feature-intro__actions">
       <a href="#setup" class="site-button">Get started</a>
@@ -68,6 +72,7 @@ const hasVideo = featureVideosFor(page.to).length > 0
   letter-spacing: -0.045em;
 }
 
+.feature-intro__line,
 .feature-intro__text {
   max-width: 40em;
   font-size: 18.5px;
@@ -76,7 +81,12 @@ const hasVideo = featureVideosFor(page.to).length > 0
   color: var(--text-2);
 }
 
-.feature-intro__text :slotted(code) {
+.feature-intro__line {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.feature-intro__line :deep(code) {
   font-family: var(--font-mono);
   font-size: 0.92em;
   font-variant-ligatures: none;

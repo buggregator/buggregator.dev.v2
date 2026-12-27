@@ -39,7 +39,7 @@ const button = computed(() => {
         feature="queues"
         layout="row"
         title="The job took 0.1 s. Anna waited 19 s"
-        text="Buggregator shows how long each job of your queue waited, how long it ran, how often it was tried and which request sent it."
+        text="It shows how long each job waited, how long it ran, how often it was tried and which request sent it."
       />
 
       <div ref="panel" class="queue-panel" data-theme="dark">

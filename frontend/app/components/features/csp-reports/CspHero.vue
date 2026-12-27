@@ -19,7 +19,7 @@ const step = computed(() => stepOf(verdict.value))
         feature="csp"
         layout="row"
         title="Your policy can break the checkout. See it before a customer does."
-        text="A Content Security Policy tells the browser what a page may load. What it blocks, the browser reports. Send the reports to Buggregator and fix the policy while you write it."
+        text="A Content Security Policy tells the browser what a page may load. What it blocks, the browser reports. Send the reports here and fix the policy while you write it."
       />
       <div class="csp-hero__lab">
         <div class="csp-hero__story">

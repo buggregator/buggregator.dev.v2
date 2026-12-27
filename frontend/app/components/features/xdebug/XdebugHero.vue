@@ -37,7 +37,7 @@ const folder = computed(() => frame.value.file.slice(0, -fileName(frame.value.fi
         feature="xdebug"
         layout="row"
         title="Pause PHP and step through it in your browser"
-        text="Buggregator drives the Xdebug session from its own page. No IDE to set up."
+        text="It drives the session from its own page. No IDE to set up."
       />
 
       <div data-theme="dark" class="stage">

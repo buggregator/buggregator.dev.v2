@@ -30,20 +30,21 @@ Title, description, social cards, font preload, schema.org article and breadcrum
 
 ## FeatureIntro
 
-The words of the hero: icon and name, `h1`, text and two buttons, the same on every page: «Get started» (to `#setup`), then «Watch the guide» (to `#video`) when the page has its video, else «See it in the app» (to `#screen`).
+The words of the hero: icon and name, `h1`, the page's line, text and two buttons, the same on every page: «Get started» (to `#setup`), then «Watch the guide» (to `#video`) when the page has its video, else «See it in the app» (to `#screen`).
 So every page has `id="screen"` on the block with its real screens. Buttons of the demo in the hero have a border and no blue fill: the only filled one is «Get started». The exception is a button drawn as in the app, Continue on the Xdebug page.
 
 | Prop | Type | |
 |---|---|---|
 | `feature` | `FeatureId` | required |
 | `title` | `string` | required; the only `h1` of the page |
-| `text` | `string` | the paragraph; the slot `text` takes one with `<code>` in it |
+| `text` | `string` | required; the paragraph, plain text |
 | `layout` | `'stack' \| 'row'` | `row`: one wide block over the demo; the buttons are under the text in both |
 
 ```vue
 <FeatureIntro feature="sms" title="See the SMS as your customer will" text="…" layout="row" />
 ```
 
+The line under the `h1` says what Buggregator is; it comes from `app/data/feature-lines.ts`, one per page. The text goes on from it and does not say it again.
 It draws no width: the page's own hero component does. The space above is the same everywhere: `padding: var(--feature-hero-top) 0 …`, one value for a phone and one for a desktop in `landing.css`.
 `--intro-title-gap` on the hero: the space between title and text (20px by default).
 
@@ -188,4 +189,4 @@ The menu loads that file on every page. An icon only your page has stays in your
 
 - Global CSS of a page: `<style src="~/components/features/<slug>/x.css">`, never `import './x.css'` in the script: that one is missing from the server HTML.
 - Nothing random, no time and no window size during rendering: the server and the browser must draw the same.
-- One line in `app/data/features.ts` (and the menu columns there), `server/routes/sitemap.xml.ts` and `public/llms.txt` for a new page: `npm run test:features` checks them.
+- One line in `app/data/features.ts` (and the menu columns there), `app/data/feature-lines.ts`, `server/routes/sitemap.xml.ts` and `server/lib/llms.ts` (`/llms.txt`; tips and cases come into it by themselves) for a new page: `npm run test:features` and `npm run test:llms` check them.
