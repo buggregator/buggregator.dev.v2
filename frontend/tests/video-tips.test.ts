@@ -116,3 +116,8 @@ test('«(video, 3:57)» beside a link is the length of that tip’s video', () =
   }
   assert.equal(count, 11)
 })
+
+test('a chapter stops the glide of the page before it brings the player into view', () => {
+  const playFrom = read('app/components/features/FeatureHeroVideo.vue').split('const playFrom')[1]!
+  assert.match(playFrom, /^[^}]*scrollTo\(\{ top: window\.scrollY \+ 1, behavior: 'instant' \}\)\s+frame\.value\?\.scrollIntoView/)
+})

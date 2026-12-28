@@ -86,6 +86,10 @@ const onAnswer = async () => {
 // A chapter: from its second at once, whatever shows now.
 const playFrom = (second: number) => {
   from.value = second
+  // The page may still glide to the link that got the focus: the player is in
+  // view now and would be carried away. Stop the glide, then look. Firefox
+  // stops only for a scroll to another place, so one pixel on; not `scrollBy`.
+  window.scrollTo({ top: window.scrollY + 1, behavior: 'instant' })
   frame.value?.scrollIntoView({ block: 'nearest' })
   if (state.value === 'cover') return play()
   if (state.value !== 'file') return youtube.value?.seek(second)
@@ -361,6 +365,13 @@ useHead({
     bottom: 12px;
     left: 14px;
     font-size: 15px;
+  }
+}
+
+/* A title of two lines needs the room under the button. */
+@media (max-width: 359px) {
+  .feature-video__play {
+    top: calc(50% - 56px);
   }
 }
 </style>

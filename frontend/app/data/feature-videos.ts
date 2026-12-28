@@ -109,6 +109,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to the profiler: a slow report, who calls whom, the hottest path, the flame chart, the functions sorted by their own time, and both profiles compared after the fix.',
     seconds: 69,
     published: '2026-12-27',
+    youtube: '6Y4nOmZ2FGU',
     isCurrent: true,
   },
   'inspector': {
@@ -144,6 +145,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'A short guide to debugging PHP in the browser: a receipt with a wrong total, a breakpoint in the cart, the paused line, step over until a price changes by itself, and the right total after the fix.',
     seconds: 68,
     published: '2026-12-27',
+    youtube: 'KSLtsI6Ns3I',
     isCurrent: true,
   },
   'ai-agents': {
