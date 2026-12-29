@@ -92,7 +92,9 @@
   font: 700 12.5px/1 var(--mono);
 }
 
-.b.home .agent-cmd__step pre {
+/* `.cmd` too: stronger than the phone padding of `.b .hero .cmd pre`, in whatever
+   order the styles arrive. */
+.b.home .cmd .agent-cmd__step pre {
   grid-column: 1;
   padding: 4px 0 2px;
   font-size: 13.5px;
@@ -100,7 +102,7 @@
 
 /* Two lines tall for every tab: nothing moves when the visitor's OS replaces
    the Docker tab of the server after mount. */
-.b.home .agent-cmd__step--run pre {
+.b.home .cmd .agent-cmd__step--run pre {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -294,7 +296,7 @@
     padding: 12px;
   }
 
-  .b.home .agent-cmd__step--run pre {
+  .b.home .cmd .agent-cmd__step--run pre {
     min-height: 0;
   }
 
