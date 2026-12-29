@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import SiteLink from '~/components/ui/SiteLink.vue'
+import { AGENT_SETUP_URL } from '~/data/home-hero'
 
 // «Runs on Windows, macOS and Linux» and the link to the page of the docs that
 // walks an AI assistant through the setup.
 const { t } = useI18n()
 const { trackEvent } = useGtag()
-const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.html'
 </script>
 
 <template>

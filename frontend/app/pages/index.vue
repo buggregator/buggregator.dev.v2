@@ -46,7 +46,7 @@ useHead({
         url: `${siteUrl}/`,
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Linux, macOS, Windows, Docker',
-        description: t('hero.subheadline'),
+        description: t('seo.home.appDescription'),
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         softwareHelp: { '@type': 'CreativeWork', url: 'https://docs.buggregator.dev/' },
         sameAs: ['https://github.com/buggregator/server', ...(YOUTUBE_CHANNEL ? [YOUTUBE_CHANNEL] : [])],
