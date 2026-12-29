@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { YOUTUBE_CHANNEL } from '~/data/feature-videos'
-import HeroSection from '~/components/sections/HeroSection.vue'
+import HeroStand from '~/components/home/hero-agents/HeroStand.vue'
 import HomeCommunity from '~/components/home/HomeCommunity.vue'
 import HomeEcosystem from '~/components/home/HomeEcosystem.vue'
 import HomeFeatures from '~/components/home/HomeFeatures.vue'
@@ -78,7 +78,7 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
        what happened, then what each tool is for, how it looks, what it
        replaces, how to start, what is new, for teams, partners, community. -->
   <div class="home b page">
-    <HeroSection />
+    <HeroStand />
     <HomePay @open="story?.open($event)" />
     <HomeStory ref="story" />
     <HomeFeatures />
@@ -97,3 +97,4 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
 
 <style src="~/assets/css/brand-pages.css"></style>
 <style src="~/components/home/home.css"></style>
+<style src="~/components/home/hero-agents/hero-agents.css"></style>
