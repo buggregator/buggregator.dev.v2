@@ -8,16 +8,14 @@
     "getStarted": "Empezar"
   },
   "hero": {
-    "badge": {
-      "release": "v{version}: conversaciones con modelos, métricas y pruebas de API"
-    },
-    "headline": "Errores, dumps, emails y logs de tu app.",
-    "headlineSub": "En una sola ventana.",
-    "subheadline": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, conecta tu app y mira llegar los eventos en directo.",
+    "headline": "Tú y tu agente de IA veis los mismos",
+    "headlineSub": "errores, emails y SMS.",
+    "subheadline": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, conecta tu app y mira llegar en directo lo que envía. Tu agente lee la misma ventana por MCP.",
     "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
     "cta": {
       "copy": "Copiar comando",
-      "copied": "¡Copiado!"
+      "copied": "¡Copiado!",
+      "copyShort": "Copiar"
     },
     "install": {
       "label": "Cómo ejecutarlo",
@@ -27,12 +25,32 @@
       "otherWays": "Docker Compose, descarga manual",
       "os": "Sistema operativo"
     },
-    "languages": "PHP, Node.js, JavaScript en el navegador, Python, Go y Java envían errores con su Sentry SDK.",
-    "aiAgent": "Deja que un agente de IA configure Buggregator",
     "tour": "Ver el recorrido",
     "tourClose": "Cerrar el vídeo",
     "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux",
-    "shotAlt": "Traza de un pago en Buggregator"
+    "shotAlt": "El feed de Buggregator: un error, un SMS y dos emails de una tienda",
+    "agent": {
+      "switch": "Mi agente de IA también lo lee",
+      "run": "Ejecútalo",
+      "connect": "Conecta Claude Code",
+      "setup": "Deja que tu agente lo configure",
+      "others": "Cursor y otros agentes"
+    },
+    "answer": {
+      "question": "He hecho el pedido de prueba NW-20418. ¿Qué hizo el código en realidad?",
+      "mail": {
+        "name": "Email: enviado, pero con un fallo.",
+        "text": "Dice"
+      },
+      "sms": {
+        "name": "SMS: correcto.",
+        "text": "Número y total correctos"
+      },
+      "invoice": {
+        "name": "Factura: falló.",
+        "text": "El error está en"
+      }
+    }
   },
   "languages": {
     "docker": "En Docker, usa el nombre del servicio de Buggregator en lugar de {host}, por ejemplo {example}."
@@ -180,7 +198,8 @@
       "ogTitle": "Buggregator — depura todo en tu app PHP",
       "ogDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Sin cuenta en la nube. Gratis para siempre.",
       "twitterDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Gratis para siempre.",
-      "imageAlt": "Errores, dumps, emails y logs de tu app. En una sola ventana. Un escarabajo naranja entre dos llaves"
+      "imageAlt": "Errores, dumps, emails y logs de tu app. En una sola ventana. Un escarabajo naranja entre dos llaves",
+      "appDescription": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, conecta tu app y mira llegar los eventos en directo."
     },
     "sponsors": {
       "title": "Patrocina Buggregator — apoya la depuración PHP gratuita y abierta",

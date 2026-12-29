@@ -3,7 +3,7 @@ import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 
 // A whole window of the app with a play button over it: starts the tour video.
 // On a phone it is the same wide window, so the name of the button stays near.
-withDefaults(defineProps<{ title: string, length: string, src?: string, alt?: string, isEager?: boolean }>(), { src: '/features/home/request.webp' })
+defineProps<{ src: string, title: string, length: string, alt?: string, isEager?: boolean }>()
 defineEmits<{ play: [] }>()
 </script>
 

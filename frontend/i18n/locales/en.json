@@ -8,16 +8,14 @@
     "getStarted": "Get Started"
   },
   "hero": {
-    "badge": {
-      "release": "v{version}: model conversations, metrics and API testing"
-    },
-    "headline": "Errors, dumps, emails and logs from your app.",
-    "headlineSub": "In one window.",
-    "subheadline": "A free, open-source debugging server. Run one command, connect your app, and watch events arrive live.",
+    "headline": "You and your AI agent see the same",
+    "headlineSub": "errors, mail and SMS.",
+    "subheadline": "A free, open-source debugging server. Run one command, connect your app, and watch what it sends arrive live. Your agent reads the same window over MCP.",
     "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
     "cta": {
       "copy": "Copy command",
-      "copied": "Copied!"
+      "copied": "Copied!",
+      "copyShort": "Copy"
     },
     "install": {
       "label": "How to run",
@@ -27,12 +25,32 @@
       "otherWays": "Docker Compose, manual download",
       "os": "Operating system"
     },
-    "languages": "PHP, Node.js, browser JavaScript, Python, Go and Java send errors through their Sentry SDK.",
-    "aiAgent": "Let an AI agent set up Buggregator",
     "tour": "Watch the tour",
     "tourClose": "Close the video",
     "trustLine": "Free and open source, MIT · No account · Windows, macOS, Linux",
-    "shotAlt": "A trace of one payment in Buggregator"
+    "shotAlt": "The feed of Buggregator: an error, an SMS and two mails of one shop",
+    "agent": {
+      "switch": "My AI agent reads it too",
+      "run": "Run it",
+      "connect": "Connect Claude Code",
+      "setup": "Let your agent set it up",
+      "others": "Cursor and other agents"
+    },
+    "answer": {
+      "question": "I placed test order NW-20418. What did the code really do?",
+      "mail": {
+        "name": "Mail: sent, but broken.",
+        "text": "It says"
+      },
+      "sms": {
+        "name": "SMS: worked.",
+        "text": "Correct number and total"
+      },
+      "invoice": {
+        "name": "Invoice: failed.",
+        "text": "The error is in"
+      }
+    }
   },
   "languages": {
     "docker": "In Docker, use the Buggregator service name instead of {host}, e.g. {example}."
@@ -180,7 +198,8 @@
       "ogTitle": "Buggregator — Debug Everything in Your PHP App",
       "ogDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. No cloud account. Free forever.",
       "twitterDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. Free forever.",
-      "imageAlt": "Errors, dumps, emails and logs from your app. In one window. An orange beetle between two braces"
+      "imageAlt": "Errors, dumps, emails and logs from your app. In one window. An orange beetle between two braces",
+      "appDescription": "A free, open-source debugging server. Run one command, connect your app, and watch events arrive live."
     },
     "sponsors": {
       "title": "Sponsor Buggregator — Support Free Open Source PHP Debugging",

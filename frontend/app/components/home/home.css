@@ -3,7 +3,7 @@
 /* First screen: the echo of the braces. The picture (scripts/brand/scenes.cjs,
    homeHero) starts under the menu; the words stay between the braces. */
 .b.home .v-echo {
-  padding: 230px var(--side) 96px;
+  padding: 222px var(--side) 96px;
   text-align: center;
 }
 
@@ -14,7 +14,7 @@
 .b.home .v-echo__words {
   display: grid;
   justify-items: center;
-  max-width: 740px;
+  max-width: 760px;
   margin: 0 auto 56px;
   pointer-events: none;
 }
@@ -24,8 +24,12 @@
 }
 
 .b.home .v-echo h1 {
-  font-size: 66px;
+  font-size: 58px;
   text-wrap: balance;
+}
+
+.b.home .v-echo h1 em {
+  display: inline;
 }
 
 .b.home .v-echo .lead {
@@ -33,16 +37,9 @@
   text-wrap: balance;
 }
 
-.b.home .v-echo .langs {
-  max-width: 40em;
-  margin-top: 12px;
-  color: var(--text-2);
-  text-wrap: balance;
-}
-
 .b.home .v-echo .cmd {
   width: 100%;
-  max-width: 660px;
+  max-width: 690px;
   text-align: left;
 }
 
@@ -54,15 +51,187 @@
   margin-top: 20px;
 }
 
-.b.home .v-echo .screen {
+.b.home .v-echo__window {
+  position: relative;
   max-width: 1120px;
   margin-inline: auto;
+}
+
+/* Run it, connect the agent: a title, the lines and Copy at their right. */
+.b.home .agent-cmd .bar {
+  flex-wrap: wrap;
+}
+
+.b.home .agent-cmd__step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 12px 10px 12px 16px;
+}
+
+.b.home .agent-cmd__step + .agent-cmd__step {
+  border-top: 1px solid var(--line);
+}
+
+.b.home .agent-cmd__step p {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font: 600 15px/1.3 var(--font);
+  color: var(--text);
+}
+
+.b.home .agent-cmd__step p b {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 22px;
+  border-radius: 4px 4px 9px 9px;
+  background: var(--surface-2);
+  font: 700 12.5px/1 var(--mono);
+}
+
+.b.home .agent-cmd__step pre {
+  grid-column: 1;
+  padding: 4px 0 2px;
+  font-size: 13.5px;
+}
+
+/* Two lines tall for every tab: nothing moves when the visitor's OS replaces
+   the Docker tab of the server after mount. */
+.b.home .agent-cmd__step--run pre {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 52px;
+}
+
+.b.home .agent-cmd__step .btn {
+  grid-area: 1 / 2 / span 2;
+  min-width: 96px;
+}
+
+.b.home .agent-cmd__switch {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding: 6px 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.b.home .agent-cmd__switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.b.home .agent-cmd__switch i {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.b.home .agent-cmd__switch i::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 13px;
+  height: 14px;
+  border-radius: 3px 3px 7px 7px;
+  background: var(--text-2);
+}
+
+.b.home .agent-cmd__switch :checked + i {
+  background: var(--action);
+  box-shadow: none;
+}
+
+.b.home .agent-cmd__switch :checked + i::after {
+  left: 20px;
+  background: #fff;
+}
+
+.b.home .agent-cmd__switch :focus-visible + i {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* What the agent read in the window, over its corner. */
+.b.home .agent-answer {
+  position: absolute;
+  top: 84px;
+  right: -28px;
+  width: 400px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--code-bg);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 26px 60px rgb(6 14 35 / .5);
+  text-align: left;
+  color: var(--text);
+}
+
+.b.home .agent-answer__ask {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  font: 500 14px/1.5 var(--mono);
+  font-variant-ligatures: none;
+}
+
+.b.home .agent-answer__ask > :first-child {
+  margin-top: 3px;
+  color: var(--link);
+}
+
+.b.home .agent-answer ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.b.home .agent-answer li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.b.home .agent-answer li b {
+  color: var(--text);
+}
+
+.b.home .agent-answer li .feature-icon {
+  --icon-size: 19px;
+  --icon-accent: currentColor;
+  margin-top: 1px;
+  color: var(--link);
+}
+
+.b.home .agent-answer code {
+  font: 500 13px var(--mono);
+  color: var(--code-text);
 }
 
 /* Narrower: the braces come closer with the words. */
 @container (max-width: 1239px) {
   .b.home .v-echo {
-    padding-top: 204px;
+    padding-top: 190px;
   }
 
   .b.home .v-echo .pattern :is(img, svg) {
@@ -75,7 +244,11 @@
   }
 
   .b.home .v-echo h1 {
-    font-size: 54px;
+    font-size: 50px;
+  }
+
+  .b.home .agent-answer {
+    right: 12px;
   }
 }
 
@@ -84,18 +257,16 @@
     transform: translateX(-50%) scale(.8);
   }
 
-  .b.home .v-echo__words {
-    max-width: 540px;
-  }
-
-  .b.home .v-echo h1 {
-    font-size: 50px;
+  .b.home .agent-answer {
+    position: static;
+    width: auto;
+    margin-top: 16px;
   }
 }
 
 @container (max-width: 760px) {
   .b.home .v-echo {
-    padding: 256px 20px 72px;
+    padding: 246px 20px 72px;
   }
 
   .b.home .v-echo .pattern :is(img, svg) {
@@ -108,15 +279,33 @@
   }
 
   .b.home .v-echo h1 {
-    font-size: 42px;
+    font-size: 38px;
   }
 
   .b.home .v-echo .lead {
     font-size: 18px;
   }
 
-  .b.home .v-echo .screen {
+  .b.home .v-echo__window {
     margin-inline: -8px;
+  }
+
+  .b.home .agent-cmd__step {
+    padding: 12px;
+  }
+
+  .b.home .agent-cmd__step--run pre {
+    min-height: 0;
+  }
+
+  .b.home .agent-cmd__step .btn {
+    min-width: 88px;
+    min-height: 44px;
+  }
+
+  .b.home .agent-cmd__switch {
+    flex: 1 0 100%;
+    min-height: 44px;
   }
 }
 

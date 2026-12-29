@@ -2,15 +2,15 @@
 import CodeText from '~/components/ui/CodeText.vue'
 import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 
-// The one action of the first screen: run Buggregator on this computer.
+// Run Buggregator on this computer: «Get started» and the end of the home page.
 // Tabs macOS / Linux / Windows / Docker; the visitor's OS is picked after
 // mount (useInstallTarget), Docker on the server and for phones. A binary tab
 // shows install + start (bound to 127.0.0.1), Docker one `docker run`.
 // Top row: the tabs, Copy on the right at the tabs' size; the command
 // takes the whole width below. The lines scroll sideways; they are copied, not read.
-// `isMain`: Copy is the blue button of the screen. ctaLocation tells the places of the box apart in analytics. «Get started» adds Docker Compose as one
+// ctaLocation tells the places of the box apart in analytics. «Get started» adds Docker Compose as one
 // more tab of this box (`hasCompose`); it is not remembered as the visitor's OS.
-const props = withDefaults(defineProps<{ ctaLocation?: string, hasCompose?: boolean, isMain?: boolean }>(), { ctaLocation: 'hero' })
+const props = defineProps<{ ctaLocation: string, hasCompose?: boolean }>()
 
 const { t } = useI18n()
 const { trackEvent } = useGtag()
@@ -53,14 +53,15 @@ async function onCopy() {
 </script>
 
 <template>
-  <div class="cmd" :class="{ 'cmd--main': isMain }" data-tabs>
+  <div class="cmd" data-tabs>
     <div class="bar">
       <div class="seg" role="group" :aria-label="t('hero.install.os')">
         <button v-for="o in tabs" :key="o.id" type="button" :aria-pressed="tab === o.id" @click="pick(o.id)">{{ o.label }}</button>
       </div>
       <button
         type="button"
-        :class="isMain ? 'btn small' : ['copy', { 'is-done': copied }]"
+        class="copy"
+        :class="{ 'is-done': copied }"
         :aria-label="copied ? t('hero.cta.copied') : t('hero.cta.copy')"
         @click="onCopy"
       >
