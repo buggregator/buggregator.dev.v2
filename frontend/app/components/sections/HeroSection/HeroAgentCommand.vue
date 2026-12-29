@@ -45,7 +45,7 @@ async function onCopy(id: string, lines: string[]) {
     <div v-for="(step, i) in steps" :key="step.id" class="agent-cmd__step" :class="`agent-cmd__step--${step.id}`">
       <p><b v-if="withAgent">{{ i + 1 }}</b>{{ step.title }}</p>
       <pre class="long" tabindex="0" :aria-label="step.title"><span v-for="line in step.lines" :key="line" class="ln"><span class="p" aria-hidden="true">{{ prompt }} </span><CodeText :code="line" lang="sh" />{{ '\n' }}</span></pre>
-      <button type="button" class="btn small" :class="{ second: step.id === 'connect' }" :aria-label="`${step.isCopied ? t('hero.cta.copied') : t('hero.cta.copyShort')} ${step.title}`" @click="onCopy(step.id, step.lines)">
+      <button type="button" class="btn small" :class="{ second: step.id === 'connect' }" :aria-label="`${step.isCopied ? t('hero.cta.copied') : t('hero.cta.copyShort')}: ${step.title}`" @click="onCopy(step.id, step.lines)">
         <FeatureIcon :name="step.isCopied ? 'check' : 'copy'" /><span aria-hidden="true">{{ step.isCopied ? t('hero.cta.copied') : t('hero.cta.copyShort') }}</span>
       </button>
     </div>
