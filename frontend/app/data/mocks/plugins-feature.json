@@ -1,0 +1,334 @@
+{
+  "caught": "44f27574-17d6-4750-b5aa-964d2c0a26e4",
+  "cards": {
+    "phpunit": {
+      "plugin": "reports",
+      "title": "shop: 2 of 10 tests failed",
+      "labels": [
+        {
+          "text": "failed",
+          "color": "red"
+        },
+        {
+          "text": "tests",
+          "color": "gray"
+        },
+        {
+          "text": "953 ms",
+          "color": "gray"
+        },
+        {
+          "text": "1 skipped",
+          "color": "yellow"
+        },
+        {
+          "text": "shop",
+          "color": "gray"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "keyvalue",
+          "items": [
+            {
+              "key": "Tests",
+              "value": "10"
+            },
+            {
+              "key": "Passed",
+              "value": "7"
+            },
+            {
+              "key": "Failed",
+              "value": "2"
+            },
+            {
+              "key": "Skipped",
+              "value": "1"
+            },
+            {
+              "key": "Time",
+              "value": "953 ms"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Shop\\Tests\\CartTest::testDiscountIsInPercent",
+          "language": "",
+          "code": "A discount of 10 means 10 percent\nFailed asserting that 490 is identical to 450.\n\n/app/tests/CartTest.php:33"
+        },
+        {
+          "type": "code",
+          "title": "Shop\\Tests\\CartTest::testNames",
+          "language": "",
+          "code": "TypeError: Shop\\Cart::names(): Return value must be of type string, array returned\n\n/app/src/Cart.php:28\n/app/tests/CartTest.php:40"
+        },
+        {
+          "type": "table",
+          "title": "Slowest tests",
+          "columns": [
+            "Time",
+            "Test",
+            "File"
+          ],
+          "rows": [
+            [
+              "701 ms",
+              "Shop\\Tests\\CartTest::testSlowExport",
+              "/app/tests/CartTest.php:54"
+            ],
+            [
+              "251 ms",
+              "Shop\\Tests\\CartTest::testSlowReport",
+              "/app/tests/CartTest.php:60"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Skipped: 1 of 1",
+          "columns": [
+            "Test",
+            "File",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "Shop\\Tests\\CartTest::testPaymentGateway",
+              "/app/tests/CartTest.php:49",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    "phpstan": {
+      "plugin": "reports",
+      "title": "PHPStan: 4 problems in 1 file",
+      "labels": [
+        {
+          "text": "4 error",
+          "color": "red"
+        },
+        {
+          "text": "linter",
+          "color": "gray"
+        },
+        {
+          "text": "shop",
+          "color": "gray"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "title": "By kind",
+          "columns": [
+            "Count",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "1",
+              "missingType.iterableValue"
+            ],
+            [
+              "1",
+              "missingType.return"
+            ],
+            [
+              "1",
+              "property.notFound"
+            ],
+            [
+              "1",
+              "return.type"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Problems: 4 of 4",
+          "columns": [
+            "Place",
+            "Level",
+            "Message",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "src/Cart.php:7",
+              "error",
+              "Property Shop\\Cart::$items type has no value type specified in iterable type array.",
+              "missingType.iterableValue"
+            ],
+            [
+              "src/Cart.php:28",
+              "error",
+              "Method Shop\\Cart::names() should return string but returns list.",
+              "return.type"
+            ],
+            [
+              "src/Cart.php:31",
+              "error",
+              "Access to an undefined property Shop\\Cart::$itmes.",
+              "property.notFound"
+            ],
+            [
+              "src/Cart.php:31",
+              "error",
+              "Method Shop\\Cart::last() has no return type specified.",
+              "missingType.return"
+            ]
+          ]
+        }
+      ]
+    },
+    "orders": {
+      "plugin": "orders",
+      "title": "Order #1042",
+      "labels": [
+        {
+          "text": "order.paid",
+          "color": "green"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "keyvalue",
+          "title": "Order",
+          "items": [
+            {
+              "key": "Customer",
+              "value": "Anna"
+            },
+            {
+              "key": "Total",
+              "value": "59.90 EUR"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Items",
+          "columns": [
+            "Item",
+            "Qty"
+          ],
+          "rows": [
+            [
+              "T-shirt",
+              "2"
+            ],
+            [
+              "Mug",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    "gitlab": {
+      "plugin": "gitlab",
+      "title": "Pipeline #31: failed",
+      "labels": [
+        {
+          "text": "gitlab",
+          "color": "gray"
+        },
+        {
+          "text": "failed",
+          "color": "red"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "keyvalue",
+          "items": [
+            {
+              "key": "Project",
+              "value": "shop/api"
+            },
+            {
+              "key": "Branch",
+              "value": "main"
+            },
+            {
+              "key": "Author",
+              "value": "Anna"
+            },
+            {
+              "key": "Link",
+              "value": "https://gitlab.example.com/shop/api/-/pipelines/31"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Jobs",
+          "columns": [
+            "Stage",
+            "Job",
+            "Status",
+            "Time"
+          ],
+          "rows": [
+            [
+              "build",
+              "image",
+              "success",
+              "48 s"
+            ],
+            [
+              "test",
+              "phpunit",
+              "failed",
+              "132 s"
+            ]
+          ]
+        }
+      ]
+    },
+    "tracker": {
+      "plugin": "tracker",
+      "title": "Tracker 4321: 52.53240, 13.41620",
+      "labels": [
+        {
+          "text": "battery 87 %",
+          "color": "green"
+        },
+        {
+          "text": "message 1",
+          "color": "gray"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "keyvalue",
+          "items": [
+            {
+              "key": "Device",
+              "value": "4321"
+            },
+            {
+              "key": "Latitude",
+              "value": "52.5324"
+            },
+            {
+              "key": "Longitude",
+              "value": "13.4162"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sources": {
+    "orders": "return {\n  api = 1,\n\n  -- Which requests are mine?\n  takes = {\n    method = \"POST\",\n    path = \"/webhooks/orders\",\n    body = { [\"order.id\"] = true },\n  },\n\n  -- What to show?\n  parse = function(req)\n    local order = req.body.order\n\n    local rows = {}\n    for i, item in ipairs(order.items or {}) do\n      rows[i] = { item.name, item.qty }\n    end\n\n    return {\n      title = \"Order #\" .. order.id,\n      labels = { { text = req.body.event, color = \"green\" } },\n      blocks = {\n        { type = \"keyvalue\", title = \"Order\", items = {\n          { \"Customer\", order.customer },\n          { \"Total\", string.format(\"%.2f %s\", order.total, order.currency) },\n        } },\n        { type = \"table\", title = \"Items\", columns = { \"Item\", \"Qty\" }, rows = rows },\n      },\n    }\n  end,\n}\n",
+    "gitlab": "-- gitlab.lua: GitLab webhooks. Pipelines and merge requests in detail, any other event by its name\nlocal colors = { success = \"green\", merged = \"green\", failed = \"red\", running = \"blue\", opened = \"blue\" }\n\nreturn {\n  api = 1,\n  takes = { method = \"POST\", headers = { [\"x-gitlab-event\"] = true }, body = { object_kind = true } },\n  parse = function(req)\n    local event, about = req.body, req.body.object_attributes or {}\n    local state = about.status or about.state\n\n    local title = req.headers[\"x-gitlab-event\"]\n    if event.object_kind == \"pipeline\" then title = \"Pipeline #\" .. about.id .. \": \" .. (state or \"?\") end\n    if event.object_kind == \"merge_request\" then title = \"Merge request !\" .. about.iid .. \": \" .. about.title end\n\n    local blocks = { { type = \"keyvalue\", items = {\n      { \"Project\", event.project and event.project.path_with_namespace },\n      { \"Branch\", about.ref or about.source_branch or event.ref },\n      { \"Author\", event.user and event.user.name or event.user_name },\n      { \"Link\", about.url },\n    } } }\n\n    if event.builds then\n      local rows = {}\n      for i, job in ipairs(event.builds) do\n        rows[i] = { job.stage, job.name, job.status, job.duration and string.format(\"%.0f s\", job.duration) }\n      end\n      blocks[2] = { type = \"table\", title = \"Jobs\", columns = { \"Stage\", \"Job\", \"Status\", \"Time\" }, rows = rows }\n    else\n      blocks[2] = { type = \"code\", title = \"Everything\", language = \"json\", code = json.encode(event) }\n    end\n\n    local labels = { \"gitlab\" }\n    if state then labels[2] = { text = state, color = colors[state] or \"gray\" } end\n    return { title = title, labels = labels, blocks = blocks }\n  end,\n}\n",
+    "tracker": "-- tracker.lua: a GPS tracker that sends bytes over TCP\nreturn {\n  api = 1,\n  listen = { port = 5055, message = { length = 2 } }, -- the first 2 bytes say how many follow\n  parse = function(msg)\n    local _, device, battery, lat, lon = string.unpack(\">I2 I4 I1 i4 i4\", msg.bytes)\n    lat, lon = lat / 100000, lon / 100000\n    return {\n      title = string.format(\"Tracker %d: %.5f, %.5f\", device, lat, lon),\n      labels = { { text = \"battery \" .. battery .. \" %\", color = battery < 20 and \"red\" or \"green\" }, \"message \" .. msg.number },\n      blocks = { { type = \"keyvalue\", items = { { \"Device\", device }, { \"Latitude\", lat }, { \"Longitude\", lon } } } },\n      reply = \"\\1\", -- one byte: received\n    }\n  end,\n}\n"
+  },
+  "order": "{\n  \"event\": \"order.paid\",\n  \"order\": {\n    \"id\": 1042, \"customer\": \"Anna\", \"total\": 59.9, \"currency\": \"EUR\",\n    \"items\": [{\"name\": \"T-shirt\", \"qty\": 2}, {\"name\": \"Mug\", \"qty\": 1}]\n  }\n}",
+  "pipeline": "{\n  \"object_kind\": \"pipeline\",\n  \"object_attributes\": {\n    \"id\": 31, \"ref\": \"main\", \"status\": \"failed\",\n    \"url\": \"https://gitlab.example.com/shop/api/-/pipelines/31\"\n  },\n  \"user\": {\"name\": \"Anna\", \"username\": \"anna\"},\n  \"project\": {\"path_with_namespace\": \"shop/api\"},\n  \"builds\": [\n    {\"stage\": \"build\", \"name\": \"image\", \"status\": \"success\", \"duration\": 48.2},\n    {\"stage\": \"test\", \"name\": \"phpunit\", \"status\": \"failed\", \"duration\": 131.7}\n  ]\n}"
+}

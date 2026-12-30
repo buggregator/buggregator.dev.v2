@@ -2,12 +2,12 @@
 import HomeHead from '~/components/home/HomeHead.vue'
 import SiteLink from '~/components/ui/SiteLink.vue'
 import ProxyRuleDemo from '~/components/home/ProxyRuleDemo.vue'
-import { FEATURE_RELEASE } from '~/data/features'
 import { homeFeature, type HomeFeatureId } from '~/data/home-features'
 
 // What 2.23.0 brought: the rules of the HTTP proxy to try here, five more
 // features with a picture.
 const { t } = useI18n()
+const RELEASE_URL = 'https://github.com/buggregator/server/releases/tag/v2.23.0'
 
 type News = { id: HomeFeatureId, image?: { src: string, width: number, height: number }, code?: string }
 const NEWS: News[] = [
@@ -36,6 +36,6 @@ const news = NEWS.map(n => ({ ...n, feature: homeFeature(n.id) }))
         </div>
       </NuxtLink>
     </div>
-    <div class="links"><SiteLink :href="FEATURE_RELEASE.url">{{ t('home.news.more') }}</SiteLink></div>
+    <div class="links"><SiteLink :href="RELEASE_URL">{{ t('home.news.more') }}</SiteLink></div>
   </section>
 </template>

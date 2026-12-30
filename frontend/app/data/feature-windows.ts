@@ -25,6 +25,7 @@ export const FEATURE_WINDOWS: Record<FeatureId, FeatureWindow> = {
   httpDumps: { docs: 'config/http-dumps' },
   proxy: { docs: 'config/http-proxy', shot: 'http-proxy-rules' },
   mock: { docs: 'config/mock-server', shot: 'mock-server-page' },
+  plugins: { docs: 'config/plugins', shot: 'plugins-run' },
   email: { docs: 'config/smtp' },
   sms: { docs: 'config/sms' },
   broadcast: { docs: 'config/broadcast', shot: 'broadcast-lost-value' },

@@ -16,6 +16,7 @@ export const SITEMAP_PAGES = [
   '/features/http-proxy',
   '/features/sms',
   '/features/mock-server',
+  '/features/plugins',
   '/features/xdebug',
   '/features/dumps',
   '/features/logs',

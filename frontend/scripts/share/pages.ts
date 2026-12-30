@@ -37,6 +37,7 @@ const PROMISES: Record<FeatureId, string> = {
   httpDumps: 'Catch a webhook once, then replay the request',
   proxy: 'See every API call your app makes',
   mock: 'Fake the API you’re waiting for',
+  plugins: 'Any test run or webhook as a card you can read',
   email: 'See every email your app sends',
   sms: 'See your SMS on a phone before a customer does',
   broadcast: 'See the channel and payload of every broadcast',

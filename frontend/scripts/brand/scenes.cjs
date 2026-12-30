@@ -142,6 +142,18 @@ const S = {
     return d
   },
 
+  // Loose braces fly in from the right; the card they make stands ready.
+  plugins: (t, s) => {
+    const r = rand(21), cx = s.ph ? -20 : -36; let d = ''
+    for (let i = 0; i < (s.ph ? 16 : 34); i++) {
+      const x = cx + 210 + r() * (s.R - cx - 210), y = -170 + r() * 380, h = 44 + r() * 46
+      d += op(near(s, x, 1) * (.5 + r() * .45), at(x, y, 1, braces(h * .56, h / 400, i % 3 ? t.brace : t.bug, 34), r() * 360))
+    }
+    const card = `<rect x="-160" y="-130" width="320" height="272" rx="22" fill="${t.bg}" stroke="${t.hotBrace}" stroke-width="9"/>`
+    const rows = [[-92, 250], [-92, 170], [-92, 220]].map(([x, w], i) => line(`M${x - 36} ${26 + i * 38}h${w}`, i ? t.brace : t.bug, 13)).join('')
+    return d + at(cx, 0, 1, card + line('M-28-86H112M-28-52H60', t.brace, 13) + rows) + B(cx - 96, -66, 84, t.hot, t)
+  },
+
   // A value inside a value inside a value.
   dumps: (t, s) => at(s.ph ? 0 : 26, 0, 1, [[960, 560, 40], [700, 408, 32], [470, 282, 25], [300, 186, 18], [178, 112, 13]].map(([h, dx, w], i) => g(P(0, 0, h, dx, [t.brace, t.bug, t.brace, t.bug, t.hotBrace][i], w), i < 2 && !s.ph ? 'mask="url(#in)"' : '')).join('') + B(0, 0, 104, t.hot, t)),
 
@@ -300,7 +312,7 @@ const homeHeroPhone = t => echo(t, 88, 146, 112, 13, 8) + B(0, 88, 88, t.hot, t)
 const PAGES = {
   sentry: ['dark', 1, 'One beetle, close'], opentelemetry: ['blue', 0, 'Three signals run together into one'], traces: ['dark', 1, 'Steps of a trace, each beetle walked its own time'], requestTimeline: ['dark', 0, 'One beetle at every moment, on one scale'], csp: ['dark', 1, 'A wall of shells, one stays outside'],
   profiler: ['dark', 1, 'The call tree, the heavy call is lit'], inspector: ['blue', 0, 'Hills of memory, the beetle on the peak'], metrics: ['dark', 1, 'A chart counted out in beetles'], xdebug: ['dark', 1, 'The pause sign'],
-  httpDumps: ['dark', 1, 'Everything that falls is caught'], proxy: ['blue', 0, 'Calls on their wires, one held at the gate'], mock: ['dark', 0, 'Answers that are not there yet, one is'],
+  httpDumps: ['dark', 1, 'Everything that falls is caught'], proxy: ['blue', 0, 'Calls on their wires, one held at the gate'], mock: ['dark', 0, 'Answers that are not there yet, one is'], plugins: ['dark', 1, 'Loose braces fly in, a card stands ready'],
   dumps: ['dark', 0, 'A value inside a value inside a value'], htmlPages: ['light', 1, 'Sheets of paper, the beetle on top'], logs: ['dark', 1, 'A dense stream of lines'], queues: ['dark', 1, 'Nose to tail in a queue'], cron: ['blue', 0, 'Round the clock, one hour nobody came'],
   email: ['light', 0, 'Letters on the wing'], sms: ['dark', 0, 'Echo of what was sent'], broadcast: ['blue', 0, 'One calls, rings of beetles hear'],
   llm: ['dark', 0, 'A question and an answer being typed'], mcp: ['blue', 0, 'Legs that reach every tool'], testing: ['dark', 0, 'Tiny ones: a test run, one failed'],

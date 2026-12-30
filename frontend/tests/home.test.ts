@@ -107,8 +107,8 @@ test('the window of a tool: its docs page, a video or a shot, a short text in ev
 
 test('from tool to tool: every one once, then the first again', () => {
   const walk = ['sentry' as Parameters<typeof neighbour>[0]]
-  while (walk.length <= 27) walk.push(neighbour(walk.at(-1)!, 1))
-  assert.equal(new Set(walk).size, 27)
+  while (walk.length <= 28) walk.push(neighbour(walk.at(-1)!, 1))
+  assert.equal(new Set(walk).size, 28)
   assert.equal(walk.at(-1), 'sentry')
   assert.equal(neighbour('sentry', -1), 'jetbrains')
 })

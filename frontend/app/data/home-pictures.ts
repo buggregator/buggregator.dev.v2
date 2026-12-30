@@ -25,6 +25,7 @@ export const PICTURE_LINES: Partial<Record<HomeFeatureId, PictureLine[]>> = {
   xdebug: [line('18  $total += $item->price;'), hit('19  return $total;'), line(['$total = ', 'code'], ['84.50', 'plain'])],
   httpDumps: [line(['POST /webhooks/pay', 'code']), line('X-Signature: t=1798…'), line('{ "status": "captured" }')],
   mock: [line(['POST /payments  200', 'good']), line(['card 0002  402', 'warn']), line('anything else  ', ['404', 'plain'])],
+  plugins: [line(['✕ 2 of 10 tests failed', 'bad']), line('testDiscountIsInPercent'), line(['490 is not 450', 'plain'])],
   broadcast: [line('orders.20418'), line(['OrderShipped', 'plain'])],
   dumps: [line(['Order {', 'code']), line('  +id: ', ['"NW-20418"', 'plain']), line('  +items: array:3 […]')],
   logs: [line(['Info ', 'info'], ' Capture sent'), line(['Warn ', 'warn'], ' payments is slow'), line(['Error', 'bad'], ' Payment failed')],

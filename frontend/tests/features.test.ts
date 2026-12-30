@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { FEATURE_MENU_COLUMNS, FEATURE_PAGES, type FeatureId } from '../app/data/features.ts'
+import { FEATURE_MENU_COLUMNS, FEATURE_PAGES, FEATURE_RELEASE, type FeatureId } from '../app/data/features.ts'
 import { FEATURE_ICONS, SITE_ICONS } from '../app/data/feature-icons.ts'
 import { FEATURE_LINES } from '../app/data/feature-lines.ts'
 import { featureVideosFor } from '../app/data/feature-videos.ts'
@@ -27,7 +27,7 @@ test('the menu shows every page once, and only pages that exist', () => {
   for (const { to } of pages) assert.ok(existsSync(new URL(`../app/pages${to}.vue`, import.meta.url)), to)
 })
 
-// The menu of all 27 pages, as agreed (#12159, #12160). A page that is not
+// The menu of all 28 pages, as agreed (#12159, #12160). A page that is not
 // built yet has no entry; when it comes, it takes its place in this order.
 const AGREED_MENU = [
   [
@@ -40,7 +40,7 @@ const AGREED_MENU = [
   ],
   [
     ['mail', 'Email testing', 'SMS testing', 'Broadcast events'],
-    ['agents', 'LLM calls', 'MCP & API', 'Testing API'],
+    ['agents', 'LLM calls', 'MCP & API', 'Testing API', 'Plugins'],
     ['team', 'Feed filters', 'For a team', 'Webhooks', 'JetBrains plugin'],
   ],
 ]
@@ -49,7 +49,14 @@ test('the menu has the agreed groups and order', () => {
   const built = new Set(pages.map(p => p.label))
   const agreed = AGREED_MENU.map(column => column.map(([id, ...labels]) => [id, ...labels.filter(l => built.has(l))]))
   assert.deepEqual(FEATURE_MENU_COLUMNS.map(column => column.map(g => [g.id, ...g.features.map(f => FEATURE_PAGES[f].label)])), agreed)
-  assert.equal(AGREED_MENU.flat().flatMap(([, ...labels]) => labels).length, 27)
+  assert.equal(AGREED_MENU.flat().flatMap(([, ...labels]) => labels).length, 28)
+})
+
+test('NEW marks and the «What\'s new» link speak about one release, 2.24.0', () => {
+  assert.equal(FEATURE_RELEASE.version, '2.24.0')
+  assert.equal(FEATURE_RELEASE.url, `https://github.com/buggregator/server/releases/tag/v${FEATURE_RELEASE.version}`)
+  // Plugins; the calendar and the watch of a mail.
+  assert.deepEqual(pages.filter(p => p.isNew).map(p => p.label).sort(), ['Email testing', 'Plugins'])
 })
 
 test('every feature page is in the menu and the sitemap', () => {

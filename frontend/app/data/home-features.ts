@@ -15,7 +15,7 @@ export const HOME_FEATURE_GROUPS: HomeFeatureGroup[] = [
   { id: 'slow', features: ['profiler', 'inspector', 'metrics', 'xdebug'] },
   { id: 'talk', features: ['httpDumps', 'proxy', 'mock'] },
   { id: 'send', features: ['email', 'sms', 'broadcast'] },
-  { id: 'back', features: ['dumps', 'htmlPages', 'logs', 'queues', 'cron'] },
+  { id: 'back', features: ['dumps', 'htmlPages', 'logs', 'queues', 'cron', 'plugins'] },
   { id: 'team', features: ['llm', 'mcp', 'testing', 'feedFilters', 'teams', 'webhooks', 'jetbrains'] },
 ]
 
