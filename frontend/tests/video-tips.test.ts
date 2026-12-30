@@ -15,7 +15,7 @@ const tips = sources.map(s => parseTip(s.slug, s.text))
 const videoTips = tips.filter(t => t.video)
 const chaptersOf = (name: string) => videoChapters(read(`videos/${name}.chapters.vtt`), read(`videos/${name}.en.vtt`))
 
-const LONG = ['ai-agent-calls', 'claude-code-xdebug', 'opentelemetry-php-go', 'stripe-webhooks', 'xdebug-docker']
+const LONG = ['ai-agent-calls', 'claude-code-xdebug', 'opentelemetry-php-go', 'stripe-mock-claude-code', 'stripe-webhooks', 'xdebug-docker']
 
 test('every long video has one tip, and stands on no feature page', () => {
   assert.deepEqual(videoTips.map(t => t.video!.name).sort(), LONG)
@@ -86,7 +86,9 @@ test('?t= is a second of the video, anything else its beginning', () => {
 
 test('feature pages lead to the tips of the long videos', () => {
   const links = (path: string) => videoTipsFor(path).map(l => `${l.to} ${l.text}`)
-  assert.deepEqual(links('/features/mcp-api'), ['/tips/claude-code-steps-through-php Video, 3:49: Claude Code sets a breakpoint and steps through PHP'])
+  const stripe = '/tips/stripe-idempotency-key-double-charge Video, 3:17: Claude Code mocks Stripe and finds a double charge'
+  assert.deepEqual(links('/features/mcp-api'), ['/tips/claude-code-steps-through-php Video, 3:49: Claude Code sets a breakpoint and steps through PHP', stripe])
+  assert.deepEqual(links('/features/mock-server'), [stripe])
   assert.deepEqual(links('/features/xdebug').map(l => l.split(' ')[0]), ['/tips/xdebug-could-not-connect-docker', '/tips/claude-code-steps-through-php'])
   assert.deepEqual(links('/features/opentelemetry'), links('/features/traces'))
   assert.deepEqual(links('/features/sms'), [])

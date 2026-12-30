@@ -3,7 +3,8 @@ import type { MockCall, MockMatch, MockRule } from '../shared/lib/mock/match.ts'
 import type { MadeUpOrder } from '../shared/lib/mock/pieces.ts'
 
 // The data and the words of /features/mock-server (design #12111): the shop
-// Northwind and its order NW-20418. Every answer was recorded from 2.23.0.
+// Northwind and its order NW-20418. Every answer was recorded from 2.23.0,
+// the close rule with a form field from 2.24.0.
 
 // --- The hero: five rules, and a call that falls through them
 
@@ -212,7 +213,7 @@ export type CloseMiss = { id: string, call: string, ruleTitle: string, rule: str
 export const CLOSE_MISSES: CloseMiss[] = [
   { id: 'method', call: '[[PUT]] /v2/parcels/5207', ruleTitle: 'The close rule', rule: '[[GET]] /v2/parcels/{id}', why: 'Another method', reason: 'reason: method' },
   { id: 'value', call: 'POST /payments\n{"card": {"token": "[[tok_0k]]"}}', ruleTitle: 'The close rule', rule: 'POST /payments\ncard.token equals [[tok_ok]]', why: 'A zero, not an o', reason: 'body card.token equals' },
-  { id: 'off', call: 'GET /delivery/options', ruleTitle: 'The close rule', rule: 'ANY /delivery/*', why: 'The rule is turned off', reason: 'reason: disabled' },
+  { id: 'form', call: 'POST /v1/customers\nname=Jane+Doe', ruleTitle: 'The close rule', rule: 'POST /v1/customers\n[[email]] equals jane.doe@example.com', why: 'The email is missing', reason: 'form email equals' },
   { id: 'path', call: 'GET /[[order]]/NW-20418', ruleTitle: 'The rule you meant', rule: 'GET /[[orders]]/{id}', why: 'Another path: nothing is close', reason: 'the 404 names the call' },
 ]
 

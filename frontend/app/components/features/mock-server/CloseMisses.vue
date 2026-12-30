@@ -14,6 +14,7 @@ import { CLOSE_MISSES } from '~/data/mock-demo'
       <p><FeatureIcon name="alert" /><span>{{ miss.why }}<small>{{ miss.reason }}</small></span></p>
     </li>
   </ul>
+  <p class="misses-note">A condition checks a header, a JSON field or a form field. Stripe’s PHP SDK sends a form: if your code loses the email, it gets a 404, not a 200.</p>
 </template>
 
 <style scoped>
@@ -79,6 +80,14 @@ import { CLOSE_MISSES } from '~/data/mock-demo'
   font-weight: 400;
   line-height: 1.5;
   color: theme('colors.on-dark.secondary');
+}
+
+.misses-note {
+  max-width: 46em;
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-2);
 }
 
 @media (max-width: 899px) {
