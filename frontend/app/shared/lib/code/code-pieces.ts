@@ -2,7 +2,7 @@
 // keywords, keys, calls, numbers and the shell prompt. It needs no library, so the page
 // stays light, and the server renders the same pieces as the browser.
 
-export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'config' | 'php' | 'phpFull' | 'js' | 'json' | 'ini' | 'python' | 'ruby' | 'go'
+export type CodeLang = 'sh' | 'env' | 'yaml' | 'rule' | 'config' | 'php' | 'phpFull' | 'js' | 'json' | 'ini' | 'python' | 'ruby' | 'go' | 'lua' | 'xml' | 'text'
 export type CodeKind = 'comment' | 'string' | 'keyword' | 'prompt' | 'variable' | 'name' | 'number'
 export type CodePiece = { text: string, kind?: CodeKind, isMarked?: boolean }
 type Rule = [CodeKind, string]
@@ -39,6 +39,10 @@ const RULES: Record<CodeLang, Rule[]> = {
   json: [['string', QUOTED], ['number', String.raw`(?<=[:[,]\s*)(?:-?\d[\d.]*|true|false|null)\b`]],
   ini: [['comment', String.raw`(?<![^\n])[;#][^\n]*`], ['string', String.raw`(?<==)[^\s;]+`], ['keyword', String.raw`${LINE_START}[\w.]+(?=\s*=)`]],
   python: [['comment', HASH], ['string', QUOTED], ['keyword', String.raw`\b(?:from|import|def|return|with|as|for|in|if|None|True|False)\b`], CALL, NUMBER],
+  lua: [['comment', String.raw`--[^\n]*`], ['string', QUOTED], ['keyword', String.raw`\b(?:return|function|local|if|then|else|elseif|end|for|in|do|or|and|not|true|false|nil)\b`], CALL, NUMBER],
+  xml: [['string', String.raw`"[^"\n]*"?`], ['keyword', String.raw`(?<=</?)[\w:-]+`]],
+  // A sentence to say to an agent.
+  text: [],
   ruby: [['comment', HASH], ['string', QUOTED]],
   go: [['comment', String.raw`//[^\n]*`], ['string', `${QUOTED}|` + '`[^`]*`'], ['keyword', String.raw`\b(?:package|import|func|return|if|nil|defer|var|const|true|false)\b`], CALL, NUMBER],
 }
@@ -56,7 +60,7 @@ function patternOf(rules: Rule[]): RegExp | null {
 /** The code in pieces, in order; joined they are the code itself. */
 export function codePieces(code: string, lang: CodeLang): CodePiece[] {
   const rules = RULES[lang]
-  const pattern = patternOf(rules)
+  const pattern = rules.length ? patternOf(rules) : null
   if (!pattern) return [{ text: code }]
   const pieces: CodePiece[] = []
   let at = 0

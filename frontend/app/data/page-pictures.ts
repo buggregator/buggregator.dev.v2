@@ -45,6 +45,8 @@ export const PAGE_PICTURES: Partial<Record<PageId, PagePicture>> = {
   proxy: { tone: 'blue' },
   // Answers that are not there yet, one is
   mock: {},
+  // Loose braces fly in, a card stands ready
+  plugins: { isAlive: true },
   // A value inside a value inside a value
   dumps: {},
   // Sheets of paper, the beetle on top

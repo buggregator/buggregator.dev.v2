@@ -16,6 +16,7 @@ export const FEATURE_LINES: Record<FeatureId, string> = {
   httpDumps: 'Buggregator is a free, open-source server on your machine that keeps every webhook and HTTP request you send to it.',
   proxy: 'Buggregator is a free, open-source HTTP and HTTPS proxy for your own machine, on port 8080.',
   mock: 'Spin up a free, open-source mock API on your machine with Buggregator, from rules or an OpenAPI spec.',
+  plugins: 'Buggregator is a free, open-source server on your machine. Its plugins turn test reports, webhooks and other JSON into readable cards.',
   email: 'Run a free, open-source SMTP server on your machine: Buggregator catches outgoing mail without sending it.',
   sms: 'Buggregator turns your machine into a free, open-source fake SMS gateway for 42 providers.',
   broadcast: 'Watch realtime broadcast events on your own machine in Buggregator, a free, open-source server.',

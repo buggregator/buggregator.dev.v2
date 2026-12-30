@@ -41,6 +41,16 @@ test('python, ruby', () => {
   assert.deepEqual(marked('# a\nb: \'c\'', 'ruby'), [['comment', '# a'], ['string', '\'c\'']])
 })
 
+test('lua: comment, keywords, calls; no pair of minuses inside a text', () => {
+  assert.deepEqual(marked('local a = f("--x") -- why\nreturn 1', 'lua'), [
+    ['keyword', 'local'], ['name', 'f'], ['string', '"--x"'], ['comment', '-- why'], ['keyword', 'return'], ['number', '1'],
+  ])
+})
+
+test('xml: names of elements and values, a cut value too', () => {
+  assert.deepEqual(marked('<a b="c"></a><d e="f…\ng', 'xml'), [['keyword', 'a'], ['string', '"c"'], ['keyword', 'a'], ['keyword', 'd'], ['string', '"f…']])
+})
+
 test('shell: flags and settings in front of a command', () => {
   assert.deepEqual(marked('$ HTTP_ADDR=127.0.0.1:8000 a-b -p 1:1 --pull x', 'sh'), [['prompt', '$ '], ['keyword', 'HTTP_ADDR'], ['keyword', '-p'], ['keyword', '--pull']])
   assert.deepEqual(marked('$env:HTTP_ADDR="127.0.0.1:8000"', 'sh'), [['keyword', 'HTTP_ADDR'], ['string', '"127.0.0.1:8000"']])

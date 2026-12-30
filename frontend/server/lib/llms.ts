@@ -24,6 +24,7 @@ const FEATURES: Record<FeatureId, { title: string, about?: string }> = {
   csp: { title: 'CSP reports' },
   broadcast: { title: 'Broadcast events (Pusher, Reverb)' },
   mock: { title: 'Mock server' },
+  plugins: { title: 'Plugins (Lua)', about: 'test runs (JUnit XML) and linter reports (Checkstyle XML, SARIF, ESLint) as one card each; ready plugins for Stripe, Grafana and GitHub Actions; any other JSON or XML with a short Lua file, by hand or by an AI agent over MCP; a TCP port of its own for syslog, SMPP or a device; since 2.24.0' },
   xdebug: { title: 'Xdebug proxy' },
   logs: { title: 'Logs', about: 'Monolog, Sentry and OpenTelemetry logs in one stream; search in messages and data, six levels for all senders, lines per minute, all lines of one request' },
   httpDumps: { title: 'HTTP dumps' },

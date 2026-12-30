@@ -8,7 +8,7 @@ export type FeatureId =
   | 'email' | 'sms' | 'broadcast'
   | 'dumps' | 'logs' | 'cron'
   | 'requestTimeline' | 'queues' | 'feedFilters'
-  | 'llm' | 'mcp' | 'testing' | 'htmlPages'
+  | 'llm' | 'mcp' | 'testing' | 'plugins' | 'htmlPages'
   | 'teams'
   | 'webhooks'
   | 'jetbrains'
@@ -34,6 +34,7 @@ export const FEATURE_PAGES: Record<FeatureId, FeaturePage> = {
   httpDumps: { label: 'HTTP dumps', to: '/features/http-dumps', icon: 'http-dump' },
   proxy: { label: 'HTTP proxy', to: '/features/http-proxy', icon: 'proxy', isNew: true },
   mock: { label: 'Mock server', to: '/features/mock-server', icon: 'mock-server' },
+  plugins: { label: 'Plugins', to: '/features/plugins', icon: 'plugin', isNew: true },
   email: { label: 'Email testing', to: '/features/email-testing', icon: 'smtp' },
   sms: { label: 'SMS testing', to: '/features/sms', icon: 'sms', isNew: true },
   broadcast: { label: 'Broadcast events', to: '/features/broadcast-events', icon: 'broadcast' },
@@ -66,7 +67,7 @@ export const FEATURE_MENU_COLUMNS: FeatureGroup[][] = [
   ],
   [
     { id: 'mail', features: ['email', 'sms', 'broadcast'] },
-    { id: 'agents', features: ['llm', 'mcp', 'testing'] },
+    { id: 'agents', features: ['llm', 'mcp', 'testing', 'plugins'] },
     { id: 'team', features: ['feedFilters', 'teams', 'webhooks', 'jetbrains'] },
   ],
 ]

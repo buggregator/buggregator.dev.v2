@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { codePieces } from '~/shared/lib/code/code-pieces'
+import { codePieces, type CodeLang } from '~/shared/lib/code/code-pieces'
 import type { LitLine } from './runs'
 
-// PHP to read, not to copy: the lines that matter are lit from edge to edge.
-const props = defineProps<{ lines: LitLine[], label: string }>()
-const rows = computed(() => props.lines.map(line => ({ isLit: line.isLit, pieces: codePieces(line.text, 'php') })))
+// Code to read, not to copy (PHP by default): the lines that matter are lit from edge to edge.
+const props = defineProps<{ lines: LitLine[], label: string, lang?: CodeLang }>()
+const rows = computed(() => props.lines.map(line => ({ isLit: line.isLit, pieces: codePieces(line.text, props.lang ?? 'php') })))
 
 // Lines wider than the box scroll with the keyboard too.
 const box = ref<HTMLElement | null>(null)
@@ -45,6 +45,8 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 }
 
 .lit-code__line {
+  /* An empty line is a line too. */
+  min-height: 1.75em;
   padding: 0 var(--line-padding);
   white-space: pre;
 }
@@ -57,6 +59,7 @@ const isScrollable = computed(() => canScrollLeft.value || canScrollRight.value)
 .lit-code__comment { color: theme('colors.code.comment'); }
 .lit-code__string { color: theme('colors.code.string'); }
 .lit-code__keyword { color: theme('colors.code.keyword'); }
+.lit-code__number { color: theme('colors.code.number'); }
 
 @media (max-width: 599px) {
   .lit-code {
