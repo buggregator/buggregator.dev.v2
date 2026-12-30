@@ -78,7 +78,7 @@ test('the schema names the player of a video on YouTube, beside our file', () =>
 })
 
 // Not uploaded yet: our own file plays until the id is in VIDEOS.
-const WAITS_FOR_YOUTUBE: string[] = ['stripe-mock-claude-code']
+const WAITS_FOR_YOUTUBE: string[] = []
 
 test('every video a visitor can open plays on YouTube, but those that wait for the upload', () => {
   const shown = [HOME_VIDEO, ...Object.values(FEATURE_VIDEOS).flat(), ...new Set(Object.values(VIDEO_TIPS).flat().map(l => l.video))]

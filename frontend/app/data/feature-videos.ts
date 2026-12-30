@@ -222,6 +222,7 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     description: 'Claude Code mocks Stripe on localhost, pays three test orders and finds a double charge: a slow answer, a retry and a new idempotency key each time. It fixes the code and pays again.',
     seconds: 197,
     published: '2026-12-30',
+    youtube: '_k0JMUA-taA',
   },
 }
 
