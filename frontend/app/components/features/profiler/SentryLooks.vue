@@ -9,7 +9,7 @@ import { IN_CODE } from './samples'
 const props = defineProps<{ looks: Look[] }>()
 
 const WAYS = [
-  { name: 'XHProf', text: 'Counts every call. Time, CPU and memory. Slows the request down while it is on.' },
+  { name: 'XHProf', text: 'Counts every call. Time, CPU and memory. Slows the request down while it is on. PHP’s own functions are out by default; for plain PHP the documentation shows how to add them.' },
   { name: 'Sentry SDK with Excimer', text: 'Looks every 10 ms. Time only. A function faster than that may be missed.' },
 ]
 const isHit = (look: Look) => look.stack.includes(SLOW_CREATE)

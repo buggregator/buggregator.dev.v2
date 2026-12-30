@@ -37,7 +37,7 @@ const steps: FeatureStep[] = [
   },
   {
     title: 'Load the slow page',
-    text: 'The profile is in the feed when the request ends. Switch profiling off when you are done: it slows every request down.',
+    text: 'The profile is in the feed when the request ends. Switch profiling off when you are done: it slows every request down. With XHProf, PHP’s own functions, like PDOStatement::execute, are left out by default. The profiles on this page have them: with spiral-packages/profiler in plain PHP you can add them, the documentation shows how.',
   },
 ]
 </script>
