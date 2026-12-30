@@ -118,8 +118,8 @@ const steps: FeatureStep[] = [
         <div>
           <h3>The page Plugins shows what works, and what each plugin takes</h3>
           <AppShot
-            :wide="{ src: '/features/plugins-page.webp', width: 1500, height: 938 }"
-            :phone="{ src: '/features/plugins-page-390.webp', width: 780, height: 1560 }"
+            :wide="{ src: '/features/plugins-page.webp', width: 1500, height: 858 }"
+            :phone="{ src: '/features/plugins-page-390.webp', width: 780, height: 1452 }"
             alt="The page Plugins of Buggregator 2.24.0: plugins that are on, and ready ones with the button Turn on"
             address="127.0.0.1:8000/plugins"
           />
