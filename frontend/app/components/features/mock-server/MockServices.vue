@@ -50,6 +50,8 @@ const CODE: CodeTab[] = [
 }
 
 .services__list button {
+  display: flex;
+  flex-direction: column;
   padding: 11px 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -143,6 +145,7 @@ const CODE: CodeTab[] = [
   }
 
   .services__list button {
+    justify-content: center;
     min-height: 44px;
     padding: 0 13px;
     font-size: 15px;
@@ -160,6 +163,13 @@ const CODE: CodeTab[] = [
 
   .services__address code {
     font-size: 14.5px;
+  }
+}
+
+/* Here the longest address takes two lines and its note three. */
+@media (max-width: 379px) {
+  .services__address {
+    min-height: 168px;
   }
 }
 </style>
