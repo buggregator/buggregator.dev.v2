@@ -1,39 +1,5 @@
-// The two config examples of the home page: a rule of the HTTP proxy and
-// `buggregator.yaml` for a team. All were started with server 2.23.0 (#12114).
-
-export type ProxyRule = 'off' | 'wait' | 'answer500' | 'drop' | 'hang'
-
-// `short` stands on the proxy in the picture. Names and results:
-// home.news.rules.<id>.
-export const PROXY_RULES: { id: ProxyRule, short: string, yaml?: string }[] = [
-  { id: 'off', short: 'no rule' },
-  { id: 'wait', short: 'delay: 6s', yaml: 'action: pass\n    delay: 6s' },
-  { id: 'answer500', short: 'status: 500', yaml: `status: 500\n    body: '{"error": "down"}'` },
-  { id: 'drop', short: 'action: reset', yaml: 'action: reset' },
-  { id: 'hang', short: 'action: timeout', yaml: 'action: timeout' },
-]
-
-// How far a request gets with each rule, step by step; it stays at the last
-// one. `in` and `out`: the two sides of the proxy.
-export type WalkStop = 'app' | 'in' | 'out' | 'api'
-export type WalkStep = { at: WalkStop, look?: 'back' | 'dropped' | 'hidden' }
-export const PROXY_WALKS: Record<ProxyRule, WalkStep[]> = {
-  off: [{ at: 'app' }, { at: 'in' }, { at: 'in', look: 'hidden' }, { at: 'out', look: 'hidden' }, { at: 'out' }, { at: 'api' }],
-  wait: [{ at: 'app' }, { at: 'in' }, { at: 'in' }, { at: 'in' }],
-  answer500: [{ at: 'app' }, { at: 'in' }, { at: 'in', look: 'back' }, { at: 'app', look: 'back' }],
-  drop: [{ at: 'app' }, { at: 'in' }, { at: 'in', look: 'dropped' }],
-  hang: [{ at: 'app' }, { at: 'in' }, { at: 'in' }, { at: 'in' }],
-}
-
-export function proxyConfig(id: ProxyRule): string {
-  const yaml = PROXY_RULES.find(r => r.id === id)?.yaml
-  if (!yaml) return '# no rule: the real API answers'
-  return `proxy_rules:
-  - name: provider trouble
-    host: api.provider.example
-    path: /v1/captures
-    ${yaml}`
-}
+// The config of the home page: `buggregator.yaml` for a team. Started with
+// server 2.23.0 (#12114).
 
 export type TeamNeed = 'sso' | 'db' | 'size' | 'proj' | 'hook' | 'prom' | 'k8s'
 

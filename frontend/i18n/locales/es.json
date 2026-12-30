@@ -472,42 +472,25 @@
       }
     },
     "news": {
-      "eyebrow": "Novedades en v2.23.0",
-      "title": "Rompe el pago tú mismo, antes que el proveedor",
-      "lead": "Una regla en el proxy HTTP cambia cómo responde una API real. Tu código no cambia.",
-      "more": "Todo en las notas de la versión",
-      "question": "¿Qué debe hacer la API?",
-      "label": "Qué hace la API",
-      "app": "Tu app",
-      "api": "La API real",
-      "rules": {
-        "off": {
-          "name": "Sin regla",
-          "result": "201 Created. Pedido pagado."
-        },
-        "wait": {
-          "name": "Esperar 6 s",
-          "result": "El mismo PaymentTimeout a los 5 s. Esta vez el proveedor nunca recibió la petición. ¿Tu código nota la diferencia?"
-        },
-        "answer500": {
-          "name": "Responder 500",
-          "result": "500 al instante. El proveedor nunca recibió la petición."
-        },
-        "drop": {
-          "name": "Cortar",
-          "result": "Conexión cortada. ¿Reintentas?"
-        },
-        "hang": {
-          "name": "No responder",
-          "result": "Silencio, hasta que salte tu propio timeout."
-        }
+      "eyebrow": "Novedades en v2.24.0",
+      "title": "¿Fallaron los tests? Lee una tarjeta, no todo el log",
+      "lead": "Los plugins convierten tests, informes de linters o cualquier JSON tuyo en una tarjeta.",
+      "about": "Qué pueden hacer los plugins",
+      "more": "Nuevos aspectos, Deshacer y el resto: notas de la versión",
+      "demo": {
+        "label": "La herramienta",
+        "plugin": "Plugin",
+        "run": "Ejecutas",
+        "writes": "{tool} escribe",
+        "read": "Lees",
+        "raw": "Dump HTTP"
       },
       "items": {
-        "metrics": "Métricas de OpenTelemetry y Sentry, un gráfico para cada una",
-        "llm": "Chats completos con un modelo: prompts, herramientas, tokens, coste",
-        "sms": "El SMS en iPhone y Android, antes de enviarlo",
-        "testing": "Tests que esperan un evento y comprueban si hubo errores",
-        "mcp": "55 herramientas MCP: email, HTTP, dumps, SMS y lo que pasó alrededor de una petición"
+        "mcp": "Un comando y tu agente de IA lee tus errores, emails y trazas",
+        "mock": "Stripe, OpenAI, Twilio y seis más, simulados con un clic",
+        "requestTimeline": "Una petición en una página: errores, traza, logs, emails, dumps HTTP",
+        "email": "La invitación en un calendario y la versión Apple Watch en un reloj",
+        "testing": "Tu test espera un email o un SMS: cliente de TypeScript en npm"
       }
     },
     "team": {
