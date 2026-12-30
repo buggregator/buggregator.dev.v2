@@ -216,6 +216,14 @@ export const VIDEOS: Record<string, FeatureVideo> = {
     published: '2026-12-27',
     youtube: 'SGn-y8eAHBE',
   },
+  'stripe-mock-claude-code': {
+    name: 'stripe-mock-claude-code',
+    title: 'Claude Code mocks Stripe',
+    description: 'Claude Code mocks Stripe on localhost, pays three test orders and finds a double charge: a slow answer, a retry and a new idempotency key each time. It fixes the code and pays again.',
+    seconds: 197,
+    published: '2026-12-30',
+    youtube: '_k0JMUA-taA',
+  },
 }
 
 // Page path → its videos, the short guides. One line per page; a page without a line shows no video block.
@@ -241,8 +249,10 @@ export const FEATURE_VIDEOS: Record<string, string[]> = {
 type VideoTip = { tip: string, video: string, text: string }
 const CLAUDE_CODE: VideoTip = { tip: 'claude-code-steps-through-php', video: 'claude-code-xdebug', text: 'Claude Code sets a breakpoint and steps through PHP' }
 const PHP_AND_GO: VideoTip = { tip: 'one-opentelemetry-trace-php-go', video: 'opentelemetry-php-go', text: 'One OpenTelemetry trace across PHP and Go' }
+const CLAUDE_STRIPE: VideoTip = { tip: 'stripe-idempotency-key-double-charge', video: 'stripe-mock-claude-code', text: 'Claude Code mocks Stripe and finds a double charge' }
 export const VIDEO_TIPS: Record<string, VideoTip[]> = {
-  '/features/mcp-api': [CLAUDE_CODE],
+  '/features/mcp-api': [CLAUDE_CODE, CLAUDE_STRIPE],
+  '/features/mock-server': [CLAUDE_STRIPE],
   '/features/xdebug': [{ tip: 'xdebug-could-not-connect-docker', video: 'xdebug-docker', text: 'Fix Xdebug "could not connect" in Docker without an IDE' }, CLAUDE_CODE],
   '/features/http-dumps': [{ tip: 'stripe-no-signatures-found-localhost', video: 'stripe-webhooks', text: 'Fix Stripe "no signatures found" and replay webhooks locally' }],
   '/features/llm-calls': [{ tip: 'what-your-ai-agent-sends', video: 'ai-agent-calls', text: 'What your AI agent really sends to the model' }],

@@ -1,0 +1,285 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.349
+Your shop takes payments
+with Stripe.
+
+2
+00:00:03.349 --> 00:00:06.577
+One day, Stripe answers
+too slowly.
+
+3
+00:00:06.577 --> 00:00:09.804
+Does your customer pay
+once, or twice?
+
+4
+00:00:09.804 --> 00:00:14.228
+Let's have Claude Code find
+out, without a real card.
+
+5
+00:00:14.433 --> 00:00:16.191
+Here is the code.
+
+6
+00:00:16.191 --> 00:00:18.455
+It gives Stripe three seconds.
+
+7
+00:00:18.455 --> 00:00:19.593
+No answer?
+
+8
+00:00:19.593 --> 00:00:21.427
+Then it tries once more.
+
+9
+00:00:21.427 --> 00:00:23.808
+And there is an idempotency key,
+
+10
+00:00:23.808 --> 00:00:26.431
+so that Stripe charges
+only once.
+
+11
+00:00:26.431 --> 00:00:28.336
+Looks careful, right?
+
+12
+00:00:28.533 --> 00:00:32.219
+You can't ask the real
+Stripe to be slow.
+
+13
+00:00:32.219 --> 00:00:34.564
+But Buggregator has
+a mock server,
+
+14
+00:00:34.564 --> 00:00:37.699
+that plays Stripe on
+your own machine.
+
+15
+00:00:37.699 --> 00:00:41.043
+For the shop, only the
+address changes.
+
+16
+00:00:41.233 --> 00:00:44.744
+One line connects Claude
+Code to Buggregator.
+
+17
+00:00:44.744 --> 00:00:46.963
+That's all the setup.
+
+18
+00:00:47.167 --> 00:00:50.028
+And now, one request.
+
+19
+00:00:50.028 --> 00:00:54.150
+Mock Stripe: a paid order,
+a declined card,
+
+20
+00:00:54.150 --> 00:00:55.701
+and a slow answer.
+
+21
+00:00:55.701 --> 00:00:59.409
+Pay an order each way, and
+look at what we sent.
+
+22
+00:00:59.409 --> 00:01:02.649
+If our code has a fault, fix it.
+
+23
+00:01:02.833 --> 00:01:05.311
+It reads the code first.
+
+24
+00:01:05.311 --> 00:01:10.978
+Then it makes a plan: the card
+in the request picks the answer.
+
+25
+00:01:11.167 --> 00:01:13.831
+So it writes three mocks.
+
+26
+00:01:13.831 --> 00:01:18.556
+For one card: declined, with
+status 402,
+
+27
+00:01:18.556 --> 00:01:20.379
+like the real Stripe.
+
+28
+00:01:20.379 --> 00:01:24.431
+For another: a good answer,
+but five seconds late.
+
+29
+00:01:24.431 --> 00:01:27.253
+And for a good card: paid.
+
+30
+00:01:27.467 --> 00:01:29.202
+Then it pays.
+
+31
+00:01:29.202 --> 00:01:31.327
+The first order: paid.
+
+32
+00:01:31.327 --> 00:01:34.624
+The second one: your
+card was declined.
+
+33
+00:01:34.624 --> 00:01:36.540
+Both are right.
+
+34
+00:01:36.733 --> 00:01:39.966
+The third order waits,
+and fails.
+
+35
+00:01:39.966 --> 00:01:42.845
+The payment service
+does not answer.
+
+36
+00:01:42.845 --> 00:01:46.967
+So, did we charge the
+customer, or not?
+
+37
+00:01:47.167 --> 00:01:50.110
+Buggregator has every request.
+
+38
+00:01:50.110 --> 00:01:54.452
+We paid three orders, but the
+shop sent four requests.
+
+39
+00:01:54.452 --> 00:01:58.795
+The slow one went out twice,
+three seconds apart.
+
+40
+00:01:59.000 --> 00:02:01.037
+Open the first one.
+
+41
+00:02:01.037 --> 00:02:04.462
+Order 1044, and here is its key.
+
+42
+00:02:04.462 --> 00:02:05.925
+Now the second one.
+
+43
+00:02:05.925 --> 00:02:09.953
+The same order, the same amount,
+but another key.
+
+44
+00:02:09.953 --> 00:02:12.542
+For Stripe, these are
+two payments.
+
+45
+00:02:12.542 --> 00:02:15.411
+And the customer can pay twice.
+
+46
+00:02:15.600 --> 00:02:19.042
+The key was made again
+for each try.
+
+47
+00:02:19.042 --> 00:02:21.921
+Now it is made once per payment,
+
+48
+00:02:21.921 --> 00:02:25.138
+and both tries send
+the same one.
+
+49
+00:02:25.333 --> 00:02:28.148
+Then it pays all three again.
+
+50
+00:02:28.148 --> 00:02:30.841
+The slow one still
+goes out twice.
+
+51
+00:02:30.841 --> 00:02:34.731
+But look at the two keys:
+now they are the same.
+
+52
+00:02:34.731 --> 00:02:38.586
+So Stripe knows: this
+is one payment.
+
+53
+00:02:38.800 --> 00:02:44.773
+One request, under a minute:
+three mocks, the fault, the fix,
+
+54
+00:02:44.773 --> 00:02:46.189
+and the proof.
+
+55
+00:02:46.189 --> 00:02:49.254
+It also tells you what
+is still open:
+
+56
+00:02:49.254 --> 00:02:54.282
+if the customer clicks Pay
+again, that is a new key.
+
+57
+00:02:54.467 --> 00:02:58.989
+The mocks stay, so you can pay
+again as often as you like.
+
+58
+00:02:58.989 --> 00:03:04.306
+And it's not only Stripe:
+OpenAI, PayPal, Twilio, GitHub,
+
+59
+00:03:04.306 --> 00:03:07.627
+and more are ready to
+pick from a list.
+
+60
+00:03:07.833 --> 00:03:11.403
+Buggregator is free
+and open source.
+
+61
+00:03:11.403 --> 00:03:12.714
+Connect your agent,
+
+62
+00:03:12.714 --> 00:03:16.953
+and ask it what your code does
+when Stripe is slow.

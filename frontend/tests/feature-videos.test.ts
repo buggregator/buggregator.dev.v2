@@ -77,7 +77,7 @@ test('the schema names the player of a video on YouTube, beside our file', () =>
   assert.ok(!('embedUrl' in videoSchema({ ...VIDEOS.errors!, youtube: undefined }, 'https://buggregator.dev')))
 })
 
-// Not uploaded yet: YouTube takes a few videos a day. Every video is there now.
+// Not uploaded yet: our own file plays until the id is in VIDEOS.
 const WAITS_FOR_YOUTUBE: string[] = []
 
 test('every video a visitor can open plays on YouTube, but those that wait for the upload', () => {

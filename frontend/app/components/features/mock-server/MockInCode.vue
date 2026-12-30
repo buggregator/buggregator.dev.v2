@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CodeSample from '~/components/features/page/CodeSample.vue'
 import CodeTabs, { type CodeTab } from '~/components/features/page/CodeTabs.vue'
 
 // The app gets another address; the rules live in a file or come from a
@@ -70,14 +69,6 @@ curl -s 'http://127.0.0.1:8000/api/mocks/requests?limit=500' \\
 # 1`,
   },
 ]
-
-const RESPONSE = `HTTP/1.1 402 Payment Required
-Content-Security-Policy: sandbox
-Content-Type: application/json
-X-Content-Type-Options: nosniff
-Content-Length: 26
-
-{"error": "card_declined"}`
 </script>
 
 <template>
@@ -85,8 +76,6 @@ Content-Length: 26
     <div>
       <h3>Your app</h3>
       <CodeTabs :tabs="APP" label="Your app" />
-      <h3 class="mock-code__second">What it gets</h3>
-      <div class="mock-code__response"><CodeSample :code="RESPONSE" lang="env" /></div>
     </div>
     <div>
       <h3>The rules</h3>
@@ -108,17 +97,6 @@ Content-Length: 26
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
-}
-
-.mock-code .mock-code__second {
-  margin-top: 26px;
-}
-
-.mock-code__response {
-  overflow: hidden;
-  border: 1px solid theme('colors.code.border');
-  border-radius: 12px;
-  background: theme('colors.code.bg');
 }
 
 @media (max-width: 899px) {

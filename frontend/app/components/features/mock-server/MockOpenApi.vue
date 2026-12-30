@@ -12,7 +12,7 @@ const chosen = ref('get')
 const HEAD = yamlPieces(SPEC_HEAD)
 const PARTS = SPEC_OPERATIONS.map(({ id, spec }) => ({ id, pieces: yamlPieces(spec) }))
 
-const IMPORT = `# or on the page: Import OpenAPI, from text, a file or an address
+const IMPORT = `# or on the page: Your own API, from an address, a file or text
 $ curl -s 127.0.0.1:8000/api/mocks/import/openapi \\
   -H 'Content-Type: application/json' \\
   -d "$(jq -n --rawfile spec delivery.yaml '{spec: $spec}')"

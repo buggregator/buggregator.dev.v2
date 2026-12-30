@@ -3,6 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import recorded from './fixtures/mock-server-2.23.0.json' with { type: 'json' }
+import services from './fixtures/mock-services-2.24.0.json' with { type: 'json' }
 import { answerOf, filledBody, moved, outcomeText, typedId } from '../app/shared/lib/mock/answer.ts'
 import { matchCall, type MockCall, type MockCondition, type MockRule } from '../app/shared/lib/mock/match.ts'
 import { markedPieces, orderPieces, templatePieces, yamlPieces } from '../app/shared/lib/mock/pieces.ts'
@@ -10,6 +11,7 @@ import {
   CALL_EXAMPLES, callOf, CLOSE_MISSES, FIRST_EXAMPLE, FORWARDED_CALLS, ITEM_COUNTS, madeUpOrder, MOCK_RULES, ORDER_TEMPLATE,
   RULE_NOTES, SPEC_HEAD, SPEC_OPERATIONS, storyOf,
 } from '../app/data/mock-demo.ts'
+import { MOCK_SERVICES, serviceAddress, serviceNote } from '../app/data/mock-services.ts'
 
 const joined = (pieces: Array<{ text: string }>) => pieces.map(p => p.text).join('')
 const exampleCall = (id: string) => callOf(CALL_EXAMPLES.find(e => e.id === id)!.call)
@@ -188,4 +190,14 @@ test('marks and calls of the samples', () => {
   assert.deepEqual(markedPieces('GET /[[order]]/7'), [{ text: 'GET /' }, { text: 'order', isMarked: true }, { text: '/7' }])
   for (const { call, rule } of CLOSE_MISSES) assert.doesNotMatch(joined(markedPieces(call + rule)), /\[\[|\]\]/)
   assert.deepEqual(FORWARDED_CALLS.map(c => c.isForwarded), [true, true, false])
+})
+
+test('the services are those of server 2.24.0, with as many methods', () => {
+  assert.deepEqual(MOCK_SERVICES.map(s => [s.name, s.methods]), services)
+  assert.equal(serviceNote(MOCK_SERVICES[5]!), '1 method: send a mail')
+  assert.match(serviceNote(MOCK_SERVICES[0]!), /^11 methods: customers, /)
+  assert.deepEqual(MOCK_SERVICES.filter(s => s.base).map(s => `${s.name} ${serviceAddress(s)}`), [
+    'OpenAI http://127.0.0.1:8000/mock/v1', 'Adyen Checkout http://127.0.0.1:8000/mock/v71', 'Discord http://127.0.0.1:8000/mock/api/v10',
+  ])
+  assert.equal(serviceAddress(MOCK_SERVICES[0]!), 'http://127.0.0.1:8000/mock')
 })
