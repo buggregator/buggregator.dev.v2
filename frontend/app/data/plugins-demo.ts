@@ -165,3 +165,7 @@ export const TOOL_COMMANDS: CodeTab[] = [
   { id: 'phpstan', label: 'PHPStan', code: `$ vendor/bin/phpstan analyse src --no-progress --error-format=checkstyle \\\n${PIPE_TO_SHOP}` },
   { id: 'eslint', label: 'ESLint', code: '$ npx eslint -f json . | curl --json @- http://127.0.0.1:8000/reports/eslint' },
 ]
+/** What to know about the command of a tool: which plugin takes it, and its path. */
+export const toolNote = (id: string) => id === 'eslint'
+  ? 'ESLint has a ready plugin of its own: turn on `eslint`, and send to exactly `/reports/eslint`.'
+  : 'Turn on the ready plugin `reports`. `shop` is a name of your own, it becomes a label on the card.'

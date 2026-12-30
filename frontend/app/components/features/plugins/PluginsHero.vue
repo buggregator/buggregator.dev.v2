@@ -33,7 +33,7 @@ const run = computed(() => RUNS.find(r => r.value === picked.value)!)
             <h2 class="run__name">You run</h2>
             <CodeTabs :key="run.value" :tabs="[{ id: run.value, label: run.label, code: run.command }]" label="Command" is-wrapped />
             <h2 class="run__name">{{ run.label }} writes</h2>
-            <div class="run__report"><CodeSample :code="run.report" :lang="run.lang" /></div>
+            <div class="run__report"><CodeSample :code="run.report" :lang="run.lang" is-wrapped /></div>
           </div>
           <div class="run__side run__side--card">
             <h2 class="run__name">You read</h2>
@@ -41,7 +41,7 @@ const run = computed(() => RUNS.find(r => r.value === picked.value)!)
               <PluginCard v-if="isOn" :card="run.card" />
               <div v-else class="run__raw">
                 <p><b>POST /reports/shop</b>HTTP dump</p>
-                <CodeSample :code="run.report" :lang="run.lang" />
+                <CodeSample :code="run.report" :lang="run.lang" is-wrapped />
               </div>
             </div>
           </div>

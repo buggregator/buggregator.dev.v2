@@ -14,12 +14,13 @@ import PortMessage from '~/components/features/plugins/PortMessage.vue'
 import ShortPoints from '~/components/features/plugins/ShortPoints.vue'
 import CodeWords from '~/components/ui/CodeWords.vue'
 import SiteLink from '~/components/ui/SiteLink.vue'
-import { TEST_COMMANDS, TOOL_COMMANDS } from '~/data/plugins-demo'
+import { TEST_COMMANDS, TOOL_COMMANDS, toolNote } from '~/data/plugins-demo'
 
 // #14491, texts #14490. The page's own ideas: a run whose plugin can be turned
 // off, a plugin whose parts are lit in the request and on the card, the steps
 // of an agent, a message of bytes.
 definePageMeta({ layout: 'landing' })
+const tool = ref(TOOL_COMMANDS[0]!.id)
 // English only: no /ru or /es copies of this page (they would be duplicates).
 defineI18nRoute(false)
 
@@ -66,8 +67,8 @@ const steps: FeatureStep[] = [
       title="Press Turn on, and the next run is a card"
       lead="The plugins are already inside the server. Your tool writes its usual report, curl sends it, and your project gets no new package from us."
     >
-      <CodeTabs :tabs="TOOL_COMMANDS" label="Your tool" />
-      <p class="plugins-page__note"><CodeWords text="`shop` is a name of your own. It becomes a label on the card." /></p>
+      <CodeTabs :tabs="TOOL_COMMANDS" label="Your tool" @pick="tool = $event" />
+      <p class="plugins-page__note" aria-live="polite"><CodeWords :text="toolNote(tool)" /></p>
       <ShortPoints :points="ON_THE_CARD" class="plugins-page__points" />
       <p class="plugins-page__also">Also ready to turn on: Stripe webhooks, Grafana alerts and GitHub Actions runs.</p>
       <div class="plugins-page__links">

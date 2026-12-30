@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   AGENT_SENTENCE, litLines, ORDER_CARD, ORDER_PARTS, ORDER_REQUEST, PIPELINE_CARD, PLUGIN_GUIDES, PLUGIN_SOURCES, RUNS,
-  TOOL_COMMANDS, TRACKER_BYTES, TRACKER_CARD,
+  TOOL_COMMANDS, toolNote, TRACKER_BYTES, TRACKER_CARD,
 } from '../app/data/plugins-demo.ts'
 
 const litOf = (lines: ReturnType<typeof litLines>) => lines.filter(l => l.isLit).map(l => l.text.trim())
@@ -45,6 +45,8 @@ test('the bytes of the device are those of its card', () => {
 
 test('ESLint goes to the path of its own plugin, the others to a name of yours', () => {
   for (const { id, code } of TOOL_COMMANDS) assert.match(code!, id === 'eslint' ? /\/reports\/eslint$/ : /\/reports\/shop$/, id)
+  assert.match(toolNote('eslint'), /`eslint`.*exactly `\/reports\/eslint`/)
+  assert.match(toolNote('phpunit'), /`reports`.*`shop`/)
 })
 
 test('the guides are pages of the docs, none twice', () => {
