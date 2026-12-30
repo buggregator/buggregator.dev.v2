@@ -8,6 +8,8 @@ import { copyableCode, type CodeLang } from '~/shared/lib/code/code-pieces'
 // panel from the slot of the same name. `hit`: the line the sample is for, by
 // a few words of it.
 export type CodeTab = { id: string, label: string, code?: string, lang?: CodeLang, hit?: string }
+// The words of the copy button, for a page in another language.
+export type CopyWords = { copy: string, copied: string }
 
 const props = defineProps<{
   tabs: CodeTab[]
@@ -20,6 +22,7 @@ const props = defineProps<{
   note?: string
   // Long lines break instead of scrolling.
   isWrapped?: boolean
+  copyWords?: CopyWords
 }>()
 
 // `pick`: the tab now shown, for a page that has something beside it.
@@ -65,8 +68,8 @@ async function copyCode() {
         </button>
       </div>
       <p v-else-if="title" class="code-tabs__title">{{ title }}<span v-if="note">{{ note }}</span></p>
-      <button v-if="code" type="button" class="code-tabs__copy" :aria-label="copied ? 'Copied' : 'Copy the code'" @click="copyCode">
-        <FeatureIcon :name="copied ? 'check' : 'copy'" /><span aria-hidden="true">{{ copied ? 'Copied!' : 'Copy' }}</span>
+      <button v-if="code" type="button" class="code-tabs__copy" :aria-label="copied ? copyWords?.copied ?? 'Copied' : copyWords?.copy ?? 'Copy the code'" @click="copyCode">
+        <FeatureIcon :name="copied ? 'check' : 'copy'" /><span aria-hidden="true">{{ copied ? copyWords?.copied ?? 'Copied!' : copyWords?.copy ?? 'Copy' }}</span>
       </button>
     </div>
     <div

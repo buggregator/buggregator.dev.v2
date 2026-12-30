@@ -472,42 +472,25 @@
       }
     },
     "news": {
-      "eyebrow": "New in v2.23.0",
-      "title": "Break the payment yourself, before the provider does",
-      "lead": "A rule in the HTTP proxy changes how a real API answers. Your code stays as it is.",
-      "more": "Everything in the release notes",
-      "question": "What should the API do?",
-      "label": "What the API does",
-      "app": "Your app",
-      "api": "The real API",
-      "rules": {
-        "off": {
-          "name": "No rule",
-          "result": "201 Created. Order paid."
-        },
-        "wait": {
-          "name": "Wait 6 s",
-          "result": "The same PaymentTimeout after 5 s. This time the provider never got the request. Can your code tell the difference?"
-        },
-        "answer500": {
-          "name": "Answer 500",
-          "result": "500 at once. The provider never got the request."
-        },
-        "drop": {
-          "name": "Drop the call",
-          "result": "Connection reset. Do you retry?"
-        },
-        "hang": {
-          "name": "Never answer",
-          "result": "Silence, until your own timeout ends it."
-        }
+      "eyebrow": "New in v2.24.0",
+      "title": "Tests failed? Read one card, not the whole log",
+      "lead": "Plugins turn a test run, a linter report or any JSON you send into a readable card.",
+      "about": "See what plugins can do",
+      "more": "New looks, Undo and the rest: release notes",
+      "demo": {
+        "label": "The tool",
+        "plugin": "Plugin",
+        "run": "You run",
+        "writes": "{tool} writes",
+        "read": "You read",
+        "raw": "HTTP dump"
       },
       "items": {
-        "metrics": "Metrics from OpenTelemetry and Sentry, a chart for each",
-        "llm": "Whole chats with a model: prompts, tools, tokens, cost",
-        "sms": "SMS on an iPhone and on Android, before you send it",
-        "testing": "Tests that wait for an event and check for errors",
-        "mcp": "55 MCP tools: mail, HTTP, dumps, SMS and what happened around a request"
+        "mcp": "One command, and your AI agent reads your errors, mail and traces",
+        "mock": "Stripe, OpenAI, Twilio and six more, mocked in one press",
+        "requestTimeline": "One request on one page: errors, trace, logs, mail, HTTP dumps",
+        "email": "A mail's invite in a calendar, its Apple Watch version on a watch",
+        "testing": "Your test waits for a mail or an SMS: the TypeScript client is on npm"
       }
     },
     "team": {

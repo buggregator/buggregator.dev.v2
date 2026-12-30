@@ -7,9 +7,10 @@ import { parse } from 'yaml'
 import { composeFile } from '../app/composables/useServerBinary.ts'
 import { FEATURE_WINDOWS, neighbour, windowDocs, windowVideo } from '../app/data/feature-windows.ts'
 import { SITE_ICONS } from '../app/data/feature-icons.ts'
-import { FEATURE_PAGES } from '../app/data/features.ts'
-import { HELM_COMMAND, PROXY_RULES, PROXY_WALKS, proxyConfig, TEAM_CONFIG, TEAM_NEEDS } from '../app/data/home-config.ts'
+import { FEATURE_PAGES, FEATURE_RELEASE } from '../app/data/features.ts'
+import { HELM_COMMAND, TEAM_CONFIG, TEAM_NEEDS } from '../app/data/home-config.ts'
 import { HOME_FEATURE_COLUMNS, HOME_FEATURE_GROUPS, homeFeature, nextOpenTab, REPLACED_TOOLS } from '../app/data/home-features.ts'
+import { HOME_NEWS } from '../app/data/home-news.ts'
 import { HOME_SCREENS, screenVideo } from '../app/data/home-screens.ts'
 import { PORTS, portsOf, STACKS, stackRows } from '../app/data/home-start.ts'
 import {
@@ -153,24 +154,18 @@ test('Docker Compose publishes every port of the list on this computer only', ()
 })
 
 test('the configs are valid YAML', () => {
-  assert.equal(parse(proxyConfig('off')), null)
-  const rule = (id: Parameters<typeof proxyConfig>[0]) => parse(proxyConfig(id)).proxy_rules[0]
-  assert.equal(rule('wait').delay, '6s')
-  assert.equal(rule('answer500').status, 500)
-  assert.equal(JSON.parse(rule('answer500').body).error, 'down')
-  assert.equal(rule('hang').action, 'timeout')
   const file = TEAM_CONFIG.map(c => c.yaml).join('\n')
   assert.deepEqual(Object.keys(parse(file)), ['auth', 'database', 'retention', 'projects', 'webhooks', 'metrics'])
   assert.match(HELM_COMMAND, /^helm install/)
 })
 
-test('a request walks to the API only without a rule', () => {
-  for (const { id } of PROXY_RULES) {
-    const walk = PROXY_WALKS[id]
-    assert.equal(walk[0]!.at, 'app', id)
-    assert.equal(walk.some(s => s.at === 'api'), id === 'off', id)
-  }
-  assert.equal(PROXY_WALKS.answer500.at(-1)!.at, 'app')
+test('the news are of the release the NEW marks speak about, each with a picture of its own', () => {
+  for (const l of LOCALES) assert.ok(home(l).news.eyebrow.endsWith(` v${FEATURE_RELEASE.version}`), l)
+  assert.ok(FEATURE_RELEASE.url.endsWith(`/v${FEATURE_RELEASE.version}`))
+  assert.equal(new Set(HOME_NEWS.map(n => n.src)).size, 5)
+  for (const { src } of HOME_NEWS) assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src)
+  // The plugins are the demo over the cards, not one of them.
+  assert.ok(!HOME_NEWS.some(n => n.id === 'plugins'))
 })
 
 test('every language has every text of the page', () => {
@@ -183,7 +178,9 @@ test('every language has every text of the page', () => {
   HOME_FEATURE_GROUPS.forEach(g => [`features.groups.${g.id}`, ...g.features.map(f => `features.items.${f}`)].forEach(has))
   REPLACED_TOOLS.forEach(r => [`replaces.before.${r.id}`, `replaces.now.${r.id}`].forEach(has))
   PORTS.forEach(p => has(`start.port.p${p}`))
-  PROXY_RULES.forEach(r => [`news.rules.${r.id}.name`, `news.rules.${r.id}.result`].forEach(has))
+  HOME_NEWS.forEach(n => has(`news.items.${n.id}`))
+  assert.equal(en.filter(k => k.startsWith('news.items.')).length, HOME_NEWS.length)
+  for (const l of LOCALES) assert.match(home(l).news.demo.writes, /\{tool\}/, l)
   TEAM_NEEDS.forEach(n => [`team.items.${n}.name`, `team.items.${n}.text`].forEach(has))
 })
 
