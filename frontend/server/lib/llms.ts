@@ -4,7 +4,7 @@
 import { FEATURE_PAGES, type FeatureId } from '../../app/data/features.ts'
 import { TIP_FEATURES } from './tips.ts'
 
-const SUMMARY = 'Free, open-source debugging server: exceptions, dumps, emails, profiling and logs from your app in one real-time UI. One command — Docker or a single binary — and nothing to install in your app.'
+const SUMMARY = 'Free, open-source debugging server in one binary: exceptions, dumps, emails, HTTP calls, LLM calls, profiling and logs from your app in one real-time UI, and over MCP for AI agents. One command installs it: no Docker, no PHP, no Node.js, nothing to configure. AI agents: follow https://docs.buggregator.dev/agent-setup.md'
 
 const DOCS = `- [Documentation index for LLMs](https://docs.buggregator.dev/llms.txt): every docs page with a short description
 - [Getting started](https://docs.buggregator.dev/getting-started.md)`

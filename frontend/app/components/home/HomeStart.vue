@@ -7,6 +7,7 @@ import wordpressLogo from '~/assets/img/wordpress.svg'
 import yii3Logo from '~/assets/img/yii3.svg'
 import CodeRows from '~/components/ui/CodeRows.vue'
 import CopyButton from '~/components/home/CopyButton.vue'
+import HomeAgent from '~/components/home/HomeAgent.vue'
 import HomeHead from '~/components/home/HomeHead.vue'
 import SiteLink from '~/components/ui/SiteLink.vue'
 import HomeWindow from '~/components/home/HomeWindow.vue'
@@ -28,7 +29,6 @@ const LOGOS = [
 const LINKS = [
   { text: 'home.start.guide', href: 'https://docs.buggregator.dev/getting-started.html' },
   { text: 'home.start.downloads', href: BINARY_RELEASES_URL },
-  { text: 'home.start.agent', href: 'https://docs.buggregator.dev/agent-setup.html' },
 ]
 
 const stack = ref(STACKS[0]!)
@@ -72,6 +72,7 @@ const lit = computed(() => portsOf(stack.value))
         </HomeWindow>
       </li>
     </ol>
+    <HomeAgent />
     <div class="stacks start__logos">
       <img v-for="l in LOGOS" :key="l.name" :src="l.src" :alt="l.name" loading="lazy">
       <p class="small-note">{{ t('home.start.also') }}</p>

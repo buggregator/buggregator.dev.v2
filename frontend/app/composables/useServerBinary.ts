@@ -13,8 +13,8 @@
 
 export type BinaryOs = 'unix' | 'windows'
 
-/** Size of the largest release file (macOS Intel, 40.1 MB in v2.6.0), in MB. */
-export const BINARY_SIZE_MB = 40
+/** Size of the largest release file (49.9 MB in v2.24.0), in MB: the texts say «up to». */
+export const BINARY_SIZE_MB = 50
 
 /** Picker buttons, in order. */
 export const BINARY_OSES: ReadonlyArray<{ id: BinaryOs; label: string }> = [
@@ -146,19 +146,22 @@ export const INSTALL_TARGETS: ReadonlyArray<{ id: InstallTarget; label: string }
   { id: 'docker', label: 'Docker' },
 ]
 
-/** Rendered on the server and for any OS the binary does not cover (phones, ChromeOS). */
-export const DEFAULT_INSTALL_TARGET: InstallTarget = 'docker'
+/**
+ * Rendered on the server and where the OS tells nothing (phones, ChromeOS): the
+ * one install command of macOS and Linux, as the headline says «one binary».
+ */
+export const DEFAULT_INSTALL_TARGET: InstallTarget = 'macos'
 
 /**
- * The visitor's OS from the browser. Phones and tablets get Docker: the
- * command is for their computer, and Docker runs on any of them. An iPad in
+ * The visitor's OS from the browser. Phones and tablets get the default: the
+ * command is for their computer, which the browser cannot know. An iPad in
  * desktop mode says «Macintosh»; more than one touch point tells it apart.
  */
 export function detectInstallTarget(userAgent: string, platformHint = '', maxTouchPoints = 0): InstallTarget {
   const ua = `${platformHint} ${userAgent}`.toLowerCase()
-  if (/android|iphone|ipad|ipod|cros/.test(ua)) return 'docker'
+  if (/android|iphone|ipad|ipod|cros/.test(ua)) return DEFAULT_INSTALL_TARGET
   if (/windows|win32|win64/.test(ua)) return 'windows'
-  if (/macintosh|mac os|macos|macintel/.test(ua)) return maxTouchPoints > 1 ? 'docker' : 'macos'
+  if (/macintosh|mac os|macos|macintel/.test(ua)) return maxTouchPoints > 1 ? DEFAULT_INSTALL_TARGET : 'macos'
   if (/linux|x11/.test(ua)) return 'linux'
   return DEFAULT_INSTALL_TARGET
 }
@@ -170,7 +173,7 @@ export function binaryOsOf(target: InstallTarget): BinaryOs | null {
 }
 
 /**
- * The selected tab of the hero install box. The server renders Docker; the
+ * The selected tab of the hero install box. The server renders the default; the
  * visitor's OS is applied after mount, so server and client HTML match.
  * Picking an OS here also sets the page-wide binary OS (Get started follows).
  */
