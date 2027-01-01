@@ -5,7 +5,7 @@
 const { t, locale } = useI18n()
 const { trackEvent } = useGtag()
 const prefix = computed(() => (locale.value === 'en' ? '' : locale.value))
-const url = computed(() => `https://harnsy.dev/${prefix.value}?utm_source=buggregator&utm_medium=site&utm_campaign=built-with-harnsy&utm_content=home-block`)
+const url = computed(() => `https://harnsy.dev/${prefix.value && `${prefix.value}/`}getting-started?utm_source=buggregator&utm_medium=site&utm_campaign=built-with-harnsy&utm_content=home-block`)
 const track = (text: string) => trackEvent('cta_click', { cta_location: 'harnsy', cta_text: text })
 
 // The ways on the map are drawn once, when the block comes on the screen. Until
