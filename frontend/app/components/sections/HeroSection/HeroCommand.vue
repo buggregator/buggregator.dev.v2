@@ -4,7 +4,7 @@ import FeatureIcon from '~/components/ui/FeatureIcon.vue'
 
 // Run Buggregator on this computer: «Get started» and the end of the home page.
 // Tabs macOS / Linux / Windows / Docker; the visitor's OS is picked after
-// mount (useInstallTarget), Docker on the server and for phones. A binary tab
+// mount (useInstallTarget), the command of macOS and Linux on the server and for phones. A binary tab
 // shows install + start (bound to 127.0.0.1), Docker one `docker run`.
 // Top row: the tabs, Copy on the right at the tabs' size; the command
 // takes the whole width below. The lines scroll sideways; they are copied, not read.
@@ -79,7 +79,7 @@ async function onCopy() {
 
 <style scoped>
 /* Two lines tall for every tab, so the box keeps its height when the
-   visitor's OS replaces the server-rendered Docker tab after mount. */
+   visitor's OS replaces the server-rendered tab after mount. */
 .cmd__lines {
   display: flex;
   flex-direction: column;

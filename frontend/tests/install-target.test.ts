@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  detectInstallTarget, binaryOsOf, binaryOneLiners, binaryCommands,
+  DEFAULT_INSTALL_TARGET, detectInstallTarget, binaryOsOf, binaryOneLiners, binaryCommands,
 } from '../app/composables/useServerBinary.ts'
 
 const UA = {
@@ -22,12 +22,10 @@ test('desktop browsers get their own OS tab', () => {
   assert.equal(detectInstallTarget('', 'Windows'), 'windows')
 })
 
-test('phones, tablets, ChromeOS and unknown browsers get Docker', () => {
-  assert.equal(detectInstallTarget(UA.android), 'docker')
-  assert.equal(detectInstallTarget(UA.iphone), 'docker')
-  assert.equal(detectInstallTarget(UA.chromeos), 'docker')
-  assert.equal(detectInstallTarget(UA.mac, '', 5), 'docker', 'iPad in desktop mode')
-  assert.equal(detectInstallTarget('SomeBot/1.0'), 'docker')
+test('phones, tablets, ChromeOS and unknown browsers get the install command', () => {
+  assert.equal(binaryOsOf(DEFAULT_INSTALL_TARGET), 'unix', 'the first screen says «one binary»')
+  for (const ua of [UA.android, UA.iphone, UA.chromeos, 'SomeBot/1.0']) assert.equal(detectInstallTarget(ua), DEFAULT_INSTALL_TARGET, ua)
+  assert.equal(detectInstallTarget(UA.mac, '', 5), DEFAULT_INSTALL_TARGET, 'iPad in desktop mode')
 })
 
 test('each tab maps to the binary OS family, Docker to none', () => {

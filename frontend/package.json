@@ -18,6 +18,7 @@
     "test:feature-tips": "node --test tests/feature-tips.test.ts",
     "test:home": "node --test tests/home.test.ts",
     "test:home-hero": "node --test tests/home-hero.test.ts",
+    "test:one-binary": "node --test tests/one-binary.test.ts",
     "test:scroll": "node --test tests/router-scroll.test.ts",
     "test:motion": "node --test tests/calm-motion.test.ts",
     "test:links": "node --test tests/new-tab-links.test.ts",

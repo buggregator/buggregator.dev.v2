@@ -7,6 +7,7 @@ import HomeFeatures from '~/components/home/HomeFeatures.vue'
 import HomeHarnsy from '~/components/home/HomeHarnsy.vue'
 import HomeLast from '~/components/home/HomeLast.vue'
 import HomeNews from '~/components/home/HomeNews.vue'
+import HomeOneBinary from '~/components/home/HomeOneBinary.vue'
 import HomePay from '~/components/home/HomePay.vue'
 import HomeReplaces from '~/components/home/HomeReplaces.vue'
 import HomeScreens from '~/components/home/HomeScreens.vue'
@@ -76,7 +77,7 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
 <template>
   <!-- One failed payment leads through the page (#12114): the product in use,
        what happened, then what each tool is for, how it looks, what it
-       replaces, how to start, what is new, for teams, partners, community. -->
+       replaces, what one binary takes, how to start, what is new, for teams, partners, community. -->
   <div class="home b page">
     <HeroSection />
     <HomePay @open="story?.open($event)" />
@@ -85,6 +86,7 @@ const story = ref<InstanceType<typeof HomeStory> | null>(null)
     <HomeScreens />
     <DemoSection v-if="demoEnabled" />
     <HomeReplaces />
+    <HomeOneBinary />
     <HomeStart />
     <HomeNews />
     <HomeTeam />

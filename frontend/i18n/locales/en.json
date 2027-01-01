@@ -8,9 +8,9 @@
     "getStarted": "Get Started"
   },
   "hero": {
-    "headline": "You and your AI agent see the same",
-    "headlineSub": "errors, mail and SMS.",
-    "subheadline": "A free, open-source debugging server. Run one command, connect your app, and watch what it sends arrive live. Your agent reads the same window over MCP.",
+    "headline": "One binary. One command.",
+    "headlineSub": "Start debugging.",
+    "subheadline": "Errors, mail, HTTP calls, logs, dumps and LLM calls of your app in one window. No npm, no Node.js, no Docker, no account, nothing to configure. Your AI agent reads the same window over MCP.",
     "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
     "cta": {
       "copy": "Copy command",
@@ -21,19 +21,22 @@
       "label": "How to run",
       "docker": "Docker",
       "binary": "Binary",
-      "binaryNote": "One file, about {size}. One command installs it.",
+      "binaryNote": "One file, up to {size}. One command installs it.",
       "otherWays": "Docker Compose, manual download",
       "os": "Operating system"
     },
+    "figures": "60 MB on disk, 96 MB of memory. Next to npx and Node.js →",
     "tour": "Watch the tour",
     "tourClose": "Close the video",
-    "trustLine": "Free and open source, MIT · No account · Windows, macOS, Linux",
+    "trustLine": "Free and open source, MIT · Windows, macOS, Linux",
     "shotAlt": "The feed of Buggregator: an error, an SMS and two mails of one shop",
     "agent": {
       "switch": "My AI agent reads it too",
       "run": "Run it",
+      "install": "Install it",
+      "start": "Start it",
       "connect": "Connect Claude Code",
-      "setup": "Let your agent set it up",
+      "setup": "Let your agent install it",
       "others": "Cursor and other agents"
     },
     "answer": {
@@ -67,7 +70,7 @@
     },
     "binary": {
       "platform": "Platform",
-      "note": "One file for Linux, macOS and Windows, about {size}. Nothing else to install.",
+      "note": "One file for Linux, macOS and Windows, up to {size}. Nothing else to install.",
       "size": "{n} MB",
       "windowsNote": "On Windows, VarDumper (port 9912) is not available. Every other module works."
     },
@@ -193,13 +196,13 @@
   },
   "seo": {
     "home": {
-      "title": "Buggregator — Free Debugging Server for PHP",
-      "description": "Debug everything in your PHP app. Exceptions, dumps, emails, profiling, logs — all in one UI. One command, Docker or a single binary. Works with Sentry, VarDumper, Monolog, XHProf. Free & open source.",
-      "ogTitle": "Buggregator — Debug Everything in Your PHP App",
-      "ogDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. No cloud account. Free forever.",
-      "twitterDescription": "Exceptions, dumps, emails, profiling, logs — all in one real-time UI. One command. Free forever.",
-      "imageAlt": "Errors, dumps, emails and logs from your app. In one window. An orange beetle between two braces",
-      "appDescription": "A free, open-source debugging server. Run one command, connect your app, and watch events arrive live."
+      "title": "Buggregator — Free Debugging Server in One Binary",
+      "description": "One command installs it: no npm, Node.js or Docker. See the errors, mail, HTTP calls, logs and dumps your app sends. Your AI agent reads them over MCP.",
+      "ogTitle": "One binary. One command. Start debugging.",
+      "ogDescription": "Errors, mail, HTTP calls, logs, dumps and LLM calls of your app in one window. No npm, no Node.js, no Docker, no account.",
+      "twitterDescription": "Errors, mail, HTTP calls, logs, dumps and LLM calls of your app in one window. No npm, no Node.js, no Docker, no account.",
+      "imageAlt": "One binary. One command. Start debugging. An orange beetle between two braces",
+      "appDescription": "A free, open-source debugging server in one binary. One command installs it; your app's events arrive live."
     },
     "sponsors": {
       "title": "Sponsor Buggregator — Support Free Open Source PHP Debugging",
@@ -448,6 +451,45 @@
         "sms": "The text on a phone, its parts and its code."
       }
     },
+    "binary": {
+      "title": "One file. No Node.js, no npm, no packages.",
+      "text": "MCP Inspector tests MCP servers and starts with `npx`, so it needs Node.js, npm and 121 packages. Node.js alone takes 244 MB. Buggregator catches what your app sends, and it is one file.",
+      "them": "MCP Inspector with the Node.js it needs",
+      "rows": {
+        "install": {
+          "name": "What you install",
+          "us": "one file",
+          "them": "nvm, Node.js with npm, 121 npm packages"
+        },
+        "download": {
+          "name": "Download",
+          "us": "48 MB",
+          "them": "83 MB"
+        },
+        "disk": {
+          "name": "On disk",
+          "us": "60 MB",
+          "them": "563 MB"
+        },
+        "rest": {
+          "name": "Memory at rest",
+          "us": "96 MB",
+          "them": "186 MB"
+        },
+        "work": {
+          "name": "Memory at work",
+          "us": "100 MB",
+          "them": "205 MB"
+        },
+        "start": {
+          "name": "Next start, command to page",
+          "us": "0.5 s",
+          "them": "1.9 s"
+        }
+      },
+      "source": "Buggregator 2.24.0, MCP Inspector 2.21.0, Node.js 26.15.1, Debian 13, x86-64, median of five runs, 1 January 2027.",
+      "how": "How we measured"
+    },
     "start": {
       "title": "Run Buggregator, then point your app at it",
       "lead": "No registration, no package in your project. Your app does not know that we exist.",
@@ -455,10 +497,9 @@
       "pick": "Pick your stack",
       "open": "Open the browser",
       "ports": "Buggregator listens on this computer only. The ports your stack uses are lit.",
-      "file": "One file, about 40 MB, for Intel/AMD and ARM. On Windows, VarDumper (port 9912) is not available.",
+      "file": "One file, up to 50 MB, for Intel/AMD and ARM. On Windows, VarDumper (port 9912) is not available.",
       "guide": "Full installation guide",
       "downloads": "All downloads",
-      "agent": "Your AI agent can set up Buggregator",
       "also": "Also WordPress, Yii3 and Drupal. On RoadRunner, FrankenPHP, Swoole and Laravel Octane.",
       "stack": "Stack",
       "port": {
@@ -470,6 +511,11 @@
         "p4318": "OpenTelemetry, HTTP",
         "p8080": "HTTP proxy"
       }
+    },
+    "agent": {
+      "title": "Give your agent one address",
+      "text": "It installs the binary, without `sudo`, and reads your app's mail or request in about a minute. No Docker, no PHP, no Node.js needed.",
+      "copy": "Copy the prompt"
     },
     "news": {
       "eyebrow": "New in v2.24.0",
@@ -567,6 +613,6 @@
   },
   "closing": {
     "title": "Every bug from your app, caught on one line",
-    "sub": "Run one command and watch exceptions, dumps, emails and logs arrive as they happen."
+    "sub": "One binary, one command. Exceptions, dumps, mail and logs arrive as they happen."
   }
 }

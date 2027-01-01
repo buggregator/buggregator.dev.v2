@@ -8,9 +8,9 @@
     "getStarted": "Empezar"
   },
   "hero": {
-    "headline": "Tú y tu agente de IA veis los mismos",
-    "headlineSub": "errores, emails y SMS.",
-    "subheadline": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, conecta tu app y mira llegar en directo lo que envía. Tu agente lee la misma ventana por MCP.",
+    "headline": "Un binario. Un comando.",
+    "headlineSub": "Empieza a depurar.",
+    "subheadline": "Errores, emails, llamadas HTTP, logs, dumps y llamadas a LLM de tu app en una sola ventana. Sin npm, sin Node.js, sin Docker, sin cuenta y nada que configurar. Tu agente de IA lee la misma ventana por MCP.",
     "command": "docker run --pull always -p 127.0.0.1:8000:8000 -p 127.0.0.1:1025:1025 -p 127.0.0.1:9912:9912 -p 127.0.0.1:9913:9913 -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 ghcr.io/buggregator/server:latest",
     "cta": {
       "copy": "Copiar comando",
@@ -21,19 +21,22 @@
       "label": "Cómo ejecutarlo",
       "docker": "Docker",
       "binary": "Binario",
-      "binaryNote": "Un solo archivo, de unos {size}. Se instala con un comando.",
+      "binaryNote": "Un solo archivo, de hasta {size}. Se instala con un comando.",
       "otherWays": "Docker Compose, descarga manual",
       "os": "Sistema operativo"
     },
+    "figures": "60 MB en disco, 96 MB de memoria. Al lado de npx y Node.js →",
     "tour": "Ver el recorrido",
     "tourClose": "Cerrar el vídeo",
-    "trustLine": "Gratis y de código abierto, MIT · Sin cuenta · Windows, macOS, Linux",
+    "trustLine": "Gratis y de código abierto, MIT · Windows, macOS, Linux",
     "shotAlt": "El feed de Buggregator: un error, un SMS y dos emails de una tienda",
     "agent": {
       "switch": "Mi agente de IA también lo lee",
       "run": "Ejecútalo",
+      "install": "Instálalo",
+      "start": "Inícialo",
       "connect": "Conecta Claude Code",
-      "setup": "Deja que tu agente lo configure",
+      "setup": "Deja que tu agente lo instale",
       "others": "Cursor y otros agentes"
     },
     "answer": {
@@ -67,7 +70,7 @@
     },
     "binary": {
       "platform": "Plataforma",
-      "note": "Un solo archivo para Linux, macOS y Windows, de unos {size}. No hace falta instalar nada más.",
+      "note": "Un solo archivo para Linux, macOS y Windows, de hasta {size}. No hace falta instalar nada más.",
       "size": "{n} MB",
       "windowsNote": "En Windows, VarDumper (puerto 9912) no está disponible. El resto de módulos funciona."
     },
@@ -193,13 +196,13 @@
   },
   "seo": {
     "home": {
-      "title": "Buggregator — servidor de depuración gratuito para PHP",
-      "description": "Depura todo en tu app PHP. Excepciones, dumps, emails, profiling, logs — todo en una sola interfaz. Un solo comando, Docker o un único binario. Funciona con Sentry, VarDumper, Monolog, XHProf. Gratis y de código abierto.",
-      "ogTitle": "Buggregator — depura todo en tu app PHP",
-      "ogDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Sin cuenta en la nube. Gratis para siempre.",
-      "twitterDescription": "Excepciones, dumps, emails, profiling, logs — todo en una interfaz en tiempo real. Un solo comando. Gratis para siempre.",
-      "imageAlt": "Errores, dumps, emails y logs de tu app. En una sola ventana. Un escarabajo naranja entre dos llaves",
-      "appDescription": "Un servidor de depuración gratuito y de código abierto. Ejecuta un comando, conecta tu app y mira llegar los eventos en directo."
+      "title": "Buggregator — servidor de depuración gratuito en un binario",
+      "description": "Se instala con un comando, sin npm, Node.js ni Docker. Mira los errores, emails, llamadas HTTP, logs y dumps de tu app. Tu agente de IA los lee por MCP.",
+      "ogTitle": "Un binario. Un comando. Empieza a depurar.",
+      "ogDescription": "Errores, emails, llamadas HTTP, logs, dumps y llamadas a LLM de tu app en una ventana. Sin npm, sin Node.js, sin Docker, sin cuenta.",
+      "twitterDescription": "Errores, emails, llamadas HTTP, logs, dumps y llamadas a LLM de tu app en una ventana. Sin npm, sin Node.js, sin Docker, sin cuenta.",
+      "imageAlt": "Un binario. Un comando. Empieza a depurar. Un escarabajo naranja entre dos llaves",
+      "appDescription": "Un servidor de depuración gratuito y de código abierto en un binario. Se instala con un comando y los eventos de tu app llegan en directo."
     },
     "sponsors": {
       "title": "Patrocina Buggregator — apoya la depuración PHP gratuita y abierta",
@@ -448,6 +451,45 @@
         "sms": "El SMS en un teléfono, sus partes y su código."
       }
     },
+    "binary": {
+      "title": "Un archivo. Sin Node.js, sin npm, sin paquetes.",
+      "text": "MCP Inspector prueba servidores MCP y se inicia con `npx`, así que necesita Node.js, npm y 121 paquetes. Solo Node.js ocupa 244 MB. Buggregator captura lo que envía tu app y es un solo archivo.",
+      "them": "MCP Inspector con el Node.js que necesita",
+      "rows": {
+        "install": {
+          "name": "Qué instalas",
+          "us": "un archivo",
+          "them": "nvm, Node.js con npm, 121 paquetes npm"
+        },
+        "download": {
+          "name": "Descarga",
+          "us": "48 MB",
+          "them": "83 MB"
+        },
+        "disk": {
+          "name": "En disco",
+          "us": "60 MB",
+          "them": "563 MB"
+        },
+        "rest": {
+          "name": "Memoria en reposo",
+          "us": "96 MB",
+          "them": "186 MB"
+        },
+        "work": {
+          "name": "Memoria en uso",
+          "us": "100 MB",
+          "them": "205 MB"
+        },
+        "start": {
+          "name": "Siguiente inicio, del comando a la página",
+          "us": "0,5 s",
+          "them": "1,9 s"
+        }
+      },
+      "source": "Buggregator 2.24.0, MCP Inspector 2.21.0, Node.js 26.15.1, Debian 13, x86-64, mediana de cinco ejecuciones, 1 de enero de 2027.",
+      "how": "Cómo lo medimos"
+    },
     "start": {
       "title": "Ejecuta Buggregator y conecta tu app",
       "lead": "Sin registro ni paquetes en tu proyecto. Tu app no sabe que existimos.",
@@ -455,10 +497,9 @@
       "pick": "Elige tu stack",
       "open": "Abre el navegador",
       "ports": "Buggregator escucha solo en este equipo. Los puertos de tu stack están iluminados.",
-      "file": "Un solo archivo, unos 40 MB, para Intel/AMD y ARM. En Windows, VarDumper (puerto 9912) no está disponible.",
+      "file": "Un solo archivo, de hasta 50 MB, para Intel/AMD y ARM. En Windows, VarDumper (puerto 9912) no está disponible.",
       "guide": "Guía completa de instalación",
       "downloads": "Todas las descargas",
-      "agent": "Tu agente de IA puede configurar Buggregator",
       "also": "También WordPress, Yii3 y Drupal. Sobre RoadRunner, FrankenPHP, Swoole y Laravel Octane.",
       "stack": "Stack",
       "port": {
@@ -470,6 +511,11 @@
         "p4318": "OpenTelemetry, HTTP",
         "p8080": "proxy HTTP"
       }
+    },
+    "agent": {
+      "title": "Dale a tu agente una dirección",
+      "text": "Instala el binario, sin `sudo`, y lee el email o la petición de tu app en cosa de un minuto. No hacen falta Docker, PHP ni Node.js.",
+      "copy": "Copiar el prompt"
     },
     "news": {
       "eyebrow": "Novedades en v2.24.0",
@@ -567,6 +613,6 @@
   },
   "closing": {
     "title": "Cada bug de tu app, atrapado en una sola línea",
-    "sub": "Ejecuta un comando y mira llegar excepciones, dumps, emails y logs en el momento en que ocurren."
+    "sub": "Un binario, un comando. Excepciones, dumps, emails y logs llegan en el momento en que ocurren."
   }
 }

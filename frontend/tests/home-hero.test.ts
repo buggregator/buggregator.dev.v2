@@ -3,8 +3,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { binaryOneLiners } from '../app/composables/useServerBinary.ts'
-import { CONNECT_CLAUDE, HERO_SHOT, ORDER_ANSWERS } from '../app/data/home-hero.ts'
+import { BINARY_SIZE_MB, binaryOneLiners } from '../app/composables/useServerBinary.ts'
+import { AGENT_PROMPT, AGENT_SETUP_URL, CONNECT_CLAUDE, HERO_SHOT, ORDER_ANSWERS } from '../app/data/home-hero.ts'
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const hero = (locale: string) => JSON.parse(read(`i18n/locales/${locale}.json`)).hero
@@ -24,7 +24,19 @@ test('every language has every text of the first screen', () => {
   for (const l of LOCALES) assert.deepEqual(keys(hero(l)).sort(), keys(hero('en')).sort(), l)
   const en = keys(hero('en'))
   for (const { id } of ORDER_ANSWERS) for (const key of ['name', 'text']) assert.ok(en.includes(`answer.${id}.${key}`), `${id}.${key}`)
-  for (const key of ['headline', 'headlineSub', 'subheadline', 'agent.switch', 'agent.run', 'agent.connect', 'agent.setup', 'agent.others', 'answer.question']) assert.ok(en.includes(key), key)
+  for (const key of ['headline', 'headlineSub', 'subheadline', 'agent.switch', 'agent.run', 'agent.install', 'agent.start', 'agent.connect', 'figures', 'agent.setup', 'agent.others', 'answer.question']) assert.ok(en.includes(key), key)
+})
+
+test('the headline of every language: one binary, one command, and no numbers of its own', () => {
+  assert.equal(`${hero('en').headline} ${hero('en').headlineSub}`.replaceAll('\u00a0', ' '), 'One binary. One command. Start debugging.')
+  for (const l of LOCALES) assert.doesNotMatch(hero(l).install.binaryNote, /\d/, l)
+  assert.equal(BINARY_SIZE_MB, 50)
+})
+
+test('an agent gets the Markdown page, in the prompt too', () => {
+  assert.equal(AGENT_SETUP_URL, 'https://docs.buggregator.dev/agent-setup.md')
+  assert.ok(AGENT_PROMPT.endsWith(AGENT_SETUP_URL))
+  assert.match(read('server/lib/llms.ts'), /agent-setup\.md/)
 })
 
 test('the picture of the window is there', () => {

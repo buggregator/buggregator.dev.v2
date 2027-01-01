@@ -29,7 +29,7 @@
 }
 
 .b.home .v-echo h1 em {
-  display: inline;
+  display: block;
 }
 
 .b.home .v-echo .lead {
@@ -41,6 +41,10 @@
   width: 100%;
   max-width: 690px;
   text-align: left;
+}
+
+.b.home .v-echo .figures {
+  margin-top: 20px;
 }
 
 .b.home .v-echo .more {
@@ -100,18 +104,45 @@
   font-size: 13.5px;
 }
 
-/* Two lines tall for every tab: nothing moves when the visitor's OS replaces
-   the Docker tab of the server after mount. */
+/* The install command is the largest thing of the screen: the whole of it, over
+   the full width, its Copy beside the title. */
 .b.home .cmd .agent-cmd__step--run pre {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 52px;
+  grid-column: 1 / -1;
+  padding: 10px 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.b.home .cmd .agent-cmd__step--run .ln {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* `docker run` with its ports is twice as long. */
+.b.home .cmd .agent-cmd__step--run.is-docker pre {
+  font-size: 15px;
+}
+
+/* To start it belongs to the first step. */
+.b.home .agent-cmd__step + .agent-cmd__step--start {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.b.home .agent-cmd__step--start p {
+  font-size: 14px;
+  color: var(--text-2);
 }
 
 .b.home .agent-cmd__step .btn {
   grid-area: 1 / 2 / span 2;
   min-width: 96px;
+}
+
+.b.home .agent-cmd__step--run .btn {
+  grid-area: 1 / 2;
 }
 
 .b.home .agent-cmd__switch {
@@ -249,6 +280,10 @@
     font-size: 50px;
   }
 
+  .b.home .cmd .agent-cmd__step--run pre {
+    font-size: 17px;
+  }
+
   .b.home .agent-answer {
     right: 12px;
   }
@@ -284,6 +319,22 @@
     font-size: 38px;
   }
 
+  /* Three lines at 390, as in the other languages. */
+  .b.home .v-echo h1:lang(ru) {
+    font-size: 33px;
+  }
+
+  .b.home .v-echo :is(.figures, .more .link) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .b.home .v-echo .more {
+    gap: 0 28px;
+    margin-top: 4px;
+  }
+
   .b.home .v-echo .lead {
     font-size: 18px;
   }
@@ -297,7 +348,11 @@
   }
 
   .b.home .cmd .agent-cmd__step--run pre {
-    min-height: 0;
+    font-size: 15px;
+  }
+
+  .b.home .cmd .agent-cmd__step--run.is-docker pre {
+    font-size: 13px;
   }
 
   .b.home .agent-cmd__step .btn {

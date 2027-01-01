@@ -3,7 +3,9 @@
 /** Adds Buggregator to Claude Code: MCP is on at the address of the page from server 2.24.0. */
 export const CONNECT_CLAUDE = 'claude mcp add --transport http buggregator http://localhost:8000/mcp'
 
-export const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.html'
+export const AGENT_SETUP_URL = 'https://docs.buggregator.dev/agent-setup.md'
+/** What a person pastes to an agent; the same in every language. */
+export const AGENT_PROMPT = `Use Buggregator to debug this: ${AGENT_SETUP_URL}`
 export const MCP_CLIENTS_URL = 'https://docs.buggregator.dev/config/mcp.html#integration-with-ai-assistants'
 
 export const HERO_SHOT = '/features/home/feed-agent.webp'
