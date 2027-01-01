@@ -197,7 +197,7 @@
   "seo": {
     "home": {
       "title": "Buggregator — servidor de depuración gratuito en un binario",
-      "description": "Se instala con un comando, sin npm, Node.js ni Docker. Mira los errores, emails, llamadas HTTP, logs y dumps de tu app. Tu agente de IA los lee por MCP.",
+      "description": "Errores, emails, llamadas HTTP, logs y dumps de tu app, en PHP y otros lenguajes. Un comando, sin Node.js ni Docker. Tu agente de IA los lee por MCP.",
       "ogTitle": "Un binario. Un comando. Empieza a depurar.",
       "ogDescription": "Errores, emails, llamadas HTTP, logs, dumps y llamadas a LLM de tu app en una ventana. Sin npm, sin Node.js, sin Docker, sin cuenta.",
       "twitterDescription": "Errores, emails, llamadas HTTP, logs, dumps y llamadas a LLM de tu app en una ventana. Sin npm, sin Node.js, sin Docker, sin cuenta.",

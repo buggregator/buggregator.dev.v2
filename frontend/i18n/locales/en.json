@@ -197,7 +197,7 @@
   "seo": {
     "home": {
       "title": "Buggregator — Free Debugging Server in One Binary",
-      "description": "One command installs it: no npm, Node.js or Docker. See the errors, mail, HTTP calls, logs and dumps your app sends. Your AI agent reads them over MCP.",
+      "description": "See your app's errors, mail, HTTP calls, logs and dumps, in PHP and other languages. One command, no Node.js or Docker. Your AI agent reads them over MCP.",
       "ogTitle": "One binary. One command. Start debugging.",
       "ogDescription": "Errors, mail, HTTP calls, logs, dumps and LLM calls of your app in one window. No npm, no Node.js, no Docker, no account.",
       "twitterDescription": "Errors, mail, HTTP calls, logs, dumps and LLM calls of your app in one window. No npm, no Node.js, no Docker, no account.",
