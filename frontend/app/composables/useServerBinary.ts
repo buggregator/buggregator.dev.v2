@@ -50,6 +50,7 @@ const LOCAL_BINDS: ReadonlyArray<{ env: string; port: number; windows: boolean }
   { env: 'PROXY_ADDR', port: 8080, windows: true },
   { env: 'OTLP_GRPC_ADDR', port: 4317, windows: true },
   { env: 'OTLP_HTTP_ADDR', port: 4318, windows: true },
+  { env: 'MQTT_ADDR', port: 1883, windows: true },
 ]
 
 /** The one command that installs the binary (the hero shows only this). */

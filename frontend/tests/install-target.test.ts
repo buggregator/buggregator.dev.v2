@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import {
   DEFAULT_INSTALL_TARGET, detectInstallTarget, binaryOsOf, binaryOneLiners, binaryCommands,
 } from '../app/composables/useServerBinary.ts'
+import { PORTS } from '../app/data/home-start.ts'
 
 const UA = {
   mac: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15',
@@ -46,6 +47,21 @@ test('binary tabs show install + start, start bound to 127.0.0.1 on one line', (
   assert.match(binaryOneLiners('unix')[1], / ~\/\.local\/bin\/buggregator$/)
   assert.doesNotMatch(binaryOneLiners('windows')[1], /VAR_DUMPER/)
   assert.match(binaryOneLiners('windows')[1], /; & "\$env:LOCALAPPDATA\\Programs\\buggregator\\buggregator\.exe"$/)
+})
+
+// A port left out stays open to the network: the binary listens on all interfaces.
+test('the start line binds every port of the server to 127.0.0.1', () => {
+  const bound = (line: string) => [...line.matchAll(/(\w+_ADDR) ?= ?"?127\.0\.0\.1:(\d+)/g)].map(m => `${m[1]} ${m[2]}`).sort()
+  const ports = (line: string) => bound(line).map(b => Number(b.split(' ')[1])).sort((a, b) => a - b)
+  const all = [...PORTS].sort((a, b) => a - b)
+  for (const line of [binaryOneLiners('unix')[1]!, binaryCommands('unix').at(-1)!]) {
+    assert.deepEqual(ports(line), all)
+    assert.ok(bound(line).includes('MQTT_ADDR 1883'))
+  }
+  for (const line of [binaryOneLiners('windows')[1]!, binaryCommands('windows').join('\n')]) {
+    assert.deepEqual(ports(line), all.filter(p => p !== 9912), 'no VarDumper on Windows')
+    assert.ok(bound(line).includes('MQTT_ADDR 1883'))
+  }
 })
 
 test('a feature adds variables to the run command and moves a listener', () => {

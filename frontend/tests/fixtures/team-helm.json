@@ -3,7 +3,7 @@
   "objects": [
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883",
    "Deployment buggregator"
   ]
  },
@@ -11,7 +11,7 @@
   "objects": [
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883",
    "Deployment buggregator",
    "Ingress buggregator bugs.northwind.example"
   ]
@@ -20,7 +20,7 @@
   "objects": [
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883",
    "Deployment buggregator"
   ]
  },
@@ -28,7 +28,7 @@
   "objects": [
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883",
    "Deployment buggregator",
    "Ingress buggregator bugs.northwind.example"
   ]
@@ -38,7 +38,7 @@
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
    "Service buggregator-tcp 1025,9912,9913,4317",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883",
    "Deployment buggregator"
   ]
  },
@@ -47,7 +47,7 @@
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
    "Service buggregator-tcp 1025,9912,9913,4317",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883",
    "Deployment buggregator",
    "Ingress buggregator bugs.northwind.example"
   ]
@@ -57,7 +57,7 @@
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
    "Service buggregator-tcp 1025,9912,9913,4317",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883",
    "Deployment buggregator"
   ]
  },
@@ -66,7 +66,7 @@
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
    "Service buggregator-tcp 1025,9912,9913,4317",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883",
    "Deployment buggregator",
    "Ingress buggregator bugs.northwind.example"
   ]
@@ -75,7 +75,7 @@
   "objects": [
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883,9090",
    "Deployment buggregator",
    "ServiceMonitor buggregator"
   ]
@@ -84,7 +84,7 @@
   "objects": [
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883,9090",
    "Deployment buggregator",
    "Ingress buggregator bugs.northwind.example",
    "ServiceMonitor buggregator"
@@ -94,7 +94,7 @@
   "objects": [
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883,9090",
    "Deployment buggregator",
    "ServiceMonitor buggregator"
   ]
@@ -103,7 +103,7 @@
   "objects": [
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883,9090",
    "Deployment buggregator",
    "Ingress buggregator bugs.northwind.example",
    "ServiceMonitor buggregator"
@@ -114,7 +114,7 @@
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
    "Service buggregator-tcp 1025,9912,9913,4317",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883,9090",
    "Deployment buggregator",
    "ServiceMonitor buggregator"
   ]
@@ -124,7 +124,7 @@
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
    "Service buggregator-tcp 1025,9912,9913,4317",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883,9090",
    "Deployment buggregator",
    "Ingress buggregator bugs.northwind.example",
    "ServiceMonitor buggregator"
@@ -135,7 +135,7 @@
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
    "Service buggregator-tcp 1025,9912,9913,4317",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883,9090",
    "Deployment buggregator",
    "ServiceMonitor buggregator"
   ]
@@ -145,7 +145,7 @@
    "ServiceAccount buggregator",
    "PersistentVolumeClaim buggregator-data",
    "Service buggregator-tcp 1025,9912,9913,4317",
-   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,9090",
+   "Service buggregator 8000,1025,9912,9913,8080,4317,4318,1883,9090",
    "Deployment buggregator",
    "Ingress buggregator bugs.northwind.example",
    "ServiceMonitor buggregator"
