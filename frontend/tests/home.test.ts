@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { parse } from 'yaml'
-import { composeFile } from '../app/composables/useServerBinary.ts'
+import { composeFile, dockerRunAllPorts } from '../app/composables/useServerBinary.ts'
 import { FEATURE_WINDOWS, neighbour, windowDocs, windowVideo } from '../app/data/feature-windows.ts'
 import { SITE_ICONS } from '../app/data/feature-icons.ts'
 import { FEATURE_PAGES, FEATURE_RELEASE } from '../app/data/features.ts'
@@ -151,6 +151,16 @@ test('Docker Compose publishes every port of the list on this computer only', ()
   const { ports, image } = parse(composeFile('2.23.0')).services.buggregator
   assert.equal(image, 'ghcr.io/buggregator/server:2.23.0')
   assert.deepEqual([...ports].sort(), PORTS.map(p => `127.0.0.1:${p}:${p}`).sort())
+})
+
+test('the Docker line of «Get started» publishes every port of the list too', () => {
+  for (const l of LOCALES) {
+    const { command } = JSON.parse(read(`i18n/locales/${l}.json`)).hero
+    const line = dockerRunAllPorts(command)
+    const published = [...line.matchAll(/ -p (\S+)/g)].map(m => m[1])
+    assert.deepEqual(published.sort(), PORTS.map(p => `127.0.0.1:${p}:${p}`).sort(), l)
+    assert.match(line, / ghcr\.io\/buggregator\/server:latest$/)
+  }
 })
 
 test('the configs are valid YAML', () => {

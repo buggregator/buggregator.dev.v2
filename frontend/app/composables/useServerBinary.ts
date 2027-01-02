@@ -199,6 +199,12 @@ export function useInstallTarget() {
   return { target, select }
 }
 
+/** A `docker run` line that also publishes the listeners it leaves out, for a place that lists all ports. */
+export function dockerRunAllPorts(command: string): string {
+  const missing = LOCAL_BINDS.map(b => `-p 127.0.0.1:${b.port}:${b.port}`).filter(p => !command.includes(`${p} `))
+  return command.replace(' ghcr.io/', ` ${[...missing, 'ghcr.io/'].join(' ')}`)
+}
+
 /** The third way to run it: a service for docker-compose.yml, on 127.0.0.1 only. */
 export function composeFile(imageTag: string): string {
   const ports = LOCAL_BINDS.map(b => `      - 127.0.0.1:${b.port}:${b.port}`).join('\n')
