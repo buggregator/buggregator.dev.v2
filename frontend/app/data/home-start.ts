@@ -70,7 +70,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL=grpc` },
 ]
 
 // What each is for: home.start.port.p<port>.
-export const PORTS = [8000, 1025, 9912, 9913, 4317, 4318, 8080]
+export const PORTS = [8000, 1025, 9912, 9913, 4317, 4318, 8080, 1883]
 
 const PORT = new RegExp(String.raw`\b(${PORTS.join('|')})\b`)
 

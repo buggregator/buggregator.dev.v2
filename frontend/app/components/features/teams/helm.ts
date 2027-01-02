@@ -1,6 +1,6 @@
 // What the chart puts into a cluster, and the command for it. Rendered with
-// `helm template` from chart 3.12.0 in all combinations: see
-// tests/fixtures/team-helm.json.
+// `helm template` from the chart with the MQTT port (helm-chart#26, server
+// 2.25.0) in all combinations: see tests/fixtures/team-helm.json.
 import type { TeamIcon } from './team-icons'
 
 export type HelmChoice = 'ingress' | 'signIn' | 'ports' | 'metrics' | 'twoReplicas'
@@ -33,7 +33,7 @@ export function helmCommand(choices: HelmChoices): string {
 
 export type ClusterObject = { icon: TeamIcon, title: string, kind: string, text: string, tone?: 'pod' | 'added' }
 
-const PORTS = [8000, 1025, 9912, 9913, 8080, 4317, 4318]
+const PORTS = [8000, 1025, 9912, 9913, 8080, 4317, 4318, 1883]
 export const METRICS_PORT = 9090
 
 /** The chart's own words when it refuses; null when it installs. */

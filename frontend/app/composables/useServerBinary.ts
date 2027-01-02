@@ -50,6 +50,7 @@ const LOCAL_BINDS: ReadonlyArray<{ env: string; port: number; windows: boolean }
   { env: 'PROXY_ADDR', port: 8080, windows: true },
   { env: 'OTLP_GRPC_ADDR', port: 4317, windows: true },
   { env: 'OTLP_HTTP_ADDR', port: 4318, windows: true },
+  { env: 'MQTT_ADDR', port: 1883, windows: true },
 ]
 
 /** The one command that installs the binary (the hero shows only this). */
@@ -196,6 +197,12 @@ export function useInstallTarget() {
   })
 
   return { target, select }
+}
+
+/** A `docker run` line that also publishes the listeners it leaves out, for a place that lists all ports. */
+export function dockerRunAllPorts(command: string): string {
+  const missing = LOCAL_BINDS.map(b => `-p 127.0.0.1:${b.port}:${b.port}`).filter(p => !command.includes(`${p} `))
+  return command.replace(' ghcr.io/', ` ${[...missing, 'ghcr.io/'].join(' ')}`)
 }
 
 /** The third way to run it: a service for docker-compose.yml, on 127.0.0.1 only. */

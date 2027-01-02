@@ -509,7 +509,8 @@
         "p9913": "Monolog",
         "p4317": "OpenTelemetry, gRPC",
         "p4318": "OpenTelemetry, HTTP",
-        "p8080": "HTTP proxy"
+        "p8080": "HTTP proxy",
+        "p1883": "MQTT"
       }
     },
     "agent": {

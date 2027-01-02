@@ -63,8 +63,8 @@ test('the verdict counts the people, and an open door warns about its provider',
   assert.match(door('keycloak', listOf(false, false)).verdict, /User registration/)
 })
 
-// team-helm.json: every command of the page run with the chart 3.12.0,
-// `helm template` in place of `helm install`.
+// team-helm.json: every command of the page run with the chart of
+// helm-chart#26 (the MQTT port), `helm template` in place of `helm install`.
 test('every combination gives a command the chart knows, and the objects it makes', () => {
   const rendered: Record<string, { objects?: string[], error?: string }> = fixture('team-helm.json')
   assert.equal(Object.keys(rendered).length, 32)
